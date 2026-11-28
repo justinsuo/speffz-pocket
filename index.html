@@ -8,7 +8,8 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=a3b6d0749ed5">
+  <link rel="stylesheet" href="offline.css?v=b6ad8942340a">
   <title>Cube Pocket · Your Speffz memo</title>
 </head>
 <body>
@@ -24,6 +25,7 @@
     <main>
       <section id="panel-study" class="panel" aria-labelledby="study-title">
         <div class="section-top"><div><p class="eyebrow">A little practice, every day</p><h1 id="study-title">Make it stick.</h1></div><span id="study-tally" class="tally"></span></div>
+        <a class="study-course-link" href="learn.html">Learn the ideas · play a visual challenge</a>
         <div class="study-tools">
           <label>Review<select id="study-filter"><option value="due">New + due</option><option value="all">All my choices</option></select></label>
           <label>Direction<select id="study-direction"><option value="forward">Pair → memo</option><option value="reverse">Memo → pair</option></select></label>
@@ -65,9 +67,11 @@
       </section>
 
       <section id="panel-guide" class="panel" aria-labelledby="guide-title" hidden>
-        <p class="eyebrow">Keep learning, keep exploring</p><h1 id="guide-title">Your cube library.</h1>
-        <p class="section-copy">All your visual lessons, alongside your memo practice.</p>
+        <p class="eyebrow">Understand. Discover. Remember.</p><h1 id="guide-title">Your learning playground.</h1>
+        <p class="section-copy">A full path through M2 edges and Speffz 3-Style corners, with small challenges to turn understanding into recall.</p>
         <div class="guide-list">
+          <a class="guide-link featured-guide" href="learn.html"><span class="guide-tag">12 chapters · your complete learning path</span><h2>Build your blindfold toolkit</h2><p>Sticker addresses, notation, tracing, memo, M2, commutators, twists, parity and full solves. Explore a movable 3D cube and collect checkpoint XP.</p><span class="link-label">Open the course</span></a>
+          <a class="guide-link" href="challenge.html"><span class="guide-tag">Cube Quest · 111 visual puzzles</span><h2>Play with what you know</h2><p>Find stickers, predict turns, build insertions and choose a cycle direction. Try today’s five and unlock discovery badges.</p><span class="link-label">Play a challenge</span></a>
           <a class="guide-link" href="commutator-examples.html"><span class="guide-tag">Start here · five visual walkthroughs</span><h2>Learn to invent a commutator</h2><p>BP, DG, AH, PH and AX. Predict a move, watch the stickers, then check your reasoning.</p><span class="link-label">Walk me through an example</span></a>
           <a class="guide-link" href="guides/m2-edge-guide.html"><span class="guide-tag">Edges</span><h2>M2 + your full memo grids</h2><p>Setups, exceptions, parity and the original image picker.</p><span class="link-label">Open M2 guide</span></a>
           <a class="guide-link" href="guides/3style-corner-guide.html#build-your-commutator"><span class="guide-tag">Corners</span><h2>Discover your own commutator</h2><p>Speffz, a movable cube, guided examples and a place to test your moves.</p><span class="link-label">Open 3-Style workshop</span></a>
@@ -80,13 +84,14 @@
         <p class="eyebrow">Keep your work with you</p><h1 id="save-title">Your progress.</h1>
         <div class="save-summary"><strong id="save-summary-count"></strong><p id="storage-message" role="status"></p></div>
         <section id="sync-panel" aria-label="Move progress between devices"></section>
-        <div class="backup-box"><h2>Make a backup.</h2><p>Your choices, pictures and review schedule go together in one file.</p><button id="export-backup" type="button" class="primary">Download my backup</button><label>Restore or merge a backup<input id="import-backup" type="file" accept="application/json,.json"></label><p id="backup-feedback" class="feedback" role="status"></p></div>
-        <div class="install-note"><h2>Keep it on your home screen.</h2><p>On iPhone, open this site in Safari, tap Share, then Add to Home Screen. On Android, use your browser’s Install app or Add to Home screen option.</p><p>Recently opened images and lessons can work offline. Open a lesson online once before taking it offline.</p></div>
+        <section id="offline-panel" aria-label="Download the full offline library"></section>
+        <div class="backup-box"><h2>Make a backup.</h2><p>Your choices, pictures, reviews, course checkpoints and challenge progress go together in one file. The offline library download stores the app itself; this backup stores your progress.</p><button id="export-backup" type="button" class="primary">Download my backup</button><label>Restore or merge a backup<input id="import-backup" type="file" accept="application/json,.json"></label><p id="backup-feedback" class="feedback" role="status"></p></div>
+        <div class="install-note"><h2>Keep it on your home screen.</h2><p>On iPhone, open this site in Safari, tap Share, then Add to Home Screen. On Android, use your browser’s Install app or Add to home screen option.</p><p>Download the full library above and wait for “Ready offline” before disconnecting. Check it in the browser or installed app you plan to use. External videos and source websites are optional online reading.</p></div>
       </section>
     </main>
   </div>
   <nav class="bottom-nav" aria-label="Main navigation"><button type="button" data-tab="study" aria-current="page">Study</button><button type="button" data-tab="choose">Choose</button><button type="button" data-tab="guide">Guides</button><button type="button" data-tab="save">Save</button></nav>
   <noscript><p class="noscript">Enable JavaScript to use your flashcards. Your <a href="guides/m2-edge-guide.html">M2 guide</a> is also available.</p></noscript>
-  <script src="data.js"></script><script src="state.js"></script><script src="app.js"></script><script src="sync.js"></script>
+  <script src="data.js?v=1c03b61b4276"></script><script src="state.js?v=0281dd0b46c3"></script><script src="app.js?v=4185aa9d6501"></script><script src="sync.js?v=5c745d6dd4c9"></script><script src="offline.js?v=ec2cf302f67e"></script>
 </body>
 </html>

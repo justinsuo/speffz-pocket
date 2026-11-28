@@ -1,0 +1,1163 @@
+{
+  "format": "cube-pocket-offline",
+  "version": 1,
+  "revision": "2f2588237548313b839a",
+  "bytes": 34044929,
+  "resources": [
+    {
+      "path": "app.js",
+      "size": 17087,
+      "sha256": "4185aa9d6501c9eff808bcd169d009f9555b440a3cf7e0df62c980dd0fc4c0a6"
+    },
+    {
+      "path": "assets/corner-bc-options.webp",
+      "size": 83306,
+      "sha256": "54ce423e52ec318b41654321b184bc93f1e94d2f19d2c5a8e4b0bf56087ab7fe"
+    },
+    {
+      "path": "assets/corner-bq-barbecue.webp",
+      "size": 60052,
+      "sha256": "23df2baf85c7d0d359d25982e449c0250a89812a3d8892a0072b410b696d0bb3"
+    },
+    {
+      "path": "assets/corner-cp-chris-paul.webp",
+      "size": 41048,
+      "sha256": "44a76d8b5a1d774e6601c1cb54b4a5582a078bebf173703f09d05a01ef082680"
+    },
+    {
+      "path": "assets/corner-dh-dun-huang-noodles.webp",
+      "size": 126030,
+      "sha256": "04f60e148a409315f2fcfd015733888a86707aad28d22fb58216143569989cee"
+    },
+    {
+      "path": "assets/corner-fi-fire.webp",
+      "size": 47282,
+      "sha256": "06da7d78f7c1df4f1dcadfd284b5807888f640776a16384524cfba483e6d8d8f"
+    },
+    {
+      "path": "assets/corner-fj-golf-shoes.webp",
+      "size": 67338,
+      "sha256": "506dd1561e69e2b5780f8665b81d2706051a33aea7dff6f26a455a72f41cf22d"
+    },
+    {
+      "path": "assets/corner-fl-florida.webp",
+      "size": 71938,
+      "sha256": "33a35eead497b995666ed018759b62090a6f27684e461ace102a1acb5c87f917"
+    },
+    {
+      "path": "assets/corner-fn-lil-tjay-photo.webp",
+      "size": 56584,
+      "sha256": "c31352f0641cf65e99c3f4c2dace59382e214ef19f3b9c34a85b8c5dc55dd3c8"
+    },
+    {
+      "path": "assets/corner-gc-options.webp",
+      "size": 108924,
+      "sha256": "b681ba093e5405563a4491e88dc22d315b6e135cd5fc2ccacc54e7f1a42547b7"
+    },
+    {
+      "path": "assets/corner-gj-options.webp",
+      "size": 169586,
+      "sha256": "96adf601dea367570a0df10aede371c08df63cbc00304af9b458df37c9b01ef4"
+    },
+    {
+      "path": "assets/corner-gt-porsche-gt3.webp",
+      "size": 78702,
+      "sha256": "cb5f7646e256b266dbf5605c7cf013564b71c062e9d085381df6017e86f0233e"
+    },
+    {
+      "path": "assets/corner-gw-options.webp",
+      "size": 140708,
+      "sha256": "3e71df049119b03aa57ddf37089541b31e17e4744b7ffbbaac72b6ae4d4a432f"
+    },
+    {
+      "path": "assets/corner-hk-hong-kong.webp",
+      "size": 192618,
+      "sha256": "18684eb3442fb4d6a4709173673935abe0b43dba3e0888350d66d77183a9a147"
+    },
+    {
+      "path": "assets/corner-hq-harley-quinn.webp",
+      "size": 57426,
+      "sha256": "5880e3b8b2dc1d883d16b07f5829fb914835f2835dfa48b005a443d686be9786"
+    },
+    {
+      "path": "assets/corner-hu-hug.webp",
+      "size": 78732,
+      "sha256": "027bee6e40f5bfb038256b373189e015a84b987be650766b26e177ff194ecdb4"
+    },
+    {
+      "path": "assets/corner-id-india.webp",
+      "size": 70370,
+      "sha256": "1a8085f561445e06f0c24e1be117534db372da2382d2bac89fa532f01e6b9c57"
+    },
+    {
+      "path": "assets/corner-im-drake-iceman.webp",
+      "size": 34570,
+      "sha256": "d61451db2153bf576738b9cc2390aedb7130a52d63b855bfab1c07e8e4e62f78"
+    },
+    {
+      "path": "assets/corner-in-indiana-jones.webp",
+      "size": 81122,
+      "sha256": "b0b21e4f6b75de77caf0a92864ef80a906eccd044a5698aa802d428e888cf0a9"
+    },
+    {
+      "path": "assets/corner-iu-iu-singer.webp",
+      "size": 88270,
+      "sha256": "ccd6b887aec5314666911eb379065d0f717833933523456783ed3094f6dc921c"
+    },
+    {
+      "path": "assets/corner-iv-iv-bag.webp",
+      "size": 28522,
+      "sha256": "b58c6411d5fc92c11a0c49c19826213d289e7da702ed138c8343dd8226d0a365"
+    },
+    {
+      "path": "assets/corner-iv-liquid-iv.webp",
+      "size": 57772,
+      "sha256": "255c58d9a7cc461a9864651d7313bf6f18b5670673c5719b1475a3b8a54659fd"
+    },
+    {
+      "path": "assets/corner-ix-options.webp",
+      "size": 74040,
+      "sha256": "f9eff108d5b6a2415931cbdd1d7a9c930ac60ca6422d9d609626b8f5b9c04427"
+    },
+    {
+      "path": "assets/corner-jb-justin-bieber.webp",
+      "size": 49614,
+      "sha256": "b06faadca74c277493badd73ff1ae1b1c774fe2d5125f84803dcf2cc5bb43de7"
+    },
+    {
+      "path": "assets/corner-jk-jack-card.webp",
+      "size": 133090,
+      "sha256": "e5b4c51995141d62b429a765fcdea00d293139fcbe815bc97a30dacf704f9e54"
+    },
+    {
+      "path": "assets/corner-kd-kevin-durant.webp",
+      "size": 39418,
+      "sha256": "1be91fccaa542ec0af45a7e233b74d8fa874615c5cacc502d0d6d70b80c27485"
+    },
+    {
+      "path": "assets/corner-kp-options.webp",
+      "size": 128966,
+      "sha256": "e8562ec6bd9171bb726fb6782d0afba15b6cd34783a44bebda353e5efccedf8c"
+    },
+    {
+      "path": "assets/corner-kv-options.webp",
+      "size": 204004,
+      "sha256": "4b449eacadab1bd11a008919f0c2f07f444a335cb6d5cefc132d9e2b735c7fef"
+    },
+    {
+      "path": "assets/corner-ng-nugget.webp",
+      "size": 117174,
+      "sha256": "a8812cab50b54defe62918c2f684db7beb7f096c0a0e75bcacc860924f47b914"
+    },
+    {
+      "path": "assets/corner-qg-quagmire.webp",
+      "size": 31076,
+      "sha256": "43b82fe98be4e83cede2c9d0b681021b3b4c8a69a65abe3269f9c168e3eccd7b"
+    },
+    {
+      "path": "assets/corner-sc-snapchat.webp",
+      "size": 6408,
+      "sha256": "709cb8119f4a543115a73c6af4cbb3aa393c3bc84b9f49be1677802466cd93bb"
+    },
+    {
+      "path": "assets/corner-si-silver.webp",
+      "size": 140304,
+      "sha256": "c9421ef57a4d59fb8ea9f23058a9799610cb3563292a7e414d7efa88ad050c17"
+    },
+    {
+      "path": "assets/corner-sm-rihanna-sm.webp",
+      "size": 74434,
+      "sha256": "45428c5919ac539db452a317a709e8fb459735a32ac6d092326cdc43a2500b2f"
+    },
+    {
+      "path": "assets/corner-sv-lamborghini-sv.webp",
+      "size": 61596,
+      "sha256": "9f73d502113f124f308b07ca2d0c4b736ad67102576a80493fdc0c80b2dfec05"
+    },
+    {
+      "path": "assets/corner-td-options.webp",
+      "size": 151780,
+      "sha256": "73d5699ae67173ad06a2e8b9c6164f30f03e43c115eb020aa4037daba1c566b3"
+    },
+    {
+      "path": "assets/corner-tw-taiwan.webp",
+      "size": 87768,
+      "sha256": "e2396d13246d2081089b5da9a877f1300a715c60e1925160b5eb258ebad67cb5"
+    },
+    {
+      "path": "assets/corner-tx-texas.webp",
+      "size": 66124,
+      "sha256": "15c943de2d342d570ff3f39dca084211e12f968fd59086b8af383a8a454525f8"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-001.webp",
+      "size": 152538,
+      "sha256": "035b98c82cfca90ab008a9ae2870474cc21fa08e282cdcb7d0afebfbf6d7322b"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-002.webp",
+      "size": 178294,
+      "sha256": "f0e5777e8e014cc3881ce199b05f6ed4f3c7fdd0a1cbe74c0d48add73c2fb322"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-003.webp",
+      "size": 183728,
+      "sha256": "6c85465003b08e832005428b97468a7209004c8f90711195331ece43985a55c9"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-004.webp",
+      "size": 141400,
+      "sha256": "d80105a0c261f54d980c99c8a9b4bdbfc2b27e1601b18c83db043b35ccef13b6"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-005.webp",
+      "size": 148862,
+      "sha256": "bdaa53cdae2f258cebc958e7266b92074b242addf58897b36edac8cbbe41f63b"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-006.webp",
+      "size": 150978,
+      "sha256": "3ccd72e2e08f311601a00186ae0914e7f8487ead910dd625782a62abf07a43ef"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-007.webp",
+      "size": 163378,
+      "sha256": "7752761f7bb9329c4ce5bc1f55a4bc48f2e4fb8167f03987b082980d0180f5b4"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-008.webp",
+      "size": 200410,
+      "sha256": "6e3e114194807023058199eda2eb56d31ce7a9ee2e07ff01c345dedac3baded8"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-009.webp",
+      "size": 181540,
+      "sha256": "203f04da9084a02ef38cfa46ee3af8d6a6161d550c40222d21ca67ebc478e467"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-010.webp",
+      "size": 178544,
+      "sha256": "619576896a7d18bf7fde07559094e28e7806d172f4a6759bdb37a8f339e99ce9"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-011.webp",
+      "size": 181100,
+      "sha256": "15873e8505c3dbe94f1c3696d75855e454e75018480f3f75c371c1b377ac44e2"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-012.webp",
+      "size": 164444,
+      "sha256": "ef026b511611334edc68e9113a965727495a1ea151dd561d965a9073bec08347"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-013.webp",
+      "size": 154606,
+      "sha256": "28473f5b0fd0accfcee17e9d488289622e4f8d3bfb6a5376798b5aa9c96d2712"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-014.webp",
+      "size": 191034,
+      "sha256": "02467796fd5695a19da1cd873ce19cc413a91997b3a25a2ff4c88d9e55ec47a0"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-015.webp",
+      "size": 184386,
+      "sha256": "4cc4bb6d02e7722bf80fcd42553547460591275525cea2c478b84989ecdf6cb9"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-016.webp",
+      "size": 192772,
+      "sha256": "19f37d523856ee95a4c59dc3060916952c453b7648a0e1cbedbe2703b39d68c9"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-017.webp",
+      "size": 178078,
+      "sha256": "5cb9499bbf4b266fa92bed5c32d661502db5d4e0ac5a43ba730f0836a248d7f6"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-018.webp",
+      "size": 193202,
+      "sha256": "23835213aef0afe69dd6a71500de798e2f7fd9f574a6a89ac15957b6a2536554"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-019.webp",
+      "size": 146952,
+      "sha256": "27bdad2caaaa5791f1cc6d705454444701a41be99a21901d058809d392d90c3f"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-020.webp",
+      "size": 201898,
+      "sha256": "75ec97d4de3709b62fffe6785a66297cb5179a86ac3bc6ae75740d7fd6080059"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-021.webp",
+      "size": 177344,
+      "sha256": "fe32565088c3eb4a426f940794f7345d62cc2d5501688df35dc26d2ab66f4ca5"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-022.webp",
+      "size": 190210,
+      "sha256": "d0908135290bc1afb81e03d2d1ee152fb8bf6a97d9362314d9aa6aeb54e8556a"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-023.webp",
+      "size": 196142,
+      "sha256": "4d4796dc73ce573ad7448221a47376a824efa5a38ff000c6c659003b8f994f17"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-024.webp",
+      "size": 195200,
+      "sha256": "ea40cbe3191f3893499b8f56d91e247e4a27194ae6afe419fbd96c9514240ff2"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-025.webp",
+      "size": 163188,
+      "sha256": "8860427cc3cced063e816334d266352d8a3cda78c85ae50ff18512e71752b668"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-026.webp",
+      "size": 180900,
+      "sha256": "bfa5cb3a003b286e475b85593cc4e9a2431750150831144e7f34dad9836f4793"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-027.webp",
+      "size": 151916,
+      "sha256": "1d4b0e20ae729cbb1700047d0c3098008e4187727dc5d401f8a782290273c7b2"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-028.webp",
+      "size": 176798,
+      "sha256": "a70125c2f83ddd539816eb864b475c8538dad426066f69681e3345cb362a4001"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-029.webp",
+      "size": 216136,
+      "sha256": "1953b506d649c0cbc55d4a36d1b91a8b9f2a84b641c0255a4f4a3d38e2db6273"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-030.webp",
+      "size": 154872,
+      "sha256": "d15195d79d81b1f45ae67c4db8149a7b6a49a1bcc7a5a8ad3ba4280f8b3f7ea0"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-031.webp",
+      "size": 162900,
+      "sha256": "c5b4452b8eab5db9717a69461634313cf7d3af80e6704aa23447b57042f6e5ae"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-032.webp",
+      "size": 197932,
+      "sha256": "6bd164bb12ac76a6fc5a4290cec2e886a3518f874c4ddf4a0f1d81133ad94253"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-033.webp",
+      "size": 176222,
+      "sha256": "490eaa181c21a1b4f8507c592cec5e5073501701d6d4e9fea48b2e90da345fa9"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-034.webp",
+      "size": 144192,
+      "sha256": "85a9bc335acfdbd3c6a51d492149eb5566fe1c11132036dd9405aae3fce30b32"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-035.webp",
+      "size": 176826,
+      "sha256": "f5e78690fc55bfd6b3ffeb86627fbaa06528d0132ce4d706c46a2c0af8b1ff13"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-036.webp",
+      "size": 144054,
+      "sha256": "1843ccbe8bf620ec2ae24e2c84c4436add5d475635be8a84427829701c6b6ea8"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-037.webp",
+      "size": 239402,
+      "sha256": "6063aec73918de4cdc619c4bf90d0bc7b907bc4134654bfe5e1492a0393ff31c"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-038.webp",
+      "size": 240176,
+      "sha256": "6ca74b63352518c2b0ad4f517c53c5e597c4fc8d43acd1d00e16d775fc0e45b9"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-039.webp",
+      "size": 168188,
+      "sha256": "231bef38f36d7da768415a2233fa2f06992cb28e878de196b1f99bab85627097"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-040.webp",
+      "size": 194824,
+      "sha256": "5cb59f4956e48f75aa33e969550f6311d0b2159813d0088cc9a87406219c6c01"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-041.webp",
+      "size": 154106,
+      "sha256": "929fa278b3840206cb2f0f7ee81169884aae2db56fee0c1ac422e2d74b60a3d4"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-042.webp",
+      "size": 151188,
+      "sha256": "b08d39a5a1037b8aff36de9fa7c24ac6af2de00504bb50a64619d0a2ddf7bbfc"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-043.webp",
+      "size": 144512,
+      "sha256": "c1d06209f647a701040d30ca94c6ae3fa97b72009ab6fd694d2f84eec73c856d"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-044.webp",
+      "size": 169882,
+      "sha256": "b62d4d77f01d2751d5b004cc7bb9cfdb5d9bc4c2d31f5e8ba83e8d79c17e0264"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-045.webp",
+      "size": 174756,
+      "sha256": "481589e69b08236e3502ad8d9e8244266c7e83d0c3741430b1a3cb84b30f354e"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-046.webp",
+      "size": 179116,
+      "sha256": "0b200cb831c816779a2166c72e09004b1621a0ff95bfdd6e5550a9f959e56993"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-047.webp",
+      "size": 208746,
+      "sha256": "00b67f6af91a12e4fcda5219f47220579112cda69dd539ca5a3156b3a788c021"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-048.webp",
+      "size": 208638,
+      "sha256": "b43645d4544c44bc091c05b9412ad15cb427eee49f4a7b1844f912b6851f19d2"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-049.webp",
+      "size": 199754,
+      "sha256": "3d8db64777c80cce673ecc7a1a1dae42a2e6cb7865f0938fc671bcd6e20224d4"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-050.webp",
+      "size": 210088,
+      "sha256": "a43547b5c0ea722c4abcf3b29f7017411ccf3e7be1eed4397e728b95ae599f3b"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-051.webp",
+      "size": 190174,
+      "sha256": "14810a8f72853db07ab46df425e9b6843cf8c30c7acabe546106c4471112bbe5"
+    },
+    {
+      "path": "assets/illustrated-bank/atlas-052.webp",
+      "size": 196808,
+      "sha256": "be51e4e0671af1c9fcc92ec1c439a592bf99218ec9952462329d52a72f24effd"
+    },
+    {
+      "path": "assets/reselect-expansion/ah/ah-01.webp",
+      "size": 174126,
+      "sha256": "fd9035139fbcf5e139726f8d5bad7079d7d217e00dc83243ebd8f1ef9270a0ea"
+    },
+    {
+      "path": "assets/reselect-expansion/ah/ah-02.webp",
+      "size": 164798,
+      "sha256": "c3fb0eaff0d262c93850a9958f019546c0cced3aeab112ac796a6063edca234b"
+    },
+    {
+      "path": "assets/reselect-expansion/ah/ah-03.webp",
+      "size": 208798,
+      "sha256": "5f6d9087b4f40ecf69dd60cea3ada8c495624a45b0d12472efe0702248e28c1d"
+    },
+    {
+      "path": "assets/reselect-expansion/ah/ah-04.webp",
+      "size": 185950,
+      "sha256": "d72f6673f8f656dfdd3aac8ed7b8224631d78bf3b4c282696ff851591bd12f97"
+    },
+    {
+      "path": "assets/reselect-expansion/ah/ah-05.webp",
+      "size": 156282,
+      "sha256": "539a32d7fd1476dec87d494a4eebf6a0a963ec7fc9056fa09504af64895e5152"
+    },
+    {
+      "path": "assets/reselect-expansion/ah/ah-06.webp",
+      "size": 136066,
+      "sha256": "7462084c0d28aed98d8d366a463b27e4c02cffeb6e7990369fb002a82ce3e601"
+    },
+    {
+      "path": "assets/reselect-expansion/ah/ah-07.webp",
+      "size": 147630,
+      "sha256": "64aed189b1693463f0030365910e4b15ada839794979483436113fee08781944"
+    },
+    {
+      "path": "assets/reselect-expansion/ah/ah-08.webp",
+      "size": 186920,
+      "sha256": "ae2325e6d1faf6b9df187197afff906466b016ceb52b928ed71f8df005c2b67c"
+    },
+    {
+      "path": "assets/reselect-expansion/ah/ah-09.webp",
+      "size": 206662,
+      "sha256": "936999941accd85100ef11a74367a9cc0bc3dca94f3b8ac9e06a1e5e4acaea72"
+    },
+    {
+      "path": "assets/reselect-expansion/ah/ah-10.webp",
+      "size": 162282,
+      "sha256": "4c694ac475d0f5b04f11338e8a31e5549e7afe001a25e9704576e9a25137f909"
+    },
+    {
+      "path": "assets/reselect-expansion/ah/ah-11.webp",
+      "size": 191124,
+      "sha256": "9f4ec8a66548cc0de3118b898fffad75f391f438482b5fc164a939dc2d74f60a"
+    },
+    {
+      "path": "assets/reselect-expansion/ah/ah-12.webp",
+      "size": 162472,
+      "sha256": "5cbd7ee7b3521203ea55b1334a5158f00fc1491a9820ba0b226f7f1bf6df1bce"
+    },
+    {
+      "path": "assets/reselect-expansion/ah/ah-13.webp",
+      "size": 158968,
+      "sha256": "f546064f9ffcc48669073662e305a45bb3382abcaa471f687c62af16d2336552"
+    },
+    {
+      "path": "assets/reselect-expansion/ah/ah-14.webp",
+      "size": 160568,
+      "sha256": "3b7c0fa3b1739b3ac984e159169846af9c3ae0666e84a9b7d7570619a9555a51"
+    },
+    {
+      "path": "assets/reselect-expansion/ah/ah-15.webp",
+      "size": 180020,
+      "sha256": "f7a14075b1b5a370c225128449e8ecfa3768623a68a49ccebb8e91ec74f13cd4"
+    },
+    {
+      "path": "assets/reselect-expansion/ah/ah-16.webp",
+      "size": 168840,
+      "sha256": "57bbe8b35b91e58b30aeff8c5f64f8b04bbf7c828ffed87e751a91c5127c40d5"
+    },
+    {
+      "path": "assets/reselect-expansion/ah/ah-17.webp",
+      "size": 191476,
+      "sha256": "9ebe307c6915033372bccee70a7b10c0d436879d10767352b15cf690660eba2b"
+    },
+    {
+      "path": "assets/reselect-expansion/ah/ah-18.webp",
+      "size": 184832,
+      "sha256": "f3a79b2765d99e885babe5e8394076e18598d5d8921e9e0dc7f25e8d4fb290b4"
+    },
+    {
+      "path": "assets/reselect-expansion/ah/ah-19.webp",
+      "size": 196846,
+      "sha256": "73fd1e622d85bbfce50d4e126b63c38e213c7d29d62445b83f678cf2c1618886"
+    },
+    {
+      "path": "assets/reselect-expansion/ah/ah-20.webp",
+      "size": 176566,
+      "sha256": "27d5fe0b1eadb84b329a3dbd2a30060b350b35a3836ea48d92f405d427476ed6"
+    },
+    {
+      "path": "assets/reselect-expansion/ah/ah-21.webp",
+      "size": 183614,
+      "sha256": "99055e736ad4e4a76e54103c1d6930efa08bf20b91ad4893e5d66da5407886a6"
+    },
+    {
+      "path": "assets/reselect-expansion/ah/ah-22.webp",
+      "size": 210808,
+      "sha256": "bc290621c34256c876ef3490b1a19c5e229d2b3e5eb8ad11ecf569bfa822a832"
+    },
+    {
+      "path": "assets/reselect-expansion/ah/ah-23.webp",
+      "size": 175268,
+      "sha256": "268484b98c55f1632ee0fd92580c5e904923dc56f586cb30c934064b825b76da"
+    },
+    {
+      "path": "assets/reselect-expansion/ah/ah-24.webp",
+      "size": 165486,
+      "sha256": "298aed516f4a6fdbf4cb392f5606a71a91e368596377e944f84291b4db718730"
+    },
+    {
+      "path": "assets/reselect-expansion/ah/ah-25.webp",
+      "size": 195346,
+      "sha256": "5eecab4322b9ad900ac7d9fcf89353ab8c32d08eed70a02277d1c2eb4150b17e"
+    },
+    {
+      "path": "assets/reselect-expansion/ah/ah-26.webp",
+      "size": 61146,
+      "sha256": "aa2a8e46c90608adbe16308af1bc1bc2885ae9df4a8802397e29546bd7a730f3"
+    },
+    {
+      "path": "assets/reselect-expansion/ip/atlas-ip-001.webp",
+      "size": 233674,
+      "sha256": "08ffaac6f5e2638a5e244a9107a16e7748b528dc68497d082135717b07677c36"
+    },
+    {
+      "path": "assets/reselect-expansion/ip/atlas-ip-002.webp",
+      "size": 236090,
+      "sha256": "b9bef86eb1ab5d6c74aeb73eb8dcdb706b07e4a2db16a6e1fefcb6bf2dfc17a2"
+    },
+    {
+      "path": "assets/reselect-expansion/ip/atlas-ip-003.webp",
+      "size": 224164,
+      "sha256": "bfe33786becaf90ee09eee965bdfd6982524bce0767ca0bbfc2a3502eec042a7"
+    },
+    {
+      "path": "assets/reselect-expansion/ip/atlas-ip-004.webp",
+      "size": 223492,
+      "sha256": "9a290c776cf094659e748d3bc25023d14ccba24647ece51d8722cebda8b31ea6"
+    },
+    {
+      "path": "assets/reselect-expansion/ip/atlas-ip-005.webp",
+      "size": 252628,
+      "sha256": "3addbdabff59f29c3abf3eb350219e1882bb9c4fb2c34cf0d690c733897bb0d7"
+    },
+    {
+      "path": "assets/reselect-expansion/ip/atlas-ip-006.webp",
+      "size": 257386,
+      "sha256": "e399c9c3f8da777b8c057397f25ef9e6fb9280ed9a2ff3e6f3c0c9b92fc206b3"
+    },
+    {
+      "path": "assets/reselect-expansion/ip/atlas-ip-007.webp",
+      "size": 233882,
+      "sha256": "08f470f39fe68b8b13fd9b8fc883c7e31ebb729ff201bbad3fb215a365c3eb46"
+    },
+    {
+      "path": "assets/reselect-expansion/ip/atlas-ip-008.webp",
+      "size": 250908,
+      "sha256": "86c68379070f5bfbeea15123b48c0a0c25118b9a69cac59852747743d2d734fa"
+    },
+    {
+      "path": "assets/reselect-expansion/ip/atlas-ip-009.webp",
+      "size": 255568,
+      "sha256": "92eb94546d23447cab02761a95fd6c8d4198510eaf96782c16b0ad1860578806"
+    },
+    {
+      "path": "assets/reselect-expansion/ip/atlas-ip-010.webp",
+      "size": 233308,
+      "sha256": "8915d279277a54c3edaecac1986cac76d56ddf2105b00a94f74358055ecae86c"
+    },
+    {
+      "path": "assets/reselect-expansion/ip/atlas-ip-011.webp",
+      "size": 234902,
+      "sha256": "32f085357fd40bea133c5a2c4121aeceb56dacad7a868996f79d8e50c20a7834"
+    },
+    {
+      "path": "assets/reselect-expansion/ip/atlas-ip-012.webp",
+      "size": 229162,
+      "sha256": "9f17725e2d2e26022f5ae5ee307a27e4c779d54859eb76efad8157a1a7e5cc23"
+    },
+    {
+      "path": "assets/reselect-expansion/ip/atlas-ip-013.webp",
+      "size": 257432,
+      "sha256": "0e4e52261fe7c52e0776da9e9241b656e95d8faa34569b05e129a6f6d69902a8"
+    },
+    {
+      "path": "assets/reselect-expansion/ip/atlas-ip-014.webp",
+      "size": 195256,
+      "sha256": "38d340974574028f35fe2ac64beccca6369d91815373b6cb0e328fe0449984e3"
+    },
+    {
+      "path": "assets/reselect-expansion/ip/atlas-ip-015.webp",
+      "size": 205142,
+      "sha256": "d662554fb512ddf13e38af7f4f750c56687a100f446f5828296df414e4c96900"
+    },
+    {
+      "path": "assets/reselect-expansion/ip/atlas-ip-016.webp",
+      "size": 224490,
+      "sha256": "c88a9db7b40cdea4a0ddf283332eba59f171f7059e452f5e807fbe197e396175"
+    },
+    {
+      "path": "assets/reselect-expansion/ip/atlas-ip-017.webp",
+      "size": 210670,
+      "sha256": "ced432da382ac179afed5ef3a2cad90729bd1abc966f3b270dfb9d6792e04647"
+    },
+    {
+      "path": "assets/reselect-expansion/ip/atlas-ip-018.webp",
+      "size": 196266,
+      "sha256": "3eccf3b48ddcd42b5e1b906a6e49432dd1da680f2788036831d7e49ff9365b9b"
+    },
+    {
+      "path": "assets/reselect-expansion/ip/atlas-ip-019.webp",
+      "size": 217348,
+      "sha256": "d5a1eedbde9dcfe0a9c65967cccf79b786d4f2de4a10458df114b64b1abe6965"
+    },
+    {
+      "path": "assets/reselect-expansion/ip/atlas-ip-020.webp",
+      "size": 258926,
+      "sha256": "9ed0a5d5aedcdfae88c1d9d5b1074544f3629501b3e22809316a94f56902f0ff"
+    },
+    {
+      "path": "assets/reselect-expansion/ip/atlas-ip-021.webp",
+      "size": 234352,
+      "sha256": "90a0232207e0724c0046094ddcc38c697b4c83596dde12bfc40cb61c4a2b8d06"
+    },
+    {
+      "path": "assets/reselect-expansion/ip/atlas-ip-022.webp",
+      "size": 204892,
+      "sha256": "277687c8fb81b84aca10c207e4b48afdbab3d07f2e717a043ac69f813d2046b4"
+    },
+    {
+      "path": "assets/reselect-expansion/ip/atlas-ip-023.webp",
+      "size": 243016,
+      "sha256": "633c4e361b5863feeb5c67f191c2be1f8c0432f3beb27059666cf895cc9a4ee3"
+    },
+    {
+      "path": "assets/reselect-expansion/ip/atlas-ip-024.webp",
+      "size": 182994,
+      "sha256": "6cd27469e5feda9fbd31ee7e0ac30015e60c426c38c07e3215a97d45e32b8dc2"
+    },
+    {
+      "path": "assets/reselect-expansion/ip/atlas-ip-025.webp",
+      "size": 196690,
+      "sha256": "2ce3495f4e560eea54b245b73a21d09b74b0283e8640c3051a20051c8cd81970"
+    },
+    {
+      "path": "assets/reselect-expansion/ip/atlas-ip-026.webp",
+      "size": 168600,
+      "sha256": "fa0efb474a294a8d841ee8dc1468b3d83ef54bf392c35f96f9ed9a50ecc9a6ef"
+    },
+    {
+      "path": "assets/reselect-expansion/ip/atlas-ip-027.webp",
+      "size": 155904,
+      "sha256": "84edb4154629867a99d86cc9470623718ce1b30362d0c4fdae4752987741a48a"
+    },
+    {
+      "path": "assets/reselect-expansion/ip/atlas-ip-028.webp",
+      "size": 210066,
+      "sha256": "33951bdaeaddb763cc3490f01309573d33841ebdf83073daa546b48baddd14ce"
+    },
+    {
+      "path": "assets/reselect-expansion/ip/atlas-ip-029.webp",
+      "size": 147094,
+      "sha256": "53fafdca6e73387f3cdbfa6ce16f447222cf2f0d550057480da04badf24284e8"
+    },
+    {
+      "path": "assets/reselect-expansion/ip/ip-semantic-001.webp",
+      "size": 117680,
+      "sha256": "b1b04cc75bcaaaf40996cc297264fbfa29b216e3d834f27ceff5c6eddf24fa47"
+    },
+    {
+      "path": "assets/reselect-expansion/qx/qx-atlas-001.webp",
+      "size": 224574,
+      "sha256": "7fcfd6aca3863d5a1eb9926a60b8f89859833b6c6e7f1d71141184794fb97c92"
+    },
+    {
+      "path": "assets/reselect-expansion/qx/qx-atlas-002.webp",
+      "size": 203294,
+      "sha256": "c106ccb62538d9dfecd9a458dffabe5c041f996ddfeeb62e2d0889cd3ecf3052"
+    },
+    {
+      "path": "assets/reselect-expansion/qx/qx-atlas-003.webp",
+      "size": 188474,
+      "sha256": "e55f6f1ee4b5188149a9279b708b37ba44e359618265c4e3d42aec17b46c9db9"
+    },
+    {
+      "path": "assets/reselect-expansion/qx/qx-atlas-004.webp",
+      "size": 195864,
+      "sha256": "7dffdc889d5eea51d342d676ef51911d80a8399adadf424cd7da848e5c871374"
+    },
+    {
+      "path": "assets/reselect-expansion/qx/qx-atlas-005.webp",
+      "size": 190386,
+      "sha256": "5798a65e7b48923e0139146976a7adb0c4bfc227b2081ad25bbd9590e0ed82b9"
+    },
+    {
+      "path": "assets/reselect-expansion/qx/qx-atlas-006.webp",
+      "size": 201698,
+      "sha256": "418568af9c63c60d751061e31d1d384f3ef19522f2333627bd5ef42749bc0e7a"
+    },
+    {
+      "path": "assets/reselect-expansion/qx/qx-atlas-007.webp",
+      "size": 220346,
+      "sha256": "320285ee0c57a38bdcd451ea23b38fd75c32fc8d16a7a7bdc5a07adb4b93dcf1"
+    },
+    {
+      "path": "assets/reselect-expansion/qx/qx-atlas-008.webp",
+      "size": 164114,
+      "sha256": "834c9447e138753b12224b52d56249a06d035eaf3dee3cb26475673e0b6ef8d2"
+    },
+    {
+      "path": "assets/reselect-expansion/qx/qx-atlas-009.webp",
+      "size": 190998,
+      "sha256": "856c8ce3d69ceca2c669f182d828a16420b4f41e6cb70b0351971f70034b0b6f"
+    },
+    {
+      "path": "assets/reselect-expansion/qx/qx-atlas-010.webp",
+      "size": 200240,
+      "sha256": "ac2e667acd4464114c7b9bcd439c81608508f1b09ad5d630e3e3ab0721743e09"
+    },
+    {
+      "path": "assets/reselect-expansion/qx/qx-atlas-011.webp",
+      "size": 189000,
+      "sha256": "2514f435545699cbf49217d7b375fb1288d37b191a4d6ae4e317b6cbd3612ff3"
+    },
+    {
+      "path": "assets/reselect-expansion/qx/qx-atlas-012.webp",
+      "size": 199198,
+      "sha256": "10ec239c67534c0752fe42d835a8c0efc641c6cd7b0246a5dc7731e5dd13c475"
+    },
+    {
+      "path": "assets/reselect-expansion/qx/qx-atlas-013.webp",
+      "size": 187402,
+      "sha256": "500f0dcca7911ea411a750216ea8dd6afc70d936828f1834b81043a897862d65"
+    },
+    {
+      "path": "assets/reselect-expansion/qx/qx-atlas-014.webp",
+      "size": 208058,
+      "sha256": "02fb48b74e27983230400e6a81f4a23fde76c1179e887f4be362677a43aab089"
+    },
+    {
+      "path": "assets/reselect-expansion/qx/qx-atlas-015.webp",
+      "size": 161946,
+      "sha256": "1fdaa998df5891576445a1bc0d2e7ddfbc6417bd2ae8c8b1478a0f32e74aa3f0"
+    },
+    {
+      "path": "assets/reselect-expansion/qx/qx-atlas-016.webp",
+      "size": 181692,
+      "sha256": "9ce989ac0e799acf303bb3a97efda1e05c6378b02b1becffb919b8f3973e00cc"
+    },
+    {
+      "path": "assets/reselect-expansion/qx/qx-atlas-017.webp",
+      "size": 190820,
+      "sha256": "5af3e40adba24d81a724585a5066bf9d2213a3e1d1371e636cad0025c703ff79"
+    },
+    {
+      "path": "assets/reselect-expansion/qx/qx-atlas-018.webp",
+      "size": 206334,
+      "sha256": "138b32fa2c10d6ee84af09e2dfcec70a10e7fa919a6f3e3799355c959de2a857"
+    },
+    {
+      "path": "assets/reselect-expansion/qx/qx-atlas-019.webp",
+      "size": 228010,
+      "sha256": "824363b6d1dfdb23e7efc9889933cb5bb954c02500c39033d996b26971d86fac"
+    },
+    {
+      "path": "assets/reselect-expansion/qx/qx-atlas-020.webp",
+      "size": 220836,
+      "sha256": "8d38fa6eef57136edd4da6be1bb3ce1fbc712d60589c55f40330f1cd2eacbeb9"
+    },
+    {
+      "path": "assets/reselect-expansion/qx/qx-atlas-021.webp",
+      "size": 255046,
+      "sha256": "dacc0ad462469423649dccf81d7e02209aeec7732f52043b900008ed662ccff8"
+    },
+    {
+      "path": "assets/reselect-expansion/qx/qx-atlas-022.webp",
+      "size": 226786,
+      "sha256": "44ddc0b3edd7d2c31096402bbf26fb321ea0f7e05fc37b6b84811242af4ac3e7"
+    },
+    {
+      "path": "assets/reselect-expansion/qx/qx-atlas-023.webp",
+      "size": 206702,
+      "sha256": "4efffc07504a4999705dfa5f1eb779b151cfd8d967c3805e5646357d98acea00"
+    },
+    {
+      "path": "assets/reselect-expansion/qx/qx-atlas-024.webp",
+      "size": 159866,
+      "sha256": "c042d114bc2577bc5c0b97cbae71e4813bf5e2c20c48ab31f1fb626592f43364"
+    },
+    {
+      "path": "assets/reselect-expansion/qx/qx-atlas-025.webp",
+      "size": 186212,
+      "sha256": "e1a4dc5ce7dbfe682e95b2418726b9de1020a6a0888d08e31be49b267ed26b10"
+    },
+    {
+      "path": "assets/reselect-expansion/qx/qx-atlas-026.webp",
+      "size": 212084,
+      "sha256": "c033736bfc96bd031861720bd4dd8ac84a270c9e425c1450a1e53d5045c72f86"
+    },
+    {
+      "path": "assets/reselect-expansion/qx/qx-atlas-027.webp",
+      "size": 184600,
+      "sha256": "7e1e71c14b6bb139480c9fa9e6aa6daf3f6f988105c81c7612f31859ca3fba0a"
+    },
+    {
+      "path": "assets/reselect-expansion/qx/qx-atlas-028.webp",
+      "size": 191412,
+      "sha256": "a178ee002be3ca3720eddcba5dc0d64ec108c92aba7dcd7847e59fc50c29b9e3"
+    },
+    {
+      "path": "assets/reselect-expansion/qx/qx-atlas-029.webp",
+      "size": 190518,
+      "sha256": "100201279ee411cdbbce4ace63c8e1aea01d1f66e5d4748b719c71c0b16b3ba3"
+    },
+    {
+      "path": "assets/reselect-expansion/qx/qx-atlas-030.webp",
+      "size": 207984,
+      "sha256": "5aae0093d5f2ccf59fb51090b072f6bf1edba859230d51b9bff544dbeb2ee3d0"
+    },
+    {
+      "path": "assets/reselect-expansion/qx/qx-atlas-031.webp",
+      "size": 210686,
+      "sha256": "8f8b773ba1aa738450d55ce6dbbfdb01105b7e190ebfcd9c7ccafc72088998c2"
+    },
+    {
+      "path": "assets/reselect-expansion/repairs/atlas.webp",
+      "size": 121096,
+      "sha256": "4cd69a8a98c4ba121869fd4b79fadfafb62d15371905241efd64d4dca01d3fb4"
+    },
+    {
+      "path": "assets/u-row-expansion/personal-choices.webp",
+      "size": 179910,
+      "sha256": "5fd059d8864c85041380d727aaa1da66a54acc021e1144f0659366426ad67e3f"
+    },
+    {
+      "path": "assets/u-row-expansion/u-options-01.webp",
+      "size": 246376,
+      "sha256": "aaa5c6d37f6b34ad9de78bf59659600ac377cc6d87f133b1c1f77b31fa107a0b"
+    },
+    {
+      "path": "assets/u-row-expansion/u-options-02.webp",
+      "size": 223802,
+      "sha256": "449e4211a1edc7799834e8b47fce135bcc6d56b8d7ab876e3dbdc18a29c251ca"
+    },
+    {
+      "path": "assets/u-row-expansion/u-options-03.webp",
+      "size": 275042,
+      "sha256": "71f3342cf0642669990f5dd2ed6c0465553ec0a9898dfde34a6a93a192c91ede"
+    },
+    {
+      "path": "assets/u-row-expansion/u-options-04.webp",
+      "size": 199860,
+      "sha256": "07afafb2a0d198ee786d6ed0686129c604453ad1422a43fb66d79e79c66a8d86"
+    },
+    {
+      "path": "challenge.html",
+      "size": 5073,
+      "sha256": "a72ac120966b494f49b63b3ba5302436f4bef0f75d1e471fdf03ba83f8515d6f"
+    },
+    {
+      "path": "challenges.css",
+      "size": 6724,
+      "sha256": "4228ed035ec5ba93c2f2a69387588b7f2e3d6bea5f35b4a1588e37996d26c31d"
+    },
+    {
+      "path": "challenges.js",
+      "size": 24127,
+      "sha256": "da3b7d1e6b2581b84e190bcb6a568dfb8866ff9343c83a1f1562e622b29bb27b"
+    },
+    {
+      "path": "commutator-examples.html",
+      "size": 4647,
+      "sha256": "383e2872e0332df9612b97361cef0d91fd7ce753c5568f23668588c10af6e50a"
+    },
+    {
+      "path": "curriculum.js",
+      "size": 21613,
+      "sha256": "d51aa8da2010dc96265365abef79235b6fa0b2a50da7f28d78096d19d1e7cc87"
+    },
+    {
+      "path": "data.js",
+      "size": 690386,
+      "sha256": "1c03b61b4276347f9577f6279f15870985a30f1cdc45b1ebbee499c066fd494e"
+    },
+    {
+      "path": "guide-bridge.js",
+      "size": 2662,
+      "sha256": "6448155f4cd9786dd98d4e09214ccdff1e13d6fd6507fd43c75f05fd0751c6e2"
+    },
+    {
+      "path": "guides/3style-corner-guide.html",
+      "size": 128046,
+      "sha256": "312f51e6b5e2652a43a878cc8deb0b0b7821c8927dff7af5fbac754f628de2e5"
+    },
+    {
+      "path": "guides/3style-visual-atlas.html",
+      "size": 54036,
+      "sha256": "3e0e28605b6fc60c97127845cab3edd266185a7f2207c6c8cda76696c1910cb6"
+    },
+    {
+      "path": "guides/corner-lab-assets/atlas-app.js",
+      "size": 21299,
+      "sha256": "cd831a1b3f10b4ed1d151bd2d44c6b6228f756136e1d4839f82d207cdf503bb4"
+    },
+    {
+      "path": "guides/corner-lab-assets/atlas-compact.js",
+      "size": 335615,
+      "sha256": "2dcffe1e3b199edc70ef6fdea3e5f199d47023db628ceb477816cb5c7d16ba40"
+    },
+    {
+      "path": "guides/corner-lab-assets/atlas-families.css",
+      "size": 5238,
+      "sha256": "c7a7fe3c1a5490be65d0eb7e64081fc5f08c42a0657eea45fa845bc6b0841c24"
+    },
+    {
+      "path": "guides/corner-lab-assets/atlas-loader.js",
+      "size": 1333,
+      "sha256": "00e22c5aead1fdcf41485b3e51eac9eaf292683d17e1a9ad7e6e24b0ac9483fd"
+    },
+    {
+      "path": "guides/corner-lab-assets/atlas-page.css",
+      "size": 2166,
+      "sha256": "b614bdc72d8257fb100cd8b672a4d9e0b4ed3750de82c29cbdf87104533e4e8d"
+    },
+    {
+      "path": "guides/corner-lab-assets/atlas-player.css",
+      "size": 1919,
+      "sha256": "bc512acddd8e3ba4922b789a3dd83333d6b7ddbc875e4c0bc5a0ccaa5e74038c"
+    },
+    {
+      "path": "guides/corner-lab-assets/cases-data.js",
+      "size": 627830,
+      "sha256": "233af9690580800df3bd591a039a3ad71536e509d258a40540ef2ec7d2be16e0"
+    },
+    {
+      "path": "guides/corner-lab-assets/cube-visual.js",
+      "size": 7593,
+      "sha256": "319089a4503e94142e4f48aadf68fd283de0eb58ccb2dad41fc6fee97cac4aa1"
+    },
+    {
+      "path": "guides/corner-lab-assets/examples-data.js",
+      "size": 24384,
+      "sha256": "42dd3ed7298940100e74352645ee39f6b69d4252ea426b5ac9a94369b9f61e29"
+    },
+    {
+      "path": "guides/corner-lab-assets/finish-lab.css",
+      "size": 2481,
+      "sha256": "6b76891d84e801040596832c3bd3529f4cf74ee49b4e9bd5d5eda3a4e7d0cf78"
+    },
+    {
+      "path": "guides/corner-lab-assets/finish-lab.js",
+      "size": 7375,
+      "sha256": "b5d16ed5bb40a1f354363c94807ba08fe81e05bd2aee5158f5a50131ae2645dd"
+    },
+    {
+      "path": "guides/corner-lab-assets/finish-rules.js",
+      "size": 1273,
+      "sha256": "a973390d590b191ec91dcffff7bb56b16e3bc936eadea96f2fbb4335f3207a52"
+    },
+    {
+      "path": "guides/corner-lab-assets/front-face-primer.js",
+      "size": 2706,
+      "sha256": "a3b81c271e237541dba70ac091793126a4739c42364edd0647cdc5e594a27c89"
+    },
+    {
+      "path": "guides/corner-lab-assets/guide.css",
+      "size": 15213,
+      "sha256": "6728aecf3baafa2dd5a5d9eef5bb6c0560974a618e0e45c2bf7c7158d68abb13"
+    },
+    {
+      "path": "guides/corner-lab-assets/guide.js",
+      "size": 25817,
+      "sha256": "0107402b84235c17706f5863cc62ee50afafd3ddd6e34ac61b32b4bddf7be332"
+    },
+    {
+      "path": "guides/corner-lab-assets/notation.js",
+      "size": 7063,
+      "sha256": "d947809bff0dc2c8f133d0473d154f6a5ca66c6a3e22f0a5bcd4eef140331868"
+    },
+    {
+      "path": "guides/corner-lab-assets/scramble-example-data.js",
+      "size": 56638,
+      "sha256": "bb94b713171256fb6c9e2c28a9fd52898da72c20697bb018f1e1040ac5d0cb38"
+    },
+    {
+      "path": "guides/corner-lab-assets/scramble-view.js",
+      "size": 17324,
+      "sha256": "0cf3ef9628539706235253b81974c1db85b570244d45b0fc229aaceb74eba5f3"
+    },
+    {
+      "path": "guides/corner-lab-assets/sticker-travel.js",
+      "size": 6131,
+      "sha256": "4195c44af71e1d1f35ebfeb4b2534cf398f04441f01228d3f617977a179501e0"
+    },
+    {
+      "path": "guides/corner-lab-assets/worked-examples.css",
+      "size": 4646,
+      "sha256": "ff0a0f8c367f8d31d3a7d7bb01096798b206f2a92ba2ea9a5bb2383e37ac461d"
+    },
+    {
+      "path": "guides/corner-lab-assets/worked-examples.js",
+      "size": 19827,
+      "sha256": "f07565a0bce1b5b5e30021a9556e4b2935010c6b669226af6f7b2dbc5fa8a31e"
+    },
+    {
+      "path": "guides/m2-edge-guide.html",
+      "size": 904447,
+      "sha256": "254c63ede3f4269758baa29227705f79787c636bb70a2af0c97ff48df12a364b"
+    },
+    {
+      "path": "icon-192.png",
+      "size": 3339,
+      "sha256": "b94994d7839bf455104d756e52d06d54c2fd38077b667e5aae6196de0dc90b3b"
+    },
+    {
+      "path": "icon-512.png",
+      "size": 15171,
+      "sha256": "b18afccbaffde6a846391d5da77b35fda26c372f1b5bfce9ae80736148147d6e"
+    },
+    {
+      "path": "icon.svg",
+      "size": 369,
+      "sha256": "33c035b3a9035bf25230146bdea43e8915b0c47fb70a47025df6f20fb54ec411"
+    },
+    {
+      "path": "index.html",
+      "size": 10211,
+      "sha256": "c1b9152e58f9586ebfd6f156bbd0031bdf17773cfda50ecc1300ece3a6afc892"
+    },
+    {
+      "path": "learn.css",
+      "size": 6340,
+      "sha256": "531db35293a005844880187fe9dcf38735183fe86562bc31336770d1c49a4df7"
+    },
+    {
+      "path": "learn.html",
+      "size": 5651,
+      "sha256": "5479794badae8c55b4daa96283630e23930c3dafcb207a5141b0cf51e0ae6fcb"
+    },
+    {
+      "path": "learn.js",
+      "size": 8412,
+      "sha256": "84d494b607d402fc05e6cbdcefcec00ad0a7cf9158bf0e19246dbda2f4788b00"
+    },
+    {
+      "path": "lesson-cube.js",
+      "size": 17134,
+      "sha256": "ff85c5fbcd241916aba275c2c075d1876670b3fbbb92f0342c565c7543716447"
+    },
+    {
+      "path": "lesson-data.js",
+      "size": 24244,
+      "sha256": "ec4cd640bbeccdcc145b5b1befa6e78ac6342c17aa8384ed38ae94f20a192a6e"
+    },
+    {
+      "path": "lessons.css",
+      "size": 6560,
+      "sha256": "5f203be2559d7f710fc617f9f0bc8509dc9b7099054df7d584a1471fa18ea7bb"
+    },
+    {
+      "path": "lessons.js",
+      "size": 20656,
+      "sha256": "c23585f417546453e84e61ef4ebe38245eb9d3f3dcf6ffcb19a0d18439b5d74e"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "size": 518,
+      "sha256": "aeb88ca1cbdc3f71290ee1988d3cc38d7f30a12257bfddbc39981c4b57798ed7"
+    },
+    {
+      "path": "offline.css",
+      "size": 1601,
+      "sha256": "b6ad8942340a8e5a86f3e570c77825a87778f05a1d22de7243d013d465863f0f"
+    },
+    {
+      "path": "offline.js",
+      "size": 6379,
+      "sha256": "ec2cf302f67e01dd80477b28393864ccb9653329e48e3aab7b023745e70a36e7"
+    },
+    {
+      "path": "state.js",
+      "size": 16388,
+      "sha256": "0281dd0b46c308a3ecef024264b926b01c5c104c592160a64c8aef517ec3f482"
+    },
+    {
+      "path": "styles.css",
+      "size": 10976,
+      "sha256": "a3b6d0749ed55671542659f0efb0adc7728c5dc07d1f17ea8533d21bc65943b6"
+    },
+    {
+      "path": "sw.js",
+      "size": 11290,
+      "sha256": "196e1d40c68ce738741f75d29bd507f6bcf6d2e66e1e072d9abb92a5ffae92fd"
+    },
+    {
+      "path": "sync.js",
+      "size": 799,
+      "sha256": "5c745d6dd4c97733101abe4fd9b78adde9c0e992bfe9774b0d6f1d3bd2ac3310"
+    }
+  ]
+}

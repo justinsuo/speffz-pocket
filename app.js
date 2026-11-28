@@ -36,8 +36,12 @@
     box.append(img);return box;
   }
   function speak(word){
-    if(!('speechSynthesis'in window)){feedback('Your browser does not offer spoken audio. You can still practise the word aloud.',true);return;}
-    speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(word);utterance.rate=.9;speechSynthesis.speak(utterance);
+    const unavailable=()=>{const message='Spoken audio is unavailable here. Use the memo text and practise saying it aloud; offline speech needs an installed device voice.';if(tab==='study')$('study-note').textContent=message;else feedback(message,true);};
+    if(!('speechSynthesis'in window)){unavailable();return;}
+    speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(word);utterance.rate=.9;
+    const voices=speechSynthesis.getVoices?.()||[],local=voices.find(v=>v.localService&&/^en/i.test(v.lang))||voices.find(v=>v.localService);
+    if(local)utterance.voice=local;utterance.onerror=unavailable;
+    speechSynthesis.speak(utterance);
   }
   function sound(word,label='Listen'){const b=button(label,()=>speak(word),'sound-button');b.setAttribute('aria-label',label==='Play sound'?'Play this memo sound':'Listen to '+word);return b;}
   function newSession(){
@@ -77,7 +81,7 @@
       if(type==='corner'){
         $('flash-prompt').append(picture(word,card.pair,card.type));
         if(!S.image(word,card.pair,card.type))$('flash-prompt').append(node('div','answer-word',word));
-      }else $('flash-prompt').append(sound(word,'Play sound'));
+      }else {$('flash-prompt').append(sound(word,'Play sound'));const fallback=node('div');const showText=button('Use memo text instead',()=>{fallback.replaceChildren(node('div','answer-word',word));},'text-button');fallback.append(showText);$('flash-prompt').append(fallback);}
       if(revealed){$('flash-answer').append(node('span','pair-big',card.pair));$('flash-answer').append(node('div','answer-word',word));}
     }
     if(isStarter)$('flash-prompt').append(node('span','starter-label','Suggestion · not yet your choice'));
@@ -159,6 +163,5 @@
   window.addEventListener('hashchange',()=>{const name=hashTab();if(['study','choose','guide','save'].includes(name))showTab(name);});
   S.onChange(()=>renderAll());
   newSession();renderAll();
-  if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
   window.CubePocketDebug={newSession,grade,reveal,setPair,showTab,switchDeck,picture,chooseWord,getSession:()=>({type,tab,pair,row,queue:queue.map(c=>({...c})),at,reviewed,revealed,filter,direction,starters})};
 })();
