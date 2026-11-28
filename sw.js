@@ -57,9 +57,16 @@ async function status(checkNetwork=false){
 function send(port,value){try{port?.postMessage({type:'OFFLINE_STATE',...value});}catch(e){/* A closed page cannot receive progress. */}}
 function broadcast(value){if(job)for(const port of job.ports)send(port,value);}
 async function digest(buffer){return [...new Uint8Array(await crypto.subtle.digest('SHA-256',buffer))].map(b=>b.toString(16).padStart(2,'0')).join('');}
-async function verifiedResponse(response,resource){
- if(!response?.ok||response.redirected||response.type==='opaque')return false;
- const bytes=await response.clone().arrayBuffer();return bytes.byteLength===resource.size&&await digest(bytes)===resource.sha256;
+async function verifiedResponse(response,resource,diagnostic){
+ const fail=reason=>{if(diagnostic)diagnostic.reason=reason;return false;};
+ if(!response)return fail('No response was received.');
+ const basic='HTTP '+response.status+'; response type '+response.type+'; content type '+(response.headers.get('Content-Type')||'unspecified');
+ if(!response.ok)return fail(basic+'.');
+ if(response.redirected){let final='another URL';try{const url=new URL(response.url);final=url.origin+url.pathname;}catch(e){}return fail(basic+'; redirected to '+final+'.');}
+ if(response.type==='opaque')return fail(basic+'; its contents cannot be verified.');
+ const bytes=await response.clone().arrayBuffer(),actual=await digest(bytes);
+ if(bytes.byteLength!==resource.size||actual!==resource.sha256)return fail(basic+'; received '+bytes.byteLength+' bytes, expected '+resource.size+'; checksum '+actual.slice(0,16)+', expected '+resource.sha256.slice(0,16)+'.');
+ return true;
 }
 async function download(port){
  if(job){job.ports.add(port);send(port,{...job.snapshot,done:false});return job.promise;}
@@ -79,7 +86,7 @@ async function download(port){
      if(!await verifiedResponse(response,resource)){
       const downloadURL=new URL(url);downloadURL.searchParams.set('offlinev',resource.sha256.slice(0,12));
       response=await fetchTimed(downloadURL.href,{cache:'reload'});
-      if(!await verifiedResponse(response,resource))throw Error('A file was missing or changed during the download: '+resource.path);
+      const diagnostic={};if(!await verifiedResponse(response,resource,diagnostic))throw Error('A file was missing or changed during the download: '+resource.path+'. '+diagnostic.reason);
       await cache.put(url,response);
      }
      completed++;bytes+=resource.size;publish('downloading');

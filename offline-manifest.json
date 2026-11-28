@@ -1,8 +1,8 @@
 {
   "format": "cube-pocket-offline",
   "version": 1,
-  "revision": "233018640ae7939beec5",
-  "bytes": 34045049,
+  "revision": "880a4effce5a96c8c222",
+  "bytes": 34045802,
   "resources": [
     {
       "path": "app.js",
@@ -1151,8 +1151,8 @@
     },
     {
       "path": "sw.js",
-      "size": 11410,
-      "sha256": "d20d68dabe5b72cebd8a072f775187956c6f1ec07fd9315656b28388959f0ec8"
+      "size": 12163,
+      "sha256": "39d2034fb2f0e9fea045ed76f0427cd554253255934d4825f71463f8e0dc8876"
     },
     {
       "path": "sync.js",
