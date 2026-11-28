@@ -1,2 +1,92 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Speffz Pocket</title><style>body{font:18px/1.6 system-ui,sans-serif;margin:0;background:#101c28;color:#f4f8fc}main{max-width:640px;margin:auto;padding:64px 24px}h1{font-size:clamp(36px,8vw,64px);line-height:1.1;margin:12px 0 24px}a{display:inline-block;background:#b7f0df;color:#10251f;border-radius:14px;padding:16px 24px;font-weight:650;text-decoration:none}small{display:block;margin-top:28px;color:#c6d3df}p{margin:20px 0}</style></head><body><main><p>Corner images · edge sounds · visual cube guides</p><h1>Your cube memory.<br>In your pocket.</h1><p>Practise Speffz letter pairs, choose your pictures, and continue your M2 and 3-Style lessons.</p><p><a href="https://speffz-pocket-justin.justinsuo.chatgpt.site/app.html">Open Speffz Pocket</a></p><small>Sign in with the same ChatGPT account on each device. Your choices and progress are stored in the private app.</small></main></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#102d32">
+  <meta name="description" content="Your Speffz corner images, edge sounds and visual blindfold cube guides. Practise one pair at a time.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Cube Pocket · Your Speffz memo</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#study"><img src="icon.svg" width="36" height="36" alt=""><span>Cube Pocket<small>Your Speffz memo</small></span></a>
+    <button id="save-status" class="save-chip" type="button" data-tab="save">Saved here</button>
+  </header>
+  <div class="app-shell">
+    <div class="deck-switch" role="group" aria-label="Memo vocabulary">
+      <button type="button" id="deck-corner" data-deck="corner" aria-pressed="true">Corner images</button>
+      <button type="button" id="deck-edge" data-deck="edge" aria-pressed="false">Edge sounds</button>
+    </div>
+    <main>
+      <section id="panel-study" class="panel" aria-labelledby="study-title">
+        <div class="section-top"><div><p class="eyebrow">A little practice, every day</p><h1 id="study-title">Make it stick.</h1></div><span id="study-tally" class="tally"></span></div>
+        <div class="study-tools">
+          <label>Review<select id="study-filter"><option value="due">New + due</option><option value="all">All my choices</option></select></label>
+          <label>Direction<select id="study-direction"><option value="forward">Pair → memo</option><option value="reverse">Memo → pair</option></select></label>
+        </div>
+        <label class="check-label"><input type="checkbox" id="include-starters">Include suggested words I haven’t chosen</label>
+        <div class="session-line"><span id="session-status" role="status"></span><button id="start-session" type="button" class="text-button">New session</button></div>
+        <div class="flashcard" id="flashcard">
+          <div class="flash-top"><span id="flash-kind" class="eyebrow">Your corner image</span><button id="edit-card" type="button" class="text-button">Rechoose</button></div>
+          <div id="flash-prompt" class="flash-prompt"></div>
+          <div id="flash-answer" class="flash-answer" hidden></div>
+          <button id="reveal-card" type="button" class="primary full">Reveal answer</button>
+          <div id="rating-controls" class="ratings" hidden>
+            <button type="button" data-rating="again"><strong>Again</strong><small>Still learning</small></button>
+            <button type="button" data-rating="good"><strong>Good</strong><small>Got it</small></button>
+            <button type="button" data-rating="easy"><strong>Easy</strong><small>Instant recall</small></button>
+          </div>
+          <button id="skip-card" type="button" class="text-button skip">Skip for now</button>
+        </div>
+        <p id="study-note" class="subtle"></p>
+        <div id="study-empty" class="empty-state" hidden><h2>Start with your own memo.</h2><p>Choose an image or a sound for a pair. Then come back and practise recalling it.</p><button class="primary" type="button" data-tab="choose">Choose a pair</button></div>
+      </section>
+
+      <section id="panel-choose" class="panel" aria-labelledby="choose-title" hidden>
+        <div class="section-top"><div><p class="eyebrow">Your words. Your pictures.</p><h1 id="choose-title">Build your memo.</h1></div><span id="chosen-count" class="tally"></span></div>
+        <div class="browse-tools"><label>First letter<select id="pair-row" aria-label="First letter"></select></label><label>Jump to pair<input id="pair-search" maxlength="2" placeholder="BQ" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button id="pair-jump" type="button">Go</button></div>
+        <div id="pair-grid" class="pair-grid" aria-label="Pairs in this row"></div>
+        <div class="pair-heading"><div><p class="eyebrow" id="pair-position"></p><h2 id="current-pair">AB</h2><p id="current-word">Choose a memo below</p></div><div id="selected-picture"></div></div>
+        <div class="pair-navigation"><button id="previous-pair" type="button">Previous pair</button><button id="next-open-pair" type="button">Next unchosen</button><button id="next-pair" type="button">Next pair</button></div>
+        <p id="choice-feedback" role="status" class="feedback"></p>
+        <h3 id="option-title">Pick a picture</h3>
+        <div id="choice-options" class="choice-options"></div>
+        <form id="custom-form" class="custom-form">
+          <h3>Make it personal.</h3><p class="subtle">Type your own memo. You can add its picture now or come back later.</p>
+          <label>Your word or phrase<input id="custom-word" maxlength="80" placeholder="e.g. barbecue" autocomplete="off"></label>
+          <label id="upload-label">Picture · optional<input id="custom-picture" type="file" accept="image/png,image/jpeg,image/webp"></label>
+          <div id="custom-preview"></div>
+          <button type="submit" class="primary">Save my choice</button>
+        </form>
+      </section>
+
+      <section id="panel-guide" class="panel" aria-labelledby="guide-title" hidden>
+        <p class="eyebrow">Keep learning, keep exploring</p><h1 id="guide-title">Your cube library.</h1>
+        <p class="section-copy">All your visual lessons, alongside your memo practice.</p>
+        <div class="guide-list">
+          <a class="guide-link" href="commutator-examples.html"><span class="guide-tag">Start here · five visual walkthroughs</span><h2>Learn to invent a commutator</h2><p>BP, DG, AH, PH and AX. Predict a move, watch the stickers, then check your reasoning.</p><span class="link-label">Walk me through an example</span></a>
+          <a class="guide-link" href="guides/m2-edge-guide.html"><span class="guide-tag">Edges</span><h2>M2 + your full memo grids</h2><p>Setups, exceptions, parity and the original image picker.</p><span class="link-label">Open M2 guide</span></a>
+          <a class="guide-link" href="guides/3style-corner-guide.html#build-your-commutator"><span class="guide-tag">Corners</span><h2>Discover your own commutator</h2><p>Speffz, a movable cube, guided examples and a place to test your moves.</p><span class="link-label">Open 3-Style workshop</span></a>
+          <a class="guide-link" href="guides/3style-visual-atlas.html"><span class="guide-tag">Visual reference</span><h2>The 3-Style case atlas</h2><p>Explore ordinary corner cases and the commutator families.</p><span class="link-label">Open visual atlas</span></a>
+        </div>
+        <div class="speffz-note"><h3>One vocabulary, any method.</h3><p>Both memo decks include all A–X pairs, including A and repeated letters. Corners use images; edges use sounds. Your chosen buffer does not remove words from your vocabulary.</p></div>
+      </section>
+
+      <section id="panel-save" class="panel" aria-labelledby="save-title" hidden>
+        <p class="eyebrow">Keep your work with you</p><h1 id="save-title">Your progress.</h1>
+        <div class="save-summary"><strong id="save-summary-count"></strong><p id="storage-message" role="status"></p></div>
+        <section id="sync-panel" aria-label="Move progress between devices"></section>
+        <div class="backup-box"><h2>Make a backup.</h2><p>Your choices, pictures and review schedule go together in one file.</p><button id="export-backup" type="button" class="primary">Download my backup</button><label>Restore or merge a backup<input id="import-backup" type="file" accept="application/json,.json"></label><p id="backup-feedback" class="feedback" role="status"></p></div>
+        <div class="install-note"><h2>Keep it on your home screen.</h2><p>On iPhone, open this site in Safari, tap Share, then Add to Home Screen. On Android, use your browser’s Install app or Add to Home screen option.</p><p>Recently opened images and lessons can work offline. Open a lesson online once before taking it offline.</p></div>
+      </section>
+    </main>
+  </div>
+  <nav class="bottom-nav" aria-label="Main navigation"><button type="button" data-tab="study" aria-current="page">Study</button><button type="button" data-tab="choose">Choose</button><button type="button" data-tab="guide">Guides</button><button type="button" data-tab="save">Save</button></nav>
+  <noscript><p class="noscript">Enable JavaScript to use your flashcards. Your <a href="guides/m2-edge-guide.html">M2 guide</a> is also available.</p></noscript>
+  <script src="data.js"></script><script src="state.js"></script><script src="app.js"></script><script src="sync.js"></script>
+</body>
+</html>
