@@ -77,7 +77,8 @@ async function download(port){
     try{
      let response=await cache.match(url);
      if(!await verifiedResponse(response,resource)){
-      response=await fetchTimed(url,{cache:'reload'});
+      const downloadURL=new URL(url);downloadURL.searchParams.set('offlinev',resource.sha256.slice(0,12));
+      response=await fetchTimed(downloadURL.href,{cache:'reload'});
       if(!await verifiedResponse(response,resource))throw Error('A file was missing or changed during the download: '+resource.path);
       await cache.put(url,response);
      }
