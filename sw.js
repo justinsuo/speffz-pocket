@@ -68,6 +68,20 @@ async function verifiedResponse(response,resource,diagnostic){
  if(bytes.byteLength!==resource.size||actual!==resource.sha256)return fail(basic+'; received '+bytes.byteLength+' bytes, expected '+resource.size+'; checksum '+actual.slice(0,16)+', expected '+resource.sha256.slice(0,16)+'.');
  return true;
 }
+async function documentBundle(cache,manifest){
+ const resource=manifest.resources.find(item=>item.path==='offline-documents.json');
+ if(!resource)throw Error('The document download is missing from this library version. Check for an update and retry.');
+ const url=absolute(resource.path);let response=await cache.match(url);
+ if(!await verifiedResponse(response,resource)){
+  const requestURL=new URL(url);requestURL.searchParams.set('offlinev',resource.sha256.slice(0,12));
+  response=await fetchTimed(requestURL.href,{cache:'reload'});
+  const diagnostic={};if(!await verifiedResponse(response,resource,diagnostic))throw Error('The document download failed verification. '+diagnostic.reason);
+  await cache.put(url,response.clone());
+ }
+ const payload=await response.json(),expected=manifest.resources.filter(item=>item.path.endsWith('.html')).map(item=>item.path);
+ if(payload?.format!=='cube-pocket-offline-documents'||payload.version!==1||!payload.documents||Array.isArray(payload.documents)||typeof payload.documents!=='object'||Object.keys(payload.documents).length!==expected.length||expected.some(path=>typeof payload.documents[path]!=='string'))throw Error('The document download has an incomplete document list.');
+ return payload.documents;
+}
 async function download(port){
  if(job){job.ports.add(port);send(port,{...job.snapshot,done:false});return job.promise;}
  const current={ports:new Set([port]),controllers:new Set(),cancelled:false,snapshot:{status:'preparing',completed:0,total:0,bytes:0,totalBytes:0,ready:false},promise:null};job=current;
@@ -79,13 +93,14 @@ async function download(port){
    const previous=await status();let index=0,problem=null;
    const publish=phase=>{current.snapshot={status:phase,completed,total:manifest.resources.length,bytes,totalBytes:manifest.bytes,ready:previous.ready,revision:manifest.revision};broadcast({...current.snapshot,done:false});};
    publish('downloading');
+   const documents=await documentBundle(cache,manifest);
    async function worker(){while(index<manifest.resources.length&&!problem&&!current.cancelled){
     const resource=manifest.resources[index++],url=absolute(resource.path);
     try{
      let response=await cache.match(url);
      if(!await verifiedResponse(response,resource)){
-      const downloadURL=new URL(url);downloadURL.searchParams.set('offlinev',resource.sha256.slice(0,12));
-      response=await fetchTimed(downloadURL.href,{cache:'reload'});
+      if(resource.path.endsWith('.html'))response=new Response(documents[resource.path],{headers:{'Content-Type':'text/html; charset=utf-8'}});
+      else {const downloadURL=new URL(url);downloadURL.searchParams.set('offlinev',resource.sha256.slice(0,12));response=await fetchTimed(downloadURL.href,{cache:'reload'});}
       const diagnostic={};if(!await verifiedResponse(response,resource,diagnostic))throw Error('A file was missing or changed during the download: '+resource.path+'. '+diagnostic.reason);
       await cache.put(url,response);
      }

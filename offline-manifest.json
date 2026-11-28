@@ -1,8 +1,8 @@
 {
   "format": "cube-pocket-offline",
   "version": 1,
-  "revision": "880a4effce5a96c8c222",
-  "bytes": 34045802,
+  "revision": "52be7c9c5a612aa92e93",
+  "bytes": 35288650,
   "resources": [
     {
       "path": "app.js",
@@ -1130,6 +1130,11 @@
       "sha256": "aeb88ca1cbdc3f71290ee1988d3cc38d7f30a12257bfddbc39981c4b57798ed7"
     },
     {
+      "path": "offline-documents.json",
+      "size": 1241392,
+      "sha256": "403bcb2c5a51ed14d142a21f377a841e4f8f58e4c679b7711e18823ca0ce681f"
+    },
+    {
       "path": "offline.css",
       "size": 1601,
       "sha256": "b6ad8942340a8e5a86f3e570c77825a87778f05a1d22de7243d013d465863f0f"
@@ -1151,8 +1156,8 @@
     },
     {
       "path": "sw.js",
-      "size": 12163,
-      "sha256": "39d2034fb2f0e9fea045ed76f0427cd554253255934d4825f71463f8e0dc8876"
+      "size": 13619,
+      "sha256": "ae4037f73799a79f77841f25094a554d942852d3d07d7d9165e8933b9be961cc"
     },
     {
       "path": "sync.js",
