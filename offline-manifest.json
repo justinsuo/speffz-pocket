@@ -1,8 +1,8 @@
 {
   "format": "cube-pocket-offline",
   "version": 1,
-  "revision": "52be7c9c5a612aa92e93",
-  "bytes": 35288650,
+  "revision": "74aa5c6a0f492584f0e0",
+  "bytes": 35324492,
   "resources": [
     {
       "path": "app.js",
@@ -931,13 +931,13 @@
     },
     {
       "path": "commutator-examples.html",
-      "size": 4647,
-      "sha256": "383e2872e0332df9612b97361cef0d91fd7ce753c5568f23668588c10af6e50a"
+      "size": 4765,
+      "sha256": "b9da1f13b90ebf9648ce36c11bb868887b16978bcd6baf867a6c810f3ab939bf"
     },
     {
       "path": "curriculum.js",
-      "size": 21613,
-      "sha256": "d51aa8da2010dc96265365abef79235b6fa0b2a50da7f28d78096d19d1e7cc87"
+      "size": 21706,
+      "sha256": "ce4150fd26d12276de3902cb52e4c4835ed6da9db1f155f07cd14f5717839fa7"
     },
     {
       "path": "data.js",
@@ -951,8 +951,8 @@
     },
     {
       "path": "guides/3style-corner-guide.html",
-      "size": 128046,
-      "sha256": "312f51e6b5e2652a43a878cc8deb0b0b7821c8927dff7af5fbac754f628de2e5"
+      "size": 132748,
+      "sha256": "e9f8a3e5f84e62c3226e4cf38e532c9498e2b5827898767c4f03576413921f9b"
     },
     {
       "path": "guides/3style-visual-atlas.html",
@@ -1055,6 +1055,21 @@
       "sha256": "4195c44af71e1d1f35ebfeb4b2534cf398f04441f01228d3f617977a179501e0"
     },
     {
+      "path": "guides/corner-lab-assets/twist-helper.css",
+      "size": 4669,
+      "sha256": "4f7c115acb355001a3c94927932a939cd01680f5bbc5e12d226130a795751f80"
+    },
+    {
+      "path": "guides/corner-lab-assets/twist-helper.js",
+      "size": 17810,
+      "sha256": "08ff1e3adeb856214f0fca68bd7e382a12b885323be44bb6eab570412d8c30a7"
+    },
+    {
+      "path": "guides/corner-lab-assets/twist-rules.js",
+      "size": 3575,
+      "sha256": "6db37483d8338767a6b4344626fcbe637d8c77804ef440670cb923f12a9f6260"
+    },
+    {
       "path": "guides/corner-lab-assets/worked-examples.css",
       "size": 4646,
       "sha256": "ff0a0f8c367f8d31d3a7d7bb01096798b206f2a92ba2ea9a5bb2383e37ac461d"
@@ -1097,7 +1112,7 @@
     {
       "path": "learn.html",
       "size": 5651,
-      "sha256": "5479794badae8c55b4daa96283630e23930c3dafcb207a5141b0cf51e0ae6fcb"
+      "sha256": "b32cbfbba6a5d06b146b0d8bd6ecd9f76abdd8cea8f68667e68f12bf18375444"
     },
     {
       "path": "learn.js",
@@ -1131,8 +1146,8 @@
     },
     {
       "path": "offline-documents.json",
-      "size": 1241392,
-      "sha256": "403bcb2c5a51ed14d142a21f377a841e4f8f58e4c679b7711e18823ca0ce681f"
+      "size": 1246267,
+      "sha256": "616c7d8a875773c71657e422660ee7e526eec690cc6a7f2256e6cbbee626a2f5"
     },
     {
       "path": "offline.css",

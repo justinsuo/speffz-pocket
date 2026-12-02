@@ -142,7 +142,7 @@ window.CUBE_COURSE = [
       'Two target stickers on one physical corner describe orientation work, not two separate target corners. For example, orientation pair AE can use helper B: execute ordinary AB, then BE. The helper returns and the two relevant corners twist in opposite directions. Explore this and the final-target cases in the finish lab.'
     ],
     drill:'Before executing any leftover algorithm, say whether you see a permutation cycle, orientation case, or parity state. Identify which method and buffer the algorithm expects.',
-    links:[['M2 count, cycle breaks and OP parity','guides/m2-edge-guide.html#finish'],['Corner orientation and parity cases','guides/3style-corner-guide.html#orientation-cases']],
+    links:[['Recognize and solve a corner twist','guides/3style-corner-guide.html#corner-twist-helper'],['M2 count, cycle breaks and OP parity','guides/m2-edge-guide.html#finish'],['Corner orientation and parity cases','guides/3style-corner-guide.html#orientation-cases']],
     question:'Can the standard M2/OP parity recipe automatically be reused unchanged after switching to pure 3-Style corners?', answers:['Yes, all corner methods leave the same edge swap','Only because the memo is odd','No, the edge swap and corner parity plan must match'], correct:2,
     explanation:'The familiar recipe is designed around OP’s side effect. A corner three-cycle preserves edge permutation, so it cannot automatically fix a remaining edge swap.'
   },
