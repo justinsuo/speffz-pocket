@@ -17,8 +17,11 @@
   });
   const PRESETS = {
     front: { yaw: 0.57, pitch: 0.48, panX: 0, panY: 0 },
-    back: { yaw: 0.57 + Math.PI, pitch: -0.48, panX: 0, panY: 0 }
+    back: { yaw: 0.57 + Math.PI, pitch: -0.48, panX: 0, panY: 0 },
+    U: { yaw: 0.57, pitch: 0.78, panX: 0, panY: 0 },
+    D: { yaw: 0.57, pitch: -0.78, panX: 0, panY: 0 }
   };
+  let nextViewId = 0;
   const CUBIES = [];
   for (let x = -1; x <= 1; x++) for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) CUBIES.push([x, y, z]);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -52,6 +55,33 @@
     return null;
   }
 
+  // Track one physical sticker, never a fixed slot. In particular the sticker
+  // carried by A′ need not be the sticker that A inserted before B happened.
+  function traceMotion(trail) {
+    if (!trail || !Array.isArray(trail.state) || !Array.isArray(trail.moves)) return null;
+    let sticker = trail.state.find(s => s.id === trail.identity);
+    if (!sticker || trail.moves.some(move => typeof move !== 'string' || !/^[UDRLFB]('|2)?$/.test(move))) return null;
+    const sample = (p, n) => ({ p: p.slice(), n: n.slice(), point: p.map((v, i) => v + n[i] * 0.54) });
+    const snapshot = s => ({ ...sample(s.p, s.n), slot: C.address(s.p, s.n) });
+    const start = snapshot(sticker), segments = [];
+    trail.moves.forEach((move, moveIndex) => {
+      const turn = C.info(move), from = snapshot(sticker);
+      if (sticker.p[turn.axis] === turn.layer) {
+        const count = Math.max(12, Math.ceil(Math.abs(turn.angle) / (Math.PI / 24)));
+        const samples = Array.from({ length: count + 1 }, (_, i) => {
+          const angle = turn.angle * i / count;
+          return sample(C.rotate(sticker.p, turn.axis, angle), C.rotate(sticker.n, turn.axis, angle));
+        });
+        sticker = C.apply([sticker], move)[0];
+        // A center sticker spinning in place has no positional path to draw.
+        if (samples.some(s => Math.hypot(...s.point.map((v, i) => v - from.point[i])) > 1e-6)) {
+          segments.push({ move, moveIndex, from, to: snapshot(sticker), samples });
+        }
+      }
+    });
+    return { identity: trail.identity, start, end: snapshot(sticker), segments };
+  }
+
   class DiscoveryView {
     constructor(svg) {
       if (!svg) throw new Error('DiscoveryView needs an SVG element.');
@@ -63,6 +93,8 @@
       this.dragMode = 'rotate';
       this.visibleLabels = new Set();
       this.width = 0;
+      this.viewId = ++nextViewId;
+      this.trailCache = null;
       svg.setAttribute('role', 'img');
       svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
       Object.assign(svg.style, { display: 'block', width: '100%', minWidth: '0', height: 'auto', touchAction: 'none', cursor: 'grab' });
@@ -130,9 +162,20 @@
     }
 
     reset() { return this.camera('front'); }
+    layer(face) { return this.camera(face === 'D' ? 'D' : 'U'); }
     setDragMode(mode) { this.dragMode = mode === 'pan' ? 'pan' : 'rotate'; this.draw(); return this; }
     getCamera() { return { ...this.cam }; }
     visible(id) { return this.visibleLabels.has(id); }
+
+    motionGeometry(trail) {
+      if (!trail) return null;
+      const moves = Array.isArray(trail.moves) ? trail.moves.join(' ') : '';
+      const cached = this.trailCache;
+      if (cached && cached.state === trail.state && cached.identity === trail.identity && cached.moves === moves) return cached.geometry;
+      const geometry = traceMotion(trail);
+      this.trailCache = { state: trail.state, identity: trail.identity, moves, geometry };
+      return geometry;
+    }
 
     focus(id) {
       const s = this.state.find(item => item.id === id);
@@ -155,7 +198,8 @@
       svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
       svg.setAttribute('width', w);
       svg.setAttribute('height', h);
-      const scale = Math.min(Math.max(1, w - 60) / 4.8, (h - 112) / 4.8);
+      const teaching = !!(options.layerEmphasis || options.motionTrail);
+      const scale = Math.min(Math.max(1, w - 60) / 4.8, (h - (teaching ? 144 : 112)) / 4.8);
       const baseFont = this.themeFontBase();
       const fontSize = Math.max(11, Math.max(12, Math.min(18, scale * 0.22)) * baseFont / 16);
       const roleFont = Math.max(11, baseFont * 0.6875);
@@ -163,7 +207,7 @@
       const eye = [sy * cp, sp, cy * cp];
       const project = p => [
         w / 2 + this.cam.panX + scale * (cy * p[0] - sy * p[2]),
-        h / 2 + 15 + this.cam.panY + scale * (sp * (sy * p[0] + cy * p[2]) - cp * p[1]),
+        h / 2 + (teaching ? 3 : 15) + this.cam.panY + scale * (sp * (sy * p[0] + cy * p[2]) - cp * p[1]),
         cp * (sy * p[0] + cy * p[2]) + sp * p[1]
       ];
       const tracked = (options.tracked || []).slice(0, 3);
@@ -175,7 +219,9 @@
       for (const position of CUBIES) {
         const turning = this.anim && position[this.anim.axis] === this.anim.layer;
         const transform = v => turning ? C.rotate(v, this.anim.axis, this.anim.angle) : v;
-        const working = workingY !== null && position[1] === workingY;
+        // The teaching band marks a place in space, not cubies selected before
+        // the turn. A piece can leave or enter this layer during an insertion.
+        const working = workingY !== null && (options.layerEmphasis ? transform(position)[1] * workingY > 0.5 : position[1] === workingY);
         for (const normal of NORMALS) {
           const n = transform(normal), visibility = dot(n, eye);
           if (visibility <= 0.025) continue;
@@ -199,10 +245,13 @@
         const depth = depthAt(p, surface.body);
         return depth !== null && depth > p[2] + 0.016;
       });
-      const description = 'Interactive discovery cube. Drag to '+(this.dragMode === 'pan' ? 'pan' : 'rotate')+'; choose Rotate or Pan to change gestures. Shift-drag also pans. Colored letters stay on their original stickers. Buffer and shared-slot outlines mark fixed positions.';
+      const description = 'Interactive discovery cube. Drag to '+(this.dragMode === 'pan' ? 'pan' : 'rotate')+'; choose Rotate or Pan to change gestures. Shift-drag also pans. Colored letters stay on their original stickers. Buffer and shared-slot outlines mark fixed positions.' +
+        (options.layerEmphasis && workingY !== null ? ` The outlined ${options.workingLayer} interchange layer contains all nine cubies, including their side-facing stickers.` : '') +
+        (options.motionTrail ? ' The arrow follows a physical sticker through the actual moves; dashed portions pass behind the cube.' : '');
       svg.setAttribute('aria-label', description);
       const nodes = [el('title', {}, description)];
       const protectedLabels = [];
+      const stickerLabels = [];
       this.visibleLabels = new Set();
       for (const surface of surfaces) {
         nodes.push(el('polygon', { points: points(surface.body), fill: mix(FG, surface.turning ? 28 : 18), stroke: BORDER, 'stroke-width': 0.45, 'stroke-linejoin': 'round' }));
@@ -210,27 +259,96 @@
         if (!s) continue;
         const index = tracked.indexOf(s.id), home = HOME.get(s.id);
         const piece = home ? physicalGroups.get(home.p.join(',')) : undefined;
-        const fill = index >= 0 ? SERIES[index] : piece !== undefined ? mix(SERIES[piece], 22) : surface.working ? mix(SERIES[1], 8) : mix(FG, 3);
+        const fill = index >= 0 ? SERIES[index] : piece !== undefined ? mix(SERIES[piece], surface.working && options.layerEmphasis ? 34 : 22) : surface.working ? mix(SERIES[1], options.layerEmphasis ? 22 : 8) : mix(FG, 3);
         const group = el('g', { 'data-dv-sticker': s.id, 'data-dv-slot': surface.slot, 'data-dv-tracked': index, 'data-dv-working': surface.working ? 'true' : 'false' });
         group.append(el('polygon', { points: points(surface.sticker), fill,
-          stroke: surface.working ? mix(SERIES[1], 58) : BORDER,
-          'stroke-width': surface.working ? 1.35 : 0.8, 'stroke-linejoin': 'round'
+          stroke: surface.working ? mix(SERIES[1], options.layerEmphasis ? 82 : 58) : BORDER,
+          'stroke-width': surface.working ? (options.layerEmphasis ? 1.75 : 1.35) : 0.8, 'stroke-linejoin': 'round'
         }));
         const minEdge = Math.min(...surface.sticker.map((p, i, list) => Math.hypot(p[0] - list[(i + 1) % 4][0], p[1] - list[(i + 1) % 4][1])));
         const area = Math.abs(surface.sticker.reduce((sum, p, i, list) => { const q = list[(i + 1) % 4]; return sum + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
         const center = surface.center, radius = fontSize * 0.72;
-        const inView = center[0] >= radius && center[0] <= w - radius && center[1] >= 43 + radius && center[1] <= h - radius;
+        const inView = center[0] >= radius && center[0] <= w - radius && center[1] >= 43 + radius && center[1] <= h - (teaching ? 46 : 0) - radius;
         const canLabel = surface.visibility > 0.17 && minEdge > fontSize * 1.1 && area > fontSize * fontSize * 2.1 && inView && !occluded(center);
+        const labelGroup = teaching ? el('g', { 'data-dv-label': s.id }) : group;
         if (index >= 0 && canLabel) {
-          group.append(el('circle', { cx: center[0], cy: center[1], r: radius, fill: BG, stroke: FG, 'stroke-width': 0.7 }));
-          group.append(el('text', { x: center[0], y: center[1], fill: FG, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': fontSize, 'font-weight': 500, 'font-family': 'ui-sans-serif,system-ui,sans-serif', 'pointer-events': 'none' }, (options.labels || [])[index] || LETTERS[s.id] || s.id));
+          labelGroup.append(el('circle', { cx: center[0], cy: center[1], r: radius, fill: BG, stroke: FG, 'stroke-width': 0.7 }));
+          labelGroup.append(el('text', { x: center[0], y: center[1], fill: FG, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': fontSize, 'font-weight': 500, 'font-family': 'ui-sans-serif,system-ui,sans-serif', 'pointer-events': 'none' }, (options.labels || [])[index] || LETTERS[s.id] || s.id));
           this.visibleLabels.add(s.id);
           protectedLabels.push({ point: center, radius: radius + 3 });
         } else if (index < 0 && s.p.filter(Boolean).length === 1 && canLabel) {
-          group.append(el('text', { x: center[0], y: center[1], fill: mix(FG, 65), 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': Math.max(11, fontSize - 1), 'font-weight': 500, 'font-family': 'ui-sans-serif,system-ui,sans-serif', 'pointer-events': 'none' }, s.face));
+          if (teaching) labelGroup.append(el('circle', { cx: center[0], cy: center[1], r: fontSize * 0.65, fill, 'fill-opacity': 0.96 }));
+          labelGroup.append(el('text', { x: center[0], y: center[1], fill: mix(FG, 65), 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': Math.max(11, fontSize - 1), 'font-weight': 500, 'font-family': 'ui-sans-serif,system-ui,sans-serif', 'pointer-events': 'none' }, s.face));
           protectedLabels.push({ point: center, radius: fontSize * 0.65 });
         }
+        if (teaching && (labelGroup.childNodes?.length || labelGroup.children?.length)) stickerLabels.push(labelGroup);
         nodes.push(group);
+      }
+      if (teaching) {
+        const clipId = `dv-teaching-clip-${this.viewId}`;
+        const clip = el('clipPath', { id: clipId });
+        clip.append(el('rect', { x: 0, y: 43, width: w, height: Math.max(1, h - 89) }));
+        const defs = el('defs'); defs.append(clip); nodes.push(defs);
+        const overlay = el('g', { 'clip-path': `url(#${clipId})`, 'pointer-events': 'none' });
+        const strokeRun = (parent, samples, color, width, attributes = {}) => {
+          // Split at visibility changes so a route stays truthful after orbiting.
+          let run = [];
+          const flush = () => {
+            if (run.length < 2) return;
+            const d = run.map((p, i) => `${i ? 'L' : 'M'} ${p.point[0]} ${p.point[1]}`).join(' ');
+            const hidden = run[0].hidden;
+            if (!hidden) parent.append(el('path', { d, fill: 'none', stroke: BG, 'stroke-width': width + 2.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0.92 }));
+            parent.append(el('path', { d, fill: 'none', stroke: color, 'stroke-width': width, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-dasharray': hidden ? '3 4' : '', opacity: hidden ? 0.5 : 0.96, 'data-dv-hidden': hidden ? 'true' : 'false', ...attributes }));
+          };
+          for (const sample of samples) {
+            if (run.length && sample.hidden !== run[0].hidden) { run.push(sample); flush(); run = [sample]; }
+            else run.push(sample);
+          }
+          flush();
+        };
+        if (options.layerEmphasis && workingY !== null) {
+          const slab = el('g', { 'data-dv-layer': options.workingLayer, 'data-dv-cubies': 9 });
+          const corners = [];
+          for (const y of [workingY * 0.5, workingY * 1.53]) for (const x of [-1.53, 1.53]) for (const z of [-1.53, 1.53]) corners.push([x, y, z]);
+          for (let i = 0; i < corners.length; i++) for (let j = i + 1; j < corners.length; j++) {
+            const a = corners[i], b = corners[j];
+            if (a.filter((v, axis) => v !== b[axis]).length !== 1) continue;
+            const samples = Array.from({ length: 17 }, (_, n) => {
+              const point = project(a.map((v, axis) => v + (b[axis] - v) * n / 16));
+              return { point, hidden: occluded(point) };
+            });
+            strokeRun(slab, samples, SERIES[1], 1.9, { 'data-dv-layer-edge': 'true' });
+          }
+          overlay.append(slab);
+        }
+        const geometry = this.motionGeometry(options.motionTrail);
+        if (geometry && geometry.segments.length) {
+          const trail = options.motionTrail;
+          const color = SERIES[Number.isInteger(trail.color) && trail.color >= 0 && trail.color < 3 ? trail.color : Math.max(0, tracked.indexOf(trail.identity))];
+          const group = el('g', { 'data-dv-trail': geometry.identity, 'data-dv-from': geometry.start.slot, 'data-dv-to': geometry.end.slot });
+          group.append(el('title', {}, trail.label || `Physical sticker ${LETTERS[geometry.identity] || geometry.identity}: ${geometry.start.slot} to ${geometry.end.slot}.`));
+          for (const segment of geometry.segments) {
+            const samples = segment.samples.map(sample => {
+              const point = project(sample.point);
+              return { point, hidden: dot(sample.n, eye) < 0.02 || occluded(point) };
+            });
+            strokeRun(group, samples, color, 3.1, { 'data-dv-move': segment.move, 'data-dv-move-index': segment.moveIndex });
+            const index = Math.round((samples.length - 1) * 0.68), tip = samples[index];
+            const before = samples[Math.max(0, index - 1)].point, after = samples[Math.min(samples.length - 1, index + 1)].point;
+            const length = Math.hypot(after[0] - before[0], after[1] - before[1]);
+            if (length > 0.4) {
+              const dx = (after[0] - before[0]) / length, dy = (after[1] - before[1]) / length;
+              const arrow = [[tip.point[0] + dx * 4, tip.point[1] + dy * 4], [tip.point[0] - dx * 5 - dy * 4, tip.point[1] - dy * 5 + dx * 4], [tip.point[0] - dx * 5 + dy * 4, tip.point[1] - dy * 5 - dx * 4]];
+              group.append(el('polygon', { points: points(arrow), fill: tip.hidden ? BG : color, stroke: color, 'stroke-width': 1.1, opacity: tip.hidden ? 0.6 : 1, 'data-dv-direction': segment.moveIndex }));
+            }
+          }
+          for (const [name, sample, radius] of [['start', geometry.start, 7], ['end', geometry.end, fontSize * 0.72 + 4]]) {
+            const point = project(sample.point), hidden = dot(sample.n, eye) < 0.02 || occluded(point);
+            group.append(el('circle', { cx: point[0], cy: point[1], r: radius, fill: name === 'start' ? BG : 'none', 'fill-opacity': 0.55, stroke: color, 'stroke-width': name === 'end' ? 2 : 1.8, 'stroke-dasharray': hidden || name === 'start' ? '3 3' : '', opacity: hidden ? 0.5 : 1, 'data-dv-trail-marker': name, 'data-dv-hidden': hidden ? 'true' : 'false' }));
+          }
+          overlay.append(group);
+        }
+        nodes.push(overlay, ...stickerLabels);
       }
       const slots = new Map();
       for (const [role, address] of [['buffer', options.buffer], ['shared', options.shared], ['destination', options.destination]]) {
@@ -252,7 +370,7 @@
         const visible = dot(home.n, eye) > 0.12 && anchor[0] > 3 && anchor[0] < w - 3 && anchor[1] > 43 && anchor[1] < h - 3 && !occluded(center);
         const color = roles.includes('shared') ? SERIES[1] : roles.includes('destination') ? SERIES[2] : FG;
         const dash = roles.includes('shared') ? '' : roles.includes('destination') ? '2 3' : '5 3';
-        const words = roles.map(role => ({ buffer: 'BUFFER', shared: 'SHARED', destination: 'DEST' })[role]).join(' + ');
+        const words = roles.map(role => ({ buffer: 'BUFFER', shared: 'SHARED', destination: options.destinationLabel || 'DEST' })[role]).join(' + ');
         const text = `${words} ${LETTERS[address] || address}${w >= 420 ? ' · ' + address : ''}${visible ? '' : ' ↻'}`;
         const labelFont = Math.max(11, Math.min(roleFont, (w - 40) / (text.length * 0.655)));
         const labelWidth = Math.min(w - 24, 16 + text.length * labelFont * 0.655);
@@ -287,11 +405,21 @@
         nodes.push(group);
         labelX += labelWidth + 8;
       }
+      if (teaching) {
+        const footer = el('g', { 'data-dv-teaching-legend': 'true', 'pointer-events': 'none' });
+        footer.append(el('rect', { x: 0, y: h - 44, width: w, height: 44, fill: BG }));
+        const layerText = options.layerEmphasis && workingY !== null ? `INTERCHANGE LAYER ${options.workingLayer} · all 9 cubies` : 'PHYSICAL STICKER PATH';
+        footer.append(el('text', { x: w / 2, y: h - 28, 'text-anchor': 'middle', fill: options.layerEmphasis ? SERIES[1] : FG, 'font-size': Math.min(13, Math.max(11, w / 29)), 'font-weight': 650, 'font-family': 'ui-sans-serif,system-ui,sans-serif' }, layerText));
+        const trailLetter = options.motionTrail ? LETTERS[options.motionTrail.identity] || options.motionTrail.identity : '';
+        footer.append(el('text', { x: w / 2, y: h - 10, 'text-anchor': 'middle', fill: mix(FG, 68), 'font-size': Math.min(12, Math.max(10.5, w / 30)), 'font-family': 'ui-sans-serif,system-ui,sans-serif' }, options.motionTrail ? `Trail ${trailLetter} · solid = visible · dashed = hidden` : 'The layer includes side-facing stickers.'));
+        nodes.push(footer);
+      }
       svg.replaceChildren(...nodes);
     }
   }
 
   DiscoveryView.letters = LETTERS;
+  DiscoveryView.traceMotion = traceMotion;
   DiscoveryView.addresses = Object.freeze(Object.fromEntries(Object.entries(LETTERS).map(([address, letter]) => [letter, address])));
   global.DiscoveryView = DiscoveryView;
 })(window);

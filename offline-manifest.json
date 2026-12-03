@@ -1,8 +1,8 @@
 {
   "format": "cube-pocket-offline",
   "version": 1,
-  "revision": "74aa5c6a0f492584f0e0",
-  "bytes": 35324492,
+  "revision": "9efdbe3bcf06160e78fc",
+  "bytes": 35373928,
   "resources": [
     {
       "path": "app.js",
@@ -917,7 +917,7 @@
     {
       "path": "challenge.html",
       "size": 5073,
-      "sha256": "a72ac120966b494f49b63b3ba5302436f4bef0f75d1e471fdf03ba83f8515d6f"
+      "sha256": "5496b2baa5e913278ab17a57d93c9aec7302704f085823299af937423c9dab81"
     },
     {
       "path": "challenges.css",
@@ -931,8 +931,8 @@
     },
     {
       "path": "commutator-examples.html",
-      "size": 4765,
-      "sha256": "b9da1f13b90ebf9648ce36c11bb868887b16978bcd6baf867a6c810f3ab939bf"
+      "size": 5941,
+      "sha256": "d68738fb2fb46a0d2c2ce33147446fe96a6d491445a61676db8b3d2a082a3b72"
     },
     {
       "path": "curriculum.js",
@@ -951,8 +951,8 @@
     },
     {
       "path": "guides/3style-corner-guide.html",
-      "size": 132748,
-      "sha256": "e9f8a3e5f84e62c3226e4cf38e532c9498e2b5827898767c4f03576413921f9b"
+      "size": 133154,
+      "sha256": "cbab04094c10ff98de653c8af94901468886e2f2ead0e0b732c07682940b63de"
     },
     {
       "path": "guides/3style-visual-atlas.html",
@@ -1112,7 +1112,7 @@
     {
       "path": "learn.html",
       "size": 5651,
-      "sha256": "b32cbfbba6a5d06b146b0d8bd6ecd9f76abdd8cea8f68667e68f12bf18375444"
+      "sha256": "2b4cbcd29b93a88bf8801a00b4987d0309f33fd4675e771a08b9ca77916ef444"
     },
     {
       "path": "learn.js",
@@ -1121,8 +1121,8 @@
     },
     {
       "path": "lesson-cube.js",
-      "size": 17134,
-      "sha256": "ff85c5fbcd241916aba275c2c075d1876670b3fbbb92f0342c565c7543716447"
+      "size": 26912,
+      "sha256": "d380034cae146712b2f2e6b2acd1a94e36b223668c5d0a41ac1a115e318bf5d4"
     },
     {
       "path": "lesson-data.js",
@@ -1131,13 +1131,13 @@
     },
     {
       "path": "lessons.css",
-      "size": 6560,
-      "sha256": "5f203be2559d7f710fc617f9f0bc8509dc9b7099054df7d584a1471fa18ea7bb"
+      "size": 8140,
+      "sha256": "70c9b9c0f022d5fec22dc22dc1f056e6ac5caf09fbf47c8552d573d71cd446cb"
     },
     {
       "path": "lessons.js",
-      "size": 20656,
-      "sha256": "c23585f417546453e84e61ef4ebe38245eb9d3f3dcf6ffcb19a0d18439b5d74e"
+      "size": 24021,
+      "sha256": "ff637a8b53488338b08bdc1703e62511f8a3a248a5a3ba653528c9c0761e2d2a"
     },
     {
       "path": "manifest.webmanifest",
@@ -1145,9 +1145,24 @@
       "sha256": "aeb88ca1cbdc3f71290ee1988d3cc38d7f30a12257bfddbc39981c4b57798ed7"
     },
     {
+      "path": "mechanism-coach.css",
+      "size": 6269,
+      "sha256": "9404bdd5a76aad46606ad83e9cfc39bb9429ca65881aaa146e9db72c4f33af22"
+    },
+    {
+      "path": "mechanism-coach.js",
+      "size": 13419,
+      "sha256": "b87e0ab13aaa6f92bf4f6e0c4f37b76ffaa9878bdef3d1c9a109c55d1937d3a9"
+    },
+    {
+      "path": "mechanism-model.js",
+      "size": 11780,
+      "sha256": "5427b5be557b384ea3e52b99f276d942fbe1c3a0eec8e7688b605dd4d48573f6"
+    },
+    {
       "path": "offline-documents.json",
-      "size": 1246267,
-      "sha256": "616c7d8a875773c71657e422660ee7e526eec690cc6a7f2256e6cbbee626a2f5"
+      "size": 1247930,
+      "sha256": "a1c29741c53c9ed4caf76794a42223f45401a31403d5075a8083654a9377fc3d"
     },
     {
       "path": "offline.css",
