@@ -22,3 +22,5 @@ The snapshot includes both memo decks, uploaded memo pictures, flashcard reviews
 [`inline-lab-observations.json`](inline-lab-observations.json) preserves the two widget-state events available in this conversation. These records are kept separate because the original embedding host owns their storage. In the BP observation, `completed:true` means playback finished, while `correct:false` records a wrong prediction; it does not mark the lesson mastered.
 
 The exported browser checkpoint may also include positions selected while building or checking the lessons. A saved position alone is not a claim of mastery.
+
+The first captured browser export is recorded in [`initial-capture.json`](initial-capture.json): 32 corner choices, zero edge choices, zero flashcard review records, and five saved lesson records. These are the records actually present, not estimated progress. Later uploads replace `latest.json`; this initial-capture metadata remains historical.

@@ -14,7 +14,7 @@ A visual, offline-capable Rubik’s Cube blindfold-learning app: M2 edges, corne
 - Separate A–X edge-sound and corner-image vocabulary grids, custom choices, reselection, and 3,548 pictured corner options.
 - Twelve earlier interactive labs in [the archive](archive/labs/index.html).
 - Development tests and builders, original corner-teaching source/templates, vocabulary data, and image-source credits.
-- An exported progress snapshot at [`progress/latest.json`](progress/latest.json), when one has been captured. The snapshot’s export date records how current it is.
+- Your exported progress snapshot at [`progress/latest.json`](progress/latest.json), with 32 chosen corner images and five saved lesson records in the initial capture. Its `exportedAt` field records how current each subsequent backup is.
 
 Git commits preserve changes to the app and to committed progress snapshots. The repository is public, including any committed vocabulary choices and progress files.
 

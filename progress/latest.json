@@ -1,0 +1,161 @@
+{
+  "format": "speffz-pocket",
+  "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWX",
+  "version": 3,
+  "vocab": {
+    "edge": {},
+    "corner": {
+      "BQ": "barbecue",
+      "CP": "Chris Paul",
+      "DH": "Dun Huang noodles",
+      "DI": "dinosaur",
+      "FI": "fire",
+      "FJ": "golf shoes",
+      "FL": "Florida",
+      "GT": "Porsche GT3",
+      "HK": "Hong Kong",
+      "HQ": "Harley Quinn",
+      "HU": "hug",
+      "ID": "India",
+      "IM": "Iceman",
+      "IN": "Indiana Jones",
+      "IU": "IU",
+      "IV": "IV bag",
+      "JB": "Justin Bieber",
+      "JK": "jack",
+      "KD": "Kevin Durant",
+      "NG": "nugget",
+      "QG": "Quagmire",
+      "SC": "Snapchat",
+      "SI": "silver",
+      "SM": "S&M — Rihanna",
+      "SV": "Lamborghini SV",
+      "TW": "Taiwan",
+      "TX": "Texas",
+      "FN": "F.N — Lil Tjay",
+      "UK": "United Kingdom",
+      "SJ": "San Jose",
+      "WL": "wool",
+      "WG": "wagon"
+    }
+  },
+  "pictures": {
+    "edge": {},
+    "corner": {}
+  },
+  "reviews": {},
+  "ui": {
+    "deck": "corner",
+    "tab": "guide",
+    "pair": "AB",
+    "row": "A",
+    "studyFilter": "due",
+    "direction": "forward",
+    "starters": false,
+    "legacy": {
+      "three-style-worked-examples-v1": {
+        "example": "interchange-first",
+        "stage": 0,
+        "step": 16,
+        "speed": 1,
+        "trial": null
+      },
+      "three-style-corner-learning-v1": {
+        "version": 1,
+        "buffer": "UFR",
+        "pair": "HN",
+        "progress": {
+          "UFR": {},
+          "UBL": {}
+        }
+      },
+      "three-style-finish-lab-v1": {
+        "kind": "twist",
+        "choice": "AE",
+        "mode": "solve",
+        "speed": 0.5,
+        "step": 0
+      },
+      "three-style-twist-helper-v1": {
+        "version": 1,
+        "corner": "A",
+        "side": "E",
+        "speed": 0.5,
+        "step": 0
+      },
+      "three-style-discovery-lessons-v1": {
+        "pair": "BP",
+        "stage": "insertion",
+        "step": 1,
+        "traceIndex": 0,
+        "speed": 0.5,
+        "answers": {},
+        "completed": [],
+        "visual": {
+          "showLayer": true,
+          "showTrail": true,
+          "showMoves": false,
+          "pauseBlocks": true
+        }
+      }
+    }
+  },
+  "updatedAt": 1796260330480,
+  "stamps": {
+    "choices": {
+      "corner:BQ": 0,
+      "corner:CP": 0,
+      "corner:DH": 0,
+      "corner:DI": 0,
+      "corner:FI": 0,
+      "corner:FJ": 0,
+      "corner:FL": 0,
+      "corner:GT": 0,
+      "corner:HK": 0,
+      "corner:HQ": 0,
+      "corner:HU": 0,
+      "corner:ID": 0,
+      "corner:IM": 0,
+      "corner:IN": 0,
+      "corner:IU": 0,
+      "corner:IV": 0,
+      "corner:JB": 0,
+      "corner:JK": 0,
+      "corner:KD": 0,
+      "corner:NG": 0,
+      "corner:QG": 0,
+      "corner:SC": 0,
+      "corner:SI": 0,
+      "corner:SM": 0,
+      "corner:SV": 0,
+      "corner:TW": 0,
+      "corner:TX": 0,
+      "corner:FN": 0,
+      "corner:UK": 0,
+      "corner:SJ": 0,
+      "corner:WL": 0,
+      "corner:WG": 0
+    },
+    "reviews": {},
+    "ui": {
+      "deck": 1795887879353,
+      "tab": 1795887879353,
+      "pair": 1795887879353,
+      "row": 1795887879353,
+      "studyFilter": 1795887879353,
+      "direction": 1795887879353,
+      "starters": 1795887879353,
+      "legacy:three-style-worked-examples-v1": 1796237499665,
+      "legacy:three-style-corner-learning-v1": 1796249442802,
+      "legacy:three-style-finish-lab-v1": 1796161332762,
+      "legacy:three-style-twist-helper-v1": 1796237499697,
+      "legacy:three-style-discovery-lessons-v1": 1796260330480
+    }
+  },
+  "tombstones": {
+    "choices": {},
+    "reviews": {},
+    "ui": {}
+  },
+  "exportedAt": "2026-12-03T01:43:17.454Z"
+}

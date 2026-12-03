@@ -1,0 +1,19 @@
+{
+  "kind": "Initial public progress capture",
+  "exportedAt": "2026-12-03T01:43:17.454Z",
+  "cornerChoices": 32,
+  "edgeChoices": 0,
+  "customPictures": 0,
+  "reviews": 0,
+  "lessonRecords": [
+    "three-style-worked-examples-v1",
+    "three-style-corner-learning-v1",
+    "three-style-finish-lab-v1",
+    "three-style-twist-helper-v1",
+    "three-style-discovery-lessons-v1"
+  ],
+  "bytes": 3690,
+  "source": "Cube Pocket public app: explicit Show backup JSON export from the current browser",
+  "scope": "This browser export plus the separately recorded inline-lab observations. Other devices and hosting origins are not included.",
+  "note": "Saved lesson positions may include interface verification. They are not inferred mastery scores."
+}
