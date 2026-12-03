@@ -1,0 +1,24 @@
+<section id="worked-examples" aria-labelledby="we-heading">
+  <div class="section-heading"><span class="section-kicker">Worked examples · use your own cube</span><h2 id="we-heading">Scramble it. Trace it. Solve it.</h2></div>
+  <p>Start with a solved cube, <strong>white on top and green in front</strong>. These practice scrambles affect only corners. We use the <strong>UFR buffer, Speffz C</strong>, as in J Perm’s tutorial.</p>
+  <div class="controls"><label>Worked scramble<select id="we-example"></select></label></div>
+  <div class="we-scramble"><span class="kicker">Apply this scramble from solved</span><code id="we-scramble"></code></div>
+  <div class="we-stages" id="we-stages" aria-label="Walkthrough stages"></div>
+  <div class="we-title"><h3 id="we-stage-title"></h3><span id="we-position" class="small"></span></div>
+  <p class="small" id="we-stage-start"></p>
+  <div class="we-buffer"><strong>Buffer position: C · UFR</strong><span>Top sticker of the upper-front-right corner. This position stays fixed; the piece inside it changes.</span><span id="we-buffer-occupant"></span></div>
+  <div id="we-type" class="we-type" aria-live="polite"></div>
+  <div class="we-camera"><label>Drag to<select id="we-navigation"><option value="orbit">Rotate the view</option><option value="pan">Pan the view</option></select></label><label>Arrow controls move<select id="we-camera-target"><option value="0">First view</option><option value="1">Second view</option></select></label><div class="we-camera-arrows"><button type="button" class="button" id="we-camera-left" aria-label="Move camera left">←</button><button type="button" class="button" id="we-camera-right" aria-label="Move camera right">→</button><button type="button" class="button" id="we-camera-up" aria-label="Move camera up">↑</button><button type="button" class="button" id="we-camera-down" aria-label="Move camera down">↓</button></div><button type="button" class="button" id="we-camera-reset">Reset views</button></div>
+  <p class="small">Drag either cube to look around it. Shift + drag also pans. Moving the camera changes only your view; keep your real cube white Up / green Front.</p>
+  <div class="we-views"><div class="we-view"><p class="small">View 1 · starts Front / Right / Up</p><svg id="we-front" role="img" aria-label="First movable view of the practice cube"></svg></div><div class="we-view"><p class="small">View 2 · starts Back / Left / Down</p><svg id="we-back" role="img" aria-label="Second movable view of the same practice cube"></svg></div></div>
+  <div id="we-pieces" class="we-pieces"></div>
+  <p id="we-turn" class="we-turn"></p>
+  <div id="we-memo" class="we-memo" aria-label="Corner memo"></div>
+  <div class="we-controls"><button type="button" id="we-back-step" class="button">← Step</button><button type="button" id="we-play" class="button primary">Play this stage</button><button type="button" id="we-next-step" class="button">Next step →</button><label>Speed<select id="we-speed"><option value="0.25">0.25×</option><option value="0.5" selected>0.5×</option><option value="1">1×</option><option value="2">2×</option></select></label></div>
+  <div id="we-moves" class="we-moves" aria-label="Moves in the current stage"></div>
+  <p id="we-caption" class="we-caption" aria-live="polite"></p>
+  <p class="small">Letters stay attached to stickers and name their home destinations. Numbers follow the three corner pieces involved in the whole commutator. The position outline marks where you are reading or solving. A face turn also moves other corners and edges temporarily; the complete commutator restores them. Both views show the same cube.</p>
+  <div id="we-discovery" class="we-discovery" hidden><h3>Find this commutator yourself</h3><ol id="we-rules"></ol><div class="controls"><button type="button" class="button" id="we-try-interchange">Try interchange alone</button><button type="button" class="button" id="we-try-insertion">Try insertion alone</button><button type="button" class="button" id="we-return-solve">Return to full solve</button></div><p class="small">Each trial starts from this pair’s actual position, with its setup already applied. Arrows show sticker positions; numbers follow the actual pieces. These are separate experiments: returning to the solve resets the pair.</p></div>
+  <details><summary>Read the whole example</summary><div id="we-written" class="details-body"></div></details>
+  <div class="we-followups"><h3>Then compare one idea at a time</h3><div class="controls"><button class="button" data-lesson="reverse" type="button">Reverse BP → PB</button><button class="button" data-lesson="setup" type="button">A single F setup</button><button class="button" data-lesson="tutorial-d" type="button">A D-layer interchange</button></div><p class="small">These buttons open individual examples in the commutator player above. Return here for the full scramble walkthrough.</p></div>
+</section>

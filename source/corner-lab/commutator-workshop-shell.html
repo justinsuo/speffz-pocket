@@ -1,0 +1,47 @@
+<div id="commutator-workshop">
+  <h3>Build your own corner commutator · Speffz</h3>
+  <div class="viz-controls">
+    <label class="form-label">Target pair<select class="form-select" id="cw-case"><option value="DG">DG · first construction</option><option value="AH">AH · different shared slot</option><option value="PH">PH · Down-layer interchange</option><option value="custom">Choose my own pair</option></select></label>
+    <label class="form-label">Workshop<select class="form-select" id="cw-mode"><option value="guided">Open → load → close</option><option value="free">My own A / B blocks</option></select></label>
+  </div>
+  <div class="viz-controls" id="cw-custom" hidden><label class="form-label">First target<select class="form-select" id="cw-first"></select></label><label class="form-label">Second target<select class="form-select" id="cw-second"></select></label></div>
+  <div class="viz-row"><strong id="cw-goal">C → D → G → C</strong><span class="text-small">Buffer position: C · UFR</span></div>
+  <div class="viz-controls"><label class="form-label">Step<select class="form-select" id="cw-stage"><option value="0">1 · Find the shared slot</option><option value="1">2 · Try an interchange</option><option value="2">3 · Build an insertion</option><option value="3">4 · Choose the order and test</option><option value="4">5 · Scramble, trace, solve</option></select></label></div>
+  <div id="cw-geometry" class="text-small"></div>
+  <div class="viz-controls" id="cw-interchange"><label class="form-label">Your interchange B<select class="form-select" id="cw-b"></select></label><button type="button" class="btn" id="cw-try-b">Try my interchange</button></div>
+  <div id="cw-insertion">
+    <div class="viz-controls"><label class="form-label">Open<select class="form-select" id="cw-open"></select></label><label class="form-label">Load<select class="form-select" id="cw-load"></select></label><span id="cw-close"></span></div>
+    <div class="viz-controls"><button type="button" class="btn" id="cw-try-open">Try opening</button><button type="button" class="btn" id="cw-try-load">Open + load</button><button type="button" class="btn" id="cw-try-a">Try complete insertion</button></div>
+  </div>
+  <div id="cw-free">
+    <div class="text-small">A and B name move blocks here; target letters stay in the cycle above.</div>
+    <div class="viz-controls"><label class="form-label">Block A<input class="form-control" id="cw-free-a" placeholder="e.g. R′ D R" maxlength="200" spellcheck="false"></label><label class="form-label">Block B<input class="form-control" id="cw-free-b" placeholder="e.g. U′" maxlength="200" spellcheck="false"></label></div>
+    <div class="viz-controls"><label class="form-label">Optional setup S<input class="form-control" id="cw-setup" placeholder="No setup" maxlength="100" spellcheck="false"></label><button type="button" class="btn" id="cw-preview-a">Preview A</button><button type="button" class="btn" id="cw-preview-b">Preview B</button></div>
+  </div>
+  <div class="viz-controls" id="cw-full-controls"><label class="form-label">Block order<select class="form-select" id="cw-order"><option value="AB">A → B → undo A → undo B</option><option value="BA">B → A → undo B → undo A</option></select></label><button type="button" class="btn btn-primary" id="cw-test">Test my commutator</button></div>
+  <div id="cw-practice"><div class="viz-controls"><button type="button" class="btn" id="cw-scramble">Play practice scramble</button><button type="button" class="btn btn-primary" id="cw-solve">Solve with my commutator</button></div><div id="cw-trace" class="text-small"></div></div>
+  <div class="viz-row"><button type="button" class="btn btn-ghost" id="cw-hint">Hint</button><button type="button" class="btn btn-ghost" id="cw-reveal">Show one solution</button><span id="cw-hint-text" class="text-small"></span></div>
+  <div class="viz-controls"><button type="button" class="btn btn-ghost" id="cw-front">Front view</button><button type="button" class="btn btn-ghost" id="cw-back">Back view</button><span class="text-small">Drag: rotate · Shift + drag: pan</span></div>
+  <svg id="cw-cube" role="img" class="cursor-interaction" aria-label="Speffz corner positions and your proposed moves"></svg>
+  <div id="cw-positions" class="viz-row" aria-label="Follow a sticker; select to bring it into view"></div>
+  <div class="text-small" id="cw-frame"></div>
+  <div class="viz-controls"><button type="button" class="btn" id="cw-prev-move">← Move</button><button type="button" class="btn" id="cw-play">Replay</button><button type="button" class="btn" id="cw-next-move">Move →</button><label class="form-label">Speed<select class="form-select" id="cw-speed"><option value="0.25">0.25×</option><option value="0.5" selected>0.5×</option><option value="1">1×</option><option value="2">2×</option></select></label></div>
+  <div id="cw-sequence" class="cw-sequence" aria-label="Your move blocks"></div>
+  <div id="cw-feedback" aria-live="polite"></div>
+  <div id="cw-checks" class="text-small"></div>
+  <div class="viz-controls"><button type="button" class="btn" id="cw-prev">← Previous step</button><button type="button" class="btn btn-primary" id="cw-next">Next step →</button></div>
+</div>
+<style>
+#commutator-workshop{display:grid;gap:calc(var(--font-size-base)*.8);color:var(--foreground)}
+#commutator-workshop [hidden]{display:none!important}
+#commutator-workshop #cw-cube{display:block;width:100%;overflow:hidden;touch-action:none}
+#commutator-workshop #cw-insertion,#commutator-workshop #cw-free,#commutator-workshop #cw-practice{display:grid;gap:calc(var(--font-size-base)*.65)}
+#commutator-workshop .cw-sequence{display:flex;flex-wrap:wrap;gap:calc(var(--font-size-base)*.65)}
+#commutator-workshop .cw-block{display:grid;gap:calc(var(--font-size-base)*.25)}
+#commutator-workshop .cw-tokens{display:flex;flex-wrap:wrap;gap:calc(var(--font-size-base)*.35)}
+#commutator-workshop .cw-token{padding:calc(var(--font-size-base)*.2);color:var(--muted-foreground)}
+#commutator-workshop .cw-done{color:var(--foreground);background:var(--muted)}
+#commutator-workshop .cw-current{color:var(--primary-foreground);background:var(--primary)}
+#commutator-workshop #cw-checks{display:grid;gap:calc(var(--font-size-base)*.35)}
+#commutator-workshop .cw-dot{display:inline-block;width:calc(var(--font-size-base)*.7);height:calc(var(--font-size-base)*.7);border-radius:50%;margin-right:calc(var(--font-size-base)*.4)}
+</style>

@@ -1,0 +1,15 @@
+{
+  "verifiedOrdinaryCases": {
+    "UFR": 378,
+    "UBL": 378
+  },
+  "total": 756,
+  "geometric54StickerModel": "pass",
+  "independentCubieTables": "pass",
+  "exactTargetStickerCycles": "pass",
+  "allEdgesRestored": "pass",
+  "inverseScrambleSolved": "pass",
+  "reversePairsExactAlgorithmInverses": "pass",
+  "simplificationPreservesPermutation": "pass",
+  "samePieceCasesExcluded": "pass"
+}

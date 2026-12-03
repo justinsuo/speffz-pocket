@@ -1,0 +1,87 @@
+{
+  "removeOptions": [
+    {
+      "pair": "QB",
+      "word": "quilted blanket"
+    },
+    {
+      "pair": "VB",
+      "word": "volleyball ball"
+    },
+    {
+      "pair": "UG",
+      "word": "underwater goggles"
+    },
+    {
+      "pair": "VI",
+      "word": "viola instrument"
+    },
+    {
+      "pair": "WG",
+      "word": "wedding gown"
+    },
+    {
+      "pair": "WQ",
+      "word": "willow quail"
+    },
+    {
+      "pair": "WO",
+      "word": "water otter"
+    },
+    {
+      "pair": "WT",
+      "word": "waffle toaster"
+    },
+    {
+      "pair": "WR",
+      "word": "water raft"
+    },
+    {
+      "pair": "WU",
+      "word": "wooden ukulele"
+    }
+  ],
+  "replacementOptions": [
+    {
+      "pair": "QB",
+      "word": "question block"
+    },
+    {
+      "pair": "VB",
+      "word": "vintage briefcase"
+    },
+    {
+      "pair": "UG",
+      "word": "underwater glider"
+    },
+    {
+      "pair": "VI",
+      "word": "video intercom"
+    },
+    {
+      "pair": "WG",
+      "word": "water gun"
+    },
+    {
+      "pair": "WQ",
+      "word": "water quenching"
+    },
+    {
+      "pair": "WO",
+      "word": "wooden organ"
+    },
+    {
+      "pair": "WT",
+      "word": "wire tongs"
+    },
+    {
+      "pair": "WR",
+      "word": "wrestling ring"
+    },
+    {
+      "pair": "WU",
+      "word": "wall unit"
+    }
+  ],
+  "note": "Keep original VA viola ownership and root original photo. VI viola instrument is retired; video intercom is generated in QX31. Other replacement images are in QX31."
+}

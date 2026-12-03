@@ -1,0 +1,12 @@
+{
+  "ordinaryCases": 756,
+  "sourceExamplesAndDerivedAlternatives": 21,
+  "exactStickerCycles": "pass",
+  "inverseScrambles": "pass",
+  "simplifiedAlgorithms": "pass",
+  "negativeIdentity": "pass",
+  "negativeWrongDirection": "pass",
+  "negativeWrongOrientation": "pass",
+  "negativeExtraEdges": "pass",
+  "parser": "pass"
+}

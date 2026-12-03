@@ -1,0 +1,85 @@
+# Speffz Pocket
+
+A visual, offline-capable Rubik’s Cube blindfold-learning app: M2 edges, corner 3-Style, and a personal letter-pair vocabulary.
+
+**[Open the app](https://justinsuo.github.io/speffz-pocket/) · [Visual commutator teacher](https://justinsuo.github.io/speffz-pocket/commutator-examples.html) · [Complete corner guide](https://justinsuo.github.io/speffz-pocket/guides/3style-corner-guide.html)**
+
+## What is saved here
+
+- The complete maintained HTML/CSS/JavaScript application, its offline worker, and all optimized picture assets.
+- M2 setups, C/W and I/S exception practice, parity, notation and Speffz addresses.
+- Corner 3-Style construction, five guided examples, scramble/trace/solve lessons, corner twists, orientation pairs, and the matching M2 + UFR parity finish.
+- The 378 ordinary-case explorer for each supported corner buffer; teaching constructions and independent verification tools.
+- A 12-chapter course, 111 practice questions, review schedules and learning checkpoints.
+- Separate A–X edge-sound and corner-image vocabulary grids, custom choices, reselection, and 3,548 pictured corner options.
+- Twelve earlier interactive labs in [the archive](archive/labs/index.html).
+- Development tests and builders, original corner-teaching source/templates, vocabulary data, and image-source credits.
+- An exported progress snapshot at [`progress/latest.json`](progress/latest.json), when one has been captured. The snapshot’s export date records how current it is.
+
+Git commits preserve changes to the app and to committed progress snapshots. The repository is public, including any committed vocabulary choices and progress files.
+
+## Progress and phone use
+
+The app saves choices, review history, custom pictures and lesson checkpoints in the current browser. Use **Save → Download my backup**, then **Restore or merge a backup** on another device. These are separate from the downloaded offline app files.
+
+The committed [`progress/latest.json`](progress/latest.json) is a snapshot, not a live view of browser storage. New browser changes are not automatically committed to GitHub by this static app. The `progress/` documentation describes the captured snapshot and how to refresh or restore it.
+
+For offline use, choose **Save → Download full library** (or **Download update**) and wait for **Ready offline**. On your phone, add the app to the home screen. Videos and external reference websites still require a connection.
+
+## Learn by following the pieces
+
+Start **BP → See the insertion** in the [commutator teacher](https://justinsuo.github.io/speffz-pocket/commutator-examples.html). Predict each destination before playing **Open → Load → Close**. The entrance marker, moving sticker trail, highlighted interchange layer and restoration map show why the insertion works. **Put them together** demonstrates why the reverse route can carry a different sticker after the interchange.
+
+Examples BP, DG, AH, PH and AX introduce loading direction, interchange-first order, the Down layer and setup moves. The algorithm strip is optional; the cube mathematics checks actual sticker destinations and every surrounding piece.
+
+## Repository layout
+
+| Location | Contents |
+| --- | --- |
+| Root pages and scripts | Maintained application and visual teacher |
+| `guides/` | Full M2/corner guides and visual atlas |
+| `assets/` | Optimized local images used by the app |
+| `development/` | Current tests, offline-manifest builder and static packaging tools |
+| `source/corner-lab/` | Original mathematical generators, templates, source datasets and legacy tests |
+| `source/memo/` | Complete vocabulary/image mapping, choice-expansion records and credits |
+| `archive/labs/` | Earlier standalone interactive lessons |
+| `progress/` | Exported learning-progress snapshots and restoration instructions |
+| `repository-files.json` | Explicit list of source/archive files preserved in this repository |
+
+The complete source archive is available through GitHub’s **Code → Download ZIP**. It is preserved in the repository separately from the smaller offline lesson library downloaded by the app.
+
+## Run and check
+
+No application build step or server account is required. From the repository root:
+
+```sh
+python3 -m http.server 8000
+```
+
+Open `http://localhost:8000`. Current checks use Node.js and Python 3:
+
+```sh
+node development/test-state.cjs
+node development/test-github-backup.cjs
+node development/test-repository-archive.cjs
+node development/test-lesson-data.cjs
+node development/test-mechanism-model.cjs
+node development/test-mechanism-renderer.cjs
+node development/test-visual-lessons.cjs
+node development/test-course.cjs
+node development/test-challenges.cjs
+node development/test-guide-finishes.cjs
+node development/test-twists.cjs
+node development/test-twist-helper-ui.cjs
+python3 development/build-offline-manifest.py
+node development/test-offline.cjs
+node development/test-pages-package.cjs
+```
+
+Regenerate the offline manifest after changing runtime files so cached downloads receive a verified update. [Development notes](development/README.md) explain source generators and the distinction between the offline runtime and this source archive.
+
+## Sources and scope
+
+The guides link their tutorial and reference sources next to the material they support. The local cube models check exact sticker effects, inverse solutions and restoration of unaffected pieces. The algorithms prioritize understandable teaching constructions; they are not an assertion of optimal speed algorithms.
+
+The archive preserves project artifacts and a factual [feature record](docs/FEATURES.md). It does not contain the full chat transcript, private hosting credentials or unrelated projects. Photo credits remain in [`source/memo/image-credits/`](source/memo/image-credits/); inclusion in this learning tool does not transfer ownership of third-party images.

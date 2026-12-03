@@ -1,0 +1,144 @@
+<section id="sticker-animation-lessons" aria-labelledby="sal-title">
+  <h3 id="sal-title">Follow the sticker, then build a commutator</h3>
+  <div class="sal-pickers">
+    <label class="form-label">Animation
+      <select class="form-select" id="sal-lesson">
+        <option value="front">1 · F — turn the Front face</option>
+        <option value="prime">2 · F′ — turn the other way</option>
+        <option value="double">3 · F2 — half a turn</option>
+        <option value="right" selected>4 · R — Front sticker becomes Up sticker</option>
+        <option value="unaffected">5 · U — why this sticker stays still</option>
+        <option value="compare">6 · F′ versus R — same corner, different facing</option>
+        <option value="insertion">7 · Insertion — three moves working together</option>
+        <option value="interchange">8 · Interchange — bring the next sticker in</option>
+        <option value="commutator">9 · Put it together — a three-corner cycle</option>
+      </select>
+    </label>
+    <label class="form-label">Speed
+      <select class="form-select" id="sal-speed"><option value="0.25">0.25×</option><option value="0.5" selected>0.5× · slow</option><option value="1">1×</option><option value="2">2×</option></select>
+    </label>
+  </div>
+  <div id="sal-phases" class="sal-phases" aria-label="Move sequence"></div>
+  <svg id="sal-cube" role="img" aria-label="Marked sticker one begins at FDR. The fixed view shows Front, Right, and Up."></svg>
+  <div id="sal-addresses" class="sal-addresses" aria-label="Current sticker addresses"></div>
+  <div class="viz-controls">
+    <button class="btn" id="sal-back" type="button">Back a move</button>
+    <button class="btn btn-primary" id="sal-play" type="button">Play animation</button>
+    <button class="btn" id="sal-next" type="button">Next move</button>
+  </div>
+  <div id="sal-status" aria-live="polite"></div>
+  <div id="sal-key" class="text-small text-muted">Numbers stay attached to their stickers · camera stays fixed</div>
+</section>
+<style>
+  #sticker-animation-lessons{display:grid;gap:calc(var(--font-size-base)*.8);color:var(--foreground)}
+  #sticker-animation-lessons .sal-pickers{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:calc(var(--font-size-base)*.8);align-items:end}
+  #sticker-animation-lessons .sal-phases{display:flex;flex-wrap:wrap;gap:calc(var(--font-size-base)*.8)}
+  #sticker-animation-lessons .sal-phase{display:grid;gap:calc(var(--font-size-base)*.25)}
+  #sticker-animation-lessons .sal-phase-label{color:var(--muted-foreground)}
+  #sticker-animation-lessons .sal-moves{display:flex;gap:calc(var(--font-size-base)*.35)}
+  #sticker-animation-lessons .sal-move{padding:calc(var(--font-size-base)*.2) calc(var(--font-size-base)*.35);border-radius:3px;color:var(--muted-foreground)}
+  #sticker-animation-lessons .sal-move.sal-done{color:var(--foreground);background:var(--muted)}
+  #sticker-animation-lessons .sal-move.sal-active{color:var(--primary-foreground);background:var(--primary)}
+  #sticker-animation-lessons #sal-cube{display:block;width:100%;overflow:visible}
+  #sticker-animation-lessons svg text{fill:var(--foreground);font:inherit;font-weight:500}
+  #sticker-animation-lessons .sal-address{display:inline-flex;align-items:center;gap:calc(var(--font-size-base)*.35)}
+  #sticker-animation-lessons .sal-number{display:inline-grid;place-items:center;width:calc(var(--font-size-base)*1.4);height:calc(var(--font-size-base)*1.4);border-radius:50%;background:color-mix(in srgb,var(--sal-color) 35%,var(--background));font-weight:500}
+  #sticker-animation-lessons #sal-status{min-height:calc(var(--font-size-base)*3)}
+  #sticker-animation-lessons .sal-addresses{display:flex;flex-wrap:wrap;gap:calc(var(--font-size-base)*.8);justify-content:center}
+  @media(max-width:520px){#sticker-animation-lessons .sal-pickers{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>
+(()=>{
+  'use strict';
+  const root=document.getElementById('sticker-animation-lessons');
+  const $=id=>root.querySelector('#'+id),ns='http://www.w3.org/2000/svg';
+  const names={U:'Up',D:'Down',F:'Front',B:'Back',R:'Right',L:'Left'};
+  const normals={U:[0,1,0],D:[0,-1,0],F:[0,0,1],B:[0,0,-1],R:[1,0,0],L:[-1,0,0]};
+  const definitions={R:[0,1,-1],L:[0,-1,1],U:[1,1,-1],D:[1,-1,1],F:[2,1,-1],B:[2,-1,1]};
+  const colors=['var(--viz-series-1)','var(--viz-series-2)','var(--viz-series-3)'];
+  const same=(a,b)=>a.every((v,i)=>v===b[i]);
+  const pretty=m=>m.replace("'",'′');
+  const inverse=m=>m.endsWith('2')?m:m.endsWith("'")?m[0]:m+"'";
+  function address(p,n){const face=Object.keys(normals).find(f=>same(normals[f],n));return face+[p[1]?(p[1]>0?'U':'D'):'',p[2]?(p[2]>0?'F':'B'):'',p[0]?(p[0]>0?'R':'L'):''].filter(f=>f&&f!==face).join('');}
+  function rotate(v,axis,t){const[x,y,z]=v,c=Math.cos(t),s=Math.sin(t);return axis===0?[x,y*c-z*s,y*s+z*c]:axis===1?[x*c+z*s,y,-x*s+z*c]:[x*c-y*s,x*s+y*c,z];}
+  const home=[];
+  for(const[face,n]of Object.entries(normals)){const axes=[0,1,2].filter(i=>!n[i]);for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const p=n.slice();p[axes[0]]=a;p[axes[1]]=b;home.push({id:address(p,n),p,n:n.slice(),home:p.slice(),normal:n.slice(),face});}}
+  function info(m){const[axis,layer,sign]=definitions[m[0]];return{axis,layer,angle:sign*Math.PI/2*(m.endsWith('2')?2:m.endsWith("'")?-1:1)};}
+  function apply(state,m){const a=info(m);return state.map(s=>s.p[a.axis]===a.layer?{...s,p:rotate(s.p,a.axis,a.angle).map(Math.round),n:rotate(s.n,a.axis,a.angle).map(Math.round)}:s);}
+  const lessons={
+    front:{name:'F · Front clockwise',flat:true,tracked:['FDR'],phases:[['Turn Front',['F']]],notes:['1 starts at FDR: Front, Down, Right.','FDR → FDL: same Front-facing sticker, now bottom-left.']},
+    prime:{name:'F′ · Front counterclockwise',flat:true,tracked:['FDR'],phases:[['Turn the other way',["F'"]]],notes:['The prime mark (′) means counterclockwise, looking at Front.','FDR → FUR: same Front-facing sticker, now top-right.']},
+    double:{name:'F2 · Front half-turn',flat:true,tracked:['FDR'],phases:[['Half-turn',['F2']]],notes:['The 2 means 180°: two quarter-turns.','FDR → FUL: bottom-right becomes top-left.']},
+    right:{name:'R · Front becomes Up',tracked:['FDR'],phases:[['Turn Right',['R']]],notes:['1 faces Front at FDR. Its whole corner will move with the Right layer.','FDR → UFR: 1 now faces Up, so the first letter becomes U.']},
+    unaffected:{name:'U · outside the turning layer',tracked:['FDR'],phases:[['Turn Up',['U']]],notes:['1 is in the bottom layer. Watch only the top layer turn.','1 stays at FDR: this corner is outside the Up layer.']},
+    compare:{name:'Same corner, different sticker facing',tracked:['FDR'],phases:[['First, F′',["F'"]],['Return home',['F']],['Now, R',['R']]],notes:['Compare where 1 faces after F′ and after R.','After F′: FUR. The corner is top-front-right, but 1 faces Front.','Undo F′: back at FDR. Now try R from the same start.','After R: UFR. Same corner location as F′, but 1 faces Up.']},
+    insertion:{name:'Insertion · R′ D′ R',tracked:['RDF'],phases:[['Insert',["R'","D'",'R']]],notes:['1 begins at RDF: the Right-facing sticker of the bottom-front-right corner.','R′: RDF → RDB. 1 still faces Right, now at the back-bottom corner.','D′: RDB → FDR. 1 now faces Front.','R: FDR → UFR. The insertion brought 1 to the Up layer.']},
+    interchange:{name:'Interchange · U',tracked:['UBR'],phases:[['Interchange',['U']]],notes:['1 starts at UBR. One U turn brings it into UFR.','UBR → UFR. U moves the whole top layer, not just this corner.']},
+    commutator:{name:'Insert → interchange → undo → undo',tracked:['UFR','UBR','RDF'],phases:[['1 · Insert',["R'","D'",'R']],['2 · Interchange',['U']],['3 · Undo insertion',["R'",'D','R']],['4 · Undo U',["U'"]]],notes:['Start solved. Follow stickers 1, 2, and 3; dots mark other displaced pieces.','R′: the Right layer turns. Keep following the same numbered stickers.','D′: the bottom layer carries sticker 3 toward its insertion point.','Insertion complete: 3 is at UFR; 1 is temporarily on the hidden Left face.','U: 2 enters UFR; 3 moves away to UFL. The occupants have changed.','Undoing the insertion: the same moves now act on different occupants.','D: the temporary lower-layer disturbance is being undone.','Undo insertion complete: 1 is back at UFR; 2 has moved to RDF.','U′ completes the cycle: 1→UBR, 2→RDF, 3→UFR. Every other piece is restored.']}
+  };
+  let lesson='right',step=0,speed=.5,frames=[],moves=[],tracked=[],origins=[],anim=null,busy=false,playing=false,epoch=0,revision=0;
+  const stateSource=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+  const html=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
+  const svgNode=(tag,attrs,text)=>{const n=document.createElementNS(ns,tag);for(const[k,v]of Object.entries(attrs||{}))n.setAttribute(k,String(v));if(text!==undefined)n.textContent=text;return n;};
+  function build(){const data=lessons[lesson];moves=data.phases.flatMap(p=>p[1]);tracked=data.tracked;origins=tracked.map(id=>home.find(s=>s.id===id).home);frames=[home];for(const m of moves)frames.push(apply(frames.at(-1),m));$('sal-phases').replaceChildren();let i=0;for(const[label,ms]of data.phases){const group=html('div','sal-phase'),tokens=html('div','sal-moves');group.append(html('span','sal-phase-label text-small',label),tokens);for(const m of ms){const token=html('code','sal-move',pretty(m));token.dataset.step=String(i++);tokens.append(token);}$('sal-phases').append(group);}}
+  function group(s){return origins.findIndex(p=>same(s.home,p));}
+  function otherMoved(s){return group(s)<0&&(!same(s.p,s.home)||!same(s.n,s.normal));}
+  function camera(){return lessons[lesson].flat?{yaw:0,pitch:0}:{yaw:.64,pitch:.55};}
+  function visible(s){const{yaw,pitch}=camera(),v=[Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch)];return s.n.reduce((sum,x,i)=>sum+x*v[i],0)>.02;}
+  function fill(s){const exact=tracked.indexOf(s.id),g=group(s);if(exact>=0)return 'color-mix(in srgb,'+colors[exact]+' 53%,var(--background))';if(g>=0)return 'color-mix(in srgb,'+colors[g]+' 18%,var(--background))';if(lesson==='commutator'&&otherMoved(s))return 'color-mix(in srgb,var(--viz-series-4) 18%,var(--background))';return 'color-mix(in srgb,var(--foreground) 6%,var(--background))';}
+  function draw(){
+    const svg=$('sal-cube'),w=Math.max(280,root.clientWidth||640),flat=lessons[lesson].flat,h=flat?Math.min(350,w*.85+40):Math.min(400,w*.9+50),scale=flat?Math.min((w-110)/4.45,(h-80)/4.45):Math.min((w-30)/5.8,(h-56)/5.8),cx=w/2,cy=h/2+8;
+    const{yaw,pitch}=camera(),sy=Math.sin(yaw),cyaw=Math.cos(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch),cam=[sy*cp,sp,cyaw*cp];
+    const project=p=>[cx+scale*(cyaw*p[0]-sy*p[2]),cy+scale*(sp*(sy*p[0]+cyaw*p[2])-cp*p[1]),cp*(sy*p[0]+cyaw*p[2])+sp*p[1]];
+    const text=(x,y,label,attrs={})=>svg.append(svgNode('text',{x,y,'text-anchor':'middle','dominant-baseline':'central',...attrs},label));
+    const state=frames[step];svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.style.height=h+'px';svg.replaceChildren(svgNode('title',{},lessons[lesson].name),svgNode('desc',{},'Numbers mark exact physical stickers. The camera stays fixed. Outlines identify the turning layer.'));
+    svg.setAttribute('aria-label',busy?'Turning '+pretty(anim?.move||moves[step]||'')+'. Numbered stickers move with their corner pieces.':tracked.map((id,i)=>{const s=state.find(x=>x.id===id);return 'Sticker '+(i+1)+' is at '+address(s.p,s.n)+(visible(s)?'':' on a hidden face');}).join('. '));
+    text(cx,15,flat?'Front face only':'Fixed view · Front / Right / Up',{'class':'text-small'});
+    if(flat){const d=scale*2.05;text(cx,cy-d,'U · Up');text(cx,cy+d,'D · Down');text(cx-d-17,cy,'L');text(cx+d+17,cy,'R');}
+    const shapes=[];
+    for(const s of state){let p=s.p,n=s.n;const a=anim&&s.p[anim.axis]===anim.layer?anim:null;if(a){p=rotate(p,a.axis,a.angle);n=rotate(n,a.axis,a.angle);}if(n.reduce((sum,x,i)=>sum+x*cam[i],0)<.02)continue;
+      const axes=[0,1,2].filter(i=>s.n[i]===0),base=s.p.map((v,i)=>v+s.n[i]*.502),points=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>{let q=base.slice();q[axes[0]]+=u*.455;q[axes[1]]+=v*.455;if(a)q=rotate(q,a.axis,a.angle);return project(q);}),center=project(p.map((v,i)=>v+n[i]*.513));
+      const area=Math.abs(points.reduce((sum,p,i)=>{const q=points[(i+1)%4];return sum+p[0]*q[1]-q[0]*p[1];},0))/2;
+      shapes.push({s,points,center,area,active:!!a});
+    }
+    shapes.sort((a,b)=>a.center[2]-b.center[2]);
+    for(const{s,points,center,area,active}of shapes){const exact=tracked.indexOf(s.id),isCenter=s.home.filter(Boolean).length===1;
+      svg.append(svgNode('polygon',{points:points.map(p=>p.slice(0,2).join(',')).join(' '),fill:fill(s),stroke:active?'color-mix(in srgb,var(--foreground) 65%,var(--background))':'var(--border)','stroke-width':active?1.5:1}));
+      if(lesson==='commutator'&&otherMoved(s)&&area>110)svg.append(svgNode('circle',{cx:center[0],cy:center[1],r:2,fill:'var(--foreground)'}));
+      if(isCenter&&area>140)text(center[0],center[1],s.face);
+      if(exact>=0&&area>80){svg.append(svgNode('circle',{cx:center[0],cy:center[1],r:10,fill:'var(--background)',stroke:colors[exact],'stroke-width':1.5}));text(center[0],center[1],String(exact+1));}
+    }
+    if(anim&&tracked.length===1){const s=state.find(x=>x.id===tracked[0]);if(s.p[anim.axis]===anim.layer){let path='',pen=false;for(let i=0;i<=32;i++){const angle=anim.angle*i/32,n=rotate(s.n,anim.axis,angle),p=rotate(s.p.map((v,j)=>v+s.n[j]*.56),anim.axis,angle);if(n.reduce((sum,x,j)=>sum+x*cam[j],0)>.05){const[x,y]=project(p);path+=(pen?' L':' M')+x+' '+y;pen=true;}else pen=false;}svg.append(svgNode('path',{d:path,fill:'none',stroke:colors[0],'stroke-width':2.5,'stroke-linecap':'round','pointer-events':'none'}));}}
+  }
+  function update(){
+    const data=lessons[lesson],state=frames[step];$('sal-lesson').value=lesson;$('sal-speed').value=String(speed);draw();
+    for(const n of root.querySelectorAll('.sal-move')){const i=Number(n.dataset.step);n.classList.toggle('sal-done',i<step);n.classList.toggle('sal-active',busy?i===anim?.index:i===step-1);}
+    $('sal-addresses').replaceChildren();tracked.forEach((id,i)=>{const s=state.find(x=>x.id===id),line=html('span','sal-address'),num=html('span','sal-number',String(i+1)),moving=busy&&anim&&s.p[anim.axis]===anim.layer;num.style.setProperty('--sal-color',colors[i]);line.append(num,html('span','',moving?'moving…':address(s.p,s.n)+(visible(s)?'':' · hidden '+names[address(s.p,s.n)[0]])));$('sal-addresses').append(line);});
+    $('sal-back').disabled=busy||playing||step===0;$('sal-next').disabled=busy||playing||step===moves.length;$('sal-play').disabled=busy&&!playing;$('sal-play').textContent=playing?'Pause':step===moves.length?'Replay animation':'Play animation';
+    $('sal-status').textContent=busy?(anim?.reverse?'Undo '+pretty(moves[step-1])+' · returning to the previous position':pretty(moves[step])+' · '+names[moves[step][0]]+' '+(moves[step].endsWith('2')?'180°':moves[step].endsWith("'")?'counterclockwise':'clockwise')+' viewed straight at that face'):data.notes[step];
+    $('sal-key').textContent=lesson==='commutator'?'Numbers = the three tracked stickers · small dots = other displaced pieces':'Numbers stay attached to their stickers · camera stays fixed';
+  }
+  function save(){window.openai?.setWidgetState?.({modelContent:{lesson:lessons[lesson].name,move:step,currentAddresses:tracked.map(id=>{const s=frames[step].find(x=>x.id===id);return address(s.p,s.n);})},privateContent:{lesson,step,speed,source:stateSource,revision:++revision}}).catch(()=>{});}
+  function stop(){epoch++;playing=false;busy=false;anim=null;}
+  async function advance(delta,token=epoch){
+    if(busy||step+delta<0||step+delta>moves.length)return;
+    const move=delta>0?moves[step]:inverse(moves[step-1]),a=info(move),duration=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?0:800/speed;
+    busy=true;anim={...a,move,angle:0,index:delta>0?step:step-1,reverse:delta<0};update();
+    await new Promise(resolve=>{let start;function tick(t){if(token!==epoch){resolve();return;}if(start===undefined)start=t;const f=duration?Math.min(1,(t-start)/duration):1;anim.angle=a.angle*(.5-Math.cos(f*Math.PI)/2);draw();if(f<1)requestAnimationFrame(tick);else resolve();}requestAnimationFrame(tick);});
+    if(token!==epoch)return;step+=delta;busy=false;anim=null;update();save();
+  }
+  async function play(){
+    if(playing){stop();update();save();return;}if(busy)return;
+    if(step===moves.length)step=0;
+    const token=++epoch;playing=true;update();
+    while(playing&&token===epoch&&step<moves.length){await advance(1,token);if(token!==epoch||!playing)break;if(step<moves.length)await new Promise(resolve=>setTimeout(resolve,window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?0:650/speed));}
+    if(token===epoch){playing=false;update();save();}
+  }
+  function select(value){if(!Object.hasOwn(lessons,value))return;stop();lesson=value;step=0;build();update();save();}
+  $('sal-lesson').addEventListener('change',e=>select(e.target.value));$('sal-speed').addEventListener('change',e=>{const v=Number(e.target.value);if([.25,.5,1,2].includes(v)){speed=v;save();}});
+  $('sal-play').addEventListener('click',play);$('sal-back').addEventListener('click',()=>advance(-1));$('sal-next').addEventListener('click',()=>advance(1));
+  function restore(snapshot){const s=snapshot?.privateContent;stop();lesson=s&&Object.hasOwn(lessons,s.lesson)?s.lesson:'right';speed=s&&[.25,.5,1,2].includes(s.speed)?s.speed:.5;build();step=s&&Number.isInteger(s.step)?Math.max(0,Math.min(moves.length,s.step)):0;update();}
+  restore(window.openai?.widgetState);window.addEventListener('openai:set_globals',e=>{if(e.detail?.globals&&Object.hasOwn(e.detail.globals,'widgetState')){const state=e.detail.globals.widgetState;if(state?.privateContent?.source!==stateSource)restore(state);}});new ResizeObserver(draw).observe(root);
+  window.StickerAnimationDebug={select,advance,play,restore,getState:()=>({lesson,step,speed,busy,playing,moves:moves.slice(),addresses:tracked.map(id=>{const s=frames[step].find(x=>x.id===id);return address(s.p,s.n);}),frames,tracked:tracked.slice()}),draw};
+})();
+</script>

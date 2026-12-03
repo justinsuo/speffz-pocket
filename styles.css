@@ -6,3 +6,8 @@
 @media(max-width:520px){.flashcard{scroll-margin-top:12px}.flashcard.is-revealed .flash-prompt{min-height:88px;padding:6px 0 12px}.flashcard.is-revealed .pair-big{font-size:4rem}.flashcard.is-revealed .picture{width:min(100%,200px)}.flashcard.is-revealed .flash-answer{gap:8px;padding-bottom:16px}.flashcard.is-revealed .answer-word{font-size:1.4rem}.flashcard.is-revealed .skip{margin-top:0}}
 /* Course entry stays compact beside the existing memo workflow. */
 .study-course-link{display:block;padding:11px 14px;margin:0 0 16px;border:1px solid var(--line);border-radius:12px;font-size:.875rem;text-underline-offset:3px;color:inherit}.featured-guide{border-width:2px}
+
+/* Manual public repository backups. */
+#sync-panel .github-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}#sync-panel a.github-link{display:inline-flex;align-items:center;justify-content:center;min-height:46px;border:1px solid var(--line);border-radius:13px;padding:10px 16px;font-weight:600;text-decoration:none;background:var(--surface)}#sync-panel textarea{display:block;width:100%;max-width:100%;min-height:180px;resize:vertical;font:13px/1.5 ui-monospace,monospace;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface);color:var(--ink);overflow-wrap:anywhere}#sync-panel .subtle{color:var(--muted);font-size:.9375rem}#sync-panel .github-status{overflow-wrap:anywhere}#sync-panel .github-steps{padding-left:24px;margin:0;display:grid;gap:10px}#sync-panel a{overflow-wrap:anywhere}
+
+.github-backup-json-panel{display:grid;gap:10px}#sync-panel{padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--surface)}

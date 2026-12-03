@@ -1,0 +1,416 @@
+{
+  "family": "ut-ds",
+  "route": {
+    "pair": "BP",
+    "buffer": "UFR",
+    "bufferLetter": "C",
+    "targets": [
+      "UBR",
+      "RDF"
+    ],
+    "setup": [],
+    "A": [
+      "R'",
+      "D'",
+      "R"
+    ],
+    "B": [
+      "U"
+    ],
+    "order": "AB",
+    "phases": [
+      {
+        "label": "A \u00b7 insert",
+        "role": "insertion",
+        "moves": [
+          "R'",
+          "D'",
+          "R"
+        ]
+      },
+      {
+        "label": "B \u00b7 interchange",
+        "role": "interchange",
+        "moves": [
+          "U"
+        ]
+      },
+      {
+        "label": "Undo A",
+        "role": "undo-insertion",
+        "moves": [
+          "R'",
+          "D",
+          "R"
+        ]
+      },
+      {
+        "label": "Undo B",
+        "role": "undo-interchange",
+        "moves": [
+          "U'"
+        ]
+      }
+    ],
+    "expanded": [
+      "R'",
+      "D'",
+      "R",
+      "U",
+      "R'",
+      "D",
+      "R",
+      "U'"
+    ],
+    "simplified": [
+      "R'",
+      "D'",
+      "R",
+      "U",
+      "R'",
+      "D",
+      "R",
+      "U'"
+    ],
+    "classification": "direct",
+    "setupTargets": [
+      "UFR",
+      "UBR",
+      "RDF"
+    ],
+    "coreCycle": [
+      "UFR",
+      "UBR",
+      "RDF"
+    ],
+    "reversePair": "PB",
+    "interchangeFace": "U",
+    "insertionFrom": "RDF",
+    "insertionTo": "UFR",
+    "interchangeFrom": "UBR",
+    "interchangeTo": "UFR",
+    "moveCount": 8,
+    "teachingMoveCount": 8
+  },
+  "roles": {
+    "outside": "RDF",
+    "shared": "UFR",
+    "other": "UBR",
+    "parking": "LDF",
+    "away": "UFL"
+  },
+  "identityRoles": [
+    "shared",
+    "other",
+    "outside"
+  ],
+  "identityRolesSolve": [
+    "outside",
+    "shared",
+    "other"
+  ],
+  "setupMap": [
+    {
+      "from": "UFR",
+      "to": "UFR"
+    },
+    {
+      "from": "UBR",
+      "to": "UBR"
+    },
+    {
+      "from": "RDF",
+      "to": "RDF"
+    }
+  ],
+  "setupMapSolve": [
+    {
+      "from": "RDF",
+      "to": "RDF"
+    },
+    {
+      "from": "UFR",
+      "to": "UFR"
+    },
+    {
+      "from": "UBR",
+      "to": "UBR"
+    }
+  ],
+  "orderReason": {
+    "first": "A",
+    "incoming": "RDF",
+    "shared": "UFR",
+    "cycle": [
+      "UFR",
+      "UBR",
+      "RDF"
+    ]
+  },
+  "checkpoints": [
+    {
+      "id": "targets",
+      "label": "The three exact targets",
+      "role": "targets",
+      "mode": "start",
+      "moves": [],
+      "locations": [
+        "UFR",
+        "UBR",
+        "RDF"
+      ],
+      "locationsSolve": [
+        "RDF",
+        "UFR",
+        "UBR"
+      ],
+      "facing": [
+        "U",
+        "U",
+        "R"
+      ],
+      "facingSolve": [
+        "R",
+        "U",
+        "U"
+      ],
+      "otherMovedPieces": 0,
+      "restoredOtherPieces": 23
+    },
+    {
+      "id": "setup",
+      "label": "Find the working shape",
+      "role": "setup",
+      "mode": "setup",
+      "moves": [],
+      "locations": [
+        "UFR",
+        "UBR",
+        "RDF"
+      ],
+      "locationsSolve": [
+        "RDF",
+        "UFR",
+        "UBR"
+      ],
+      "facing": [
+        "U",
+        "U",
+        "R"
+      ],
+      "facingSolve": [
+        "R",
+        "U",
+        "U"
+      ],
+      "otherMovedPieces": 0,
+      "restoredOtherPieces": 23
+    },
+    {
+      "id": "insertion-alone",
+      "label": "Test A on its own",
+      "role": "insertion",
+      "mode": "isolated",
+      "moves": [
+        "R'",
+        "D'",
+        "R"
+      ],
+      "locations": [
+        "LDF",
+        "UBR",
+        "UFR"
+      ],
+      "locationsSolve": [
+        "UFR",
+        "LDF",
+        "UBR"
+      ],
+      "facing": [
+        "L",
+        "U",
+        "U"
+      ],
+      "facingSolve": [
+        "U",
+        "L",
+        "U"
+      ],
+      "otherMovedPieces": 6,
+      "restoredOtherPieces": 17
+    },
+    {
+      "id": "interchange-alone",
+      "label": "Test B on its own",
+      "role": "interchange",
+      "mode": "isolated",
+      "moves": [
+        "U"
+      ],
+      "locations": [
+        "UFL",
+        "UFR",
+        "RDF"
+      ],
+      "locationsSolve": [
+        "RDF",
+        "UFL",
+        "UFR"
+      ],
+      "facing": [
+        "U",
+        "U",
+        "R"
+      ],
+      "facingSolve": [
+        "R",
+        "U",
+        "U"
+      ],
+      "otherMovedPieces": 6,
+      "restoredOtherPieces": 17
+    },
+    {
+      "id": "phase-0",
+      "label": "A \u00b7 insert",
+      "role": "insertion",
+      "mode": "full",
+      "moves": [
+        "R'",
+        "D'",
+        "R"
+      ],
+      "locations": [
+        "LDF",
+        "UBR",
+        "UFR"
+      ],
+      "locationsSolve": [
+        "UFR",
+        "LDF",
+        "UBR"
+      ],
+      "facing": [
+        "L",
+        "U",
+        "U"
+      ],
+      "facingSolve": [
+        "U",
+        "L",
+        "U"
+      ],
+      "otherMovedPieces": 6,
+      "restoredOtherPieces": 17
+    },
+    {
+      "id": "phase-1",
+      "label": "B \u00b7 interchange",
+      "role": "interchange",
+      "mode": "full",
+      "moves": [
+        "R'",
+        "D'",
+        "R",
+        "U"
+      ],
+      "locations": [
+        "LDF",
+        "UFR",
+        "UFL"
+      ],
+      "locationsSolve": [
+        "UFL",
+        "LDF",
+        "UFR"
+      ],
+      "facing": [
+        "L",
+        "U",
+        "U"
+      ],
+      "facingSolve": [
+        "U",
+        "L",
+        "U"
+      ],
+      "otherMovedPieces": 12,
+      "restoredOtherPieces": 11
+    },
+    {
+      "id": "phase-2",
+      "label": "Undo A",
+      "role": "undo-insertion",
+      "mode": "full",
+      "moves": [
+        "R'",
+        "D'",
+        "R",
+        "U",
+        "R'",
+        "D",
+        "R"
+      ],
+      "locations": [
+        "UFR",
+        "RDF",
+        "UFL"
+      ],
+      "locationsSolve": [
+        "UFL",
+        "UFR",
+        "RDF"
+      ],
+      "facing": [
+        "U",
+        "R",
+        "U"
+      ],
+      "facingSolve": [
+        "U",
+        "U",
+        "R"
+      ],
+      "otherMovedPieces": 6,
+      "restoredOtherPieces": 17
+    },
+    {
+      "id": "phase-3",
+      "label": "Undo B",
+      "role": "undo-interchange",
+      "mode": "full",
+      "moves": [
+        "R'",
+        "D'",
+        "R",
+        "U",
+        "R'",
+        "D",
+        "R",
+        "U'"
+      ],
+      "locations": [
+        "UBR",
+        "RDF",
+        "UFR"
+      ],
+      "locationsSolve": [
+        "UFR",
+        "UBR",
+        "RDF"
+      ],
+      "facing": [
+        "U",
+        "R",
+        "U"
+      ],
+      "facingSolve": [
+        "U",
+        "U",
+        "R"
+      ],
+      "otherMovedPieces": 0,
+      "restoredOtherPieces": 23
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "removeOptions": [
+    {
+      "pair": "NL",
+      "word": "nail lacquer"
+    },
+    {
+      "pair": "MO",
+      "word": "motorcycle"
+    },
+    {
+      "pair": "LV",
+      "word": "life vest"
+    }
+  ],
+  "replacementOptions": [
+    {
+      "pair": "NL",
+      "word": "northern lights",
+      "kind": "initials",
+      "cue": "N + L initials"
+    },
+    {
+      "pair": "MO",
+      "word": "mosaic",
+      "kind": "letters",
+      "cue": "M…O in MOsaiC"
+    },
+    {
+      "pair": "LV",
+      "word": "lava lamp",
+      "kind": "letters",
+      "cue": "L…V in LaVa lamp"
+    }
+  ],
+  "note": "Replace new synonym choices only; keep original image maps for legacy saved choices."
+}

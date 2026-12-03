@@ -1,0 +1,28 @@
+<div id="corner-atlas">
+  <h2>Every pair, explained visually</h2>
+  <div class="ca-selectors">
+    <label class="form-label">Buffer<select id="ca-buffer" class="form-select"><option value="UFR">UFR · J Perm’s tutorial</option><option value="UBL">UBL · alternate buffer</option></select></label>
+    <label class="form-label">Target family<select id="ca-family" class="form-select"></select></label>
+    <label class="form-label">Case<select id="ca-case" class="form-select"></select></label>
+  </div>
+  <div class="viz-row"><button class="btn" id="ca-prev-case" type="button">← Case</button><strong id="ca-case-title"></strong><button class="btn" id="ca-next-case" type="button">Case →</button><span id="ca-count" class="text-small text-muted"></span></div>
+  <div class="ca-modes" aria-label="Explore the selected case">
+    <button class="btn" data-ca-mode="targets" type="button" aria-pressed="true">1 · Spot targets</button>
+    <button class="btn" data-ca-mode="setup" type="button" aria-pressed="false">2 · Make the shape</button>
+    <button class="btn" data-ca-mode="insert" type="button" aria-pressed="false">3 · Inspect insertion</button>
+    <button class="btn" data-ca-mode="interchange" type="button" aria-pressed="false">4 · Inspect interchange</button>
+    <button class="btn" data-ca-mode="full" type="button" aria-pressed="false">5 · Full cycle</button>
+  </div>
+  <div class="ca-main-title"><strong id="ca-mode-title"></strong><span id="ca-view-label" class="text-small text-muted">One cube · two opposite views</span></div>
+  <div class="ca-scene"><svg id="ca-front" role="img" aria-label="Front, Right, and Up views of the cube"></svg><svg id="ca-back" role="img" aria-label="Back, Left, and Down views of the same cube"></svg></div>
+  <div id="ca-addresses" class="ca-addresses"></div>
+  <span id="ca-diagram-label" class="text-small text-muted">Intended sticker cycle</span>
+  <svg id="ca-connections" role="img" aria-label="Insertion and interchange meet at one shared sticker position"></svg>
+  <div class="viz-controls">
+    <button id="ca-previous" type="button" class="btn">← Move</button><button id="ca-play" type="button" class="btn btn-primary">Play</button><button id="ca-next" type="button" class="btn">Move →</button><button id="ca-phase" type="button" class="btn">Next block</button>
+    <label class="form-label">Speed<select id="ca-speed" class="form-select"><option value="0.25">0.25×</option><option value="0.5" selected>0.5×</option><option value="1">1×</option><option value="2">2×</option></select></label>
+  </div>
+  <div id="ca-moves" class="ca-moves" aria-label="Algorithm blocks"></div>
+  <div id="ca-caption" aria-live="polite"></div>
+  <div id="ca-legend" class="text-small text-muted">1 = buffer sticker · 2 = first target · 3 = second target · dots = other displaced pieces</div>
+</div>

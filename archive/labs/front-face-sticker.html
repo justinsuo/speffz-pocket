@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Front-face sticker addresses · archive</title><style>:root{color-scheme:light dark;--background:light-dark(#f6f9f9,#13272d);--foreground:light-dark(#142d33,#edf7f7);--border:light-dark(#d6e2e3,#3c555d);--muted-foreground:light-dark(#52686d,#b4c7cb);--primary:light-dark(#17695e,#b4e7d8);--primary-foreground:var(--background);--font-size-base:16px;--viz-series-1:light-dark(#217e9b,#7dcde3);--viz-series-2:light-dark(#ae7131,#e7b779);--viz-series-3:light-dark(#8661ad,#c7a4e8);--viz-series-4:light-dark(#66864a,#b7d58d);--paper:var(--background);--ink:var(--foreground);--line:var(--border);--muted:var(--muted-foreground);font:16px/1.5 system-ui}body{margin:0;padding:20px;background:var(--background);color:var(--foreground)}.archive-nav{max-width:900px;margin:0 auto 18px;font:14px/1.5 system-ui}.archive-nav a{color:var(--primary)}</style></head><body><nav class="archive-nav"><a href="index.html">← Archived labs</a> · <a href="../../commutator-examples.html">Current teacher with saved progress</a></nav><div id="front-face-sticker">
+  <h3>Looking straight at the front face</h3>
+  <svg id="ffs-face" role="img" aria-label="The front face of a cube. Sticker one starts in the bottom-right corner, FDR."></svg>
+  <div class="viz-row"><strong id="ffs-address">FDR</strong><span id="ffs-meaning">Front-facing · bottom row · right column</span></div>
+  <div class="viz-row"><button class="btn btn-primary" id="ffs-turn" type="button">Turn F clockwise</button><span id="ffs-result" aria-live="polite">1 = the sticker we are following</span></div>
+</div>
+<style>
+  #front-face-sticker{display:grid;gap:calc(var(--font-size-base)*.8);color:var(--foreground)}
+  #front-face-sticker svg{display:block;width:100%;overflow:visible}
+  #front-face-sticker svg text{fill:var(--foreground);font:inherit;font-weight:500}
+</style>
+<script>
+(()=>{
+  const root=document.getElementById('front-face-sticker'),$=id=>root.querySelector('#'+id),ns='http://www.w3.org/2000/svg';
+  let turned=false,busy=false,angle=0,epoch=0;
+  const el=(tag,attrs,text)=>{const n=document.createElementNS(ns,tag);for(const[k,v]of Object.entries(attrs||{}))n.setAttribute(k,String(v));if(text!==undefined)n.textContent=text;return n;};
+  function draw(){
+    const svg=$('ffs-face'),w=Math.max(280,root.clientWidth||650),side=Math.min(220,(w-110)/Math.SQRT2),radius=side/Math.SQRT2,h=radius*2+92,cx=w/2,cy=h/2,cell=side/3;
+    svg.setAttribute('aria-label',busy?'The Front face is turning. Follow sticker one.':turned?'The Front face of a cube. Sticker one is now in the bottom-left corner, FDL.':'The Front face of a cube. Sticker one is in the bottom-right corner, FDR.');
+    svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.style.height=h+'px';svg.replaceChildren(el('title',{},turned?'The same sticker is now at FDL':'FDR is the front face’s bottom-right sticker'),el('desc',{},'Front is the face you are looking at. The bottom edge touches Down. Its right edge touches Right; its left edge touches Left. A clockwise F turn takes the marked sticker from bottom-right to bottom-left.'));
+    const text=(x,y,label,cls)=>svg.append(el('text',{x,y,'text-anchor':'middle','dominant-baseline':'central',...(cls?{class:cls}:{})},label));
+    text(cx,17,'U · Up');text(cx,h-16,'D · Down');text(cx-radius-30,cy-9,'L');text(cx-radius-30,cy+11,'Left','text-small');text(cx+radius+30,cy-9,'R');text(cx+radius+30,cy+11,'Right','text-small');
+    const rotate=(x,y)=>[cx+x*Math.cos(angle)-y*Math.sin(angle),cy+x*Math.sin(angle)+y*Math.cos(angle)];
+    for(let row=-1;row<=1;row++)for(let col=-1;col<=1;col++){
+      const marked=row===1&&col===1,center=rotate(col*cell,row*cell),points=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>rotate(col*cell+u*(cell/2-2),row*cell+v*(cell/2-2)));
+      svg.append(el('polygon',{points:points.map(p=>p.join(',')).join(' '),fill:marked?'color-mix(in srgb,var(--viz-series-1) 45%,var(--background))':'color-mix(in srgb,var(--viz-series-1) 8%,var(--background))',stroke:marked?'var(--foreground)':'var(--border)','stroke-width':marked?2:1}));
+      if(marked)text(center[0],center[1],'1');if(row===0&&col===0)text(cx,cy,'F');
+    }
+  }
+  function render(){draw();$('ffs-address').textContent=busy?'Turning…':turned?'FDL':'FDR';$('ffs-meaning').textContent=busy?'Same marked sticker':turned?'Front-facing · bottom row · left column':'Front-facing · bottom row · right column';$('ffs-turn').disabled=busy;$('ffs-turn').textContent=turned?'Undo F':'Turn F clockwise';$('ffs-result').textContent=busy?(turned?'Undoing the front-face turn…':'Turning the front face clockwise…'):turned?'FDR → FDL · same sticker, new position':'1 = the sticker we are following';}
+  $('ffs-turn').addEventListener('click',async()=>{if(busy)return;busy=true;const token=++epoch,startAngle=angle,target=turned?0:Math.PI/2,duration=window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:1600;render();await new Promise(resolve=>{let begin;function tick(t){if(token!==epoch){resolve();return;}if(begin===undefined)begin=t;const progress=duration?Math.min(1,(t-begin)/duration):1,ease=.5-Math.cos(progress*Math.PI)/2;angle=startAngle+(target-startAngle)*ease;draw();if(progress<1)requestAnimationFrame(tick);else resolve();}requestAnimationFrame(tick);});if(token!==epoch)return;turned=!turned;busy=false;render();window.openai?.setWidgetState?.({modelContent:{lesson:'front-face-address',markedStickerStartedAt:'FDR',currentAddress:turned?'FDL':'FDR'},privateContent:{turned}}).catch(()=>{});});
+  function restore(s){epoch++;busy=false;turned=!!s?.privateContent?.turned;angle=turned?Math.PI/2:0;render();}
+  restore(window.openai?.widgetState);window.addEventListener('openai:set_globals',e=>{if(e.detail?.globals?.widgetState)restore(e.detail.globals.widgetState);});new ResizeObserver(draw).observe(root);
+})();
+</script>
+</body></html>

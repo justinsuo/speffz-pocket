@@ -1,0 +1,54 @@
+{
+  "scope": "Beginner-to-complete DF-buffer M2 edges plus C/UFR 3-Style corners, with existing OP fallback retained.",
+  "changes": [
+    "M2 foundations distinguish face turns, sticker addresses, Speffz letters, buffer position and buffer piece.",
+    "M2 two-cycle trace JQ BV FB includes opening/closing shots and a constructible inverse practice state.",
+    "Corner full-solve playbook covers ordered tracing, buffer-return recognition, cycle breaks, continuous pairing, repeated-sticker pairs, same-corner pairs and odd final targets.",
+    "42samecorner orientation pairs use verified helper commutators XH then HY.",
+    "21finalletter parity finishes match the exact DF-M2 correction and C/UFR buffer; includes a selectable animated 3D finish laboratory.",
+    "Corrected stale420-pair memo wording to576vocabulary entries versus378ordinary corner cases.",
+    "Atlas explicitly links orientation/parity handling and explains independent previews versus complete cycles.",
+    "All guide pages link course/library and register offline support."
+  ],
+  "primary_sources": [
+    {
+      "url": "https://www.stefan-pochmann.info/spocc/blindsolving/M2R2/",
+      "use": "Original M2method provenance; existing guide algorithms independently checked."
+    },
+    {
+      "url": "https://jperm.net/bld",
+      "use": "Memo tracing, cycle breaks and OPbuffer distinction."
+    },
+    {
+      "url": "https://jperm.net/bld/faster",
+      "use": "M2 DFbuffer and special cases; method progression."
+    },
+    {
+      "url": "https://www.speedcubing.com/chris/bhcorners.html",
+      "use": "378 ordinary fixed-buffer cases and historical pattern categories."
+    },
+    {
+      "url": "https://www.cubeskills.com/uploads/pdf/tutorials/pll-algorithms.pdf",
+      "use": "Full Y-perm move sequence; its exact effect independently simulated."
+    },
+    {
+      "url": "https://www.cuberoot.me/wp-content/uploads/2019/11/508-3BLD-M2OP.pdf",
+      "use": "M2 parity correction reference."
+    }
+  ],
+  "validation": {
+    "runtime_rules": "guides/corner-lab-assets/finish-rules.js",
+    "test": "test-guide-finishes.cjs",
+    "all_final_target_cases": 21,
+    "all_same_corner_pairs": 42,
+    "complete_deterministic_scramble_solves": 300,
+    "odd_solves_in_suite": 145,
+    "orientation_pairs_in_suite": 97,
+    "checks": "Exact sticker destinations/orientations, collateral corners andedges, inverse restores54stickers; full M2+UFR integration."
+  },
+  "limits": [
+    "New finishes are long teaching constructions, not speed-optimized algorithms.",
+    "Finishrecipes are for C/UFR corners with DF-M2 and stated oddcorrection/edges-first order; alternatebuffer atlas algorithms remainordinarycase reference.",
+    "External sourcevideos andPDFs requireconnection; all actual lessons and players are local."
+  ]
+}

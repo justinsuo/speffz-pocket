@@ -1,0 +1,31 @@
+{
+  "format": "speffz-inline-lab-observations",
+  "version": 1,
+  "provenance": "Conversation widget-state events supplied with the project",
+  "notes": [
+    "These are the two observed inline-widget states, separate from the browser progress backup.",
+    "completed means an animation or attempt finished; correct:false is not mastery.",
+    "No timestamp was supplied for these events. No unobserved widget state has been invented."
+  ],
+  "observations": [
+    {
+      "artifact": "archive/labs/bp-discovery.html",
+      "state": {
+        "lesson": "Discover BP",
+        "stage": 1,
+        "title": "1 · Find the interchange: B → C",
+        "attempt": "R",
+        "completed": true,
+        "correct": false
+      }
+    },
+    {
+      "artifact": "archive/labs/commutator-lab.html",
+      "state": {
+        "example": "Corner insertion",
+        "move": 0,
+        "inverseScramble": false
+      }
+    }
+  ]
+}

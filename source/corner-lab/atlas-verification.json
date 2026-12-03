@@ -1,0 +1,62 @@
+{
+  "ordinaryCases": {
+    "UFR": 378,
+    "UBL": 378
+  },
+  "pureUDSeeds": 192,
+  "allOrientedCycles": 1008,
+  "checkpoints": 7272,
+  "families": {
+    "UFR": {
+      "u-u": 54,
+      "ut-ds": 48,
+      "ut-db": 24,
+      "us-d": 96,
+      "special-d": 48,
+      "ds-ds": 48,
+      "ds-db": 48,
+      "db-db": 12
+    },
+    "UBL": {
+      "u-u": 54,
+      "ut-ds": 48,
+      "ut-db": 24,
+      "us-d": 144,
+      "ds-ds": 48,
+      "ds-db": 48,
+      "db-db": 12
+    }
+  },
+  "routeClassifications": {
+    "UFR": {
+      "setup": 232,
+      "direct": 72,
+      "cancellation": 74
+    },
+    "UBL": {
+      "setup": 220,
+      "cancellation": 86,
+      "direct": 72
+    }
+  },
+  "orderCounts": {
+    "UFR": {
+      "BA": 189,
+      "AB": 189
+    },
+    "UBL": {
+      "BA": 189,
+      "AB": 189
+    }
+  },
+  "maxSetupLength": {
+    "UFR": 3,
+    "UBL": 3
+  },
+  "independentCubieVerification": "pass",
+  "roleAndCheckpointVerification": "pass",
+  "totalCases": 756,
+  "fullBytes": 3033990,
+  "compactBytes": 335585,
+  "originalCorpusUnmodified": true
+}

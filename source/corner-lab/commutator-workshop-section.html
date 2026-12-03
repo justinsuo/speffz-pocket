@@ -1,0 +1,521 @@
+<section id="build-your-commutator">
+<div id="commutator-workshop">
+  <h3>Build your own corner commutator · Speffz</h3>
+  <div class="viz-controls">
+    <label class="form-label">Target pair<select class="form-select" id="cw-case"><option value="DG">DG · first construction</option><option value="AH">AH · different shared slot</option><option value="PH">PH · Down-layer interchange</option><option value="custom">Choose my own pair</option></select></label>
+    <label class="form-label">Workshop<select class="form-select" id="cw-mode"><option value="guided">Open → load → close</option><option value="free">My own A / B blocks</option></select></label>
+  </div>
+  <div class="viz-controls" id="cw-custom" hidden><label class="form-label">First target<select class="form-select" id="cw-first"></select></label><label class="form-label">Second target<select class="form-select" id="cw-second"></select></label></div>
+  <div class="viz-row"><strong id="cw-goal">C → D → G → C</strong><span class="text-small">Buffer position: C · UFR</span></div>
+  <div class="viz-controls"><label class="form-label">Step<select class="form-select" id="cw-stage"><option value="0">1 · Find the shared slot</option><option value="1">2 · Try an interchange</option><option value="2">3 · Build an insertion</option><option value="3">4 · Choose the order and test</option><option value="4">5 · Scramble, trace, solve</option></select></label></div>
+  <div id="cw-geometry" class="text-small"></div>
+  <div class="viz-controls" id="cw-interchange"><label class="form-label">Your interchange B<select class="form-select" id="cw-b"></select></label><button type="button" class="btn" id="cw-try-b">Try my interchange</button></div>
+  <div id="cw-insertion">
+    <div class="viz-controls"><label class="form-label">Open<select class="form-select" id="cw-open"></select></label><label class="form-label">Load<select class="form-select" id="cw-load"></select></label><span id="cw-close"></span></div>
+    <div class="viz-controls"><button type="button" class="btn" id="cw-try-open">Try opening</button><button type="button" class="btn" id="cw-try-load">Open + load</button><button type="button" class="btn" id="cw-try-a">Try complete insertion</button></div>
+  </div>
+  <div id="cw-free">
+    <div class="text-small">A and B name move blocks here; target letters stay in the cycle above.</div>
+    <div class="viz-controls"><label class="form-label">Block A<input class="form-control" id="cw-free-a" placeholder="e.g. R′ D R" maxlength="200" spellcheck="false"></label><label class="form-label">Block B<input class="form-control" id="cw-free-b" placeholder="e.g. U′" maxlength="200" spellcheck="false"></label></div>
+    <div class="viz-controls"><label class="form-label">Optional setup S<input class="form-control" id="cw-setup" placeholder="No setup" maxlength="100" spellcheck="false"></label><button type="button" class="btn" id="cw-preview-a">Preview A</button><button type="button" class="btn" id="cw-preview-b">Preview B</button></div>
+  </div>
+  <div class="viz-controls" id="cw-full-controls"><label class="form-label">Block order<select class="form-select" id="cw-order"><option value="AB">A → B → undo A → undo B</option><option value="BA">B → A → undo B → undo A</option></select></label><button type="button" class="btn btn-primary" id="cw-test">Test my commutator</button></div>
+  <div id="cw-practice"><div class="viz-controls"><button type="button" class="btn" id="cw-scramble">Play practice scramble</button><button type="button" class="btn btn-primary" id="cw-solve">Solve with my commutator</button></div><div id="cw-trace" class="text-small"></div></div>
+  <div class="viz-row"><button type="button" class="btn btn-ghost" id="cw-hint">Hint</button><button type="button" class="btn btn-ghost" id="cw-reveal">Show one solution</button><span id="cw-hint-text" class="text-small"></span></div>
+  <div class="viz-controls"><button type="button" class="btn btn-ghost" id="cw-front">Front view</button><button type="button" class="btn btn-ghost" id="cw-back">Back view</button><span class="text-small">Drag: rotate · Shift + drag: pan</span></div>
+  <svg id="cw-cube" role="img" class="cursor-interaction" aria-label="Speffz corner positions and your proposed moves"></svg>
+  <div id="cw-positions" class="viz-row" aria-label="Follow a sticker; select to bring it into view"></div>
+  <div class="text-small" id="cw-frame"></div>
+  <div class="viz-controls"><button type="button" class="btn" id="cw-prev-move">← Move</button><button type="button" class="btn" id="cw-play">Replay</button><button type="button" class="btn" id="cw-next-move">Move →</button><label class="form-label">Speed<select class="form-select" id="cw-speed"><option value="0.25">0.25×</option><option value="0.5" selected>0.5×</option><option value="1">1×</option><option value="2">2×</option></select></label></div>
+  <div id="cw-sequence" class="cw-sequence" aria-label="Your move blocks"></div>
+  <div id="cw-feedback" aria-live="polite"></div>
+  <div id="cw-checks" class="text-small"></div>
+  <div class="viz-controls"><button type="button" class="btn" id="cw-prev">← Previous step</button><button type="button" class="btn btn-primary" id="cw-next">Next step →</button></div>
+</div>
+<style>
+#commutator-workshop{display:grid;gap:calc(var(--font-size-base)*.8);color:var(--foreground)}
+#commutator-workshop [hidden]{display:none!important}
+#commutator-workshop #cw-cube{display:block;width:100%;overflow:hidden;touch-action:none}
+#commutator-workshop #cw-insertion,#commutator-workshop #cw-free,#commutator-workshop #cw-practice{display:grid;gap:calc(var(--font-size-base)*.65)}
+#commutator-workshop .cw-sequence{display:flex;flex-wrap:wrap;gap:calc(var(--font-size-base)*.65)}
+#commutator-workshop .cw-block{display:grid;gap:calc(var(--font-size-base)*.25)}
+#commutator-workshop .cw-tokens{display:flex;flex-wrap:wrap;gap:calc(var(--font-size-base)*.35)}
+#commutator-workshop .cw-token{padding:calc(var(--font-size-base)*.2);color:var(--muted-foreground)}
+#commutator-workshop .cw-done{color:var(--foreground);background:var(--muted)}
+#commutator-workshop .cw-current{color:var(--primary-foreground);background:var(--primary)}
+#commutator-workshop #cw-checks{display:grid;gap:calc(var(--font-size-base)*.35)}
+#commutator-workshop .cw-dot{display:inline-block;width:calc(var(--font-size-base)*.7);height:calc(var(--font-size-base)*.7);border-radius:50%;margin-right:calc(var(--font-size-base)*.4)}
+</style>
+
+<script>
+if (!window.CubeLab) {
+(function(global){
+  'use strict';
+  const normals={U:[0,1,0],D:[0,-1,0],F:[0,0,1],B:[0,0,-1],R:[1,0,0],L:[-1,0,0]};
+  const defs={R:[0,1,-1],L:[0,-1,1],U:[1,1,-1],D:[1,-1,1],F:[2,1,-1],B:[2,-1,1]};
+  const same=(a,b)=>a.every((n,i)=>n===b[i]);
+  function address(p,n){const f=Object.keys(normals).find(k=>same(normals[k],n));return f+[p[1]?(p[1]>0?'U':'D'):'',p[2]?(p[2]>0?'F':'B'):'',p[0]?(p[0]>0?'R':'L'):''].filter(x=>x&&x!==f).join('');}
+  const home=[];
+  Object.entries(normals).forEach(([face,n])=>{const axes=[0,1,2].filter(i=>!n[i]);for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const p=n.slice();p[axes[0]]=a;p[axes[1]]=b;home.push({id:address(p,n),face,p,n:n.slice(),home:p.slice(),normal:n.slice()});}});
+  function rotate(v,axis,t){const[x,y,z]=v,c=Math.cos(t),s=Math.sin(t);return axis===0?[x,y*c-z*s,y*s+z*c]:axis===1?[x*c+z*s,y,-x*s+z*c]:[x*c-y*s,x*s+y*c,z];}
+  function info(move){const[axis,layer,sign]=defs[move[0]];return{axis,layer,angle:sign*Math.PI/2*(move.endsWith('2')?2:move.endsWith("'")?-1:1)};}
+  function apply(state,move){const a=info(move);return state.map(s=>s.p[a.axis]===a.layer?{...s,p:rotate(s.p,a.axis,a.angle).map(Math.round),n:rotate(s.n,a.axis,a.angle).map(Math.round)}:s);}
+  const inverseMove=m=>m.endsWith('2')?m:m.endsWith("'")?m.slice(0,-1):m+"'";
+  const inverse=moves=>moves.slice().reverse().map(inverseMove);
+  const run=(moves,state=home)=>moves.reduce((s,m)=>apply(s,m),state);
+  function parse(value){const s=value.trim().replace(/[’′]/g,"'");if(!s)return[];const tokens=s.split(/\s+/);if(tokens.length>80||tokens.some(x=>!/^([UDRLFB])('|2)?$/.test(x)))throw Error('Use spaced face turns only, such as R\u2032 D\u2032 R. Allowed faces: U D R L F B; suffix: \u2032 or 2.');return tokens;}
+  function moved(state){return state.filter(s=>!same(s.p,s.home)||!same(s.n,s.normal));}
+  function verify(moves,tracked){const final=run(moves),wanted=tracked.map(id=>home.find(s=>s.id===id));const mapping=tracked.map((id,i)=>{const s=final.find(x=>x.id===id),expected=wanted[(i+1)%3];return{from:id,to:address(s.p,s.n),expected:expected.id,correct:same(s.p,expected.p)&&same(s.n,expected.n)};});const extra=moved(final).filter(s=>!wanted.some(t=>same(t.p,s.home)));return{ok:mapping.every(x=>x.correct)&&extra.length===0,mapping,extraPieces:new Set(extra.map(s=>s.home.join(','))).size,movedStickers:moved(final).length};}
+  function frames(moves,scramble=false){let state=scramble?run(inverse(moves)):home;const out=[state];for(const m of moves){state=apply(state,m);out.push(state);}return out;}
+  const ns='http://www.w3.org/2000/svg';
+  function svgEl(tag,attrs={},text){const e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,String(v)));if(text!==undefined)e.textContent=text;return e;}
+  const hues=['#2679ab','#c1741e','#8c53a0'];
+  const faceColors={U:'#f4f0df',D:'#e4c948',F:'#45a783',B:'#568ac8',R:'#d96a5f',L:'#edaa60'};
+  class View{
+    constructor(cube,net){this.cube=cube;this.net=net;this.yaw=.57;this.pitch=.48;this.state=home;this.tracked=[];this.layer=null;this.anim=null;this.drag=null;cube.addEventListener('pointerdown',e=>{this.drag={x:e.clientX,y:e.clientY,yaw:this.yaw,pitch:this.pitch};cube.setPointerCapture?.(e.pointerId);});cube.addEventListener('pointermove',e=>{if(!this.drag)return;this.yaw=this.drag.yaw+(e.clientX-this.drag.x)*.012;this.pitch=Math.max(-1.2,Math.min(1.2,this.drag.pitch+(e.clientY-this.drag.y)*.01));this.drawCube();});cube.addEventListener('pointerup',()=>this.drag=null);cube.addEventListener('pointercancel',()=>this.drag=null);}
+    set(state,tracked,anim=null,layer=null){this.state=state;this.tracked=tracked;this.anim=anim;this.layer=layer;this.drawCube();if(!anim)this.drawNet();}
+    camera(yaw,pitch){this.yaw=yaw;this.pitch=pitch;this.drawCube();}
+    otherDisplaced(s){return this.group(s)<0&&(!same(s.p,s.home)||!same(s.n,s.normal));}
+    group(s){return this.tracked.findIndex(id=>same(home.find(h=>h.id===id).p,s.home));}
+    paint(s){const group=this.group(s),exact=this.tracked.indexOf(s.id);if(exact>=0)return hues[exact];if(group>=0)return 'color-mix(in srgb,'+hues[group]+' 23%,var(--paper))';if(!same(s.p,s.home)||!same(s.n,s.normal))return 'color-mix(in srgb,#c54580 30%,var(--paper))';return 'color-mix(in srgb,'+faceColors[s.face]+' 40%,var(--paper))';}
+    drawCube(){
+      const svg=this.cube,w=480,h=380,scale=78;svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.replaceChildren(svgEl('title',{},'Drag to rotate the cube. Numbered stickers remain attached to their corner pieces.'));
+      const sy=Math.sin(this.yaw),cy=Math.cos(this.yaw),sp=Math.sin(this.pitch),cp=Math.cos(this.pitch),camera=[sy*cp,sp,cy*cp];
+      const project=p=>[w/2+scale*(cy*p[0]-sy*p[2]),h/2+scale*(sp*(sy*p[0]+cy*p[2])-cp*p[1]),cp*(sy*p[0]+cy*p[2])+sp*p[1]];
+      const polygons=[];
+      for(const s of this.state){let p=s.p,n=s.n;const a=this.anim&&s.p[this.anim.axis]===this.anim.layer?this.anim:null;if(a){p=rotate(p,a.axis,a.angle);n=rotate(n,a.axis,a.angle);}if(n.reduce((v,x,i)=>v+x*camera[i],0)<.02)continue;const axes=[0,1,2].filter(i=>s.n[i]===0),base=s.p.map((v,i)=>v+s.n[i]*.502),corners=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>{let q=base.slice();q[axes[0]]+=u*.46;q[axes[1]]+=v*.46;if(a)q=rotate(q,a.axis,a.angle);return project(q);}),center=project(p.map((v,i)=>v+n[i]*.51));polygons.push({s,corners,center});}
+      polygons.sort((a,b)=>a.center[2]-b.center[2]);
+      for(const {s,corners,center} of polygons){const lit=this.layer&&s.p[this.layer.axis]===this.layer.layer;svg.append(svgEl('polygon',{points:corners.map(p=>p.slice(0,2).join(',')).join(' '),fill:this.paint(s),stroke:lit?'#b36b18':'var(--line)','stroke-width':lit?2.7:1.1}));const index=this.tracked.indexOf(s.id),isCenter=s.p.filter(Boolean).length===1;const area=Math.abs(corners.reduce((t,p,i)=>{const q=corners[(i+1)%4];return t+p[0]*q[1]-q[0]*p[1]},0))/2;if(area>90&&this.otherDisplaced(s))svg.append(svgEl('circle',{cx:center[0],cy:center[1],r:2.7,fill:'#9c275d'}));if(area>160&&(index>=0||isCenter)){const text=svgEl('text',{x:center[0],y:center[1],'text-anchor':'middle','dominant-baseline':'central',fill:index>=0?'#fff':'var(--ink)','font-size':index>=0?22:16,'font-weight':700},index>=0?String(index+1):s.face);svg.append(text);}}
+    }
+    drawNet(){if(!this.net)return;const svg=this.net,cell=24,gap=9,face=72,layout={U:[1,0],L:[0,1],F:[1,1],R:[2,1],B:[3,1],D:[1,2]};svg.setAttribute('viewBox','0 0 327 261');svg.replaceChildren(svgEl('title',{},'All six faces unfolded. Numbers mark the same tracked stickers as the three-dimensional cube.'));for(const s of this.state){const f=Object.keys(normals).find(k=>same(normals[k],s.n)),p=s.p;let x,y;if(f==='U'){x=p[0]+1;y=p[2]+1;}else if(f==='D'){x=p[0]+1;y=1-p[2];}else if(f==='F'){x=p[0]+1;y=1-p[1];}else if(f==='B'){x=1-p[0];y=1-p[1];}else if(f==='R'){x=1-p[2];y=1-p[1];}else{x=p[2]+1;y=1-p[1];}const[gx,gy]=layout[f],sx=6+gx*(face+gap)+x*cell,sy=13+gy*(face+gap)+y*cell,ti=this.tracked.indexOf(s.id),center=p.filter(Boolean).length===1;svg.append(svgEl('rect',{x:sx,y:sy,width:cell-2,height:cell-2,rx:2,fill:this.paint(s),stroke:'var(--line)','stroke-width':.7}));if(this.otherDisplaced(s))svg.append(svgEl('circle',{cx:sx+4,cy:sy+4,r:2,fill:'#9c275d'}));if(ti>=0||center)svg.append(svgEl('text',{x:sx+11,y:sy+11,'text-anchor':'middle','dominant-baseline':'central',fill:ti>=0?'#fff':'var(--ink)','font-size':12,'font-weight':700},ti>=0?String(ti+1):f));}}
+  }
+  global.CubeLab={normals,defs,home,same,address,rotate,info,apply,inverseMove,inverse,run,parse,moved,verify,frames,View,hues};
+})(window);
+
+}
+</script>
+<script>window.COMMUTATOR_WORKSHOP_CASES={"DG":{"pair":"DG","targets":["UFL","LDF"],"A":["R'","D","R"],"B":["U'"],"order":"AB","setup":[],"expanded":["R'","D","R","U'","R'","D'","R","U"],"insertionFrom":"LDF","insertionTo":"UFR","interchangeFrom":"UFL","interchangeTo":"UFR","interchangeFace":"U"},"AH":{"pair":"AH","targets":["UBL","LDB"],"A":["L'","D'","L"],"B":["U2"],"order":"BA","setup":[],"expanded":["U2","L'","D'","L","U2","L'","D","L"],"insertionFrom":"LDB","insertionTo":"UBL","interchangeFrom":"UFR","interchangeTo":"UBL","interchangeFace":"U"},"PH":{"pair":"PH","targets":["RDF","LDB"],"A":["R","U","R'"],"B":["D2"],"order":"AB","setup":[],"expanded":["R","U","R'","D2","R","U'","R'","D2"],"insertionFrom":"UFR","insertionTo":"RDF","interchangeFrom":"LDB","interchangeTo":"RDF","interchangeFace":"D"}};</script>
+<script>
+(function (global) {
+  'use strict';
+  const C = global.CubeLab;
+  if (!C) throw new Error('Load cube-visual.js before discovery-view.js.');
+  const NS = 'http://www.w3.org/2000/svg';
+  const BG = 'var(--background)', FG = 'var(--foreground)', BORDER = 'var(--border)';
+  const SERIES = [1, 2, 3].map(n => `var(--viz-series-${n})`);
+  const NORMALS = Object.values(C.normals);
+  const HOME = new Map(C.home.map(s => [s.id, s]));
+  const LETTERS = Object.freeze({
+    UBL: 'A', UBR: 'B', UFR: 'C', UFL: 'D',
+    LUB: 'E', LUF: 'F', LDF: 'G', LDB: 'H',
+    FUL: 'I', FUR: 'J', FDR: 'K', FDL: 'L',
+    RUF: 'M', RUB: 'N', RDB: 'O', RDF: 'P',
+    BUR: 'Q', BUL: 'R', BDL: 'S', BDR: 'T',
+    DFL: 'U', DFR: 'V', DBR: 'W', DBL: 'X'
+  });
+  const PRESETS = {
+    front: { yaw: 0.57, pitch: 0.48, panX: 0, panY: 0 },
+    back: { yaw: 0.57 + Math.PI, pitch: -0.48, panX: 0, panY: 0 }
+  };
+  const CUBIES = [];
+  for (let x = -1; x <= 1; x++) for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) CUBIES.push([x, y, z]);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const dot = (a, b) => a.reduce((sum, v, i) => sum + v * b[i], 0);
+  const key = (p, n) => p.join(',') + '/' + n.join(',');
+  const mix = (color, percent) => `color-mix(in srgb,${color} ${percent}%,${BG})`;
+  const points = vertices => vertices.map(p => p.slice(0, 2).join(',')).join(' ');
+
+  function el(tag, attributes = {}, content) {
+    const node = document.createElementNS(NS, tag);
+    node.setAttribute('class', 'dv-' + tag);
+    for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, String(value));
+    if (content !== undefined) node.textContent = content;
+    return node;
+  }
+
+  function slotAddress(p, n) {
+    if ([...p, ...n].some(v => Math.abs(v - Math.round(v)) > 1e-6)) return '';
+    return C.address(p.map(Math.round), n.map(Math.round));
+  }
+
+  function depthAt(point, polygon) {
+    for (const indexes of [[0, 1, 2], [0, 2, 3]]) {
+      const [a, b, c] = indexes.map(i => polygon[i]);
+      const denominator = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1]);
+      if (Math.abs(denominator) < 1e-8) continue;
+      const u = ((b[1] - c[1]) * (point[0] - c[0]) + (c[0] - b[0]) * (point[1] - c[1])) / denominator;
+      const v = ((c[1] - a[1]) * (point[0] - c[0]) + (a[0] - c[0]) * (point[1] - c[1])) / denominator;
+      if (u >= -1e-5 && v >= -1e-5 && u + v <= 1.00001) return u * a[2] + v * b[2] + (1 - u - v) * c[2];
+    }
+    return null;
+  }
+
+  class DiscoveryView {
+    constructor(svg) {
+      if (!svg) throw new Error('DiscoveryView needs an SVG element.');
+      this.svg = svg;
+      this.state = C.home;
+      this.options = {};
+      this.anim = null;
+      this.cam = { ...PRESETS.front };
+      this.visibleLabels = new Set();
+      this.width = 0;
+      svg.setAttribute('role', 'img');
+      svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+      Object.assign(svg.style, { display: 'block', width: '100%', minWidth: '0', height: 'auto', touchAction: 'none', cursor: 'grab' });
+      let drag = null;
+      svg.addEventListener('pointerdown', event => {
+        if (event.button !== undefined && event.button !== 0) return;
+        drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+        try { svg.setPointerCapture?.(event.pointerId); } catch (_) { /* Detached preview. */ }
+        svg.style.cursor = 'grabbing';
+        event.preventDefault();
+      });
+      svg.addEventListener('pointermove', event => {
+        if (!drag || (event.pointerId !== undefined && event.pointerId !== drag.id)) return;
+        const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+        drag.x = event.clientX;
+        drag.y = event.clientY;
+        if (event.shiftKey) {
+          this.cam.panX = clamp(this.cam.panX + dx, -this.width * 0.24, this.width * 0.24);
+          this.cam.panY = clamp(this.cam.panY + dy, -this.height * 0.24, this.height * 0.24);
+        } else {
+          this.cam.yaw += dx * 0.009;
+          this.cam.pitch = clamp(this.cam.pitch + dy * 0.009, -1.43, 1.43);
+        }
+        this.draw();
+      });
+      const stop = () => { drag = null; svg.style.cursor = 'grab'; };
+      for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) svg.addEventListener(name, stop);
+      if (global.ResizeObserver) {
+        this.resizeObserver = new global.ResizeObserver(() => {
+          if (Math.abs(this.measureWidth() - this.width) > 0.5) this.draw();
+        });
+        this.resizeObserver.observe(svg.parentElement || svg);
+      }
+      this.draw();
+    }
+
+    measureWidth() {
+      return Math.max(1, this.svg.getBoundingClientRect?.().width || this.svg.parentElement?.getBoundingClientRect?.().width || this.svg.clientWidth || 600);
+    }
+
+    themeFontBase() {
+      const style = global.getComputedStyle?.(this.svg);
+      const token = style?.getPropertyValue('--font-size-base')?.trim() || '';
+      const inherited = parseFloat(style?.fontSize) || 16;
+      let base = parseFloat(token);
+      if (!Number.isFinite(base)) return inherited;
+      if (/rem$/.test(token)) base *= document.documentElement ? parseFloat(global.getComputedStyle?.(document.documentElement)?.fontSize) || 16 : 16;
+      else if (/em$/.test(token)) base *= inherited;
+      else if (/%$/.test(token)) base *= inherited / 100;
+      return base > 0 ? base : inherited;
+    }
+
+    set(state, options = {}, anim = null) {
+      this.state = state;
+      this.options = options || {};
+      this.anim = anim;
+      this.draw();
+      return this;
+    }
+
+    camera(preset = 'front') {
+      this.cam = { ...(PRESETS[preset] || PRESETS.front) };
+      this.draw();
+      return this;
+    }
+
+    reset() { return this.camera('front'); }
+    getCamera() { return { ...this.cam }; }
+    visible(id) { return this.visibleLabels.has(id); }
+
+    focus(id) {
+      const s = this.state.find(item => item.id === id);
+      if (!s) return this;
+      const turning = this.anim && s.p[this.anim.axis] === this.anim.layer;
+      const rotate = v => turning ? C.rotate(v, this.anim.axis, this.anim.angle) : v;
+      const p = rotate(s.p), n = rotate(s.n);
+      const eye = n.map((v, i) => v * 3 + p[i] * 0.4);
+      const length = Math.hypot(...eye);
+      this.cam = { yaw: Math.atan2(eye[0], eye[2]), pitch: clamp(Math.asin(eye[1] / length), -1.43, 1.43), panX: 0, panY: 0 };
+      this.draw();
+      return this;
+    }
+
+    draw() {
+      const svg = this.svg, options = this.options;
+      const w = this.measureWidth(), h = clamp(w * 0.62 + 140, 350, 500);
+      this.width = w;
+      this.height = h;
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      svg.setAttribute('width', w);
+      svg.setAttribute('height', h);
+      const scale = Math.min(Math.max(1, w - 60) / 4.8, (h - 112) / 4.8);
+      const baseFont = this.themeFontBase();
+      const fontSize = Math.max(11, Math.max(12, Math.min(18, scale * 0.22)) * baseFont / 16);
+      const roleFont = Math.max(11, baseFont * 0.6875);
+      const sy = Math.sin(this.cam.yaw), cy = Math.cos(this.cam.yaw), sp = Math.sin(this.cam.pitch), cp = Math.cos(this.cam.pitch);
+      const eye = [sy * cp, sp, cy * cp];
+      const project = p => [
+        w / 2 + this.cam.panX + scale * (cy * p[0] - sy * p[2]),
+        h / 2 + 15 + this.cam.panY + scale * (sp * (sy * p[0] + cy * p[2]) - cp * p[1]),
+        cp * (sy * p[0] + cy * p[2]) + sp * p[1]
+      ];
+      const tracked = (options.tracked || []).slice(0, 3);
+      const physicalGroups = new Map();
+      tracked.forEach((id, i) => { const home = HOME.get(id); if (home) physicalGroups.set(home.p.join(','), i); });
+      const stickers = new Map(this.state.map(s => [key(s.p, s.n), s]));
+      const workingY = options.showWorkingLayer && /^[UD]$/.test(options.workingLayer) ? (options.workingLayer === 'U' ? 1 : -1) : null;
+      const surfaces = [];
+      for (const position of CUBIES) {
+        const turning = this.anim && position[this.anim.axis] === this.anim.layer;
+        const transform = v => turning ? C.rotate(v, this.anim.axis, this.anim.angle) : v;
+        const working = workingY !== null && position[1] === workingY;
+        for (const normal of NORMALS) {
+          const n = transform(normal), visibility = dot(n, eye);
+          if (visibility <= 0.025) continue;
+          const axes = [0, 1, 2].filter(i => normal[i] === 0);
+          const quad = (half, offset) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, v]) => {
+            const p = position.map((value, i) => value + normal[i] * offset);
+            p[axes[0]] += u * half;
+            p[axes[1]] += v * half;
+            return project(transform(p));
+          });
+          const s = stickers.get(key(position, normal)), p = transform(position);
+          surfaces.push({ s, working, turning, visibility,
+            body: quad(0.49, 0.49), sticker: s ? quad(0.435, 0.502) : null,
+            center: project(p.map((v, i) => v + n[i] * 0.502)),
+            slot: s ? slotAddress(p, n) : ''
+          });
+        }
+      }
+      surfaces.sort((a, b) => a.center[2] - b.center[2]);
+      const occluded = p => surfaces.some(surface => {
+        const depth = depthAt(p, surface.body);
+        return depth !== null && depth > p[2] + 0.016;
+      });
+      const description = 'Interactive discovery cube. Drag to orbit; Shift-drag to pan. Colored letters stay on their original stickers. Buffer and shared-slot outlines mark fixed positions.';
+      svg.setAttribute('aria-label', description);
+      const nodes = [el('title', {}, description)];
+      const protectedLabels = [];
+      this.visibleLabels = new Set();
+      for (const surface of surfaces) {
+        nodes.push(el('polygon', { points: points(surface.body), fill: mix(FG, surface.turning ? 28 : 18), stroke: BORDER, 'stroke-width': 0.45, 'stroke-linejoin': 'round' }));
+        const s = surface.s;
+        if (!s) continue;
+        const index = tracked.indexOf(s.id), home = HOME.get(s.id);
+        const piece = home ? physicalGroups.get(home.p.join(',')) : undefined;
+        const fill = index >= 0 ? SERIES[index] : piece !== undefined ? mix(SERIES[piece], 22) : surface.working ? mix(SERIES[1], 8) : mix(FG, 3);
+        const group = el('g', { 'data-dv-sticker': s.id, 'data-dv-slot': surface.slot, 'data-dv-tracked': index, 'data-dv-working': surface.working ? 'true' : 'false' });
+        group.append(el('polygon', { points: points(surface.sticker), fill,
+          stroke: surface.working ? mix(SERIES[1], 58) : BORDER,
+          'stroke-width': surface.working ? 1.35 : 0.8, 'stroke-linejoin': 'round'
+        }));
+        const minEdge = Math.min(...surface.sticker.map((p, i, list) => Math.hypot(p[0] - list[(i + 1) % 4][0], p[1] - list[(i + 1) % 4][1])));
+        const area = Math.abs(surface.sticker.reduce((sum, p, i, list) => { const q = list[(i + 1) % 4]; return sum + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
+        const center = surface.center, radius = fontSize * 0.72;
+        const inView = center[0] >= radius && center[0] <= w - radius && center[1] >= 43 + radius && center[1] <= h - radius;
+        const canLabel = surface.visibility > 0.17 && minEdge > fontSize * 1.1 && area > fontSize * fontSize * 2.1 && inView && !occluded(center);
+        if (index >= 0 && canLabel) {
+          group.append(el('circle', { cx: center[0], cy: center[1], r: radius, fill: BG, stroke: FG, 'stroke-width': 0.7 }));
+          group.append(el('text', { x: center[0], y: center[1], fill: FG, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': fontSize, 'font-weight': 500, 'font-family': 'ui-sans-serif,system-ui,sans-serif', 'pointer-events': 'none' }, (options.labels || [])[index] || LETTERS[s.id] || s.id));
+          this.visibleLabels.add(s.id);
+          protectedLabels.push({ point: center, radius: radius + 3 });
+        } else if (index < 0 && s.p.filter(Boolean).length === 1 && canLabel) {
+          group.append(el('text', { x: center[0], y: center[1], fill: mix(FG, 65), 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': Math.max(11, fontSize - 1), 'font-weight': 500, 'font-family': 'ui-sans-serif,system-ui,sans-serif', 'pointer-events': 'none' }, s.face));
+          protectedLabels.push({ point: center, radius: fontSize * 0.65 });
+        }
+        nodes.push(group);
+      }
+      const slots = new Map();
+      for (const [role, address] of [['buffer', options.buffer], ['shared', options.shared], ['destination', options.destination]]) {
+        if (!HOME.has(address)) continue;
+        if (!slots.has(address)) slots.set(address, []);
+        slots.get(address).push(role);
+      }
+      let labelX = 12, labelY = 8, rowHeight = 0;
+      for (const [address, roles] of slots) {
+        const home = HOME.get(address), axes = [0, 1, 2].filter(i => home.n[i] === 0);
+        const quad = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, v]) => {
+          const p = home.p.map((value, i) => value + home.n[i] * 0.515);
+          p[axes[0]] += u * 0.442;
+          p[axes[1]] += v * 0.442;
+          return project(p);
+        });
+        const anchor = quad.reduce((best, p) => p[1] < best[1] ? p : best, quad[0]);
+        const center = project(home.p.map((v, i) => v + home.n[i] * 0.515));
+        const visible = dot(home.n, eye) > 0.12 && anchor[0] > 3 && anchor[0] < w - 3 && anchor[1] > 43 && anchor[1] < h - 3 && !occluded(center);
+        const color = roles.includes('shared') ? SERIES[1] : roles.includes('destination') ? SERIES[2] : FG;
+        const dash = roles.includes('shared') ? '' : roles.includes('destination') ? '2 3' : '5 3';
+        const words = roles.map(role => ({ buffer: 'BUFFER', shared: 'SHARED', destination: 'DEST' })[role]).join(' + ');
+        const text = `${words} ${LETTERS[address] || address}${w >= 420 ? ' · ' + address : ''}${visible ? '' : ' ↻'}`;
+        const labelFont = Math.max(11, Math.min(roleFont, (w - 40) / (text.length * 0.655)));
+        const labelWidth = Math.min(w - 24, 16 + text.length * labelFont * 0.655);
+        const labelHeight = Math.max(24, labelFont * 1.35 + 10);
+        if (labelX + labelWidth > w - 12) { labelX = 12; labelY += rowHeight + 5; rowHeight = 0; }
+        rowHeight = Math.max(rowHeight, labelHeight);
+        const group = el('g', { 'data-dv-fixed-slot': address, 'data-dv-roles': roles.join(' '), 'data-dv-slot-visible': visible ? 'true' : 'false' });
+        group.append(el('title', {}, `${roles.join(' and ')}: fixed Speffz ${LETTERS[address] || address} location (${address}), not the moving home-${LETTERS[address] || address} sticker${visible ? '' : '; hidden or out of view—rotate the cube'}.`));
+        if (visible) {
+          group.append(el('polygon', { points: points(quad), fill: 'none', stroke: BG, 'stroke-width': 5, 'stroke-linejoin': 'round' }));
+          group.append(el('polygon', { points: points(quad), fill: 'none', stroke: color, 'stroke-width': roles.length > 1 ? 2.8 : 2, 'stroke-dasharray': dash, 'stroke-linejoin': 'round' }));
+          const routes = [];
+          for (const startX of [labelX + 8, labelX + labelWidth / 2, labelX + labelWidth - 8]) {
+            const start = [startX, labelY + labelHeight];
+            for (const end of quad) {
+              const dx = end[0] - start[0], dy = end[1] - start[1], length2 = dx * dx + dy * dy;
+              let penalty = Math.sqrt(length2);
+              for (const label of protectedLabels) {
+                const t = clamp(((label.point[0] - start[0]) * dx + (label.point[1] - start[1]) * dy) / Math.max(1, length2), 0, 1);
+                if (Math.hypot(start[0] + t * dx - label.point[0], start[1] + t * dy - label.point[1]) < label.radius) penalty += 100000;
+              }
+              routes.push({ start, end, penalty });
+            }
+          }
+          const route = routes.sort((a, b) => a.penalty - b.penalty)[0];
+          const path = `M ${route.start[0]} ${route.start[1]} L ${route.end[0]} ${route.end[1]}`;
+          group.append(el('path', { d: path, fill: 'none', stroke: BG, 'stroke-width': 3.8 }));
+          group.append(el('path', { d: path, fill: 'none', stroke: color, 'stroke-width': 1.1, 'stroke-dasharray': '3 3' }));
+        }
+        group.append(el('rect', { x: labelX, y: labelY, width: labelWidth, height: labelHeight, rx: 4, fill: BG, stroke: color, 'stroke-width': 1.2 }));
+        group.append(el('text', { x: labelX + 8, y: labelY + labelHeight / 2, 'dominant-baseline': 'central', fill: FG, 'font-size': labelFont, 'font-weight': 500, 'font-family': 'ui-sans-serif,system-ui,sans-serif' }, text));
+        nodes.push(group);
+        labelX += labelWidth + 8;
+      }
+      svg.replaceChildren(...nodes);
+    }
+  }
+
+  DiscoveryView.letters = LETTERS;
+  DiscoveryView.addresses = Object.freeze(Object.fromEntries(Object.entries(LETTERS).map(([address, letter]) => [letter, address])));
+  global.DiscoveryView = DiscoveryView;
+})(window);
+
+</script>
+<script>
+(function(){
+'use strict';
+const root=document.getElementById('commutator-workshop');if(!root)return;
+const $=id=>root.querySelector('#cw-'+id),C=window.CubeLab,V=window.DiscoveryView,view=new V($('cube')),cases=window.COMMUTATOR_WORKSHOP_CASES;
+const letters=V.letters,addresses=V.addresses,pretty=ms=>ms.map(m=>m.replace("'",'′')).join(' '),label=id=>letters[id]||id;
+const html=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
+const color=i=>'var(--viz-series-'+(i+1)+')',key='speffz-commutator-workshop-v1',source=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+const turnList=Object.keys(C.defs).flatMap(face=>[face,face+"'",face+'2']);
+const targets=Object.keys(addresses).filter(l=>!C.same(C.home.find(s=>s.id===addresses[l]).home,C.home.find(s=>s.id==='UFR').home)).sort();
+const blank=()=>({b:'',open:'',load:'',order:'AB',aText:'',bText:'',setup:''});
+let example='DG',mode='guided',stage=0,first='D',second='G',draft=blank(),speed=.5,trial='geometry',frames=[C.home],moves=[],phases=[],step=0,busy=false,playing=false,anim=null,epoch=0,result=null,feedback='',hint='';
+const memory=new Map();
+function currentPair(){return example==='custom'?first+second:example;}
+function tracked(){return ['UFR',...currentPair().split('').map(l=>addresses[l])];}
+function reference(){return cases[example]||null;}
+function state(){return frames[step];}
+function stop(){epoch++;busy=false;playing=false;anim=null;}
+function position(state,id){const s=state.find(s=>s.id===id);return C.address(s.p,s.n);}
+function fillTurns(id){const select=$(id);select.replaceChildren();const placeholder=html('option','Choose a turn');placeholder.value='';select.append(placeholder);for(const move of turnList){const o=html('option',pretty([move]));o.value=move;select.append(o);}}
+for(const id of ['b','open','load'])fillTurns(id);
+function fillTargets(){
+ for(const [id,value] of [['first',first],['second',second]]){
+  const select=$(id);select.replaceChildren();for(const l of targets){if(id==='second'&&C.same(C.home.find(s=>s.id===addresses[l]).home,C.home.find(s=>s.id===addresses[first]).home))continue;const o=html('option',l+' · '+addresses[l]);o.value=l;select.append(o);}
+  if([...select.options].some(o=>o.value===value))select.value=value;else{select.value=select.options[0].value;if(id==='second')second=select.value;}
+ }
+}
+function blocks(){
+ if(mode==='guided'){
+  if(!draft.open||!draft.load||!draft.b)throw Error('Choose your opening turn, loading turn, and interchange first.');
+  return{A:[draft.open,draft.load,C.inverseMove(draft.open)],B:[draft.b],S:[]};
+ }
+ const A=C.parse(draft.aText),B=C.parse(draft.bText),S=C.parse(draft.setup);
+ if(!A.length||!B.length)throw Error('Enter both A and B. Use spaced face turns such as R′ D R.');
+ return{A,B,S};
+}
+function fullPhases(){const {A,B,S}=blocks();return[...(S.length?[{name:'Setup S',moves:S}]:[]),...(draft.order==='AB'?[{name:'A',moves:A},{name:'B',moves:B},{name:'Undo A',moves:C.inverse(A)},{name:'Undo B',moves:C.inverse(B)}]:[{name:'B',moves:B},{name:'A',moves:A},{name:'Undo B',moves:C.inverse(B)},{name:'Undo A',moves:C.inverse(A)}]),...(S.length?[{name:'Undo setup',moves:C.inverse(S)}]:[])];}
+function fullMoves(){return fullPhases().flatMap(p=>p.moves);}
+function checkFull(){return C.verify(fullMoves(),tracked());}
+function practice(){
+ const r=reference();let alg;
+ if(r)alg=r.expanded;
+ else{const v=checkFull();if(!v.ok)throw Error('For your custom pair, first build a commutator that passes the cycle check.');alg=fullMoves();}
+ const scramble=C.inverse(alg),initial=C.run(scramble);return{scramble,initial};
+}
+function makeTrial(kind){
+ const r=reference();let base=C.home,ps=[],verdict=null;
+ if(kind==='geometry')return{base,ps,verdict};
+ if(kind==='interchange'){
+  if(!draft.b)throw Error('Choose a turn to try as your interchange.');
+  ps=[{name:'Interchange B',moves:[draft.b]}];const end=C.run([draft.b]),hit=position(end,r.interchangeFrom)===r.insertionTo;
+  const outside=C.home.find(s=>s.id===r.insertionFrom),clear=end.filter(s=>C.same(s.home,outside.home)).every(s=>C.same(s.p,s.home)&&C.same(s.n,s.normal));
+  verdict={ok:hit&&clear,text:label(r.interchangeFrom)+' → '+label(position(end,r.interchangeFrom))+'; wanted '+label(r.insertionTo)+'.',checks:[[hit,'Interchange reaches the shared slot'],[clear,'Outside corner stays untouched']]};
+ }else if(['open','load','insertion'].includes(kind)){
+  if(!draft.open)throw Error('Choose an opening turn first.');if(kind!=='open'&&!draft.load)throw Error('Choose a loading turn. Closing will undo your opening turn.');
+  const A=[draft.open,...(kind==='open'?[]:[draft.load]),...(kind==='insertion'?[C.inverseMove(draft.open)]:[])];ps=A.map((m,i)=>({name:['Open','Load','Close'][i],moves:[m]}));
+  const open=C.run([draft.open]),entry=position(open,r.insertionTo),outsideAfterOpen=position(open,r.insertionFrom),end=C.run(A);
+  if(kind==='open')verdict={ok:null,text:'Open: shared '+label(r.insertionTo)+' → '+label(entry)+'; outside '+label(r.insertionFrom)+' → '+label(outsideAfterOpen)+'.',checks:[]};
+  if(kind==='load'){const hit=position(end,r.insertionFrom)===entry;verdict={ok:hit,text:'Load: '+label(outsideAfterOpen)+' → '+label(position(end,r.insertionFrom))+'; needed entrance '+label(entry)+'.',checks:[[hit,'Outside sticker reaches the entrance']]};}
+  if(kind==='insertion'){
+   const hit=position(end,r.insertionFrom)===r.insertionTo,working=C.info(r.B[0]),shared=C.home.find(s=>s.id===r.insertionTo);
+   const others=C.home.filter(s=>s.p[working.axis]===working.layer&&!C.same(s.home,shared.home));
+   const restored=others.every(h=>{const s=end.find(s=>s.id===h.id);return C.same(s.p,h.p)&&C.same(s.n,h.n);});
+   verdict={ok:hit&&restored,text:label(r.insertionFrom)+' → '+label(position(end,r.insertionFrom))+'; wanted '+label(r.insertionTo)+'.',checks:[[hit,'Outside sticker reaches the shared slot'],[restored,'Every other '+r.interchangeFace+'-layer piece is restored']]};
+  }
+ }else if(kind==='previewA'||kind==='previewB'){
+  const ms=C.parse(kind==='previewA'?draft.aText:draft.bText),S=C.parse(draft.setup);if(!ms.length)throw Error('Enter the block you want to preview.');base=C.run(S);ps=[{name:kind==='previewA'?'Block A':'Block B',moves:ms}];verdict={ok:null,text:'Block preview only; test the full commutator to check the cycle.',checks:[]};
+ }else if(kind==='full'){
+  ps=fullPhases();const v=C.verify(ps.flatMap(p=>p.moves),tracked());
+  verdict={ok:v.ok,text:v.ok?'Correct '+currentPair()+' cycle. This is a valid commutator.':'Different effect from the requested '+currentPair()+' cycle.',checks:[...v.mapping.map(x=>[x.correct,label(x.from)+' → '+label(x.to)+'; wanted '+label(x.expected)]),[v.extraPieces===0,v.extraPieces+' other pieces changed']]};
+ }else if(kind==='scramble'){
+  const p=practice();ps=[{name:'Practice scramble',moves:p.scramble}];verdict={ok:null,text:'Case ready. Trace from buffer position C; memo '+currentPair()+'.',checks:[]};
+ }else if(kind==='solve'){
+  const p=practice();base=p.initial;ps=fullPhases();const end=C.run(ps.flatMap(p=>p.moves),base),solved=C.moved(end).length===0;
+  verdict={ok:solved,text:solved?'Solved: every corner and edge is home.':'Not solved yet. Go back to the cycle test and revise your blocks.',checks:[[solved,'All 54 stickers are restored']]};
+ }
+ return{base,ps,verdict};
+}
+function prepare(kind){const t=makeTrial(kind);trial=kind;phases=t.ps;moves=phases.flatMap(p=>p.moves);frames=[t.base];for(const m of moves)frames.push(C.apply(frames.at(-1),m));step=0;result=t.verdict;feedback='';hint='';}
+function resetTrial(){stop();trial='geometry';frames=[C.home];phases=[];moves=[];step=0;result=null;feedback='';hint='';}
+function viewOptions(){const r=mode==='guided'?reference():null;return{tracked:tracked(),labels:tracked().map(label),buffer:'UFR',shared:r?.insertionTo||null,destination:stage===1?r?.insertionTo:stage===2&&draft.open?position(C.run([draft.open]),r.insertionTo):null,workingLayer:r?.interchangeFace||null,showWorkingLayer:!!r};}
+function render(){
+ $('case').value=example;$('mode').value=mode;$('stage').value=String(stage);$('speed').value=String(speed);$('b').value=draft.b;$('open').value=draft.open;$('load').value=draft.load;$('order').value=draft.order;
+ $('free-a').value=draft.aText;$('free-b').value=draft.bText;$('setup').value=draft.setup;
+ $('custom').hidden=example!=='custom';$('mode').disabled=example==='custom';for(const o of $('stage').options)o.disabled=mode==='free'&&['1','2'].includes(o.value);
+ $('interchange').hidden=mode!=='guided'||stage!==1;$('insertion').hidden=mode!=='guided'||stage!==2;$('free').hidden=mode!=='free'||stage===4;
+ $('full-controls').hidden=stage!==3;$('practice').hidden=stage!==4;$('reveal').disabled=!reference();
+ $('close').textContent=draft.open?'Close = '+pretty([C.inverseMove(draft.open)])+' (undo Open)':'Close = undo Open';
+ const r=reference(),ids=tracked();$('goal').textContent=ids.concat(ids[0]).map(label).join(' → ');
+ $('geometry').textContent=mode==='guided'?'Working layer '+r.interchangeFace+' · shared slot '+label(r.insertionTo)+' ('+r.insertionTo+') · outside '+label(r.insertionFrom)+' ('+r.insertionFrom+')':'Ordinary three-corner cycle · choose any A and B · optional setup S';
+ if(stage===4){try{const p=practice(),seq=[];let at='UFR';for(let n=0;n<3;n++){const occupant=p.initial.find(s=>C.address(s.p,s.n)===at);seq.push('slot '+label(at)+' holds '+label(occupant.id));at=occupant.id;}$('trace').textContent=seq.join(' → ')+' · memo '+currentPair()+' (closing C is not memo)';}catch(e){$('trace').textContent=e.message;}}
+ view.set(state(),viewOptions(),busy?anim:null);
+ $('positions').replaceChildren();ids.forEach((id,i)=>{const s=state().find(s=>s.id===id),moving=busy&&s.p[anim.axis]===anim.layer,b=html('button',undefined,'btn btn-ghost'),dot=html('span',undefined,'cw-dot');dot.style.background=color(i);b.type='button';b.append(dot,document.createTextNode(label(id)+' sticker · '+(moving?'turning':label(position(state(),id))+' / '+position(state(),id))+(view.visible(id)?'':' · hidden')));b.setAttribute('aria-label','Find the '+label(id)+' sticker');b.addEventListener('click',()=>{view.focus(id);renderPositions();save();});$('positions').append(b);});
+ const startText=trial==='solve'?'Starts from the complete practice scramble':trial==='previewA'||trial==='previewB'?'Separate trial · starts after your setup':'Separate trial · starts solved';
+ $('frame').textContent=startText+' · letters follow physical stickers · outlines mark fixed positions';
+ $('prev-move').disabled=busy||playing||step===0;$('next-move').disabled=busy||playing||step===moves.length;$('play').disabled=!moves.length||(busy&&!playing);$('play').textContent=playing?'Pause':step===moves.length?'Replay':'Play';
+ $('prev').disabled=stage===0||(mode==='free'&&stage===3);$('next').disabled=stage===4;$('hint-text').textContent=hint;
+ $('feedback').textContent=feedback||(busy?'Turning '+pretty([anim.move])+' · '+(step+1)+' / '+moves.length:step<moves.length?'Move '+step+' / '+moves.length:result?.text||'Choose a step, then try your own moves.');
+ $('checks').replaceChildren();if(step===moves.length&&!busy&&result)for(const [ok,text] of result.checks)$('checks').append(html('span',(ok?'✓ ':'✗ ')+text));
+ $('sequence').replaceChildren();let k=0;for(const p of phases){const box=html('div',undefined,'cw-block'),row=html('div',undefined,'cw-tokens');box.append(html('span',p.name,'text-small'),row);for(const m of p.moves){const index=k++;row.append(html('code',pretty([m]),'cw-token'+(index<step?' cw-done':'')+(busy?index===anim.index?' cw-current':'':index===step-1?' cw-current':'')));}$('sequence').append(box);}
+}
+function renderPositions(){render();}
+function save(){const snapshot={example,mode,stage,first,second,draft:{...draft},speed,trial,step,source};try{localStorage.setItem(key,JSON.stringify(snapshot));}catch(e){}const p=window.openai?.setWidgetState?.({modelContent:{lesson:'Develop a Speffz corner commutator',pair:currentPair(),stage,mode,draft:{...draft},trial,result:step===moves.length?result:null},privateContent:snapshot});p?.catch(()=>{});}
+async function move(delta,token=epoch){if(busy||step+delta<0||step+delta>moves.length)return;const m=delta>0?moves[step]:C.inverseMove(moves[step-1]),a=C.info(m),duration=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?0:700/speed;busy=true;anim={...a,move:m,index:delta>0?step:step-1,angle:0};render();await new Promise(resolve=>{let start;function tick(t){if(token!==epoch){resolve();return;}if(start===undefined)start=t;const f=duration?Math.min(1,(t-start)/duration):1;anim.angle=a.angle*(.5-Math.cos(f*Math.PI)/2);view.set(state(),viewOptions(),anim);if(f<1)requestAnimationFrame(tick);else resolve();}requestAnimationFrame(tick);});if(token!==epoch)return;step+=delta;busy=false;anim=null;render();save();}
+async function play(){if(playing){stop();render();save();return;}if(busy||!moves.length)return;if(step===moves.length)step=0;const token=++epoch;playing=true;render();while(playing&&token===epoch&&step<moves.length){await move(1,token);if(token!==epoch||!playing)break;if(step<moves.length)await new Promise(resolve=>setTimeout(resolve,window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?0:180/speed));}if(token===epoch){playing=false;render();save();}}
+function tryKind(kind,autoplay=true){stop();try{prepare(kind);}catch(e){feedback=e.message;result=null;render();save();return;}render();save();if(autoplay)return play();}
+function chooseStage(n){stop();stage=n;if(mode==='free'&&(stage===1||stage===2))stage=3;resetTrial();render();save();}
+function chooseCase(value){memory.set(currentPair(),{...draft});example=value;if(example==='custom')mode='free';draft=memory.get(currentPair())||blank();stage=mode==='free'?3:0;resetTrial();fillTargets();render();save();}
+function updateDraft(){draft={b:$('b').value,open:$('open').value,load:$('load').value,order:$('order').value,aText:$('free-a').value,bText:$('free-b').value,setup:$('setup').value};resetTrial();render();save();}
+$('case').addEventListener('change',e=>chooseCase(e.target.value));$('mode').addEventListener('change',e=>{const old=mode;mode=e.target.value;if(old==='guided'&&mode==='free'){draft.aText=draft.open&&draft.load?pretty([draft.open,draft.load,C.inverseMove(draft.open)]):'';draft.bText=draft.b?pretty([draft.b]):'';}stage=mode==='free'?3:0;resetTrial();render();save();});
+for(const id of ['first','second'])$(id).addEventListener('change',()=>{first=$('first').value;second=$('second').value;fillTargets();draft=blank();resetTrial();render();save();});
+$('stage').addEventListener('change',e=>chooseStage(Number(e.target.value)));$('prev').addEventListener('click',()=>chooseStage(Math.max(0,stage-1)));$('next').addEventListener('click',()=>chooseStage(Math.min(4,stage+1)));
+for(const id of ['b','open','load','order'])$(id).addEventListener('change',updateDraft);for(const id of ['free-a','free-b','setup'])$(id).addEventListener('input',updateDraft);
+for(const [id,kind] of [['try-b','interchange'],['try-open','open'],['try-load','load'],['try-a','insertion'],['preview-a','previewA'],['preview-b','previewB'],['test','full'],['scramble','scramble'],['solve','solve']])$(id).addEventListener('click',()=>tryKind(kind));
+$('prev-move').addEventListener('click',()=>move(-1));$('next-move').addEventListener('click',()=>move(1));$('play').addEventListener('click',play);$('speed').addEventListener('change',e=>{speed=Number(e.target.value);save();});
+$('front').addEventListener('click',()=>{view.camera('front');render();});$('back').addEventListener('click',()=>{view.camera('back');render();});
+$('cube').addEventListener('pointerup',renderPositions);
+$('hint').addEventListener('click',()=>{const r=reference();hint=!r?'Match exact stickers, then check that all other pieces return.':stage===0?'Look for two target slots connected by one face turn; the third stays outside.':stage===1?'Find a '+r.interchangeFace+' turn that takes '+label(r.interchangeFrom)+' into '+label(r.insertionTo)+'.':stage===2?'Open moves the shared slot out; Load puts the outside sticker there; Close undoes Open.':stage===3?'Swapping A-first and B-first reverses the cycle. Both can restore all other pieces.':'Read destinations from buffer C, then execute the same pair you tested.';render();});
+$('reveal').addEventListener('click',()=>{const r=reference();if(!r)return;draft={...draft,b:r.B[0],open:r.A[0],load:r.A[1],order:r.order,aText:pretty(r.A),bText:pretty(r.B),setup:pretty(r.setup)};resetTrial();hint='One working construction filled in. Other correct constructions are also accepted.';render();save();});
+function restore(snapshot){if(!snapshot||typeof snapshot!=='object')return;stop();example=Object.hasOwn(cases,snapshot.example)||snapshot.example==='custom'?snapshot.example:'DG';first=targets.includes(snapshot.first)?snapshot.first:'D';second=targets.includes(snapshot.second)?snapshot.second:'G';fillTargets();mode=example==='custom'?'free':['guided','free'].includes(snapshot.mode)?snapshot.mode:'guided';stage=Number.isInteger(snapshot.stage)?Math.max(0,Math.min(4,snapshot.stage)):0;if(mode==='free'&&stage<3)stage=3;draft={...blank()};for(const f of ['b','open','load'])if(turnList.includes(snapshot.draft?.[f]))draft[f]=snapshot.draft[f];for(const f of ['aText','bText','setup'])if(typeof snapshot.draft?.[f]==='string')draft[f]=snapshot.draft[f].slice(0,200);draft.order=snapshot.draft?.order==='BA'?'BA':'AB';speed=[.25,.5,1,2].includes(snapshot.speed)?snapshot.speed:.5;try{prepare(['geometry','interchange','open','load','insertion','previewA','previewB','full','scramble','solve'].includes(snapshot.trial)?snapshot.trial:'geometry');step=Number.isInteger(snapshot.step)?Math.max(0,Math.min(moves.length,snapshot.step)):0;}catch(e){resetTrial();}render();}
+fillTargets();let saved=window.openai?.widgetState?.privateContent;if(!saved){try{saved=JSON.parse(localStorage.getItem(key));}catch(e){}}if(saved)restore(saved);else render();window.addEventListener('openai:set_globals',e=>{const s=e.detail?.globals?.widgetState?.privateContent;if(s&&s.source!==source)restore(s);});
+window.CommutatorWorkshopDebug={chooseCase,chooseStage,tryKind,play,move,restore,blocks,fullMoves,checkFull,makeTrial,view,getState:()=>({example,mode,stage,pair:currentPair(),draft:{...draft},trial,step,state:state(),moves:moves.slice(),busy,playing,result}),C};
+})();
+
+</script>
+</section>

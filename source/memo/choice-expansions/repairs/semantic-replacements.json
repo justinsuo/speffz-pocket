@@ -1,0 +1,127 @@
+{
+  "removeOptions": [
+    {
+      "pair": "CM",
+      "word": "cheese macaroni"
+    },
+    {
+      "pair": "DX",
+      "word": "dragon xylophone"
+    },
+    {
+      "pair": "DX",
+      "word": "duck X-ray"
+    },
+    {
+      "pair": "FX",
+      "word": "frog xylophone"
+    },
+    {
+      "pair": "JR",
+      "word": "jet rocket"
+    },
+    {
+      "pair": "KX",
+      "word": "Kleenex box"
+    },
+    {
+      "pair": "KS",
+      "word": "knapsack"
+    },
+    {
+      "pair": "QX",
+      "word": "quail X-ray"
+    },
+    {
+      "pair": "UF",
+      "word": "umbrella frog"
+    },
+    {
+      "pair": "VX",
+      "word": "violin X-ray"
+    },
+    {
+      "pair": "WX",
+      "word": "whale X-ray"
+    },
+    {
+      "pair": "XB",
+      "word": "X-ray banana"
+    },
+    {
+      "pair": "XC",
+      "word": "X-ray cactus"
+    },
+    {
+      "pair": "XD",
+      "word": "X-ray dinosaur"
+    },
+    {
+      "pair": "XE",
+      "word": "X-ray elephant"
+    }
+  ],
+  "replacementOptions": [
+    {
+      "pair": "CM",
+      "word": "coconut milk"
+    },
+    {
+      "pair": "DX",
+      "word": "dental explorer"
+    },
+    {
+      "pair": "DX",
+      "word": "detox juice"
+    },
+    {
+      "pair": "FX",
+      "word": "fox mask"
+    },
+    {
+      "pair": "JR",
+      "word": "jasmine rice"
+    },
+    {
+      "pair": "KX",
+      "word": "Kallax shelf"
+    },
+    {
+      "pair": "KS",
+      "word": "kitchen scale"
+    },
+    {
+      "pair": "QX",
+      "word": "quince X-ray"
+    },
+    {
+      "pair": "UF",
+      "word": "unicorn fountain"
+    },
+    {
+      "pair": "VX",
+      "word": "vaporizer X-ray"
+    },
+    {
+      "pair": "WX",
+      "word": "walnut X-ray"
+    },
+    {
+      "pair": "XB",
+      "word": "X-ray binoculars"
+    },
+    {
+      "pair": "XC",
+      "word": "X-ray clock"
+    },
+    {
+      "pair": "XD",
+      "word": "X-ray dishwasher"
+    },
+    {
+      "pair": "XE",
+      "word": "X-ray envelope"
+    }
+  ],
+  "note": "Replace only the15 newer conflicting choices in semantic-cleanup-plan repairs. Preserve original X-ray duck/quail/violin/whale in XD/XQ/XV/XW. Each replacement has its own verified4×4 atlas cell."
+}

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Understand 3-Style · a visual corner laboratory</title><link rel="stylesheet" href="corner-lab-assets/guide.css"><link rel="stylesheet" href="corner-lab-assets/worked-examples.css"></head>
+<body><main>
+<header class="hero">
+  <a class="back-link" href="m2-edge-guide.html">← M2 edges &amp; your memo grids</a>
+  <p class="eyebrow">Your next step after M2 + Old Pochmann</p>
+  <h1>See the three pieces.<br>Understand the commutator.</h1>
+  <p class="intro">First learn what the names mean. Then watch an insertion and an interchange trade three corners while everything else comes back. Finally, build and test the moves yourself.</p>
+  <nav aria-label="Learning path"><a href="#front-face-primer">1 · Read the names</a><a href="#sticker-animation-lessons">Animated lessons</a><a href="#address-explorer">All 24 addresses</a><a href="#mechanism">2 · See why it works</a><a href="#build-your-commutator">Build your own · Speffz</a><a href="#worked-examples">Worked examples</a><a href="m2-edge-guide.html#corner-memo-grid">Letter-pair grids · A–X</a><a href="#discovery">3 · Figure it out</a><a href="#casebook">4 · Every ordinary case</a><a href="#families">5 · Pattern families</a><a href="#practice">6 · Build fluency</a></nav>
+  <p class="small source-note">Built around <a href="https://www.youtube.com/watch?v=Bq9oz1k5wP4">Timothy Goh’s Part 1 tutorial</a>, its worked exercises, and independently checked cube moves. You can use this whole guide sighted.</p>
+  <p class="intro"><a class="button primary" href="3style-visual-atlas.html">New: every case illustrated · J Perm’s eight families →</a></p>
+</header>
+<!-- FRONT_FACE_PRIMER -->
+<!-- ANIMATION_LESSONS -->
+<details id="address-explorer" class="address-explorer">
+<summary>When this is clear: explore all 24 stickers and other face turns</summary>
+<!-- NOTATION_SECTION -->
+<!-- STICKER_TRAVEL_SECTION -->
+</details>
+<section id="mechanism">
+  <div class="section-heading"><span class="section-kicker">02 · Start with this one case</span><h2>The undo moves meet different occupants.</h2></div>
+  <p class="section-intro">A commutator is <code>A B A′ B′</code>: do A, do B, undo A, undo B. For this first example, <strong>A is the insertion</strong> and <strong>B is the interchange</strong>. We choose them so their effects overlap in just the right place.</p>
+  <div class="concept-row">
+    <button class="concept" id="first-insertion" type="button"><span class="kicker">Insertion · A</span><strong>R′ D′ R</strong><span>Bring the RDF sticker into UFR. Watch this part alone →</span></button>
+    <button class="concept" id="first-interchange" type="button"><span class="kicker">Interchange · B</span><strong>U</strong><span>Turn the whole upper layer. Watch this part alone →</span></button>
+    <button class="concept" id="first-full" type="button"><span class="kicker">Put the parts together</span><strong>A → B → A′ → B′</strong><span>See the full eight-move construction →</span></button>
+  </div>
+  <p class="small">Here A and B are <strong>names for move blocks</strong>. They are not Speffz target letters. A bare <code>B</code> inside a move sequence means a Back-face turn; the interchange block in this example contains <code>U</code>.</p>
+
+  <div id="player" class="player" aria-label="Interactive commutator player">
+    <div class="player-heading"><div><span class="kicker" id="player-kind">Ordinary corner cycle</span><h3 id="player-title">BP · UFR buffer</h3></div><button class="button" id="return-case" type="button" hidden>Return to selected case</button></div>
+    <div class="cycle-route" id="cycle-route" aria-label="Intended sticker cycle"></div>
+    <div class="controls player-options">
+      <label>Starting state<select id="start-mode"><option value="effect">Solved → show the algorithm’s effect</option><option value="solve">Example scramble → solve it</option></select></label>
+      <label>Playback speed<select id="speed"><option value="0.25">0.25× · very slow</option><option value="0.5" selected>0.5× · slow</option><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="3">3×</option></select></label>
+      <label class="check"><input id="layer-highlight" type="checkbox">Outline the interchange layer</label>
+    </div>
+    <div class="scene">
+      <div class="cube-area"><svg id="cube" role="img" aria-label="Animated cube. Drag to change the viewpoint."></svg><div class="camera-controls"><span>Drag to look around · or</span><button class="button quiet" id="view-front" type="button">Front / top</button><button class="button quiet" id="view-back" type="button">Back / bottom</button></div></div>
+      <div class="net-area"><span class="kicker">See the hidden faces too</span><svg id="net" role="img" aria-label="Unfolded cube showing all six faces"></svg><p class="small">Numbers follow <strong>exact stickers</strong>. The other two stickers of each tracked corner move with it. Pink shading and a small dot mark other pieces that are temporarily displaced.</p></div>
+    </div>
+    <div id="locations" class="locations" aria-label="Current tracked sticker locations"></div>
+    <div class="play-controls"><button class="button" id="reset" type="button">Start</button><button class="button" id="previous" type="button">← Move</button><button class="button primary" id="play" type="button">Play</button><button class="button" id="next" type="button">Move →</button><button class="button" id="phase" type="button">Next phase →</button><button class="button" id="finish" type="button">End state</button></div>
+    <div class="timeline"><label for="scrubber">Move <strong id="move-position">0 / 8</strong></label><input id="scrubber" type="range" min="0" max="8" value="0" aria-label="Move position"></div>
+    <p id="player-status" class="status" aria-live="polite"></p>
+    <div id="phase-strip" class="phase-strip" aria-label="Algorithm phase blocks"></div>
+    <p id="phase-explanation" class="phase-explanation"></p>
+    <details id="move-details"><summary>Notation, expanded moves, and the example scramble</summary><div class="details-body"><p><strong>Construction:</strong> <code id="construction"></code></p><p><strong>Teaching expansion:</strong> <code id="expanded-moves"></code></p><p><strong>After adjacent turns combine:</strong> <code id="short-moves"></code></p><p><strong>Inverse scramble:</strong> <code id="inverse-scramble"></code></p><p class="small">Apply that scramble to a solved cube, then execute the displayed solution. Prime means inverse; for a sequence, reverse the order too. For example, <code>(R′ D′ R)′ = R′ D R</code>.</p></div></details>
+  </div>
+  <div class="note"><strong>Why doesn’t it all undo?</strong><p>If A were followed immediately by A′, it would. But B puts a different corner into the working slot first. Undoing A carries that new occupant back. Undoing B finishes restoring the surrounding pieces, leaving the intended three-cycle.</p></div>
+  <div class="controls lesson-shortcuts"><span class="kicker">Next small steps</span><button class="button" data-lesson="reverse" type="button">Reverse BP → PB</button><button class="button" data-lesson="tutorial-u2" type="button">Same insertion, U2 interchange</button><button class="button" data-lesson="setup" type="button">Add an F setup</button><button class="button" data-lesson="tutorial-d" type="button">Use a D-layer interchange</button></div>
+  <p class="small">The route above describes what the algorithm does to stickers starting in their home positions. In “Example scramble” mode, the inverse scramble has already misplaced them; the same algorithm brings them home.</p>
+</section>
+
+<!-- COMMUTATOR_WORKSHOP -->
+<!-- WORKED_EXAMPLES -->
+<section id="discovery">
+  <div class="section-heading"><span class="section-kicker">03 · Make the moves yourself</span><h2>Find two compatible ingredients.</h2></div>
+  <div class="steps">
+    <article><span class="step-number">1</span><h3>Find the interchange</h3><p>Look for two of the three target stickers that one face turn can carry into each other’s spot. The third corner should sit outside that turning layer. Check the exact sticker, not just the cubie.</p></article>
+    <article><span class="step-number">2</span><h3>Find an insertion</h3><p>Bring the outside sticker into one of those two spots, leaving the rest of the interchange layer unchanged. Try a side turn, a turn on the opposite parallel layer, then undo the side turn.</p></article>
+    <article><span class="step-number">3</span><h3>Choose the order</h3><p>Follow the outside sticker’s required destination. If the insertion takes it there directly, insert first. Otherwise, interchange first to put the receiving slot in the right place.</p></article>
+    <article><span class="step-number">4</span><h3>Use a setup if needed</h3><p>Move the case into a pattern you understand, do the commutator, then undo the setup. Track all three sticker addresses through the setup.</p></article>
+  </div>
+  <p><strong>The beginner pattern is often three insertion moves plus one interchange move.</strong> Advanced constructions can use longer blocks. Three moves by themselves do not guarantee a valid insertion.</p>
+  <div class="builder">
+    <div class="player-heading"><div><span class="kicker">Build your selected case from the grid</span><h3 id="builder-goal"></h3></div><button class="button" id="clear-builder" type="button">Clear my moves</button></div>
+    <form id="candidate-form">
+      <div class="builder-fields"><label>Setup S · optional<input id="candidate-setup" placeholder="For example: F" autocomplete="off" spellcheck="false"></label><label>Insertion A<input id="candidate-a" placeholder="For example: R' D' R" autocomplete="off" spellcheck="false"></label><label>Interchange B<input id="candidate-b" placeholder="For example: U" autocomplete="off" spellcheck="false"></label><label>Which goes first?<select id="candidate-order"><option value="AB">Insertion, interchange, undo insertion, undo interchange</option><option value="BA">Interchange, insertion, undo interchange, undo insertion</option></select></label></div>
+      <div class="controls"><button class="button primary" type="submit">Test &amp; visualize my construction</button><button class="button" id="hint-interchange" type="button">Hint: interchange</button><button class="button" id="hint-insertion" type="button">Hint: insertion</button><button class="button" id="reveal-construction" type="button">Reveal a construction</button></div>
+    </form>
+    <p class="feedback" id="builder-feedback" aria-live="polite">Try BP without a setup. The lesson above gives you the two ingredients; choose their order.</p>
+    <div id="builder-mapping" class="mapping"></div>
+    <div class="controls"><button class="button quiet" id="preview-insertion" type="button">Inspect my insertion alone</button><button class="button quiet" id="preview-interchange" type="button">Inspect my interchange alone</button><button class="button quiet" id="bad-example" type="button">Why [R, U] is not enough</button></div>
+    <details><summary>How to judge your insertion visually</summary><div class="details-body"><p>Turn on the interchange-layer outline. Compare its corner stickers before and after your insertion. A suitable basic insertion brings the outside corner into one slot while the other pieces of that layer stay put. Disturbance elsewhere is allowed temporarily.</p><p>Then test the complete construction. The desired sticker cycle must be right, all other pieces must return, and the tracked stickers must have the right orientation. A construction that moves the right cubies but leaves twists fails this check.</p><p id="case-working-shape"></p></div></details>
+  </div>
+</section>
+
+<section id="casebook">
+  <p class="note"><a class="button primary" href="3style-visual-atlas.html">Open the visual atlas: 378 case pictures + guided animations →</a></p>
+  <div class="section-heading"><span class="section-kicker">04 · A complete ordinary-case explorer</span><h2>Choose any two target stickers.</h2></div>
+  <p class="section-intro">Every valid cell opens a playable construction and a fresh discovery exercise. These are <strong>understandable teaching solutions</strong>, not a claim that each is the fastest finger-trick algorithm. Start with a few; the whole grid is a reference.</p>
+  <div class="controls case-controls"><label>Corner buffer<select id="buffer"><option value="UFR">UFR · C/J/M · this tutorial’s starting hold</option><option value="UBL">UBL · A/E/R · keep your OP buffer</option></select></label><label>First target<select id="target-one"></select></label><label>Second target<select id="target-two"></select></label></div>
+  <div class="controls"><form id="pair-form" class="inline-form"><label>Jump to a memo pair<input id="pair-input" maxlength="2" value="BP" aria-label="Two-letter memo pair" autocomplete="off" spellcheck="false"></label><button class="button" type="submit">Open pair</button></form><button class="button" id="inverse-pair" type="button">Reverse target order</button><label>Show constructions<select id="case-filter"><option value="all">All 378 cases</option><option value="direct">Direct · no setup</option><option value="setup">With setup · no cancellation</option><option value="cancellation">With setup · turns combine</option></select></label></div>
+  <p id="case-error" class="feedback" aria-live="polite"></p><p id="buffer-note" class="small"></p>
+  <p class="matrix-caption"><strong>Row = first target. Column = second target.</strong> Click a pair to load the player. A dot marks a case you have practised.</p>
+  <div class="matrix-scroll" tabindex="0" aria-label="Scrollable corner-case grid"><table id="case-grid" class="case-grid"></table></div>
+  <p id="case-count" class="small"></p>
+  <details><summary>Why 378 cases, when my memo grid has 420 pairs?</summary><div class="details-body"><p>There are 21 nonbuffer stickers. After choosing the first, the second must be on one of the other six nonbuffer corners: 18 choices. That gives <strong>21 × 18 = 378 ordinary ordered cases</strong>, or 189 inverse relationships.</p><p>The other 42 cells pair two different stickers on the same corner. Those are orientation situations, not three distinct corner pieces. They remain useful in your memo vocabulary; this ordinary three-cycle player does not pretend they are ordinary commutators. Diagonal cells also do not describe an ordinary three-cycle.</p></div></details>
+</section>
+
+<section id="families">
+  <div class="section-heading"><span class="section-kicker">05 · Recognize the structure before the name</span><h2>The tools, then the pattern families.</h2></div>
+  <div class="three-col"><article><h3>Pure eight-movers</h3><p>A three-move insertion and a one-move interchange, followed by their inverses. The working layer might be U, D, or a side face. Changing the layer does not change the basic logic.</p></article><article><h3>Setups / conjugates</h3><p><code>S [A, B] S′</code> transports a familiar construction to a new case. The setup can move the buffer temporarily; undoing it restores the frame.</p></article><article><h3>Reversal &amp; cancellation</h3><p><code>[A, B]⁻¹ = [B, A]</code> reverses the cycle. Adjacent turns can combine: <code>R′ R′ = R2</code>, or <code>R R′</code> cancels.</p></article></div>
+  <h3 class="subheading">Eight historical Beyer–Hardwick pattern names</h3>
+  <p>These names describe patterns used in the creators’ corner table. They are useful advanced vocabulary, not eight mandatory stages or a universal classification of every modern 3-Style algorithm. Each button plays an actual published example.</p>
+  <div id="family-cards" class="family-cards"></div>
+  <p class="small">These historical examples use the UBR sticker as their reference corner. The player explicitly labels that reference; your selected UFR or UBL case remains available via “Return to selected case.” Some advanced examples are shown as complete published sequences because forcing them into a simple insertion/interchange explanation would be misleading.</p>
+</section>
+
+<section id="practice">
+  <div class="section-heading"><span class="section-kicker">06 · Understanding → recognition → fluency</span><h2>Learn a small family, then mix it.</h2></div>
+  <ol class="practice-path"><li><strong>Explain BP aloud.</strong> Name the outside sticker, its insertion destination, and the interchange layer. Step by phase until you can predict the next position.</li><li><strong>Compare BP and PB.</strong> Same ingredients, opposite order. Then add the U2 example and the F-setup example.</li><li><strong>Build before revealing.</strong> Pick one new grid cell. Try an interchange and an insertion in the tester. Use one hint at a time.</li><li><strong>Solve the inverse scramble sighted.</strong> Build the displayed scramble on a real cube. Execute the construction without reading individual moves.</li><li><strong>Mix a few mastered cases.</strong> Recognition matters more than repeating one algorithm many times. Keep a difficult case in review rather than adding many more.</li></ol>
+  <div class="practice-box"><h3 id="practice-case">Current case</h3><div class="controls"><button class="button" id="mark-learning" type="button">Learning this</button><button class="button" id="mark-fluent" type="button">I can explain &amp; execute it</button><button class="button" id="practice-random" type="button">Random unmastered case</button><button class="button" id="practice-review" type="button">Review my learning cases</button><label class="check"><input id="hide-moves" type="checkbox">Hide the move blocks</label></div><p id="practice-status" class="small" aria-live="polite"></p><div class="controls"><button class="button quiet" id="export-progress" type="button">Back up learning progress</button><button class="button quiet" id="restore-progress" type="button">Restore progress</button><input id="import-progress" type="file" accept="application/json" class="file-input"></div></div>
+  <div class="note"><strong>Keep the full-solve transition deliberate.</strong><p>Corner twists, cycle breaks, and an odd final target need their own handling. This library covers ordinary three-corner cycles. Learn a parity procedure compatible with your corner buffer and edge method before replacing all OP corners in complete M2 solves. Your existing M2/OP guide remains separate.</p></div>
+  <p><a class="button" href="m2-edge-guide.html#corner-memo-grid">Your corner image grid →</a><a class="button" href="m2-edge-guide.html#memo-picker">Choose or rechoose memo images →</a></p>
+</section>
+<section class="sources" id="sources"><h2>Follow the original explanations</h2><ul><li><a href="https://www.speedsolving.com/wiki/index.php/Speffz">Standard Speffz lettering</a>. The new discovery workshop uses C/UFR as its fixed buffer.</li><li><a href="https://www.youtube.com/watch?v=Bq9oz1k5wP4&t=281s">Timothy Goh · applying commutators to the cube</a> · <a href="https://www.youtube.com/watch?v=Bq9oz1k5wP4&t=721s">four-step discovery</a> · <a href="https://www.youtube.com/watch?v=Bq9oz1k5wP4&t=954s">notation</a>. The supplied screenshot and public English captions informed this lesson.</li><li><a href="https://docs.google.com/document/d/14fCYpazQg_Tu1sbV8Pyj8yxB2_75S8Tp3Q6vCIzlWxI/edit">Timothy Goh’s worked practice problems</a> and <a href="https://www.youtube.com/watch?v=sCt0XoPfNU0">Part 2 · speed optimization</a>.</li><li><a href="https://www.speedcubing.com/chris/bhcorners.html">Beyer–Hardwick creators’ corner table</a> · source of the named advanced examples and 378-case count.</li><li><a href="https://sebastiano.tronto.net/speedcubing/figure-it-out/">Sebastiano Tronto · how to figure out corner commutators</a> · another explanation of overlap and exact sticker orientation.</li></ul><p class="small">The case explorer uses locally derived teaching constructions. Every listed case was checked with both a 54-sticker model and an independent corner/edge cubie model: exact target cycle, restored edges, restored other corners, inverse solution, and reversed target order. This is not an optimized speed-algorithm sheet.</p></section>
+<footer>Read the name → see the overlap → predict the transfer → test the full cycle.</footer>
+</main><script src="corner-lab-assets/cases-data.js"></script><script src="corner-lab-assets/examples-data.js"></script><script src="corner-lab-assets/cube-visual.js"></script><script src="corner-lab-assets/scramble-example-data.js"></script><script src="corner-lab-assets/scramble-view.js"></script><script src="corner-lab-assets/worked-examples.js"></script><script src="corner-lab-assets/front-face-primer.js"></script><script src="corner-lab-assets/notation.js"></script><script src="corner-lab-assets/sticker-travel.js"></script><script src="corner-lab-assets/guide.js"></script><script src="corner-lab-assets/phone-transfer.js"></script></body></html>

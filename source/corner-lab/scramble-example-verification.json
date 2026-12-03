@@ -1,0 +1,146 @@
+{
+  "examples": 4,
+  "checks": "Geometric54-sticker model and independent cubie tables",
+  "results": [
+    {
+      "id": "first-two-pairs",
+      "memo": [
+        "BP",
+        "DG"
+      ],
+      "solveMoves": 16,
+      "solvedCornerCounts": [
+        3,
+        5,
+        8
+      ],
+      "activeStickerLetters": [
+        [
+          "B",
+          "P",
+          "D"
+        ],
+        [
+          "D",
+          "G",
+          "C"
+        ]
+      ],
+      "exactMemo": true,
+      "singleCycle": true,
+      "cycleBreaks": 0,
+      "separateTwistCases": 0,
+      "parityCorrectionRequired": false,
+      "edgesSolvedAfterScrambleAndEachPair": true,
+      "bothTargetCornersFullySolvedAfterEachPair": true,
+      "unrelatedPiecesPreservedAcrossEachPair": true,
+      "all54StickersSolvedAtEnd": true,
+      "independentCubieModel": true
+    },
+    {
+      "id": "add-a-setup",
+      "memo": [
+        "BP",
+        "AX"
+      ],
+      "solveMoves": 20,
+      "solvedCornerCounts": [
+        3,
+        5,
+        8
+      ],
+      "activeStickerLetters": [
+        [
+          "B",
+          "P",
+          "A"
+        ],
+        [
+          "A",
+          "X",
+          "C"
+        ]
+      ],
+      "exactMemo": true,
+      "singleCycle": true,
+      "cycleBreaks": 0,
+      "separateTwistCases": 0,
+      "parityCorrectionRequired": false,
+      "edgesSolvedAfterScrambleAndEachPair": true,
+      "bothTargetCornersFullySolvedAfterEachPair": true,
+      "unrelatedPiecesPreservedAcrossEachPair": true,
+      "all54StickersSolvedAtEnd": true,
+      "independentCubieModel": true
+    },
+    {
+      "id": "interchange-first",
+      "memo": [
+        "AH",
+        "DG"
+      ],
+      "solveMoves": 16,
+      "solvedCornerCounts": [
+        3,
+        5,
+        8
+      ],
+      "activeStickerLetters": [
+        [
+          "A",
+          "H",
+          "D"
+        ],
+        [
+          "D",
+          "G",
+          "C"
+        ]
+      ],
+      "exactMemo": true,
+      "singleCycle": true,
+      "cycleBreaks": 0,
+      "separateTwistCases": 0,
+      "parityCorrectionRequired": false,
+      "edgesSolvedAfterScrambleAndEachPair": true,
+      "bothTargetCornersFullySolvedAfterEachPair": true,
+      "unrelatedPiecesPreservedAcrossEachPair": true,
+      "all54StickersSolvedAtEnd": true,
+      "independentCubieModel": true
+    },
+    {
+      "id": "down-layer-interchange",
+      "memo": [
+        "PH",
+        "BG"
+      ],
+      "solveMoves": 16,
+      "solvedCornerCounts": [
+        3,
+        5,
+        8
+      ],
+      "activeStickerLetters": [
+        [
+          "P",
+          "H",
+          "B"
+        ],
+        [
+          "B",
+          "G",
+          "C"
+        ]
+      ],
+      "exactMemo": true,
+      "singleCycle": true,
+      "cycleBreaks": 0,
+      "separateTwistCases": 0,
+      "parityCorrectionRequired": false,
+      "edgesSolvedAfterScrambleAndEachPair": true,
+      "bothTargetCornersFullySolvedAfterEachPair": true,
+      "unrelatedPiecesPreservedAcrossEachPair": true,
+      "all54StickersSolvedAtEnd": true,
+      "independentCubieModel": true
+    }
+  ]
+}

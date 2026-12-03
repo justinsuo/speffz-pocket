@@ -1,0 +1,3956 @@
+{
+  "IA": [
+    {
+      "word": "ice auger",
+      "kind": "initials",
+      "cue": "I + A initials"
+    },
+    {
+      "word": "ink ampoule",
+      "kind": "initials",
+      "cue": "I + A initials"
+    },
+    {
+      "word": "inflatable alligator",
+      "kind": "initials",
+      "cue": "I + A initials"
+    },
+    {
+      "word": "inflatable airplane",
+      "kind": "initials",
+      "cue": "I + A initials"
+    },
+    {
+      "word": "island arch",
+      "kind": "initials",
+      "cue": "I + A initials"
+    }
+  ],
+  "IB": [
+    {
+      "word": "ink bottle",
+      "kind": "initials",
+      "cue": "I + B initials"
+    },
+    {
+      "word": "ibex",
+      "kind": "letters",
+      "cue": "I…B in order"
+    },
+    {
+      "word": "inflatable boat",
+      "kind": "initials",
+      "cue": "I + B initials"
+    },
+    {
+      "word": "ice bucket",
+      "kind": "initials",
+      "cue": "I + B initials"
+    }
+  ],
+  "IC": [
+    {
+      "word": "ice castle",
+      "kind": "initials",
+      "cue": "I + C initials"
+    }
+  ],
+  "ID": [
+    {
+      "word": "ivory dice",
+      "kind": "initials",
+      "cue": "I + D initials"
+    },
+    {
+      "word": "ice dragon",
+      "kind": "initials",
+      "cue": "I + D initials"
+    },
+    {
+      "word": "ink drop",
+      "kind": "initials",
+      "cue": "I + D initials"
+    },
+    {
+      "word": "inflatable dolphin",
+      "kind": "initials",
+      "cue": "I + D initials"
+    }
+  ],
+  "IE": [
+    {
+      "word": "ink eraser",
+      "kind": "initials",
+      "cue": "I + E initials"
+    },
+    {
+      "word": "insect egg",
+      "kind": "initials",
+      "cue": "I + E initials"
+    },
+    {
+      "word": "insect eye",
+      "kind": "initials",
+      "cue": "I + E initials"
+    },
+    {
+      "word": "incense ember",
+      "kind": "initials",
+      "cue": "I + E initials"
+    }
+  ],
+  "IF": [
+    {
+      "word": "ivory flute",
+      "kind": "initials",
+      "cue": "I + F initials"
+    },
+    {
+      "word": "ice fountain",
+      "kind": "initials",
+      "cue": "I + F initials"
+    },
+    {
+      "word": "ink fingerprint",
+      "kind": "initials",
+      "cue": "I + F initials"
+    },
+    {
+      "word": "inflatable flamingo",
+      "kind": "initials",
+      "cue": "I + F initials"
+    }
+  ],
+  "IG": [
+    {
+      "word": "iguanodon",
+      "kind": "letters",
+      "cue": "I…G in order"
+    },
+    {
+      "word": "iron gate",
+      "kind": "initials",
+      "cue": "I + G initials"
+    },
+    {
+      "word": "insect garden",
+      "kind": "initials",
+      "cue": "I + G initials"
+    },
+    {
+      "word": "iridescent gecko",
+      "kind": "initials",
+      "cue": "I + G initials"
+    }
+  ],
+  "IH": [
+    {
+      "word": "ink handprint",
+      "kind": "initials",
+      "cue": "I + H initials"
+    },
+    {
+      "word": "inflatable hammer",
+      "kind": "initials",
+      "cue": "I + H initials"
+    },
+    {
+      "word": "ice harp",
+      "kind": "initials",
+      "cue": "I + H initials"
+    }
+  ],
+  "IJ": [
+    {
+      "word": "ice jaguar",
+      "kind": "initials",
+      "cue": "I + J initials"
+    },
+    {
+      "word": "ink jar",
+      "kind": "initials",
+      "cue": "I + J initials"
+    },
+    {
+      "word": "inflatable jellyfish",
+      "kind": "initials",
+      "cue": "I + J initials"
+    },
+    {
+      "word": "ivory jewelry",
+      "kind": "initials",
+      "cue": "I + J initials"
+    }
+  ],
+  "IK": [
+    {
+      "word": "ice kettle",
+      "kind": "initials",
+      "cue": "I + K initials"
+    },
+    {
+      "word": "inflatable kayak",
+      "kind": "initials",
+      "cue": "I + K initials"
+    },
+    {
+      "word": "insect kite",
+      "kind": "initials",
+      "cue": "I + K initials"
+    },
+    {
+      "word": "ivory kangaroo",
+      "kind": "initials",
+      "cue": "I + K initials"
+    }
+  ],
+  "IL": [
+    {
+      "word": "iceberg lettuce",
+      "kind": "initials",
+      "cue": "I + L initials"
+    },
+    {
+      "word": "Iceland",
+      "kind": "letters",
+      "cue": "I…L in order"
+    },
+    {
+      "word": "ice lantern",
+      "kind": "initials",
+      "cue": "I + L initials"
+    },
+    {
+      "word": "inflatable lobster",
+      "kind": "initials",
+      "cue": "I + L initials"
+    },
+    {
+      "word": "ivory locket",
+      "kind": "initials",
+      "cue": "I + L initials"
+    }
+  ],
+  "IM": [
+    {
+      "word": "ice maker",
+      "kind": "initials",
+      "cue": "I + M initials"
+    },
+    {
+      "word": "Iron Man",
+      "kind": "initials",
+      "cue": "I + M initials"
+    },
+    {
+      "word": "inflatable mattress",
+      "kind": "initials",
+      "cue": "I + M initials"
+    }
+  ],
+  "IO": [
+    {
+      "word": "ink octopus",
+      "kind": "initials",
+      "cue": "I + O initials"
+    },
+    {
+      "word": "ice orca",
+      "kind": "initials",
+      "cue": "I + O initials"
+    },
+    {
+      "word": "inflatable ostrich",
+      "kind": "initials",
+      "cue": "I + O initials"
+    },
+    {
+      "word": "ivory obelisk",
+      "kind": "initials",
+      "cue": "I + O initials"
+    },
+    {
+      "word": "insect orchestra",
+      "kind": "initials",
+      "cue": "I + O initials"
+    }
+  ],
+  "IP": [
+    {
+      "word": "ink pad",
+      "kind": "initials",
+      "cue": "I + P initials"
+    },
+    {
+      "word": "ice palace",
+      "kind": "initials",
+      "cue": "I + P initials"
+    },
+    {
+      "word": "inflatable pineapple",
+      "kind": "initials",
+      "cue": "I + P initials"
+    },
+    {
+      "word": "iron padlock",
+      "kind": "initials",
+      "cue": "I + P initials"
+    }
+  ],
+  "IQ": [
+    {
+      "word": "ice quill",
+      "kind": "initials",
+      "cue": "I + Q initials"
+    },
+    {
+      "word": "Iraq",
+      "kind": "letters",
+      "cue": "I…Q in order"
+    },
+    {
+      "word": "ivory queen",
+      "kind": "initials",
+      "cue": "I + Q initials"
+    },
+    {
+      "word": "inflatable quokka",
+      "kind": "initials",
+      "cue": "I + Q initials"
+    },
+    {
+      "word": "igloo quilt",
+      "kind": "initials",
+      "cue": "I + Q initials"
+    }
+  ],
+  "IR": [
+    {
+      "word": "ice rink",
+      "kind": "initials",
+      "cue": "I + R initials"
+    },
+    {
+      "word": "Irish harp",
+      "kind": "letters",
+      "cue": "I…R in order"
+    },
+    {
+      "word": "ivory rabbit",
+      "kind": "initials",
+      "cue": "I + R initials"
+    },
+    {
+      "word": "inflatable rocket",
+      "kind": "initials",
+      "cue": "I + R initials"
+    },
+    {
+      "word": "ink roller",
+      "kind": "initials",
+      "cue": "I + R initials"
+    }
+  ],
+  "IS": [
+    {
+      "word": "ice sculpture",
+      "kind": "initials",
+      "cue": "I + S initials"
+    },
+    {
+      "word": "incense sticks",
+      "kind": "initials",
+      "cue": "I + S initials"
+    },
+    {
+      "word": "inflatable swan",
+      "kind": "initials",
+      "cue": "I + S initials"
+    },
+    {
+      "word": "ink stamp",
+      "kind": "initials",
+      "cue": "I + S initials"
+    }
+  ],
+  "IT": [
+    {
+      "word": "Italy",
+      "kind": "letters",
+      "cue": "I…T in order"
+    },
+    {
+      "word": "inflatable turtle",
+      "kind": "initials",
+      "cue": "I + T initials"
+    },
+    {
+      "word": "Istanbul",
+      "kind": "letters",
+      "cue": "I…T in order"
+    },
+    {
+      "word": "insect terrarium",
+      "kind": "initials",
+      "cue": "I + T initials"
+    }
+  ],
+  "IU": [
+    {
+      "word": "ice umbrella",
+      "kind": "initials",
+      "cue": "I + U initials"
+    },
+    {
+      "word": "inflatable unicorn",
+      "kind": "initials",
+      "cue": "I + U initials"
+    },
+    {
+      "word": "insect ukulele",
+      "kind": "initials",
+      "cue": "I + U initials"
+    },
+    {
+      "word": "ivory urn",
+      "kind": "initials",
+      "cue": "I + U initials"
+    }
+  ],
+  "IV": [
+    {
+      "word": "ice violin",
+      "kind": "initials",
+      "cue": "I + V initials"
+    },
+    {
+      "word": "iridescent vase",
+      "kind": "initials",
+      "cue": "I + V initials"
+    }
+  ],
+  "IW": [
+    {
+      "word": "ice waterfall",
+      "kind": "initials",
+      "cue": "I + W initials"
+    },
+    {
+      "word": "ink well",
+      "kind": "initials",
+      "cue": "I + W initials"
+    },
+    {
+      "word": "inflatable walrus",
+      "kind": "initials",
+      "cue": "I + W initials"
+    },
+    {
+      "word": "ivy wreath",
+      "kind": "initials",
+      "cue": "I + W initials"
+    }
+  ],
+  "IX": [
+    {
+      "word": "insect x-ray",
+      "kind": "initials",
+      "cue": "I + X initials"
+    }
+  ],
+  "JA": [
+    {
+      "word": "jasmine blossom",
+      "kind": "letters",
+      "cue": "J…A in order"
+    }
+  ],
+  "JB": [
+    {
+      "word": "juice box",
+      "kind": "initials",
+      "cue": "J + B initials"
+    },
+    {
+      "word": "jelly bracelet",
+      "kind": "initials",
+      "cue": "J + B initials"
+    },
+    {
+      "word": "juggling bear",
+      "kind": "initials",
+      "cue": "J + B initials"
+    }
+  ],
+  "JC": [
+    {
+      "word": "jade crown",
+      "kind": "initials",
+      "cue": "J + C initials"
+    },
+    {
+      "word": "jewelry chest",
+      "kind": "initials",
+      "cue": "J + C initials"
+    },
+    {
+      "word": "jazz clarinet",
+      "kind": "initials",
+      "cue": "J + C initials"
+    },
+    {
+      "word": "jelly cube",
+      "kind": "initials",
+      "cue": "J + C initials"
+    },
+    {
+      "word": "jumping cricket",
+      "kind": "initials",
+      "cue": "J + C initials"
+    }
+  ],
+  "JD": [
+    {
+      "word": "jade dragon",
+      "kind": "initials",
+      "cue": "J + D initials"
+    },
+    {
+      "word": "jester drum",
+      "kind": "initials",
+      "cue": "J + D initials"
+    },
+    {
+      "word": "jelly doughnut",
+      "kind": "initials",
+      "cue": "J + D initials"
+    },
+    {
+      "word": "jeweled dagger",
+      "kind": "initials",
+      "cue": "J + D initials"
+    }
+  ],
+  "JE": [
+    {
+      "word": "jade elephant",
+      "kind": "initials",
+      "cue": "J + E initials"
+    }
+  ],
+  "JF": [
+    {
+      "word": "jackfruit",
+      "kind": "letters",
+      "cue": "J…F in order"
+    },
+    {
+      "word": "jeweled fan",
+      "kind": "initials",
+      "cue": "J + F initials"
+    },
+    {
+      "word": "juggling fish",
+      "kind": "initials",
+      "cue": "J + F initials"
+    },
+    {
+      "word": "jungle fern",
+      "kind": "initials",
+      "cue": "J + F initials"
+    }
+  ],
+  "JG": [
+    {
+      "word": "Japanese garden",
+      "kind": "initials",
+      "cue": "J + G initials"
+    },
+    {
+      "word": "jade goblet",
+      "kind": "initials",
+      "cue": "J + G initials"
+    },
+    {
+      "word": "judge",
+      "kind": "letters",
+      "cue": "J…G in order"
+    },
+    {
+      "word": "jogger",
+      "kind": "letters",
+      "cue": "J…G in order"
+    },
+    {
+      "word": "jungle gym",
+      "kind": "initials",
+      "cue": "J + G initials"
+    }
+  ],
+  "JH": [
+    {
+      "word": "jester hat",
+      "kind": "initials",
+      "cue": "J + H initials"
+    },
+    {
+      "word": "jelly heart",
+      "kind": "initials",
+      "cue": "J + H initials"
+    },
+    {
+      "word": "jungle hammock",
+      "kind": "initials",
+      "cue": "J + H initials"
+    },
+    {
+      "word": "jade hippo",
+      "kind": "initials",
+      "cue": "J + H initials"
+    }
+  ],
+  "JI": [
+    {
+      "word": "jade idol",
+      "kind": "initials",
+      "cue": "J + I initials"
+    },
+    {
+      "word": "jelly igloo",
+      "kind": "initials",
+      "cue": "J + I initials"
+    },
+    {
+      "word": "juggling insect",
+      "kind": "initials",
+      "cue": "J + I initials"
+    },
+    {
+      "word": "jeweled icepick",
+      "kind": "initials",
+      "cue": "J + I initials"
+    }
+  ],
+  "JK": [
+    {
+      "word": "jigsaw kite",
+      "kind": "initials",
+      "cue": "J + K initials"
+    },
+    {
+      "word": "jelly koala",
+      "kind": "initials",
+      "cue": "J + K initials"
+    },
+    {
+      "word": "jeweled key",
+      "kind": "initials",
+      "cue": "J + K initials"
+    },
+    {
+      "word": "jester king",
+      "kind": "initials",
+      "cue": "J + K initials"
+    },
+    {
+      "word": "jade kettle",
+      "kind": "initials",
+      "cue": "J + K initials"
+    }
+  ],
+  "JL": [
+    {
+      "word": "jalopy",
+      "kind": "letters",
+      "cue": "J…L in order"
+    },
+    {
+      "word": "jungle leopard",
+      "kind": "initials",
+      "cue": "J + L initials"
+    },
+    {
+      "word": "jade lantern",
+      "kind": "initials",
+      "cue": "J + L initials"
+    },
+    {
+      "word": "jeweler",
+      "kind": "letters",
+      "cue": "J…L in order"
+    },
+    {
+      "word": "jester lute",
+      "kind": "initials",
+      "cue": "J + L initials"
+    }
+  ],
+  "JM": [
+    {
+      "word": "jade mask",
+      "kind": "initials",
+      "cue": "J + M initials"
+    },
+    {
+      "word": "juggling monkey",
+      "kind": "initials",
+      "cue": "J + M initials"
+    },
+    {
+      "word": "jumpsuit",
+      "kind": "letters",
+      "cue": "J…M in order"
+    },
+    {
+      "word": "jeweled mirror",
+      "kind": "initials",
+      "cue": "J + M initials"
+    },
+    {
+      "word": "jungle macaw",
+      "kind": "initials",
+      "cue": "J + M initials"
+    }
+  ],
+  "JN": [
+    {
+      "word": "jasmine tea",
+      "kind": "letters",
+      "cue": "J…N in order"
+    },
+    {
+      "word": "jade narwhal",
+      "kind": "initials",
+      "cue": "J + N initials"
+    },
+    {
+      "word": "jester nose",
+      "kind": "initials",
+      "cue": "J + N initials"
+    },
+    {
+      "word": "jelly noodles",
+      "kind": "initials",
+      "cue": "J + N initials"
+    },
+    {
+      "word": "jungle nest",
+      "kind": "initials",
+      "cue": "J + N initials"
+    }
+  ],
+  "JO": [
+    {
+      "word": "jade owl",
+      "kind": "initials",
+      "cue": "J + O initials"
+    },
+    {
+      "word": "jeweled octopus",
+      "kind": "initials",
+      "cue": "J + O initials"
+    },
+    {
+      "word": "juggling oranges",
+      "kind": "initials",
+      "cue": "J + O initials"
+    }
+  ],
+  "JP": [
+    {
+      "word": "juniper",
+      "kind": "letters",
+      "cue": "J…P in order"
+    },
+    {
+      "word": "jet pilot",
+      "kind": "initials",
+      "cue": "J + P initials"
+    },
+    {
+      "word": "jade pagoda",
+      "kind": "initials",
+      "cue": "J + P initials"
+    },
+    {
+      "word": "jeweled peacock",
+      "kind": "initials",
+      "cue": "J + P initials"
+    },
+    {
+      "word": "juggling panda",
+      "kind": "initials",
+      "cue": "J + P initials"
+    }
+  ],
+  "JQ": [
+    {
+      "word": "jade quetzal",
+      "kind": "initials",
+      "cue": "J + Q initials"
+    },
+    {
+      "word": "jigsaw queen",
+      "kind": "initials",
+      "cue": "J + Q initials"
+    },
+    {
+      "word": "jelly quokka",
+      "kind": "initials",
+      "cue": "J + Q initials"
+    }
+  ],
+  "JR": [
+    {
+      "word": "jeweled ring",
+      "kind": "initials",
+      "cue": "J + R initials"
+    },
+    {
+      "word": "jungle river",
+      "kind": "initials",
+      "cue": "J + R initials"
+    },
+    {
+      "word": "jerboa",
+      "kind": "letters",
+      "cue": "J…R in order"
+    },
+    {
+      "word": "jester rattle",
+      "kind": "initials",
+      "cue": "J + R initials"
+    }
+  ],
+  "JS": [
+    {
+      "word": "Japanese sword",
+      "kind": "initials",
+      "cue": "J + S initials"
+    },
+    {
+      "word": "jet ski",
+      "kind": "initials",
+      "cue": "J + S initials"
+    },
+    {
+      "word": "jade snail",
+      "kind": "initials",
+      "cue": "J + S initials"
+    },
+    {
+      "word": "jazz saxophone",
+      "kind": "initials",
+      "cue": "J + S initials"
+    },
+    {
+      "word": "juggling seal",
+      "kind": "initials",
+      "cue": "J + S initials"
+    }
+  ],
+  "JT": [
+    {
+      "word": "jade turtle",
+      "kind": "initials",
+      "cue": "J + T initials"
+    },
+    {
+      "word": "jungle tiger",
+      "kind": "initials",
+      "cue": "J + T initials"
+    },
+    {
+      "word": "jelly tart",
+      "kind": "initials",
+      "cue": "J + T initials"
+    },
+    {
+      "word": "jester trumpet",
+      "kind": "initials",
+      "cue": "J + T initials"
+    },
+    {
+      "word": "jeweled telescope",
+      "kind": "initials",
+      "cue": "J + T initials"
+    }
+  ],
+  "JU": [
+    {
+      "word": "judo uniform",
+      "kind": "initials",
+      "cue": "J + U initials"
+    }
+  ],
+  "JV": [
+    {
+      "word": "jade vase",
+      "kind": "initials",
+      "cue": "J + V initials"
+    },
+    {
+      "word": "javelina",
+      "kind": "letters",
+      "cue": "J…V in order"
+    },
+    {
+      "word": "jockey vest",
+      "kind": "initials",
+      "cue": "J + V initials"
+    }
+  ],
+  "JW": [
+    {
+      "word": "jungle waterfall",
+      "kind": "initials",
+      "cue": "J + W initials"
+    },
+    {
+      "word": "jeweled watch",
+      "kind": "initials",
+      "cue": "J + W initials"
+    },
+    {
+      "word": "jade whale",
+      "kind": "initials",
+      "cue": "J + W initials"
+    },
+    {
+      "word": "jelly worm",
+      "kind": "initials",
+      "cue": "J + W initials"
+    },
+    {
+      "word": "jester wand",
+      "kind": "initials",
+      "cue": "J + W initials"
+    }
+  ],
+  "JX": [
+    {
+      "word": "jack-in-the-box",
+      "kind": "letters",
+      "cue": "J…X in order"
+    },
+    {
+      "word": "Jaguar XJ",
+      "kind": "initials",
+      "cue": "J + X initials"
+    },
+    {
+      "word": "Jedi X-wing",
+      "kind": "initials",
+      "cue": "J + X initials"
+    }
+  ],
+  "KA": [
+    {
+      "word": "kale",
+      "kind": "letters",
+      "cue": "K…A in order"
+    },
+    {
+      "word": "karate arena",
+      "kind": "initials",
+      "cue": "K + A initials"
+    },
+    {
+      "word": "kayak anchor",
+      "kind": "initials",
+      "cue": "K + A initials"
+    },
+    {
+      "word": "kazoo",
+      "kind": "letters",
+      "cue": "K…A in order"
+    }
+  ],
+  "KB": [
+    {
+      "word": "kettlebell",
+      "kind": "letters",
+      "cue": "K…B in order"
+    },
+    {
+      "word": "king bed",
+      "kind": "initials",
+      "cue": "K + B initials"
+    },
+    {
+      "word": "karate belt",
+      "kind": "initials",
+      "cue": "K + B initials"
+    },
+    {
+      "word": "kebab",
+      "kind": "letters",
+      "cue": "K…B in order"
+    }
+  ],
+  "KC": [
+    {
+      "word": "kimchi",
+      "kind": "letters",
+      "cue": "K…C in order"
+    },
+    {
+      "word": "karate chop",
+      "kind": "initials",
+      "cue": "K + C initials"
+    },
+    {
+      "word": "king cobra",
+      "kind": "initials",
+      "cue": "K + C initials"
+    },
+    {
+      "word": "kettle corn",
+      "kind": "initials",
+      "cue": "K + C initials"
+    },
+    {
+      "word": "kitchen colander",
+      "kind": "initials",
+      "cue": "K + C initials"
+    }
+  ],
+  "KD": [
+    {
+      "word": "kettledrum",
+      "kind": "letters",
+      "cue": "K…D in order"
+    },
+    {
+      "word": "komodo dragon",
+      "kind": "initials",
+      "cue": "K + D initials"
+    },
+    {
+      "word": "kitchen drawer",
+      "kind": "initials",
+      "cue": "K + D initials"
+    },
+    {
+      "word": "karate dummy",
+      "kind": "initials",
+      "cue": "K + D initials"
+    }
+  ],
+  "KE": [
+    {
+      "word": "kestrel",
+      "kind": "letters",
+      "cue": "K…E in order"
+    }
+  ],
+  "KF": [
+    {
+      "word": "koi fish",
+      "kind": "initials",
+      "cue": "K + F initials"
+    },
+    {
+      "word": "kite festival",
+      "kind": "initials",
+      "cue": "K + F initials"
+    },
+    {
+      "word": "kulfi",
+      "kind": "letters",
+      "cue": "K…F in order"
+    },
+    {
+      "word": "kitchen faucet",
+      "kind": "initials",
+      "cue": "K + F initials"
+    }
+  ],
+  "KG": [
+    {
+      "word": "kitchen garden",
+      "kind": "initials",
+      "cue": "K + G initials"
+    },
+    {
+      "word": "karate gloves",
+      "kind": "initials",
+      "cue": "K + G initials"
+    },
+    {
+      "word": "knee guard",
+      "kind": "initials",
+      "cue": "K + G initials"
+    },
+    {
+      "word": "kingfisher",
+      "kind": "letters",
+      "cue": "K…G in order"
+    },
+    {
+      "word": "kite glider",
+      "kind": "initials",
+      "cue": "K + G initials"
+    }
+  ],
+  "KH": [
+    {
+      "word": "karate headband",
+      "kind": "initials",
+      "cue": "K + H initials"
+    },
+    {
+      "word": "knight horse",
+      "kind": "initials",
+      "cue": "K + H initials"
+    },
+    {
+      "word": "kingfisher hatchling",
+      "kind": "initials",
+      "cue": "K + H initials"
+    }
+  ],
+  "KJ": [
+    {
+      "word": "karate jump",
+      "kind": "initials",
+      "cue": "K + J initials"
+    },
+    {
+      "word": "kiwi juice",
+      "kind": "initials",
+      "cue": "K + J initials"
+    },
+    {
+      "word": "knitted jumper",
+      "kind": "initials",
+      "cue": "K + J initials"
+    }
+  ],
+  "KL": [
+    {
+      "word": "kelp",
+      "kind": "letters",
+      "cue": "K…L in order"
+    },
+    {
+      "word": "kilt",
+      "kind": "letters",
+      "cue": "K…L in order"
+    },
+    {
+      "word": "kohlrabi",
+      "kind": "letters",
+      "cue": "K…L in order"
+    },
+    {
+      "word": "key lock",
+      "kind": "initials",
+      "cue": "K + L initials"
+    }
+  ],
+  "KM": [
+    {
+      "word": "kitchen mixer",
+      "kind": "initials",
+      "cue": "K + M initials"
+    },
+    {
+      "word": "knitted mitten",
+      "kind": "initials",
+      "cue": "K + M initials"
+    },
+    {
+      "word": "korma",
+      "kind": "letters",
+      "cue": "K…M in order"
+    }
+  ],
+  "KN": [
+    {
+      "word": "knitting needles",
+      "kind": "initials",
+      "cue": "K + N initials"
+    },
+    {
+      "word": "king's necklace",
+      "kind": "letters",
+      "cue": "K…N in order"
+    }
+  ],
+  "KO": [
+    {
+      "word": "kimono obi",
+      "kind": "initials",
+      "cue": "K + O initials"
+    },
+    {
+      "word": "knee orthosis",
+      "kind": "initials",
+      "cue": "K + O initials"
+    },
+    {
+      "word": "kiln oven",
+      "kind": "initials",
+      "cue": "K + O initials"
+    },
+    {
+      "word": "kayak oar",
+      "kind": "initials",
+      "cue": "K + O initials"
+    }
+  ],
+  "KQ": [
+    {
+      "word": "kumquat",
+      "kind": "letters",
+      "cue": "K…Q in order"
+    },
+    {
+      "word": "knight quill",
+      "kind": "initials",
+      "cue": "K + Q initials"
+    },
+    {
+      "word": "king quokka",
+      "kind": "initials",
+      "cue": "K + Q initials"
+    }
+  ],
+  "KR": [
+    {
+      "word": "kangaroo rat",
+      "kind": "initials",
+      "cue": "K + R initials"
+    },
+    {
+      "word": "key ring",
+      "kind": "initials",
+      "cue": "K + R initials"
+    },
+    {
+      "word": "krill",
+      "kind": "letters",
+      "cue": "K…R in order"
+    },
+    {
+      "word": "kayak racer",
+      "kind": "initials",
+      "cue": "K + R initials"
+    }
+  ],
+  "KS": [
+    {
+      "word": "kite surfer",
+      "kind": "initials",
+      "cue": "K + S initials"
+    },
+    {
+      "word": "kitchen sponge",
+      "kind": "initials",
+      "cue": "K + S initials"
+    },
+    {
+      "word": "kiwi slice",
+      "kind": "initials",
+      "cue": "K + S initials"
+    },
+    {
+      "word": "karaoke stage",
+      "kind": "initials",
+      "cue": "K + S initials"
+    }
+  ],
+  "KT": [
+    {
+      "word": "kitchen timer",
+      "kind": "initials",
+      "cue": "K + T initials"
+    },
+    {
+      "word": "karate trophy",
+      "kind": "initials",
+      "cue": "K + T initials"
+    },
+    {
+      "word": "koi tattoo",
+      "kind": "initials",
+      "cue": "K + T initials"
+    },
+    {
+      "word": "knitted tie",
+      "kind": "initials",
+      "cue": "K + T initials"
+    },
+    {
+      "word": "key tag",
+      "kind": "initials",
+      "cue": "K + T initials"
+    }
+  ],
+  "KU": [
+    {
+      "word": "karate uniform",
+      "kind": "initials",
+      "cue": "K + U initials"
+    },
+    {
+      "word": "kitchen utensil",
+      "kind": "initials",
+      "cue": "K + U initials"
+    },
+    {
+      "word": "knitted unicorn",
+      "kind": "initials",
+      "cue": "K + U initials"
+    },
+    {
+      "word": "kudzu",
+      "kind": "letters",
+      "cue": "K…U in order"
+    }
+  ],
+  "KW": [
+    {
+      "word": "knitted whale",
+      "kind": "initials",
+      "cue": "K + W initials"
+    },
+    {
+      "word": "karate warrior",
+      "kind": "initials",
+      "cue": "K + W initials"
+    },
+    {
+      "word": "kiwi waffle",
+      "kind": "initials",
+      "cue": "K + W initials"
+    },
+    {
+      "word": "kitchen whisk",
+      "kind": "initials",
+      "cue": "K + W initials"
+    }
+  ],
+  "KX": [
+    {
+      "word": "K'NEX",
+      "kind": "letters",
+      "cue": "K…X in order"
+    },
+    {
+      "word": "Kawasaki KX",
+      "kind": "letters",
+      "cue": "K…X in order"
+    },
+    {
+      "word": "knight axe",
+      "kind": "letters",
+      "cue": "K…X in order"
+    },
+    {
+      "word": "karate X-ray",
+      "kind": "initials",
+      "cue": "K + X initials"
+    }
+  ],
+  "LB": [
+    {
+      "word": "lunchbox",
+      "kind": "letters",
+      "cue": "L…B in order"
+    },
+    {
+      "word": "lifeboat",
+      "kind": "letters",
+      "cue": "L…B in order"
+    },
+    {
+      "word": "lobster bisque",
+      "kind": "initials",
+      "cue": "L + B initials"
+    },
+    {
+      "word": "log bridge",
+      "kind": "initials",
+      "cue": "L + B initials"
+    },
+    {
+      "word": "leather boots",
+      "kind": "initials",
+      "cue": "L + B initials"
+    }
+  ],
+  "LC": [
+    {
+      "word": "locust",
+      "kind": "letters",
+      "cue": "L…C in order"
+    },
+    {
+      "word": "lava cake",
+      "kind": "initials",
+      "cue": "L + C initials"
+    },
+    {
+      "word": "lion cub",
+      "kind": "initials",
+      "cue": "L + C initials"
+    },
+    {
+      "word": "leather couch",
+      "kind": "initials",
+      "cue": "L + C initials"
+    },
+    {
+      "word": "leprechaun",
+      "kind": "letters",
+      "cue": "L…C in order"
+    }
+  ],
+  "LD": [
+    {
+      "word": "lemon drop",
+      "kind": "initials",
+      "cue": "L + D initials"
+    },
+    {
+      "word": "laundry detergent",
+      "kind": "initials",
+      "cue": "L + D initials"
+    },
+    {
+      "word": "lawn dart",
+      "kind": "initials",
+      "cue": "L + D initials"
+    },
+    {
+      "word": "leotard",
+      "kind": "letters",
+      "cue": "L…D in order"
+    },
+    {
+      "word": "lemonade",
+      "kind": "letters",
+      "cue": "L…D in order"
+    }
+  ],
+  "LF": [
+    {
+      "word": "life raft",
+      "kind": "letters",
+      "cue": "L…F in order"
+    },
+    {
+      "word": "lava flow",
+      "kind": "initials",
+      "cue": "L + F initials"
+    },
+    {
+      "word": "lionfish",
+      "kind": "letters",
+      "cue": "L…F in order"
+    },
+    {
+      "word": "lady finger",
+      "kind": "initials",
+      "cue": "L + F initials"
+    },
+    {
+      "word": "leather football",
+      "kind": "initials",
+      "cue": "L + F initials"
+    }
+  ],
+  "LG": [
+    {
+      "word": "ladybug",
+      "kind": "letters",
+      "cue": "L…G in order"
+    },
+    {
+      "word": "luggage",
+      "kind": "letters",
+      "cue": "L…G in order"
+    },
+    {
+      "word": "lifeguard",
+      "kind": "letters",
+      "cue": "L…G in order"
+    },
+    {
+      "word": "lemon grater",
+      "kind": "initials",
+      "cue": "L + G initials"
+    },
+    {
+      "word": "lasagna",
+      "kind": "letters",
+      "cue": "L…G in order"
+    }
+  ],
+  "LH": [
+    {
+      "word": "lemon honey",
+      "kind": "initials",
+      "cue": "L + H initials"
+    },
+    {
+      "word": "leather hat",
+      "kind": "initials",
+      "cue": "L + H initials"
+    },
+    {
+      "word": "longhorn steer",
+      "kind": "letters",
+      "cue": "L…H in order"
+    }
+  ],
+  "LI": [
+    {
+      "word": "lime",
+      "kind": "letters",
+      "cue": "L…I in order"
+    },
+    {
+      "word": "lilac flowers",
+      "kind": "letters",
+      "cue": "L…I in order"
+    }
+  ],
+  "LJ": [
+    {
+      "word": "lemon jelly",
+      "kind": "initials",
+      "cue": "L + J initials"
+    },
+    {
+      "word": "lime juice",
+      "kind": "initials",
+      "cue": "L + J initials"
+    },
+    {
+      "word": "life jacket",
+      "kind": "initials",
+      "cue": "L + J initials"
+    }
+  ],
+  "LK": [
+    {
+      "word": "lark",
+      "kind": "letters",
+      "cue": "L…K in order"
+    },
+    {
+      "word": "leather keyring",
+      "kind": "initials",
+      "cue": "L + K initials"
+    },
+    {
+      "word": "lucky knot",
+      "kind": "initials",
+      "cue": "L + K initials"
+    },
+    {
+      "word": "lipstick",
+      "kind": "letters",
+      "cue": "L…K in order"
+    },
+    {
+      "word": "locksmith",
+      "kind": "letters",
+      "cue": "L…K in order"
+    }
+  ],
+  "LM": [
+    {
+      "word": "limousine",
+      "kind": "letters",
+      "cue": "L…M in order"
+    },
+    {
+      "word": "lemon meringue",
+      "kind": "initials",
+      "cue": "L + M initials"
+    },
+    {
+      "word": "lemur",
+      "kind": "letters",
+      "cue": "L…M in order"
+    },
+    {
+      "word": "loom",
+      "kind": "letters",
+      "cue": "L…M in order"
+    },
+    {
+      "word": "lima bean",
+      "kind": "letters",
+      "cue": "L…M in order"
+    }
+  ],
+  "LN": [
+    {
+      "word": "lunch napkin",
+      "kind": "initials",
+      "cue": "L + N initials"
+    },
+    {
+      "word": "lion necklace",
+      "kind": "initials",
+      "cue": "L + N initials"
+    },
+    {
+      "word": "linen",
+      "kind": "letters",
+      "cue": "L…N in order"
+    },
+    {
+      "word": "lawn gnome",
+      "kind": "letters",
+      "cue": "L…N in order"
+    },
+    {
+      "word": "lunar night",
+      "kind": "initials",
+      "cue": "L + N initials"
+    }
+  ],
+  "LO": [
+    {
+      "word": "lotus",
+      "kind": "letters",
+      "cue": "L…O in order"
+    }
+  ],
+  "LP": [
+    {
+      "word": "lily pond",
+      "kind": "initials",
+      "cue": "L + P initials"
+    },
+    {
+      "word": "leopard paw",
+      "kind": "initials",
+      "cue": "L + P initials"
+    },
+    {
+      "word": "laser pointer",
+      "kind": "initials",
+      "cue": "L + P initials"
+    },
+    {
+      "word": "laptop",
+      "kind": "letters",
+      "cue": "L…P in order"
+    },
+    {
+      "word": "leather pouch",
+      "kind": "initials",
+      "cue": "L + P initials"
+    }
+  ],
+  "LQ": [
+    {
+      "word": "lace quilt",
+      "kind": "initials",
+      "cue": "L + Q initials"
+    },
+    {
+      "word": "lunar queen",
+      "kind": "initials",
+      "cue": "L + Q initials"
+    },
+    {
+      "word": "leaping quokka",
+      "kind": "initials",
+      "cue": "L + Q initials"
+    },
+    {
+      "word": "lemon quiche",
+      "kind": "initials",
+      "cue": "L + Q initials"
+    },
+    {
+      "word": "lime quesadilla",
+      "kind": "initials",
+      "cue": "L + Q initials"
+    }
+  ],
+  "LR": [
+    {
+      "word": "lobster roll",
+      "kind": "initials",
+      "cue": "L + R initials"
+    },
+    {
+      "word": "lawn roller",
+      "kind": "initials",
+      "cue": "L + R initials"
+    },
+    {
+      "word": "leather reins",
+      "kind": "initials",
+      "cue": "L + R initials"
+    },
+    {
+      "word": "lion roar",
+      "kind": "initials",
+      "cue": "L + R initials"
+    },
+    {
+      "word": "lunar rover",
+      "kind": "initials",
+      "cue": "L + R initials"
+    }
+  ],
+  "LS": [
+    {
+      "word": "laser",
+      "kind": "letters",
+      "cue": "L…S in order"
+    },
+    {
+      "word": "lotus seedpod",
+      "kind": "initials",
+      "cue": "L + S initials"
+    },
+    {
+      "word": "lava stone",
+      "kind": "initials",
+      "cue": "L + S initials"
+    },
+    {
+      "word": "lemon squeezer",
+      "kind": "initials",
+      "cue": "L + S initials"
+    },
+    {
+      "word": "leather saddle",
+      "kind": "initials",
+      "cue": "L + S initials"
+    }
+  ],
+  "LT": [
+    {
+      "word": "lettuce taco",
+      "kind": "initials",
+      "cue": "L + T initials"
+    },
+    {
+      "word": "lava tube",
+      "kind": "initials",
+      "cue": "L + T initials"
+    },
+    {
+      "word": "lobster trap",
+      "kind": "initials",
+      "cue": "L + T initials"
+    },
+    {
+      "word": "latte",
+      "kind": "letters",
+      "cue": "L…T in order"
+    },
+    {
+      "word": "lemon tart",
+      "kind": "initials",
+      "cue": "L + T initials"
+    }
+  ],
+  "LU": [
+    {
+      "word": "lace umbrella",
+      "kind": "initials",
+      "cue": "L + U initials"
+    },
+    {
+      "word": "leaping unicorn",
+      "kind": "initials",
+      "cue": "L + U initials"
+    }
+  ],
+  "LV": [
+    {
+      "word": "lava lamp",
+      "kind": "letters",
+      "cue": "L…V in LaVa lamp"
+    },
+    {
+      "word": "laboratory vial",
+      "kind": "initials",
+      "cue": "L + V initials"
+    },
+    {
+      "word": "lily vase",
+      "kind": "initials",
+      "cue": "L + V initials"
+    },
+    {
+      "word": "liver",
+      "kind": "letters",
+      "cue": "L…V in order"
+    },
+    {
+      "word": "lever",
+      "kind": "letters",
+      "cue": "L…V in order"
+    }
+  ],
+  "LW": [
+    {
+      "word": "lake waterfall",
+      "kind": "initials",
+      "cue": "L + W initials"
+    },
+    {
+      "word": "leather wallet",
+      "kind": "initials",
+      "cue": "L + W initials"
+    },
+    {
+      "word": "lemon wedge",
+      "kind": "initials",
+      "cue": "L + W initials"
+    },
+    {
+      "word": "lace wings",
+      "kind": "initials",
+      "cue": "L + W initials"
+    }
+  ],
+  "LX": [
+    {
+      "word": "Linux penguin",
+      "kind": "letters",
+      "cue": "L…X in order"
+    },
+    {
+      "word": "Lexus car",
+      "kind": "letters",
+      "cue": "L…X in order"
+    },
+    {
+      "word": "lunchbox X-ray",
+      "kind": "initials",
+      "cue": "L + X initials"
+    },
+    {
+      "word": "lynx kitten",
+      "kind": "letters",
+      "cue": "L…X in order"
+    },
+    {
+      "word": "latex balloon",
+      "kind": "letters",
+      "cue": "L…X in order"
+    }
+  ],
+  "MB": [
+    {
+      "word": "motorbike",
+      "kind": "letters",
+      "cue": "M…B in order"
+    },
+    {
+      "word": "mountain bike",
+      "kind": "initials",
+      "cue": "M + B initials"
+    },
+    {
+      "word": "measuring beaker",
+      "kind": "initials",
+      "cue": "M + B initials"
+    },
+    {
+      "word": "meatball",
+      "kind": "letters",
+      "cue": "M…B in order"
+    }
+  ],
+  "MC": [
+    {
+      "word": "macaroni cheese",
+      "kind": "initials",
+      "cue": "M + C initials"
+    },
+    {
+      "word": "magic carpet",
+      "kind": "initials",
+      "cue": "M + C initials"
+    },
+    {
+      "word": "macaw",
+      "kind": "letters",
+      "cue": "M…C in order"
+    },
+    {
+      "word": "moon crater",
+      "kind": "initials",
+      "cue": "M + C initials"
+    },
+    {
+      "word": "marching cymbals",
+      "kind": "initials",
+      "cue": "M + C initials"
+    }
+  ],
+  "MD": [
+    {
+      "word": "mandolin",
+      "kind": "letters",
+      "cue": "M…D in order"
+    },
+    {
+      "word": "maple doughnut",
+      "kind": "initials",
+      "cue": "M + D initials"
+    },
+    {
+      "word": "Medusa",
+      "kind": "letters",
+      "cue": "M…D in order"
+    },
+    {
+      "word": "mandrill",
+      "kind": "letters",
+      "cue": "M…D in order"
+    },
+    {
+      "word": "mouse detective",
+      "kind": "initials",
+      "cue": "M + D initials"
+    }
+  ],
+  "ME": [
+    {
+      "word": "meerkat",
+      "kind": "letters",
+      "cue": "M…E in order"
+    },
+    {
+      "word": "meteor",
+      "kind": "letters",
+      "cue": "M…E in order"
+    },
+    {
+      "word": "meadow",
+      "kind": "letters",
+      "cue": "M…E in order"
+    },
+    {
+      "word": "megaphone",
+      "kind": "letters",
+      "cue": "M…E in order"
+    }
+  ],
+  "MF": [
+    {
+      "word": "milk frother",
+      "kind": "initials",
+      "cue": "M + F initials"
+    },
+    {
+      "word": "mango float",
+      "kind": "initials",
+      "cue": "M + F initials"
+    },
+    {
+      "word": "metal fork",
+      "kind": "initials",
+      "cue": "M + F initials"
+    },
+    {
+      "word": "maple flute",
+      "kind": "initials",
+      "cue": "M + F initials"
+    }
+  ],
+  "MG": [
+    {
+      "word": "magnifying glass",
+      "kind": "initials",
+      "cue": "M + G initials"
+    },
+    {
+      "word": "marigold",
+      "kind": "letters",
+      "cue": "M…G in order"
+    },
+    {
+      "word": "mini golf",
+      "kind": "initials",
+      "cue": "M + G initials"
+    },
+    {
+      "word": "mango gelato",
+      "kind": "initials",
+      "cue": "M + G initials"
+    },
+    {
+      "word": "magic genie",
+      "kind": "initials",
+      "cue": "M + G initials"
+    }
+  ],
+  "MH": [
+    {
+      "word": "maple harp",
+      "kind": "initials",
+      "cue": "M + H initials"
+    },
+    {
+      "word": "mushroom house",
+      "kind": "initials",
+      "cue": "M + H initials"
+    },
+    {
+      "word": "milk honey",
+      "kind": "initials",
+      "cue": "M + H initials"
+    }
+  ],
+  "MI": [
+    {
+      "word": "microphone",
+      "kind": "letters",
+      "cue": "M…I in order"
+    },
+    {
+      "word": "mint",
+      "kind": "letters",
+      "cue": "M…I in order"
+    }
+  ],
+  "MJ": [
+    {
+      "word": "mason jar",
+      "kind": "initials",
+      "cue": "M + J initials"
+    },
+    {
+      "word": "mango juice",
+      "kind": "initials",
+      "cue": "M + J initials"
+    },
+    {
+      "word": "moon jelly",
+      "kind": "initials",
+      "cue": "M + J initials"
+    }
+  ],
+  "MK": [
+    {
+      "word": "milkshake",
+      "kind": "letters",
+      "cue": "M…K in order"
+    },
+    {
+      "word": "monk",
+      "kind": "letters",
+      "cue": "M…K in order"
+    },
+    {
+      "word": "maple key",
+      "kind": "initials",
+      "cue": "M + K initials"
+    },
+    {
+      "word": "mackerel",
+      "kind": "letters",
+      "cue": "M…K in order"
+    },
+    {
+      "word": "musketeer",
+      "kind": "letters",
+      "cue": "M…K in order"
+    }
+  ],
+  "ML": [
+    {
+      "word": "maple leaf",
+      "kind": "initials",
+      "cue": "M + L initials"
+    },
+    {
+      "word": "mallet",
+      "kind": "letters",
+      "cue": "M…L in order"
+    },
+    {
+      "word": "moon lander",
+      "kind": "initials",
+      "cue": "M + L initials"
+    },
+    {
+      "word": "molar",
+      "kind": "letters",
+      "cue": "M…L in order"
+    },
+    {
+      "word": "mole",
+      "kind": "letters",
+      "cue": "M…L in order"
+    }
+  ],
+  "MN": [
+    {
+      "word": "mountain",
+      "kind": "letters",
+      "cue": "M…N in order"
+    },
+    {
+      "word": "mango nectar",
+      "kind": "initials",
+      "cue": "M + N initials"
+    },
+    {
+      "word": "magnet nails",
+      "kind": "initials",
+      "cue": "M + N initials"
+    },
+    {
+      "word": "manatee",
+      "kind": "letters",
+      "cue": "M…N in order"
+    },
+    {
+      "word": "mandarin",
+      "kind": "letters",
+      "cue": "M…N in order"
+    }
+  ],
+  "MO": [
+    {
+      "word": "mosaic",
+      "kind": "letters",
+      "cue": "M…O in MOsaiC"
+    },
+    {
+      "word": "mountain owl",
+      "kind": "initials",
+      "cue": "M + O initials"
+    }
+  ],
+  "MP": [
+    {
+      "word": "maple pancake",
+      "kind": "initials",
+      "cue": "M + P initials"
+    },
+    {
+      "word": "mushroom pizza",
+      "kind": "initials",
+      "cue": "M + P initials"
+    },
+    {
+      "word": "magic potion",
+      "kind": "initials",
+      "cue": "M + P initials"
+    },
+    {
+      "word": "metal pliers",
+      "kind": "initials",
+      "cue": "M + P initials"
+    },
+    {
+      "word": "marble palace",
+      "kind": "initials",
+      "cue": "M + P initials"
+    }
+  ],
+  "MQ": [
+    {
+      "word": "medieval queen",
+      "kind": "initials",
+      "cue": "M + Q initials"
+    },
+    {
+      "word": "mango quiche",
+      "kind": "initials",
+      "cue": "M + Q initials"
+    },
+    {
+      "word": "miniature quail",
+      "kind": "initials",
+      "cue": "M + Q initials"
+    },
+    {
+      "word": "moon quilt",
+      "kind": "initials",
+      "cue": "M + Q initials"
+    }
+  ],
+  "MR": [
+    {
+      "word": "motor",
+      "kind": "letters",
+      "cue": "M…R in order"
+    },
+    {
+      "word": "mushroom ring",
+      "kind": "initials",
+      "cue": "M + R initials"
+    },
+    {
+      "word": "marble rocket",
+      "kind": "initials",
+      "cue": "M + R initials"
+    },
+    {
+      "word": "meringue",
+      "kind": "letters",
+      "cue": "M…R in order"
+    },
+    {
+      "word": "marmot",
+      "kind": "letters",
+      "cue": "M…R in order"
+    }
+  ],
+  "MS": [
+    {
+      "word": "moonstone",
+      "kind": "letters",
+      "cue": "M…S in order"
+    },
+    {
+      "word": "mustache",
+      "kind": "letters",
+      "cue": "M…S in order"
+    },
+    {
+      "word": "maple syrup",
+      "kind": "initials",
+      "cue": "M + S initials"
+    },
+    {
+      "word": "marshmallow snowman",
+      "kind": "initials",
+      "cue": "M + S initials"
+    },
+    {
+      "word": "mango smoothie",
+      "kind": "initials",
+      "cue": "M + S initials"
+    }
+  ],
+  "MT": [
+    {
+      "word": "mountain tent",
+      "kind": "initials",
+      "cue": "M + T initials"
+    },
+    {
+      "word": "milk tea",
+      "kind": "initials",
+      "cue": "M + T initials"
+    },
+    {
+      "word": "measuring tape",
+      "kind": "initials",
+      "cue": "M + T initials"
+    },
+    {
+      "word": "mousetrap",
+      "kind": "letters",
+      "cue": "M…T in order"
+    },
+    {
+      "word": "marble tower",
+      "kind": "initials",
+      "cue": "M + T initials"
+    }
+  ],
+  "MU": [
+    {
+      "word": "military uniform",
+      "kind": "initials",
+      "cue": "M + U initials"
+    },
+    {
+      "word": "mango umbrella",
+      "kind": "initials",
+      "cue": "M + U initials"
+    },
+    {
+      "word": "moon unicorn",
+      "kind": "initials",
+      "cue": "M + U initials"
+    }
+  ],
+  "MV": [
+    {
+      "word": "metal vise",
+      "kind": "initials",
+      "cue": "M + V initials"
+    },
+    {
+      "word": "minivan",
+      "kind": "letters",
+      "cue": "M…V in order"
+    },
+    {
+      "word": "miniature village",
+      "kind": "initials",
+      "cue": "M + V initials"
+    }
+  ],
+  "MW": [
+    {
+      "word": "mill wheel",
+      "kind": "initials",
+      "cue": "M + W initials"
+    },
+    {
+      "word": "magic wand",
+      "kind": "initials",
+      "cue": "M + W initials"
+    },
+    {
+      "word": "maple waffle",
+      "kind": "initials",
+      "cue": "M + W initials"
+    },
+    {
+      "word": "monkey wrench",
+      "kind": "initials",
+      "cue": "M + W initials"
+    },
+    {
+      "word": "mountain waterfall",
+      "kind": "initials",
+      "cue": "M + W initials"
+    }
+  ],
+  "MX": [
+    {
+      "word": "mixing bowl",
+      "kind": "letters",
+      "cue": "M…X in order"
+    },
+    {
+      "word": "musk ox",
+      "kind": "letters",
+      "cue": "M…X in order"
+    },
+    {
+      "word": "motorcycle X-ray",
+      "kind": "initials",
+      "cue": "M + X initials"
+    },
+    {
+      "word": "marble xylophone",
+      "kind": "initials",
+      "cue": "M + X initials"
+    },
+    {
+      "word": "mailbox X-ray",
+      "kind": "initials",
+      "cue": "M + X initials"
+    }
+  ],
+  "NA": [
+    {
+      "word": "nativity scene",
+      "kind": "letters",
+      "cue": "N…A in order"
+    }
+  ],
+  "NB": [
+    {
+      "word": "nail brush",
+      "kind": "initials",
+      "cue": "N + B initials"
+    },
+    {
+      "word": "nut bowl",
+      "kind": "initials",
+      "cue": "N + B initials"
+    },
+    {
+      "word": "neon bicycle",
+      "kind": "initials",
+      "cue": "N + B initials"
+    },
+    {
+      "word": "night bus",
+      "kind": "initials",
+      "cue": "N + B initials"
+    },
+    {
+      "word": "noodle bowl",
+      "kind": "initials",
+      "cue": "N + B initials"
+    }
+  ],
+  "NC": [
+    {
+      "word": "nail clippers",
+      "kind": "initials",
+      "cue": "N + C initials"
+    },
+    {
+      "word": "neon cactus",
+      "kind": "initials",
+      "cue": "N + C initials"
+    },
+    {
+      "word": "noodle chef",
+      "kind": "initials",
+      "cue": "N + C initials"
+    },
+    {
+      "word": "nectarine",
+      "kind": "letters",
+      "cue": "N…C in order"
+    },
+    {
+      "word": "nut cluster",
+      "kind": "initials",
+      "cue": "N + C initials"
+    }
+  ],
+  "ND": [
+    {
+      "word": "nesting doll",
+      "kind": "initials",
+      "cue": "N + D initials"
+    },
+    {
+      "word": "neon dragon",
+      "kind": "initials",
+      "cue": "N + D initials"
+    },
+    {
+      "word": "noodle dumpling",
+      "kind": "initials",
+      "cue": "N + D initials"
+    },
+    {
+      "word": "nut driver",
+      "kind": "initials",
+      "cue": "N + D initials"
+    },
+    {
+      "word": "naval destroyer",
+      "kind": "initials",
+      "cue": "N + D initials"
+    }
+  ],
+  "NE": [
+    {
+      "word": "nest egg",
+      "kind": "initials",
+      "cue": "N + E initials"
+    },
+    {
+      "word": "neon elephant",
+      "kind": "initials",
+      "cue": "N + E initials"
+    },
+    {
+      "word": "Nerf blaster",
+      "kind": "letters",
+      "cue": "N…E in order"
+    }
+  ],
+  "NF": [
+    {
+      "word": "neon flamingo",
+      "kind": "initials",
+      "cue": "N + F initials"
+    },
+    {
+      "word": "noodle fork",
+      "kind": "initials",
+      "cue": "N + F initials"
+    },
+    {
+      "word": "nut flour",
+      "kind": "initials",
+      "cue": "N + F initials"
+    },
+    {
+      "word": "ninja fan",
+      "kind": "initials",
+      "cue": "N + F initials"
+    }
+  ],
+  "NG": [
+    {
+      "word": "night goggles",
+      "kind": "initials",
+      "cue": "N + G initials"
+    },
+    {
+      "word": "neon guitar",
+      "kind": "initials",
+      "cue": "N + G initials"
+    },
+    {
+      "word": "nut grinder",
+      "kind": "initials",
+      "cue": "N + G initials"
+    },
+    {
+      "word": "nurse gloves",
+      "kind": "initials",
+      "cue": "N + G initials"
+    }
+  ],
+  "NH": [
+    {
+      "word": "nurse hat",
+      "kind": "initials",
+      "cue": "N + H initials"
+    },
+    {
+      "word": "noodle house",
+      "kind": "initials",
+      "cue": "N + H initials"
+    },
+    {
+      "word": "neon horse",
+      "kind": "initials",
+      "cue": "N + H initials"
+    },
+    {
+      "word": "nut hammer",
+      "kind": "initials",
+      "cue": "N + H initials"
+    }
+  ],
+  "NI": [
+    {
+      "word": "neon iguana",
+      "kind": "initials",
+      "cue": "N + I initials"
+    },
+    {
+      "word": "nut ice cream",
+      "kind": "initials",
+      "cue": "N + I initials"
+    }
+  ],
+  "NJ": [
+    {
+      "word": "ninja jump",
+      "kind": "initials",
+      "cue": "N + J initials"
+    },
+    {
+      "word": "neon jellyfish",
+      "kind": "initials",
+      "cue": "N + J initials"
+    },
+    {
+      "word": "nut jar",
+      "kind": "initials",
+      "cue": "N + J initials"
+    },
+    {
+      "word": "nurse jacket",
+      "kind": "initials",
+      "cue": "N + J initials"
+    }
+  ],
+  "NK": [
+    {
+      "word": "neon kite",
+      "kind": "initials",
+      "cue": "N + K initials"
+    },
+    {
+      "word": "naval knot",
+      "kind": "initials",
+      "cue": "N + K initials"
+    },
+    {
+      "word": "ninja katana",
+      "kind": "initials",
+      "cue": "N + K initials"
+    },
+    {
+      "word": "neon koala",
+      "kind": "initials",
+      "cue": "N + K initials"
+    },
+    {
+      "word": "nutcracker king",
+      "kind": "initials",
+      "cue": "N + K initials"
+    }
+  ],
+  "NL": [
+    {
+      "word": "neon lamp",
+      "kind": "initials",
+      "cue": "N + L initials"
+    },
+    {
+      "word": "northern lights",
+      "kind": "initials",
+      "cue": "N + L initials"
+    },
+    {
+      "word": "nylon rope",
+      "kind": "letters",
+      "cue": "N…L in order"
+    },
+    {
+      "word": "nozzle",
+      "kind": "letters",
+      "cue": "N…L in order"
+    },
+    {
+      "word": "ninja ladder",
+      "kind": "initials",
+      "cue": "N + L initials"
+    }
+  ],
+  "NM": [
+    {
+      "word": "ninja mask",
+      "kind": "initials",
+      "cue": "N + M initials"
+    },
+    {
+      "word": "noodle machine",
+      "kind": "initials",
+      "cue": "N + M initials"
+    },
+    {
+      "word": "neon mushroom",
+      "kind": "initials",
+      "cue": "N + M initials"
+    },
+    {
+      "word": "nutmeg mill",
+      "kind": "initials",
+      "cue": "N + M initials"
+    },
+    {
+      "word": "night moth",
+      "kind": "initials",
+      "cue": "N + M initials"
+    }
+  ],
+  "NO": [
+    {
+      "word": "nut oil",
+      "kind": "initials",
+      "cue": "N + O initials"
+    },
+    {
+      "word": "neon owl",
+      "kind": "initials",
+      "cue": "N + O initials"
+    },
+    {
+      "word": "navy overcoat",
+      "kind": "initials",
+      "cue": "N + O initials"
+    },
+    {
+      "word": "noodle octopus",
+      "kind": "initials",
+      "cue": "N + O initials"
+    },
+    {
+      "word": "nacho oven",
+      "kind": "initials",
+      "cue": "N + O initials"
+    }
+  ],
+  "NP": [
+    {
+      "word": "nail polish",
+      "kind": "initials",
+      "cue": "N + P initials"
+    },
+    {
+      "word": "ninja panda",
+      "kind": "initials",
+      "cue": "N + P initials"
+    },
+    {
+      "word": "neon pineapple",
+      "kind": "initials",
+      "cue": "N + P initials"
+    },
+    {
+      "word": "noodle pot",
+      "kind": "initials",
+      "cue": "N + P initials"
+    },
+    {
+      "word": "nut pie",
+      "kind": "initials",
+      "cue": "N + P initials"
+    }
+  ],
+  "NQ": [
+    {
+      "word": "neon queen",
+      "kind": "initials",
+      "cue": "N + Q initials"
+    },
+    {
+      "word": "nut quiche",
+      "kind": "initials",
+      "cue": "N + Q initials"
+    },
+    {
+      "word": "needlepoint quilt",
+      "kind": "initials",
+      "cue": "N + Q initials"
+    },
+    {
+      "word": "night quail",
+      "kind": "initials",
+      "cue": "N + Q initials"
+    },
+    {
+      "word": "naval quarterdeck",
+      "kind": "initials",
+      "cue": "N + Q initials"
+    }
+  ],
+  "NR": [
+    {
+      "word": "neon rainbow",
+      "kind": "initials",
+      "cue": "N + R initials"
+    },
+    {
+      "word": "nut roaster",
+      "kind": "initials",
+      "cue": "N + R initials"
+    },
+    {
+      "word": "Nile river",
+      "kind": "initials",
+      "cue": "N + R initials"
+    },
+    {
+      "word": "ninja robot",
+      "kind": "initials",
+      "cue": "N + R initials"
+    },
+    {
+      "word": "nurse",
+      "kind": "letters",
+      "cue": "N…R in order"
+    }
+  ],
+  "NS": [
+    {
+      "word": "ninja star",
+      "kind": "initials",
+      "cue": "N + S initials"
+    },
+    {
+      "word": "neon snail",
+      "kind": "initials",
+      "cue": "N + S initials"
+    },
+    {
+      "word": "noodle soup",
+      "kind": "initials",
+      "cue": "N + S initials"
+    },
+    {
+      "word": "nut shell",
+      "kind": "initials",
+      "cue": "N + S initials"
+    },
+    {
+      "word": "nurse syringe",
+      "kind": "initials",
+      "cue": "N + S initials"
+    }
+  ],
+  "NT": [
+    {
+      "word": "ninja turtle",
+      "kind": "initials",
+      "cue": "N + T initials"
+    },
+    {
+      "word": "neon tiger",
+      "kind": "initials",
+      "cue": "N + T initials"
+    },
+    {
+      "word": "nurse thermometer",
+      "kind": "initials",
+      "cue": "N + T initials"
+    },
+    {
+      "word": "nut tart",
+      "kind": "initials",
+      "cue": "N + T initials"
+    },
+    {
+      "word": "night telescope",
+      "kind": "initials",
+      "cue": "N + T initials"
+    }
+  ],
+  "NU": [
+    {
+      "word": "nurse uniform",
+      "kind": "initials",
+      "cue": "N + U initials"
+    }
+  ],
+  "NV": [
+    {
+      "word": "neon violin",
+      "kind": "initials",
+      "cue": "N + V initials"
+    },
+    {
+      "word": "nutcracker village",
+      "kind": "initials",
+      "cue": "N + V initials"
+    },
+    {
+      "word": "ninja van",
+      "kind": "initials",
+      "cue": "N + V initials"
+    },
+    {
+      "word": "navy vest",
+      "kind": "initials",
+      "cue": "N + V initials"
+    },
+    {
+      "word": "noodle volcano",
+      "kind": "initials",
+      "cue": "N + V initials"
+    }
+  ],
+  "NW": [
+    {
+      "word": "neon whale",
+      "kind": "initials",
+      "cue": "N + W initials"
+    },
+    {
+      "word": "nut waffle",
+      "kind": "initials",
+      "cue": "N + W initials"
+    },
+    {
+      "word": "noodle wok",
+      "kind": "initials",
+      "cue": "N + W initials"
+    },
+    {
+      "word": "nurse watch",
+      "kind": "initials",
+      "cue": "N + W initials"
+    },
+    {
+      "word": "ninja wolf",
+      "kind": "initials",
+      "cue": "N + W initials"
+    }
+  ],
+  "NX": [
+    {
+      "word": "neon xylophone",
+      "kind": "initials",
+      "cue": "N + X initials"
+    },
+    {
+      "word": "ninja X-ray",
+      "kind": "initials",
+      "cue": "N + X initials"
+    },
+    {
+      "word": "Nexus phone",
+      "kind": "letters",
+      "cue": "N…X in order"
+    },
+    {
+      "word": "Nixon portrait",
+      "kind": "letters",
+      "cue": "N…X in order"
+    },
+    {
+      "word": "Ninja ZX motorcycle",
+      "kind": "letters",
+      "cue": "N…X in order"
+    }
+  ],
+  "OA": [
+    {
+      "word": "orange astronaut",
+      "kind": "initials",
+      "cue": "O + A initials"
+    },
+    {
+      "word": "olive amphora",
+      "kind": "initials",
+      "cue": "O + A initials"
+    },
+    {
+      "word": "oak acorn",
+      "kind": "initials",
+      "cue": "O + A initials"
+    },
+    {
+      "word": "ocean anemone",
+      "kind": "initials",
+      "cue": "O + A initials"
+    },
+    {
+      "word": "oasis",
+      "kind": "letters",
+      "cue": "O…A in order"
+    }
+  ],
+  "OB": [
+    {
+      "word": "obelisk",
+      "kind": "letters",
+      "cue": "O…B in order"
+    },
+    {
+      "word": "observatory",
+      "kind": "letters",
+      "cue": "O…B in order"
+    },
+    {
+      "word": "ocean buoy",
+      "kind": "initials",
+      "cue": "O + B initials"
+    },
+    {
+      "word": "owl backpack",
+      "kind": "initials",
+      "cue": "O + B initials"
+    }
+  ],
+  "OC": [
+    {
+      "word": "ocean coral",
+      "kind": "initials",
+      "cue": "O + C initials"
+    },
+    {
+      "word": "oyster cracker",
+      "kind": "initials",
+      "cue": "O + C initials"
+    },
+    {
+      "word": "orange clock",
+      "kind": "initials",
+      "cue": "O + C initials"
+    },
+    {
+      "word": "ocarina",
+      "kind": "letters",
+      "cue": "O…C in order"
+    },
+    {
+      "word": "oak chest",
+      "kind": "initials",
+      "cue": "O + C initials"
+    }
+  ],
+  "OD": [
+    {
+      "word": "orchard",
+      "kind": "letters",
+      "cue": "O…D in order"
+    },
+    {
+      "word": "oak door",
+      "kind": "initials",
+      "cue": "O + D initials"
+    },
+    {
+      "word": "owl detective",
+      "kind": "initials",
+      "cue": "O + D initials"
+    },
+    {
+      "word": "oil drum",
+      "kind": "initials",
+      "cue": "O + D initials"
+    },
+    {
+      "word": "ocean dolphin",
+      "kind": "initials",
+      "cue": "O + D initials"
+    }
+  ],
+  "OE": [
+    {
+      "word": "ostrich egg",
+      "kind": "initials",
+      "cue": "O + E initials"
+    },
+    {
+      "word": "oak elf",
+      "kind": "initials",
+      "cue": "O + E initials"
+    },
+    {
+      "word": "orange elephant",
+      "kind": "initials",
+      "cue": "O + E initials"
+    },
+    {
+      "word": "ocean eel",
+      "kind": "initials",
+      "cue": "O + E initials"
+    },
+    {
+      "word": "oven ember",
+      "kind": "initials",
+      "cue": "O + E initials"
+    }
+  ],
+  "OF": [
+    {
+      "word": "ocean foam",
+      "kind": "initials",
+      "cue": "O + F initials"
+    },
+    {
+      "word": "orange fox",
+      "kind": "initials",
+      "cue": "O + F initials"
+    },
+    {
+      "word": "oak flute",
+      "kind": "initials",
+      "cue": "O + F initials"
+    },
+    {
+      "word": "origami frog",
+      "kind": "initials",
+      "cue": "O + F initials"
+    },
+    {
+      "word": "oil funnel",
+      "kind": "initials",
+      "cue": "O + F initials"
+    }
+  ],
+  "OG": [
+    {
+      "word": "orangutan",
+      "kind": "letters",
+      "cue": "O…G in order"
+    },
+    {
+      "word": "oak gate",
+      "kind": "initials",
+      "cue": "O + G initials"
+    },
+    {
+      "word": "ocean grotto",
+      "kind": "initials",
+      "cue": "O + G initials"
+    },
+    {
+      "word": "origami goose",
+      "kind": "initials",
+      "cue": "O + G initials"
+    },
+    {
+      "word": "owl goggles",
+      "kind": "initials",
+      "cue": "O + G initials"
+    }
+  ],
+  "OH": [
+    {
+      "word": "oak harp",
+      "kind": "initials",
+      "cue": "O + H initials"
+    },
+    {
+      "word": "orange helmet",
+      "kind": "initials",
+      "cue": "O + H initials"
+    },
+    {
+      "word": "opera house",
+      "kind": "initials",
+      "cue": "O + H initials"
+    },
+    {
+      "word": "owl hat",
+      "kind": "initials",
+      "cue": "O + H initials"
+    },
+    {
+      "word": "ocean hammock",
+      "kind": "initials",
+      "cue": "O + H initials"
+    }
+  ],
+  "OI": [
+    {
+      "word": "ocean iceberg",
+      "kind": "initials",
+      "cue": "O + I initials"
+    },
+    {
+      "word": "onigiri",
+      "kind": "letters",
+      "cue": "O…I in order"
+    },
+    {
+      "word": "owl ice cream",
+      "kind": "initials",
+      "cue": "O + I initials"
+    },
+    {
+      "word": "oak idol",
+      "kind": "initials",
+      "cue": "O + I initials"
+    },
+    {
+      "word": "origami insect",
+      "kind": "initials",
+      "cue": "O + I initials"
+    }
+  ],
+  "OJ": [
+    {
+      "word": "olive jar",
+      "kind": "initials",
+      "cue": "O + J initials"
+    },
+    {
+      "word": "orange jelly",
+      "kind": "initials",
+      "cue": "O + J initials"
+    },
+    {
+      "word": "owl juggler",
+      "kind": "initials",
+      "cue": "O + J initials"
+    },
+    {
+      "word": "ocean jetty",
+      "kind": "initials",
+      "cue": "O + J initials"
+    }
+  ],
+  "OK": [
+    {
+      "word": "okapi",
+      "kind": "letters",
+      "cue": "O…K in order"
+    },
+    {
+      "word": "orange kettle",
+      "kind": "initials",
+      "cue": "O + K initials"
+    },
+    {
+      "word": "owl key",
+      "kind": "initials",
+      "cue": "O + K initials"
+    },
+    {
+      "word": "ocean kayak",
+      "kind": "initials",
+      "cue": "O + K initials"
+    },
+    {
+      "word": "oak king",
+      "kind": "initials",
+      "cue": "O + K initials"
+    }
+  ],
+  "OL": [
+    {
+      "word": "oil lamp",
+      "kind": "initials",
+      "cue": "O + L initials"
+    },
+    {
+      "word": "ocean liner",
+      "kind": "initials",
+      "cue": "O + L initials"
+    },
+    {
+      "word": "origami lotus",
+      "kind": "initials",
+      "cue": "O + L initials"
+    },
+    {
+      "word": "olive loaf",
+      "kind": "initials",
+      "cue": "O + L initials"
+    },
+    {
+      "word": "owl lantern",
+      "kind": "initials",
+      "cue": "O + L initials"
+    }
+  ],
+  "OM": [
+    {
+      "word": "oatmeal",
+      "kind": "letters",
+      "cue": "O…M in order"
+    },
+    {
+      "word": "origami mouse",
+      "kind": "initials",
+      "cue": "O + M initials"
+    },
+    {
+      "word": "oil mill",
+      "kind": "initials",
+      "cue": "O + M initials"
+    },
+    {
+      "word": "oat milk",
+      "kind": "initials",
+      "cue": "O + M initials"
+    },
+    {
+      "word": "oyster mushroom",
+      "kind": "initials",
+      "cue": "O + M initials"
+    }
+  ],
+  "ON": [
+    {
+      "word": "orange necklace",
+      "kind": "initials",
+      "cue": "O + N initials"
+    },
+    {
+      "word": "origami narwhal",
+      "kind": "initials",
+      "cue": "O + N initials"
+    },
+    {
+      "word": "owl nest",
+      "kind": "initials",
+      "cue": "O + N initials"
+    },
+    {
+      "word": "oak nutcracker",
+      "kind": "initials",
+      "cue": "O + N initials"
+    }
+  ],
+  "OP": [
+    {
+      "word": "octopus puppet",
+      "kind": "initials",
+      "cue": "O + P initials"
+    },
+    {
+      "word": "orange peel",
+      "kind": "initials",
+      "cue": "O + P initials"
+    },
+    {
+      "word": "oyster pearl",
+      "kind": "initials",
+      "cue": "O + P initials"
+    },
+    {
+      "word": "origami penguin",
+      "kind": "initials",
+      "cue": "O + P initials"
+    }
+  ],
+  "OQ": [
+    {
+      "word": "owl queen",
+      "kind": "initials",
+      "cue": "O + Q initials"
+    },
+    {
+      "word": "orange quail",
+      "kind": "initials",
+      "cue": "O + Q initials"
+    },
+    {
+      "word": "oak quiver",
+      "kind": "initials",
+      "cue": "O + Q initials"
+    },
+    {
+      "word": "olive quiche",
+      "kind": "initials",
+      "cue": "O + Q initials"
+    },
+    {
+      "word": "origami quetzal",
+      "kind": "initials",
+      "cue": "O + Q initials"
+    }
+  ],
+  "OR": [
+    {
+      "word": "orchestra",
+      "kind": "letters",
+      "cue": "O…R in order"
+    },
+    {
+      "word": "organ",
+      "kind": "letters",
+      "cue": "O…R in order"
+    },
+    {
+      "word": "oak rocking chair",
+      "kind": "initials",
+      "cue": "O + R initials"
+    }
+  ],
+  "OS": [
+    {
+      "word": "oil spill",
+      "kind": "initials",
+      "cue": "O + S initials"
+    },
+    {
+      "word": "orange slices",
+      "kind": "initials",
+      "cue": "O + S initials"
+    },
+    {
+      "word": "origami swan",
+      "kind": "initials",
+      "cue": "O + S initials"
+    },
+    {
+      "word": "osprey",
+      "kind": "letters",
+      "cue": "O…S in order"
+    },
+    {
+      "word": "oak shield",
+      "kind": "initials",
+      "cue": "O + S initials"
+    }
+  ],
+  "OT": [
+    {
+      "word": "oil tanker",
+      "kind": "initials",
+      "cue": "O + T initials"
+    },
+    {
+      "word": "orange tree",
+      "kind": "initials",
+      "cue": "O + T initials"
+    },
+    {
+      "word": "origami turtle",
+      "kind": "initials",
+      "cue": "O + T initials"
+    },
+    {
+      "word": "oak table",
+      "kind": "initials",
+      "cue": "O + T initials"
+    },
+    {
+      "word": "owl telescope",
+      "kind": "initials",
+      "cue": "O + T initials"
+    }
+  ],
+  "OU": [
+    {
+      "word": "outboard motor",
+      "kind": "letters",
+      "cue": "O…U in order"
+    },
+    {
+      "word": "orange ukulele",
+      "kind": "initials",
+      "cue": "O + U initials"
+    },
+    {
+      "word": "origami unicorn",
+      "kind": "initials",
+      "cue": "O + U initials"
+    },
+    {
+      "word": "oak urn",
+      "kind": "initials",
+      "cue": "O + U initials"
+    },
+    {
+      "word": "opera usher",
+      "kind": "initials",
+      "cue": "O + U initials"
+    }
+  ],
+  "OV": [
+    {
+      "word": "orange vase",
+      "kind": "initials",
+      "cue": "O + V initials"
+    },
+    {
+      "word": "oak violin",
+      "kind": "initials",
+      "cue": "O + V initials"
+    },
+    {
+      "word": "opera vest",
+      "kind": "initials",
+      "cue": "O + V initials"
+    },
+    {
+      "word": "origami vulture",
+      "kind": "initials",
+      "cue": "O + V initials"
+    },
+    {
+      "word": "ocean volcano",
+      "kind": "initials",
+      "cue": "O + V initials"
+    }
+  ],
+  "OW": [
+    {
+      "word": "ocean wave",
+      "kind": "initials",
+      "cue": "O + W initials"
+    },
+    {
+      "word": "origami whale",
+      "kind": "initials",
+      "cue": "O + W initials"
+    },
+    {
+      "word": "orange wheel",
+      "kind": "initials",
+      "cue": "O + W initials"
+    },
+    {
+      "word": "oak wand",
+      "kind": "initials",
+      "cue": "O + W initials"
+    },
+    {
+      "word": "owl wizard",
+      "kind": "initials",
+      "cue": "O + W initials"
+    }
+  ],
+  "OX": [
+    {
+      "word": "oxygen tank",
+      "kind": "letters",
+      "cue": "O…X in order"
+    },
+    {
+      "word": "Oxford shoe",
+      "kind": "letters",
+      "cue": "O…X in order"
+    },
+    {
+      "word": "octopus X-ray",
+      "kind": "initials",
+      "cue": "O + X initials"
+    },
+    {
+      "word": "ox cart",
+      "kind": "letters",
+      "cue": "O…X in order"
+    }
+  ],
+  "PB": [
+    {
+      "word": "polar bear",
+      "kind": "initials",
+      "cue": "P + B initials"
+    },
+    {
+      "word": "paint bucket",
+      "kind": "initials",
+      "cue": "P + B initials"
+    },
+    {
+      "word": "pearl bracelet",
+      "kind": "initials",
+      "cue": "P + B initials"
+    },
+    {
+      "word": "pirate boat",
+      "kind": "initials",
+      "cue": "P + B initials"
+    },
+    {
+      "word": "plum blossom",
+      "kind": "initials",
+      "cue": "P + B initials"
+    }
+  ],
+  "PC": [
+    {
+      "word": "pine cone",
+      "kind": "initials",
+      "cue": "P + C initials"
+    },
+    {
+      "word": "pirate chest",
+      "kind": "initials",
+      "cue": "P + C initials"
+    },
+    {
+      "word": "popcorn cart",
+      "kind": "initials",
+      "cue": "P + C initials"
+    },
+    {
+      "word": "paint can",
+      "kind": "initials",
+      "cue": "P + C initials"
+    },
+    {
+      "word": "police car",
+      "kind": "initials",
+      "cue": "P + C initials"
+    }
+  ],
+  "PD": [
+    {
+      "word": "pond",
+      "kind": "letters",
+      "cue": "P…D in order"
+    },
+    {
+      "word": "pearl dragon",
+      "kind": "initials",
+      "cue": "P + D initials"
+    },
+    {
+      "word": "pizza delivery",
+      "kind": "initials",
+      "cue": "P + D initials"
+    },
+    {
+      "word": "polka-dot dress",
+      "kind": "initials",
+      "cue": "P + D initials"
+    }
+  ],
+  "PE": [
+    {
+      "word": "pelican",
+      "kind": "letters",
+      "cue": "P…E in order"
+    },
+    {
+      "word": "peeler",
+      "kind": "letters",
+      "cue": "P…E in order"
+    },
+    {
+      "word": "pencil",
+      "kind": "letters",
+      "cue": "P…E in order"
+    }
+  ],
+  "PF": [
+    {
+      "word": "paper fan",
+      "kind": "initials",
+      "cue": "P + F initials"
+    },
+    {
+      "word": "pine forest",
+      "kind": "initials",
+      "cue": "P + F initials"
+    },
+    {
+      "word": "pearl fish",
+      "kind": "initials",
+      "cue": "P + F initials"
+    },
+    {
+      "word": "pirate flag",
+      "kind": "initials",
+      "cue": "P + F initials"
+    }
+  ],
+  "PG": [
+    {
+      "word": "pogo stick",
+      "kind": "letters",
+      "cue": "P…G in order"
+    },
+    {
+      "word": "pangolin",
+      "kind": "letters",
+      "cue": "P…G in order"
+    },
+    {
+      "word": "pearl gate",
+      "kind": "initials",
+      "cue": "P + G initials"
+    },
+    {
+      "word": "pug",
+      "kind": "letters",
+      "cue": "P…G in order"
+    },
+    {
+      "word": "pomegranate",
+      "kind": "letters",
+      "cue": "P…G in order"
+    }
+  ],
+  "PH": [
+    {
+      "word": "pirate hook",
+      "kind": "initials",
+      "cue": "P + H initials"
+    },
+    {
+      "word": "police helicopter",
+      "kind": "initials",
+      "cue": "P + H initials"
+    },
+    {
+      "word": "pharaoh",
+      "kind": "letters",
+      "cue": "P…H in order"
+    }
+  ],
+  "PJ": [
+    {
+      "word": "prison jumpsuit",
+      "kind": "initials",
+      "cue": "P + J initials"
+    },
+    {
+      "word": "pirate jacket",
+      "kind": "initials",
+      "cue": "P + J initials"
+    },
+    {
+      "word": "porcelain jug",
+      "kind": "initials",
+      "cue": "P + J initials"
+    }
+  ],
+  "PK": [
+    {
+      "word": "pocketknife",
+      "kind": "letters",
+      "cue": "P…K in order"
+    },
+    {
+      "word": "pink kite",
+      "kind": "initials",
+      "cue": "P + K initials"
+    },
+    {
+      "word": "park",
+      "kind": "letters",
+      "cue": "P…K in order"
+    },
+    {
+      "word": "pumpkin king",
+      "kind": "initials",
+      "cue": "P + K initials"
+    },
+    {
+      "word": "pancake stack",
+      "kind": "letters",
+      "cue": "P…K in order"
+    }
+  ],
+  "PL": [
+    {
+      "word": "pliers",
+      "kind": "letters",
+      "cue": "P…L in order"
+    },
+    {
+      "word": "platypus",
+      "kind": "letters",
+      "cue": "P…L in order"
+    }
+  ],
+  "PM": [
+    {
+      "word": "praying mantis",
+      "kind": "initials",
+      "cue": "P + M initials"
+    },
+    {
+      "word": "paper mask",
+      "kind": "initials",
+      "cue": "P + M initials"
+    },
+    {
+      "word": "persimmon",
+      "kind": "letters",
+      "cue": "P…M in order"
+    },
+    {
+      "word": "pirate map",
+      "kind": "initials",
+      "cue": "P + M initials"
+    },
+    {
+      "word": "pasta machine",
+      "kind": "initials",
+      "cue": "P + M initials"
+    }
+  ],
+  "PN": [
+    {
+      "word": "peanut",
+      "kind": "letters",
+      "cue": "P…N in order"
+    },
+    {
+      "word": "pelican nest",
+      "kind": "initials",
+      "cue": "P + N initials"
+    },
+    {
+      "word": "pearl necklace",
+      "kind": "initials",
+      "cue": "P + N initials"
+    },
+    {
+      "word": "pine needles",
+      "kind": "initials",
+      "cue": "P + N initials"
+    },
+    {
+      "word": "prawn",
+      "kind": "letters",
+      "cue": "P…N in order"
+    }
+  ],
+  "PO": [
+    {
+      "word": "porcupine",
+      "kind": "letters",
+      "cue": "P…O in order"
+    }
+  ],
+  "PQ": [
+    {
+      "word": "porcelain queen",
+      "kind": "initials",
+      "cue": "P + Q initials"
+    },
+    {
+      "word": "peacock quill",
+      "kind": "initials",
+      "cue": "P + Q initials"
+    },
+    {
+      "word": "pumpkin quiche",
+      "kind": "initials",
+      "cue": "P + Q initials"
+    },
+    {
+      "word": "patchwork quilt",
+      "kind": "initials",
+      "cue": "P + Q initials"
+    }
+  ],
+  "PR": [
+    {
+      "word": "parrot",
+      "kind": "letters",
+      "cue": "P…R in order"
+    },
+    {
+      "word": "printer",
+      "kind": "letters",
+      "cue": "P…R in order"
+    },
+    {
+      "word": "pretzel",
+      "kind": "letters",
+      "cue": "P…R in order"
+    },
+    {
+      "word": "pearl ring",
+      "kind": "initials",
+      "cue": "P + R initials"
+    },
+    {
+      "word": "pirate raft",
+      "kind": "initials",
+      "cue": "P + R initials"
+    }
+  ],
+  "PS": [
+    {
+      "word": "pasta shells",
+      "kind": "initials",
+      "cue": "P + S initials"
+    },
+    {
+      "word": "pirate ship",
+      "kind": "initials",
+      "cue": "P + S initials"
+    },
+    {
+      "word": "popcorn scoop",
+      "kind": "initials",
+      "cue": "P + S initials"
+    },
+    {
+      "word": "pistachio",
+      "kind": "letters",
+      "cue": "P…S in order"
+    },
+    {
+      "word": "police siren",
+      "kind": "initials",
+      "cue": "P + S initials"
+    }
+  ],
+  "PT": [
+    {
+      "word": "palm tree",
+      "kind": "initials",
+      "cue": "P + T initials"
+    },
+    {
+      "word": "pizza tray",
+      "kind": "initials",
+      "cue": "P + T initials"
+    },
+    {
+      "word": "pirate telescope",
+      "kind": "initials",
+      "cue": "P + T initials"
+    },
+    {
+      "word": "porcelain teapot",
+      "kind": "initials",
+      "cue": "P + T initials"
+    },
+    {
+      "word": "paint tube",
+      "kind": "initials",
+      "cue": "P + T initials"
+    }
+  ],
+  "PU": [
+    {
+      "word": "paper umbrella",
+      "kind": "initials",
+      "cue": "P + U initials"
+    },
+    {
+      "word": "purple unicorn",
+      "kind": "initials",
+      "cue": "P + U initials"
+    }
+  ],
+  "PV": [
+    {
+      "word": "peacock vase",
+      "kind": "initials",
+      "cue": "P + V initials"
+    },
+    {
+      "word": "pirate violin",
+      "kind": "initials",
+      "cue": "P + V initials"
+    },
+    {
+      "word": "police van",
+      "kind": "initials",
+      "cue": "P + V initials"
+    },
+    {
+      "word": "puffer vest",
+      "kind": "initials",
+      "cue": "P + V initials"
+    },
+    {
+      "word": "pepper vine",
+      "kind": "initials",
+      "cue": "P + V initials"
+    }
+  ],
+  "PW": [
+    {
+      "word": "paper windmill",
+      "kind": "initials",
+      "cue": "P + W initials"
+    },
+    {
+      "word": "pirate wheel",
+      "kind": "initials",
+      "cue": "P + W initials"
+    },
+    {
+      "word": "polar wolf",
+      "kind": "initials",
+      "cue": "P + W initials"
+    },
+    {
+      "word": "pearl watch",
+      "kind": "initials",
+      "cue": "P + W initials"
+    },
+    {
+      "word": "pasta wheel",
+      "kind": "initials",
+      "cue": "P + W initials"
+    }
+  ],
+  "PX": [
+    {
+      "word": "pizza box",
+      "kind": "letters",
+      "cue": "P…X in order"
+    },
+    {
+      "word": "phoenix feather",
+      "kind": "letters",
+      "cue": "P…X in order"
+    },
+    {
+      "word": "pixel robot",
+      "kind": "letters",
+      "cue": "P…X in order"
+    },
+    {
+      "word": "pirate X-ray",
+      "kind": "initials",
+      "cue": "P + X initials"
+    },
+    {
+      "word": "Pixar lamp",
+      "kind": "letters",
+      "cue": "P…X in order"
+    }
+  ],
+  "IN": [],
+  "KI": [],
+  "KP": [],
+  "KV": [],
+  "LA": [],
+  "LE": [],
+  "MA": [],
+  "PA": [],
+  "PI": []
+}

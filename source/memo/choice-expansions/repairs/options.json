@@ -1,0 +1,105 @@
+{
+  "CM": [
+    {
+      "word": "coconut milk",
+      "kind": "initials",
+      "cue": "C + M word initials"
+    }
+  ],
+  "DX": [
+    {
+      "word": "dental explorer",
+      "kind": "letters",
+      "cue": "D…X in order"
+    },
+    {
+      "word": "detox juice",
+      "kind": "letters",
+      "cue": "D…X in order"
+    }
+  ],
+  "FX": [
+    {
+      "word": "fox mask",
+      "kind": "letters",
+      "cue": "F…X in order"
+    }
+  ],
+  "JR": [
+    {
+      "word": "jasmine rice",
+      "kind": "initials",
+      "cue": "J + R word initials"
+    }
+  ],
+  "KX": [
+    {
+      "word": "Kallax shelf",
+      "kind": "letters",
+      "cue": "K…X in order"
+    }
+  ],
+  "KS": [
+    {
+      "word": "kitchen scale",
+      "kind": "initials",
+      "cue": "K + S word initials"
+    }
+  ],
+  "QX": [
+    {
+      "word": "quince X-ray",
+      "kind": "initials",
+      "cue": "Q + X word initials"
+    }
+  ],
+  "UF": [
+    {
+      "word": "unicorn fountain",
+      "kind": "initials",
+      "cue": "U + F word initials"
+    }
+  ],
+  "VX": [
+    {
+      "word": "vaporizer X-ray",
+      "kind": "initials",
+      "cue": "V + X word initials"
+    }
+  ],
+  "WX": [
+    {
+      "word": "walnut X-ray",
+      "kind": "initials",
+      "cue": "W + X word initials"
+    }
+  ],
+  "XB": [
+    {
+      "word": "X-ray binoculars",
+      "kind": "initials",
+      "cue": "X + B word initials"
+    }
+  ],
+  "XC": [
+    {
+      "word": "X-ray clock",
+      "kind": "initials",
+      "cue": "X + C word initials"
+    }
+  ],
+  "XD": [
+    {
+      "word": "X-ray dishwasher",
+      "kind": "initials",
+      "cue": "X + D word initials"
+    }
+  ],
+  "XE": [
+    {
+      "word": "X-ray envelope",
+      "kind": "initials",
+      "cue": "X + E word initials"
+    }
+  ]
+}

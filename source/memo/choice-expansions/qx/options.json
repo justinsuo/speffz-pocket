@@ -1,0 +1,3903 @@
+{
+  "QA": [
+    {
+      "word": "quartz arrowhead",
+      "kind": "initials",
+      "cue": "quartz arrowhead · Q + A"
+    },
+    {
+      "word": "Queen Amidala",
+      "kind": "initials",
+      "cue": "Queen Amidala · Q + A"
+    },
+    {
+      "word": "quail aviary",
+      "kind": "initials",
+      "cue": "quail aviary · Q + A"
+    },
+    {
+      "word": "queen ant",
+      "kind": "initials",
+      "cue": "queen ant · Q + A"
+    },
+    {
+      "word": "Qantas airplane",
+      "kind": "initials",
+      "cue": "Qantas airplane · Q + A"
+    }
+  ],
+  "QB": [
+    {
+      "word": "Q*bert",
+      "kind": "initials",
+      "cue": "Q*bert · Q + B"
+    },
+    {
+      "word": "Queen band",
+      "kind": "initials",
+      "cue": "Queen band · Q + B"
+    },
+    {
+      "word": "question block",
+      "kind": "initials",
+      "cue": "question block · Q + B"
+    }
+  ],
+  "QC": [
+    {
+      "word": "queen of clubs",
+      "kind": "letters",
+      "cue": "queen of clubs · Q…C"
+    },
+    {
+      "word": "quilted coat",
+      "kind": "initials",
+      "cue": "quilted coat · Q + C"
+    },
+    {
+      "word": "quartz crystal",
+      "kind": "initials",
+      "cue": "quartz crystal · Q + C"
+    },
+    {
+      "word": "quiche crust",
+      "kind": "initials",
+      "cue": "quiche crust · Q + C"
+    }
+  ],
+  "QD": [
+    {
+      "word": "queen of diamonds",
+      "kind": "letters",
+      "cue": "queen of diamonds · Q…D"
+    },
+    {
+      "word": "quad bike",
+      "kind": "letters",
+      "cue": "quad bike · Q…D"
+    },
+    {
+      "word": "quacking duck",
+      "kind": "initials",
+      "cue": "quacking duck · Q + D"
+    },
+    {
+      "word": "quarter dollar",
+      "kind": "initials",
+      "cue": "quarter dollar · Q + D"
+    },
+    {
+      "word": "quicksand",
+      "kind": "letters",
+      "cue": "quicksand · Q…D"
+    },
+    {
+      "word": "quill drawing",
+      "kind": "initials",
+      "cue": "quill drawing · Q + D"
+    },
+    {
+      "word": "quartz dragon",
+      "kind": "initials",
+      "cue": "quartz dragon · Q + D"
+    },
+    {
+      "word": "quarry digger",
+      "kind": "initials",
+      "cue": "quarry digger · Q + D"
+    },
+    {
+      "word": "Quidditch",
+      "kind": "letters",
+      "cue": "Quidditch · Q…D"
+    }
+  ],
+  "QE": [
+    {
+      "word": "Queen Elizabeth",
+      "kind": "initials",
+      "cue": "Queen Elizabeth · Q + E"
+    },
+    {
+      "word": "quail egg",
+      "kind": "initials",
+      "cue": "quail egg · Q + E"
+    },
+    {
+      "word": "quartz earrings",
+      "kind": "initials",
+      "cue": "quartz earrings · Q + E"
+    },
+    {
+      "word": "quilted earmuffs",
+      "kind": "initials",
+      "cue": "quilted earmuffs · Q + E"
+    },
+    {
+      "word": "quinoa egg salad",
+      "kind": "initials",
+      "cue": "quinoa egg salad · Q + E"
+    }
+  ],
+  "QF": [
+    {
+      "word": "Qantas flight",
+      "kind": "initials",
+      "cue": "Qantas flight · Q + F"
+    },
+    {
+      "word": "quartz fountain",
+      "kind": "initials",
+      "cue": "quartz fountain · Q + F"
+    },
+    {
+      "word": "quiche fork",
+      "kind": "initials",
+      "cue": "quiche fork · Q + F"
+    }
+  ],
+  "QG": [
+    {
+      "word": "Quagmire",
+      "kind": "letters",
+      "cue": "Quagmire · Q…G"
+    },
+    {
+      "word": "quilted gloves",
+      "kind": "initials",
+      "cue": "quilted gloves · Q + G"
+    },
+    {
+      "word": "quartz gemstone",
+      "kind": "initials",
+      "cue": "quartz gemstone · Q + G"
+    }
+  ],
+  "QH": [
+    {
+      "word": "quarter horse",
+      "kind": "initials",
+      "cue": "quarter horse · Q + H"
+    },
+    {
+      "word": "queen of hearts",
+      "kind": "letters",
+      "cue": "queen of hearts · Q…H"
+    },
+    {
+      "word": "quilted handbag",
+      "kind": "initials",
+      "cue": "quilted handbag · Q + H"
+    }
+  ],
+  "QI": [
+    {
+      "word": "QI quiz show",
+      "kind": "letters",
+      "cue": "QI quiz show · Q…I"
+    },
+    {
+      "word": "quill inkpot",
+      "kind": "initials",
+      "cue": "quill inkpot · Q + I"
+    },
+    {
+      "word": "quartz ingot",
+      "kind": "initials",
+      "cue": "quartz ingot · Q + I"
+    },
+    {
+      "word": "quiche ingredients",
+      "kind": "initials",
+      "cue": "quiche ingredients · Q + I"
+    },
+    {
+      "word": "queen insect",
+      "kind": "initials",
+      "cue": "queen insect · Q + I"
+    }
+  ],
+  "QJ": [
+    {
+      "word": "quilted jacket",
+      "kind": "initials",
+      "cue": "quilted jacket · Q + J"
+    },
+    {
+      "word": "quartz jewelry",
+      "kind": "initials",
+      "cue": "quartz jewelry · Q + J"
+    },
+    {
+      "word": "quince jam",
+      "kind": "initials",
+      "cue": "quince jam · Q + J"
+    }
+  ],
+  "QK": [
+    {
+      "word": "Quake game",
+      "kind": "letters",
+      "cue": "Quake game · Q…K"
+    },
+    {
+      "word": "Quiksilver surfboard",
+      "kind": "letters",
+      "cue": "Quiksilver surfboard · Q…K"
+    },
+    {
+      "word": "quartz keychain",
+      "kind": "initials",
+      "cue": "quartz keychain · Q + K"
+    },
+    {
+      "word": "quilted knee pads",
+      "kind": "initials",
+      "cue": "quilted knee pads · Q + K"
+    }
+  ],
+  "QL": [
+    {
+      "word": "Queen Latifah",
+      "kind": "initials",
+      "cue": "Queen Latifah · Q + L"
+    },
+    {
+      "word": "quartz lamp",
+      "kind": "initials",
+      "cue": "quartz lamp · Q + L"
+    },
+    {
+      "word": "quartz locket",
+      "kind": "initials",
+      "cue": "quartz locket · Q + L"
+    },
+    {
+      "word": "quince loaf",
+      "kind": "initials",
+      "cue": "quince loaf · Q + L"
+    },
+    {
+      "word": "quilted leggings",
+      "kind": "initials",
+      "cue": "quilted leggings · Q + L"
+    }
+  ],
+  "QM": [
+    {
+      "word": "quagmire swamp",
+      "kind": "letters",
+      "cue": "quagmire swamp · Q…M"
+    },
+    {
+      "word": "Queen Mary ship",
+      "kind": "initials",
+      "cue": "Queen Mary ship · Q + M"
+    },
+    {
+      "word": "Queen Mab",
+      "kind": "initials",
+      "cue": "Queen Mab · Q + M"
+    },
+    {
+      "word": "quiche muffin",
+      "kind": "initials",
+      "cue": "quiche muffin · Q + M"
+    }
+  ],
+  "QN": [
+    {
+      "word": "Quasimodo Notre-Dame",
+      "kind": "initials",
+      "cue": "Quasimodo Notre-Dame · Q + N"
+    },
+    {
+      "word": "quartz necklace",
+      "kind": "initials",
+      "cue": "quartz necklace · Q + N"
+    },
+    {
+      "word": "quail nest",
+      "kind": "initials",
+      "cue": "quail nest · Q + N"
+    },
+    {
+      "word": "queen nightgown",
+      "kind": "initials",
+      "cue": "queen nightgown · Q + N"
+    },
+    {
+      "word": "quince nectar",
+      "kind": "initials",
+      "cue": "quince nectar · Q + N"
+    }
+  ],
+  "QO": [
+    {
+      "word": "Quaker oats",
+      "kind": "initials",
+      "cue": "Quaker oats · Q + O"
+    },
+    {
+      "word": "quartz obelisk",
+      "kind": "initials",
+      "cue": "quartz obelisk · Q + O"
+    },
+    {
+      "word": "quail omelet",
+      "kind": "initials",
+      "cue": "quail omelet · Q + O"
+    },
+    {
+      "word": "quilted oven mitt",
+      "kind": "initials",
+      "cue": "quilted oven mitt · Q + O"
+    }
+  ],
+  "QP": [
+    {
+      "word": "quarter pounder",
+      "kind": "initials",
+      "cue": "quarter pounder · Q + P"
+    },
+    {
+      "word": "queen pawn",
+      "kind": "initials",
+      "cue": "queen pawn · Q + P"
+    },
+    {
+      "word": "quince pie",
+      "kind": "initials",
+      "cue": "quince pie · Q + P"
+    }
+  ],
+  "QR": [
+    {
+      "word": "QR code",
+      "kind": "letters",
+      "cue": "QR code · Q…R"
+    },
+    {
+      "word": "quartz ring",
+      "kind": "initials",
+      "cue": "quartz ring · Q + R"
+    },
+    {
+      "word": "quilted robe",
+      "kind": "initials",
+      "cue": "quilted robe · Q + R"
+    },
+    {
+      "word": "quail roast",
+      "kind": "initials",
+      "cue": "quail roast · Q + R"
+    },
+    {
+      "word": "quiche roll",
+      "kind": "initials",
+      "cue": "quiche roll · Q + R"
+    }
+  ],
+  "QS": [
+    {
+      "word": "queen of spades",
+      "kind": "letters",
+      "cue": "queen of spades · Q…S"
+    },
+    {
+      "word": "quartz sphere",
+      "kind": "initials",
+      "cue": "quartz sphere · Q + S"
+    },
+    {
+      "word": "quilted sleeping bag",
+      "kind": "initials",
+      "cue": "quilted sleeping bag · Q + S"
+    },
+    {
+      "word": "quiche slice",
+      "kind": "initials",
+      "cue": "quiche slice · Q + S"
+    },
+    {
+      "word": "quince sorbet",
+      "kind": "initials",
+      "cue": "quince sorbet · Q + S"
+    },
+    {
+      "word": "quartz sculpture",
+      "kind": "initials",
+      "cue": "quartz sculpture · Q + S"
+    }
+  ],
+  "QT": [
+    {
+      "word": "Q-tip",
+      "kind": "letters",
+      "cue": "Q-tip · Q…T"
+    },
+    {
+      "word": "Quentin Tarantino",
+      "kind": "initials",
+      "cue": "Quentin Tarantino · Q + T"
+    },
+    {
+      "word": "quilted tote",
+      "kind": "initials",
+      "cue": "quilted tote · Q + T"
+    },
+    {
+      "word": "quartz tiara",
+      "kind": "initials",
+      "cue": "quartz tiara · Q + T"
+    },
+    {
+      "word": "quail tracks",
+      "kind": "initials",
+      "cue": "quail tracks · Q + T"
+    }
+  ],
+  "QV": [
+    {
+      "word": "Queen Victoria",
+      "kind": "initials",
+      "cue": "Queen Victoria · Q + V"
+    },
+    {
+      "word": "quartz vase",
+      "kind": "initials",
+      "cue": "quartz vase · Q + V"
+    },
+    {
+      "word": "quilted vest",
+      "kind": "initials",
+      "cue": "quilted vest · Q + V"
+    },
+    {
+      "word": "quince vinegar",
+      "kind": "initials",
+      "cue": "quince vinegar · Q + V"
+    }
+  ],
+  "QW": [
+    {
+      "word": "QWERTY keyboard",
+      "kind": "letters",
+      "cue": "QWERTY keyboard · Q…W"
+    },
+    {
+      "word": "quartz watch",
+      "kind": "initials",
+      "cue": "quartz watch · Q + W"
+    },
+    {
+      "word": "quilted waistcoat",
+      "kind": "initials",
+      "cue": "quilted waistcoat · Q + W"
+    }
+  ],
+  "QX": [
+    {
+      "word": "quilt X-stitch",
+      "kind": "initials",
+      "cue": "quilt X-stitch · Q + X"
+    },
+    {
+      "word": "quartz X",
+      "kind": "initials",
+      "cue": "quartz X · Q + X"
+    }
+  ],
+  "RB": [
+    {
+      "word": "rugby ball",
+      "kind": "initials",
+      "cue": "rugby ball · R + B"
+    },
+    {
+      "word": "red balloon",
+      "kind": "initials",
+      "cue": "red balloon · R + B"
+    },
+    {
+      "word": "rowing boat",
+      "kind": "initials",
+      "cue": "rowing boat · R + B"
+    },
+    {
+      "word": "rain boots",
+      "kind": "initials",
+      "cue": "rain boots · R + B"
+    },
+    {
+      "word": "rock band",
+      "kind": "initials",
+      "cue": "rock band · R + B"
+    }
+  ],
+  "RC": [
+    {
+      "word": "remote control",
+      "kind": "initials",
+      "cue": "remote control · R + C"
+    },
+    {
+      "word": "roller coaster",
+      "kind": "initials",
+      "cue": "roller coaster · R + C"
+    },
+    {
+      "word": "rice cooker",
+      "kind": "initials",
+      "cue": "rice cooker · R + C"
+    },
+    {
+      "word": "red carpet",
+      "kind": "initials",
+      "cue": "red carpet · R + C"
+    },
+    {
+      "word": "Rubik's Cube",
+      "kind": "initials",
+      "cue": "Rubik's Cube · R + C"
+    }
+  ],
+  "RD": [
+    {
+      "word": "rubber duck",
+      "kind": "initials",
+      "cue": "rubber duck · R + D"
+    },
+    {
+      "word": "revolving door",
+      "kind": "initials",
+      "cue": "revolving door · R + D"
+    },
+    {
+      "word": "race driver",
+      "kind": "initials",
+      "cue": "race driver · R + D"
+    },
+    {
+      "word": "radar dish",
+      "kind": "initials",
+      "cue": "radar dish · R + D"
+    },
+    {
+      "word": "rodeo dancer",
+      "kind": "initials",
+      "cue": "rodeo dancer · R + D"
+    }
+  ],
+  "RF": [
+    {
+      "word": "rain forest",
+      "kind": "initials",
+      "cue": "rain forest · R + F"
+    },
+    {
+      "word": "rice flour",
+      "kind": "initials",
+      "cue": "rice flour · R + F"
+    },
+    {
+      "word": "red fox",
+      "kind": "initials",
+      "cue": "red fox · R + F"
+    },
+    {
+      "word": "ring finger",
+      "kind": "initials",
+      "cue": "ring finger · R + F"
+    },
+    {
+      "word": "rock face",
+      "kind": "initials",
+      "cue": "rock face · R + F"
+    }
+  ],
+  "RG": [
+    {
+      "word": "racing goggles",
+      "kind": "initials",
+      "cue": "racing goggles · R + G"
+    },
+    {
+      "word": "rose garden",
+      "kind": "initials",
+      "cue": "rose garden · R + G"
+    },
+    {
+      "word": "rubber gloves",
+      "kind": "initials",
+      "cue": "rubber gloves · R + G"
+    },
+    {
+      "word": "Roman gladiator",
+      "kind": "initials",
+      "cue": "Roman gladiator · R + G"
+    },
+    {
+      "word": "Rube Goldberg machine",
+      "kind": "initials",
+      "cue": "Rube Goldberg machine · R + G"
+    }
+  ],
+  "RH": [
+    {
+      "word": "robin hood",
+      "kind": "initials",
+      "cue": "robin hood · R + H"
+    },
+    {
+      "word": "rocking horse",
+      "kind": "initials",
+      "cue": "rocking horse · R + H"
+    },
+    {
+      "word": "red helicopter",
+      "kind": "initials",
+      "cue": "red helicopter · R + H"
+    }
+  ],
+  "RI": [
+    {
+      "word": "river island",
+      "kind": "initials",
+      "cue": "river island · R + I"
+    },
+    {
+      "word": "rice ice cream",
+      "kind": "initials",
+      "cue": "rice ice cream · R + I"
+    }
+  ],
+  "RJ": [
+    {
+      "word": "raspberry jam",
+      "kind": "initials",
+      "cue": "raspberry jam · R + J"
+    },
+    {
+      "word": "roasted jalapeno",
+      "kind": "initials",
+      "cue": "roasted jalapeno · R + J"
+    },
+    {
+      "word": "red joystick",
+      "kind": "initials",
+      "cue": "red joystick · R + J"
+    }
+  ],
+  "RK": [
+    {
+      "word": "rocket kite",
+      "kind": "initials",
+      "cue": "rocket kite · R + K"
+    },
+    {
+      "word": "rhinestone keychain",
+      "kind": "initials",
+      "cue": "rhinestone keychain · R + K"
+    },
+    {
+      "word": "Rugby kickoff",
+      "kind": "initials",
+      "cue": "Rugby kickoff · R + K"
+    },
+    {
+      "word": "roast kebab",
+      "kind": "initials",
+      "cue": "roast kebab · R + K"
+    },
+    {
+      "word": "red kettle",
+      "kind": "initials",
+      "cue": "red kettle · R + K"
+    }
+  ],
+  "RL": [
+    {
+      "word": "red lighthouse",
+      "kind": "initials",
+      "cue": "red lighthouse · R + L"
+    },
+    {
+      "word": "rope ladder",
+      "kind": "initials",
+      "cue": "rope ladder · R + L"
+    },
+    {
+      "word": "reading lamp",
+      "kind": "initials",
+      "cue": "reading lamp · R + L"
+    },
+    {
+      "word": "roast lamb",
+      "kind": "initials",
+      "cue": "roast lamb · R + L"
+    },
+    {
+      "word": "roller luggage",
+      "kind": "initials",
+      "cue": "roller luggage · R + L"
+    }
+  ],
+  "RM": [
+    {
+      "word": "rocking moose",
+      "kind": "initials",
+      "cue": "rocking moose · R + M"
+    },
+    {
+      "word": "remote microphone",
+      "kind": "initials",
+      "cue": "remote microphone · R + M"
+    },
+    {
+      "word": "racing motorcycle",
+      "kind": "initials",
+      "cue": "racing motorcycle · R + M"
+    },
+    {
+      "word": "rhinestone mask",
+      "kind": "initials",
+      "cue": "rhinestone mask · R + M"
+    }
+  ],
+  "RN": [
+    {
+      "word": "red nose",
+      "kind": "initials",
+      "cue": "red nose · R + N"
+    },
+    {
+      "word": "rusty nail",
+      "kind": "initials",
+      "cue": "rusty nail · R + N"
+    },
+    {
+      "word": "rice noodles",
+      "kind": "initials",
+      "cue": "rice noodles · R + N"
+    },
+    {
+      "word": "robin nest",
+      "kind": "initials",
+      "cue": "robin nest · R + N"
+    },
+    {
+      "word": "rugby union",
+      "kind": "letters",
+      "cue": "Rugby unioN · R…N"
+    }
+  ],
+  "RO": [
+    {
+      "word": "rowing oar",
+      "kind": "initials",
+      "cue": "rowing oar · R + O"
+    },
+    {
+      "word": "roast octopus",
+      "kind": "initials",
+      "cue": "roast octopus · R + O"
+    },
+    {
+      "word": "road officer",
+      "kind": "initials",
+      "cue": "road officer · R + O"
+    }
+  ],
+  "RP": [
+    {
+      "word": "rolling pin",
+      "kind": "initials",
+      "cue": "rolling pin · R + P"
+    },
+    {
+      "word": "red panda",
+      "kind": "initials",
+      "cue": "red panda · R + P"
+    },
+    {
+      "word": "rose petals",
+      "kind": "initials",
+      "cue": "rose petals · R + P"
+    },
+    {
+      "word": "roast potato",
+      "kind": "initials",
+      "cue": "roast potato · R + P"
+    },
+    {
+      "word": "record player",
+      "kind": "initials",
+      "cue": "record player · R + P"
+    }
+  ],
+  "RQ": [
+    {
+      "word": "rock quarry",
+      "kind": "initials",
+      "cue": "rock quarry · R + Q"
+    },
+    {
+      "word": "rose quartz",
+      "kind": "initials",
+      "cue": "rose quartz · R + Q"
+    },
+    {
+      "word": "red quill",
+      "kind": "initials",
+      "cue": "red quill · R + Q"
+    }
+  ],
+  "RS": [
+    {
+      "word": "roller skates",
+      "kind": "initials",
+      "cue": "roller skates · R + S"
+    },
+    {
+      "word": "racing stripes",
+      "kind": "initials",
+      "cue": "racing stripes · R + S"
+    },
+    {
+      "word": "rose soap",
+      "kind": "initials",
+      "cue": "rose soap · R + S"
+    },
+    {
+      "word": "rock salt",
+      "kind": "initials",
+      "cue": "rock salt · R + S"
+    }
+  ],
+  "RT": [
+    {
+      "word": "race track",
+      "kind": "initials",
+      "cue": "race track · R + T"
+    },
+    {
+      "word": "red tulip",
+      "kind": "initials",
+      "cue": "red tulip · R + T"
+    },
+    {
+      "word": "rubber tire",
+      "kind": "initials",
+      "cue": "rubber tire · R + T"
+    },
+    {
+      "word": "robot toy",
+      "kind": "initials",
+      "cue": "robot toy · R + T"
+    },
+    {
+      "word": "rocking turtle",
+      "kind": "initials",
+      "cue": "rocking turtle · R + T"
+    }
+  ],
+  "RU": [
+    {
+      "word": "rolled umbrella",
+      "kind": "initials",
+      "cue": "rolled umbrella · R + U"
+    },
+    {
+      "word": "rubber unicycle",
+      "kind": "initials",
+      "cue": "rubber unicycle · R + U"
+    }
+  ],
+  "RV": [
+    {
+      "word": "recreational vehicle",
+      "kind": "initials",
+      "cue": "recreational vehicle · R + V"
+    },
+    {
+      "word": "red velvet cake",
+      "kind": "initials",
+      "cue": "red velvet cake · R + V"
+    },
+    {
+      "word": "Roman vase",
+      "kind": "initials",
+      "cue": "Roman vase · R + V"
+    },
+    {
+      "word": "rescue van",
+      "kind": "initials",
+      "cue": "rescue van · R + V"
+    },
+    {
+      "word": "rose vine",
+      "kind": "initials",
+      "cue": "rose vine · R + V"
+    }
+  ],
+  "RW": [
+    {
+      "word": "red wagon",
+      "kind": "initials",
+      "cue": "red wagon · R + W"
+    },
+    {
+      "word": "rainbow wig",
+      "kind": "initials",
+      "cue": "rainbow wig · R + W"
+    },
+    {
+      "word": "Roman warrior",
+      "kind": "initials",
+      "cue": "Roman warrior · R + W"
+    },
+    {
+      "word": "rope winch",
+      "kind": "initials",
+      "cue": "rope winch · R + W"
+    },
+    {
+      "word": "river waterfall",
+      "kind": "initials",
+      "cue": "river waterfall · R + W"
+    }
+  ],
+  "RX": [
+    {
+      "word": "robot X-ray",
+      "kind": "initials",
+      "cue": "robot X-ray · R + X"
+    },
+    {
+      "word": "raccoon X-ray",
+      "kind": "initials",
+      "cue": "raccoon X-ray · R + X"
+    },
+    {
+      "word": "red X-mark",
+      "kind": "initials",
+      "cue": "red X-mark · R + X"
+    },
+    {
+      "word": "rib X-ray",
+      "kind": "initials",
+      "cue": "rib X-ray · R + X"
+    },
+    {
+      "word": "rhinoceros X-ray",
+      "kind": "initials",
+      "cue": "rhinoceros X-ray · R + X"
+    }
+  ],
+  "SA": [
+    {
+      "word": "salad bowl",
+      "kind": "letters",
+      "cue": "salad bowl · S…A"
+    },
+    {
+      "word": "sailing anchor",
+      "kind": "initials",
+      "cue": "sailing anchor · S + A"
+    }
+  ],
+  "SB": [
+    {
+      "word": "soap bubbles",
+      "kind": "initials",
+      "cue": "soap bubbles · S + B"
+    },
+    {
+      "word": "sand bucket",
+      "kind": "initials",
+      "cue": "sand bucket · S + B"
+    },
+    {
+      "word": "snow boots",
+      "kind": "initials",
+      "cue": "snow boots · S + B"
+    },
+    {
+      "word": "steel bridge",
+      "kind": "initials",
+      "cue": "steel bridge · S + B"
+    },
+    {
+      "word": "strawberry basket",
+      "kind": "initials",
+      "cue": "strawberry basket · S + B"
+    }
+  ],
+  "SC": [
+    {
+      "word": "scuba diver",
+      "kind": "letters",
+      "cue": "scuba diver · S…C"
+    }
+  ],
+  "SD": [
+    {
+      "word": "snow dome",
+      "kind": "initials",
+      "cue": "snow dome · S + D"
+    },
+    {
+      "word": "steel drum",
+      "kind": "initials",
+      "cue": "steel drum · S + D"
+    },
+    {
+      "word": "scuba diving",
+      "kind": "initials",
+      "cue": "scuba diving · S + D"
+    },
+    {
+      "word": "sled dog",
+      "kind": "initials",
+      "cue": "sled dog · S + D"
+    },
+    {
+      "word": "satellite dish",
+      "kind": "initials",
+      "cue": "satellite dish · S + D"
+    }
+  ],
+  "SE": [
+    {
+      "word": "sea elephant",
+      "kind": "initials",
+      "cue": "sea elephant · S + E"
+    },
+    {
+      "word": "solar eclipse",
+      "kind": "initials",
+      "cue": "solar eclipse · S + E"
+    },
+    {
+      "word": "sewing embroidery",
+      "kind": "initials",
+      "cue": "sewing embroidery · S + E"
+    }
+  ],
+  "SF": [
+    {
+      "word": "safety fence",
+      "kind": "initials",
+      "cue": "safety fence · S + F"
+    },
+    {
+      "word": "star fruit",
+      "kind": "initials",
+      "cue": "star fruit · S + F"
+    },
+    {
+      "word": "silver fork",
+      "kind": "initials",
+      "cue": "silver fork · S + F"
+    },
+    {
+      "word": "steam ferry",
+      "kind": "initials",
+      "cue": "steam ferry · S + F"
+    },
+    {
+      "word": "snowflake",
+      "kind": "letters",
+      "cue": "snowflake · S…F"
+    }
+  ],
+  "SG": [
+    {
+      "word": "stained glass",
+      "kind": "initials",
+      "cue": "stained glass · S + G"
+    },
+    {
+      "word": "soccer goal",
+      "kind": "initials",
+      "cue": "soccer goal · S + G"
+    },
+    {
+      "word": "ski goggles",
+      "kind": "initials",
+      "cue": "ski goggles · S + G"
+    },
+    {
+      "word": "sun glasses",
+      "kind": "initials",
+      "cue": "sun glasses · S + G"
+    },
+    {
+      "word": "snare gong",
+      "kind": "initials",
+      "cue": "snare gong · S + G"
+    }
+  ],
+  "SH": [
+    {
+      "word": "shoe horn",
+      "kind": "initials",
+      "cue": "shoe horn · S + H"
+    },
+    {
+      "word": "straw hat",
+      "kind": "initials",
+      "cue": "straw hat · S + H"
+    }
+  ],
+  "SI": [
+    {
+      "word": "sink",
+      "kind": "letters",
+      "cue": "sink · S…I"
+    },
+    {
+      "word": "silicon chip",
+      "kind": "letters",
+      "cue": "silicon chip · S…I"
+    }
+  ],
+  "SJ": [
+    {
+      "word": "strawberry jam",
+      "kind": "initials",
+      "cue": "strawberry jam · S + J"
+    },
+    {
+      "word": "space jet",
+      "kind": "initials",
+      "cue": "space jet · S + J"
+    },
+    {
+      "word": "ski jacket",
+      "kind": "initials",
+      "cue": "ski jacket · S + J"
+    }
+  ],
+  "SK": [
+    {
+      "word": "skeleton key",
+      "kind": "initials",
+      "cue": "skeleton key · S + K"
+    },
+    {
+      "word": "shish kebab",
+      "kind": "initials",
+      "cue": "shish kebab · S + K"
+    },
+    {
+      "word": "snow kite",
+      "kind": "initials",
+      "cue": "snow kite · S + K"
+    },
+    {
+      "word": "sewing kit",
+      "kind": "initials",
+      "cue": "sewing kit · S + K"
+    }
+  ],
+  "SL": [
+    {
+      "word": "street lamp",
+      "kind": "initials",
+      "cue": "street lamp · S + L"
+    },
+    {
+      "word": "sea lion",
+      "kind": "initials",
+      "cue": "sea lion · S + L"
+    },
+    {
+      "word": "ski lift",
+      "kind": "initials",
+      "cue": "ski lift · S + L"
+    }
+  ],
+  "SM": [
+    {
+      "word": "snowmobile",
+      "kind": "letters",
+      "cue": "snowmobile · S…M"
+    },
+    {
+      "word": "sewing machine",
+      "kind": "initials",
+      "cue": "sewing machine · S + M"
+    },
+    {
+      "word": "silver medal",
+      "kind": "initials",
+      "cue": "silver medal · S + M"
+    }
+  ],
+  "SN": [
+    {
+      "word": "snow leopard",
+      "kind": "letters",
+      "cue": "snow leopard · S…N"
+    }
+  ],
+  "SO": [
+    {
+      "word": "solar oven",
+      "kind": "initials",
+      "cue": "solar oven · S + O"
+    },
+    {
+      "word": "soup bowl",
+      "kind": "letters",
+      "cue": "soup bowl · S…O"
+    },
+    {
+      "word": "sorting office",
+      "kind": "initials",
+      "cue": "sorting office · S + O"
+    },
+    {
+      "word": "softball",
+      "kind": "letters",
+      "cue": "softball · S…O"
+    }
+  ],
+  "SP": [
+    {
+      "word": "space probe",
+      "kind": "initials",
+      "cue": "space probe · S + P"
+    },
+    {
+      "word": "safety pin",
+      "kind": "initials",
+      "cue": "safety pin · S + P"
+    }
+  ],
+  "SQ": [
+    {
+      "word": "Speed Queen washer",
+      "kind": "initials",
+      "cue": "Speed Queen washer · S + Q"
+    },
+    {
+      "word": "squeeze bottle",
+      "kind": "letters",
+      "cue": "squeeze bottle · S…Q"
+    },
+    {
+      "word": "square quilt",
+      "kind": "initials",
+      "cue": "square quilt · S + Q"
+    },
+    {
+      "word": "string quartet",
+      "kind": "initials",
+      "cue": "string quartet · S + Q"
+    }
+  ],
+  "SR": [
+    {
+      "word": "steam roller",
+      "kind": "initials",
+      "cue": "steam roller · S + R"
+    },
+    {
+      "word": "safety rope",
+      "kind": "initials",
+      "cue": "safety rope · S + R"
+    },
+    {
+      "word": "strawberry rhubarb pie",
+      "kind": "initials",
+      "cue": "strawberry rhubarb pie · S + R"
+    },
+    {
+      "word": "sea rock",
+      "kind": "initials",
+      "cue": "sea rock · S + R"
+    },
+    {
+      "word": "snow rake",
+      "kind": "initials",
+      "cue": "snow rake · S + R"
+    }
+  ],
+  "ST": [
+    {
+      "word": "steam train",
+      "kind": "initials",
+      "cue": "steam train · S + T"
+    },
+    {
+      "word": "stop sign",
+      "kind": "letters",
+      "cue": "stop sign · S…T"
+    }
+  ],
+  "SU": [
+    {
+      "word": "subway train",
+      "kind": "letters",
+      "cue": "subway train · S…U"
+    }
+  ],
+  "SV": [
+    {
+      "word": "sailing vessel",
+      "kind": "initials",
+      "cue": "sailing vessel · S + V"
+    },
+    {
+      "word": "safety vest",
+      "kind": "initials",
+      "cue": "safety vest · S + V"
+    },
+    {
+      "word": "string violin",
+      "kind": "initials",
+      "cue": "string violin · S + V"
+    },
+    {
+      "word": "sun visor",
+      "kind": "initials",
+      "cue": "sun visor · S + V"
+    },
+    {
+      "word": "space vacuum",
+      "kind": "initials",
+      "cue": "space vacuum · S + V"
+    }
+  ],
+  "SW": [
+    {
+      "word": "Swiss watch",
+      "kind": "initials",
+      "cue": "Swiss Watch · S + W"
+    },
+    {
+      "word": "swordfish",
+      "kind": "letters",
+      "cue": "swordfish · S…W"
+    },
+    {
+      "word": "seaweed",
+      "kind": "letters",
+      "cue": "seaweed · S…W"
+    }
+  ],
+  "SX": [
+    {
+      "word": "saxophone sextet",
+      "kind": "letters",
+      "cue": "saxophone sextet · S…X"
+    },
+    {
+      "word": "skull X-ray",
+      "kind": "initials",
+      "cue": "skull X-ray · S + X"
+    },
+    {
+      "word": "snake X-ray",
+      "kind": "initials",
+      "cue": "snake X-ray · S + X"
+    },
+    {
+      "word": "ski X-crossing",
+      "kind": "initials",
+      "cue": "ski X-crossing · S + X"
+    },
+    {
+      "word": "squid X-ray",
+      "kind": "initials",
+      "cue": "squid X-ray · S + X"
+    }
+  ],
+  "TA": [
+    {
+      "word": "tandem bicycle",
+      "kind": "letters",
+      "cue": "tandem bicycle · T…A"
+    }
+  ],
+  "TB": [
+    {
+      "word": "tea biscuit",
+      "kind": "initials",
+      "cue": "tea biscuit · T + B"
+    },
+    {
+      "word": "tea bag",
+      "kind": "initials",
+      "cue": "tea bag · T + B"
+    },
+    {
+      "word": "tool box",
+      "kind": "initials",
+      "cue": "tool box · T + B"
+    },
+    {
+      "word": "tree bark",
+      "kind": "initials",
+      "cue": "tree bark · T + B"
+    },
+    {
+      "word": "tennis ball",
+      "kind": "initials",
+      "cue": "tennis ball · T + B"
+    }
+  ],
+  "TC": [
+    {
+      "word": "traffic cone",
+      "kind": "initials",
+      "cue": "traffic cone · T + C"
+    },
+    {
+      "word": "tea cup",
+      "kind": "initials",
+      "cue": "tea cup · T + C"
+    },
+    {
+      "word": "tiger cub",
+      "kind": "initials",
+      "cue": "tiger cub · T + C"
+    },
+    {
+      "word": "toy car",
+      "kind": "initials",
+      "cue": "toy car · T + C"
+    },
+    {
+      "word": "treasure chest",
+      "kind": "initials",
+      "cue": "treasure chest · T + C"
+    }
+  ],
+  "TE": [
+    {
+      "word": "tennis elbow",
+      "kind": "initials",
+      "cue": "tennis elbow · T + E"
+    },
+    {
+      "word": "tea egg",
+      "kind": "initials",
+      "cue": "tea egg · T + E"
+    },
+    {
+      "word": "toy elephant",
+      "kind": "initials",
+      "cue": "toy elephant · T + E"
+    },
+    {
+      "word": "train engine",
+      "kind": "initials",
+      "cue": "train engine · T + E"
+    }
+  ],
+  "TF": [
+    {
+      "word": "traffic flag",
+      "kind": "initials",
+      "cue": "traffic flag · T + F"
+    },
+    {
+      "word": "tin foil hat",
+      "kind": "initials",
+      "cue": "tin foil hat · T + F"
+    },
+    {
+      "word": "toy frog",
+      "kind": "initials",
+      "cue": "toy frog · T + F"
+    },
+    {
+      "word": "turkey feather",
+      "kind": "initials",
+      "cue": "turkey feather · T + F"
+    },
+    {
+      "word": "table fan",
+      "kind": "initials",
+      "cue": "table fan · T + F"
+    }
+  ],
+  "TG": [
+    {
+      "word": "tea garden",
+      "kind": "initials",
+      "cue": "tea garden · T + G"
+    },
+    {
+      "word": "traffic guard",
+      "kind": "initials",
+      "cue": "traffic guard · T + G"
+    },
+    {
+      "word": "toy gorilla",
+      "kind": "initials",
+      "cue": "toy gorilla · T + G"
+    },
+    {
+      "word": "tennis glove",
+      "kind": "initials",
+      "cue": "tennis glove · T + G"
+    },
+    {
+      "word": "turkey gravy",
+      "kind": "initials",
+      "cue": "turkey gravy · T + G"
+    }
+  ],
+  "TH": [
+    {
+      "word": "tree house",
+      "kind": "initials",
+      "cue": "tree house · T + H"
+    },
+    {
+      "word": "top hat",
+      "kind": "initials",
+      "cue": "top hat · T + H"
+    },
+    {
+      "word": "turkey ham",
+      "kind": "initials",
+      "cue": "turkey ham · T + H"
+    }
+  ],
+  "TI": [
+    {
+      "word": "tilapia",
+      "kind": "letters",
+      "cue": "tilapia · T…I"
+    }
+  ],
+  "TJ": [
+    {
+      "word": "traffic jam",
+      "kind": "initials",
+      "cue": "traffic jam · T + J"
+    },
+    {
+      "word": "trumpet jazz",
+      "kind": "initials",
+      "cue": "trumpet jazz · T + J"
+    },
+    {
+      "word": "teal jacket",
+      "kind": "initials",
+      "cue": "teal jacket · T + J"
+    }
+  ],
+  "TK": [
+    {
+      "word": "tiki mask",
+      "kind": "letters",
+      "cue": "tiki mask · T…K"
+    },
+    {
+      "word": "tea kettle",
+      "kind": "initials",
+      "cue": "tea kettle · T + K"
+    },
+    {
+      "word": "toy kangaroo",
+      "kind": "initials",
+      "cue": "toy kangaroo · T + K"
+    },
+    {
+      "word": "turkey kebab",
+      "kind": "initials",
+      "cue": "turkey kebab · T + K"
+    },
+    {
+      "word": "tennis kit",
+      "kind": "initials",
+      "cue": "tennis kit · T + K"
+    }
+  ],
+  "TL": [
+    {
+      "word": "traffic light",
+      "kind": "initials",
+      "cue": "traffic light · T + L"
+    },
+    {
+      "word": "tea leaf",
+      "kind": "initials",
+      "cue": "tea leaf · T + L"
+    },
+    {
+      "word": "tiger lily",
+      "kind": "initials",
+      "cue": "tiger lily · T + L"
+    },
+    {
+      "word": "tree lizard",
+      "kind": "initials",
+      "cue": "tree lizard · T + L"
+    },
+    {
+      "word": "tartan luggage",
+      "kind": "initials",
+      "cue": "tartan luggage · T + L"
+    }
+  ],
+  "TM": [
+    {
+      "word": "toy monkey",
+      "kind": "initials",
+      "cue": "toy monkey · T + M"
+    },
+    {
+      "word": "tea mug",
+      "kind": "initials",
+      "cue": "tea mug · T + M"
+    },
+    {
+      "word": "ticket machine",
+      "kind": "initials",
+      "cue": "ticket machine · T + M"
+    },
+    {
+      "word": "treasure map",
+      "kind": "initials",
+      "cue": "treasure map · T + M"
+    },
+    {
+      "word": "trumpet mute",
+      "kind": "initials",
+      "cue": "trumpet mute · T + M"
+    }
+  ],
+  "TN": [
+    {
+      "word": "tennis net",
+      "kind": "initials",
+      "cue": "tennis net · T + N"
+    },
+    {
+      "word": "telephone number pad",
+      "kind": "initials",
+      "cue": "telephone number pad · T + N"
+    },
+    {
+      "word": "tree nest",
+      "kind": "initials",
+      "cue": "tree nest · T + N"
+    },
+    {
+      "word": "turkey nuggets",
+      "kind": "initials",
+      "cue": "turkey nuggets · T + N"
+    },
+    {
+      "word": "twisted noodle",
+      "kind": "initials",
+      "cue": "twisted noodle · T + N"
+    }
+  ],
+  "TP": [
+    {
+      "word": "toothpaste",
+      "kind": "letters",
+      "cue": "toothpaste · T…P"
+    },
+    {
+      "word": "toilet paper",
+      "kind": "initials",
+      "cue": "toilet paper · T + P"
+    },
+    {
+      "word": "tennis paddle",
+      "kind": "initials",
+      "cue": "tennis paddle · T + P"
+    },
+    {
+      "word": "tulip pot",
+      "kind": "initials",
+      "cue": "tulip pot · T + P"
+    },
+    {
+      "word": "toy piano",
+      "kind": "initials",
+      "cue": "toy piano · T + P"
+    }
+  ],
+  "TQ": [
+    {
+      "word": "tea quilt",
+      "kind": "initials",
+      "cue": "tea quilt · T + Q"
+    },
+    {
+      "word": "tennis queen",
+      "kind": "initials",
+      "cue": "tennis queen · T + Q"
+    },
+    {
+      "word": "topaz quartz",
+      "kind": "initials",
+      "cue": "topaz quartz · T + Q"
+    }
+  ],
+  "TR": [
+    {
+      "word": "train",
+      "kind": "letters",
+      "cue": "train · T…R"
+    },
+    {
+      "word": "tricycle",
+      "kind": "letters",
+      "cue": "tricycle · T…R"
+    },
+    {
+      "word": "trombone recital",
+      "kind": "initials",
+      "cue": "trombone recital · T + R"
+    }
+  ],
+  "TS": [
+    {
+      "word": "tea spoon",
+      "kind": "initials",
+      "cue": "tea spoon · T + S"
+    },
+    {
+      "word": "tennis shoe",
+      "kind": "initials",
+      "cue": "tennis shoe · T + S"
+    },
+    {
+      "word": "traffic signal",
+      "kind": "initials",
+      "cue": "traffic signal · T + S"
+    },
+    {
+      "word": "tool shed",
+      "kind": "initials",
+      "cue": "tool shed · T + S"
+    },
+    {
+      "word": "turtle shell",
+      "kind": "initials",
+      "cue": "turtle shell · T + S"
+    }
+  ],
+  "TU": [
+    {
+      "word": "toy unicorn",
+      "kind": "initials",
+      "cue": "toy unicorn · T + U"
+    }
+  ],
+  "TV": [
+    {
+      "word": "travel van",
+      "kind": "initials",
+      "cue": "travel van · T + V"
+    },
+    {
+      "word": "tea vase",
+      "kind": "initials",
+      "cue": "tea vase · T + V"
+    },
+    {
+      "word": "toy volcano",
+      "kind": "initials",
+      "cue": "toy volcano · T + V"
+    },
+    {
+      "word": "tuxedo vest",
+      "kind": "initials",
+      "cue": "tuxedo vest · T + V"
+    }
+  ],
+  "TW": [
+    {
+      "word": "train wheel",
+      "kind": "initials",
+      "cue": "train wheel · T + W"
+    },
+    {
+      "word": "toy windmill",
+      "kind": "initials",
+      "cue": "toy windmill · T + W"
+    },
+    {
+      "word": "tightrope walker",
+      "kind": "initials",
+      "cue": "tightrope walker · T + W"
+    }
+  ],
+  "TX": [
+    {
+      "word": "thorax X-ray",
+      "kind": "initials",
+      "cue": "thorax X-ray · T + X"
+    },
+    {
+      "word": "toe X-ray",
+      "kind": "initials",
+      "cue": "toe X-ray · T + X"
+    },
+    {
+      "word": "truck X-ray",
+      "kind": "initials",
+      "cue": "truck X-ray · T + X"
+    },
+    {
+      "word": "tooth X-ray",
+      "kind": "initials",
+      "cue": "tooth X-ray · T + X"
+    },
+    {
+      "word": "turtle X-ray",
+      "kind": "initials",
+      "cue": "turtle X-ray · T + X"
+    }
+  ],
+  "UA": [
+    {
+      "word": "underwater anchor",
+      "kind": "initials",
+      "cue": "underwater anchor · U + A"
+    },
+    {
+      "word": "unicorn astronaut",
+      "kind": "initials",
+      "cue": "unicorn astronaut · U + A"
+    },
+    {
+      "word": "umbrella awning",
+      "kind": "initials",
+      "cue": "umbrella awning · U + A"
+    },
+    {
+      "word": "ukulele amplifier",
+      "kind": "initials",
+      "cue": "ukulele amplifier · U + A"
+    },
+    {
+      "word": "upturned armchair",
+      "kind": "initials",
+      "cue": "upturned armchair · U + A"
+    }
+  ],
+  "UB": [
+    {
+      "word": "unicycle basketball",
+      "kind": "initials",
+      "cue": "unicycle basketball · U + B"
+    },
+    {
+      "word": "underwater bridge",
+      "kind": "initials",
+      "cue": "underwater bridge · U + B"
+    },
+    {
+      "word": "utility belt",
+      "kind": "initials",
+      "cue": "utility belt · U + B"
+    },
+    {
+      "word": "ukulele bag",
+      "kind": "initials",
+      "cue": "ukulele bag · U + B"
+    },
+    {
+      "word": "unicorn balloon",
+      "kind": "initials",
+      "cue": "unicorn balloon · U + B"
+    }
+  ],
+  "UC": [
+    {
+      "word": "underwater cave",
+      "kind": "initials",
+      "cue": "underwater cave · U + C"
+    },
+    {
+      "word": "unicorn cake",
+      "kind": "initials",
+      "cue": "unicorn cake · U + C"
+    },
+    {
+      "word": "upturned canoe",
+      "kind": "initials",
+      "cue": "upturned canoe · U + C"
+    },
+    {
+      "word": "utility cart",
+      "kind": "initials",
+      "cue": "utility cart · U + C"
+    },
+    {
+      "word": "unicycle circus",
+      "kind": "initials",
+      "cue": "unicycle circus · U + C"
+    }
+  ],
+  "UD": [
+    {
+      "word": "upside-down dog",
+      "kind": "initials",
+      "cue": "upside-down dog · U + D"
+    },
+    {
+      "word": "underwater diver",
+      "kind": "initials",
+      "cue": "underwater diver · U + D"
+    },
+    {
+      "word": "unicorn doughnut",
+      "kind": "initials",
+      "cue": "unicorn doughnut · U + D"
+    }
+  ],
+  "UE": [
+    {
+      "word": "underwater eel",
+      "kind": "initials",
+      "cue": "underwater eel · U + E"
+    },
+    {
+      "word": "unicorn egg",
+      "kind": "initials",
+      "cue": "unicorn egg · U + E"
+    },
+    {
+      "word": "utility elevator",
+      "kind": "initials",
+      "cue": "utility elevator · U + E"
+    },
+    {
+      "word": "ukulele earring",
+      "kind": "initials",
+      "cue": "ukulele earring · U + E"
+    },
+    {
+      "word": "upturned espresso cup",
+      "kind": "initials",
+      "cue": "upturned espresso cup · U + E"
+    }
+  ],
+  "UF": [
+    {
+      "word": "underwater flashlight",
+      "kind": "initials",
+      "cue": "underwater flashlight · U + F"
+    },
+    {
+      "word": "unicorn figurine",
+      "kind": "initials",
+      "cue": "unicorn figurine · U + F"
+    },
+    {
+      "word": "upturned flowerpot",
+      "kind": "initials",
+      "cue": "upturned flowerpot · U + F"
+    }
+  ],
+  "UG": [
+    {
+      "word": "underwater glider",
+      "kind": "initials",
+      "cue": "underwater glider · U + G"
+    },
+    {
+      "word": "utility gloves",
+      "kind": "initials",
+      "cue": "utility gloves · U + G"
+    },
+    {
+      "word": "unicorn giraffe",
+      "kind": "initials",
+      "cue": "unicorn giraffe · U + G"
+    },
+    {
+      "word": "ukulele guitar duet",
+      "kind": "initials",
+      "cue": "ukulele guitar duet · U + G"
+    }
+  ],
+  "UH": [
+    {
+      "word": "underwater helmet",
+      "kind": "initials",
+      "cue": "underwater helmet · U + H"
+    },
+    {
+      "word": "upturned hat",
+      "kind": "initials",
+      "cue": "upturned hat · U + H"
+    },
+    {
+      "word": "unicycle hockey",
+      "kind": "initials",
+      "cue": "unicycle hockey · U + H"
+    }
+  ],
+  "UI": [
+    {
+      "word": "ukulele instructor",
+      "kind": "initials",
+      "cue": "ukulele instructor · U + I"
+    },
+    {
+      "word": "underwater iceberg",
+      "kind": "initials",
+      "cue": "underwater iceberg · U + I"
+    },
+    {
+      "word": "unicorn ice cream",
+      "kind": "initials",
+      "cue": "unicorn ice cream · U + I"
+    },
+    {
+      "word": "utility iron",
+      "kind": "initials",
+      "cue": "utility iron · U + I"
+    },
+    {
+      "word": "upturned igloo",
+      "kind": "initials",
+      "cue": "upturned igloo · U + I"
+    }
+  ],
+  "UJ": [
+    {
+      "word": "unicorn jellybeans",
+      "kind": "initials",
+      "cue": "unicorn jellybeans · U + J"
+    },
+    {
+      "word": "utility jacket",
+      "kind": "initials",
+      "cue": "utility jacket · U + J"
+    },
+    {
+      "word": "upturned jug",
+      "kind": "initials",
+      "cue": "upturned jug · U + J"
+    }
+  ],
+  "UK": [
+    {
+      "word": "ukulele keychain",
+      "kind": "initials",
+      "cue": "ukulele keychain · U + K"
+    },
+    {
+      "word": "upturned kettle",
+      "kind": "initials",
+      "cue": "upturned kettle · U + K"
+    },
+    {
+      "word": "unicorn kite",
+      "kind": "initials",
+      "cue": "unicorn kite · U + K"
+    },
+    {
+      "word": "utility knife",
+      "kind": "initials",
+      "cue": "utility knife · U + K"
+    }
+  ],
+  "UL": [
+    {
+      "word": "underwater lantern",
+      "kind": "initials",
+      "cue": "underwater lantern · U + L"
+    },
+    {
+      "word": "utility ladder",
+      "kind": "initials",
+      "cue": "utility ladder · U + L"
+    },
+    {
+      "word": "unicorn lamp",
+      "kind": "initials",
+      "cue": "unicorn lamp · U + L"
+    },
+    {
+      "word": "upturned lobster",
+      "kind": "initials",
+      "cue": "upturned lobster · U + L"
+    },
+    {
+      "word": "ukulele lute duet",
+      "kind": "initials",
+      "cue": "ukulele lute duet · U + L"
+    }
+  ],
+  "UM": [
+    {
+      "word": "underwater mask",
+      "kind": "initials",
+      "cue": "underwater mask · U + M"
+    },
+    {
+      "word": "utility meter",
+      "kind": "initials",
+      "cue": "utility meter · U + M"
+    },
+    {
+      "word": "unicorn mug",
+      "kind": "initials",
+      "cue": "unicorn mug · U + M"
+    },
+    {
+      "word": "ukulele microphone",
+      "kind": "initials",
+      "cue": "ukulele microphone · U + M"
+    },
+    {
+      "word": "upturned mushroom",
+      "kind": "initials",
+      "cue": "upturned mushroom · U + M"
+    }
+  ],
+  "UN": [
+    {
+      "word": "underwater net",
+      "kind": "initials",
+      "cue": "underwater net · U + N"
+    },
+    {
+      "word": "unicorn necklace",
+      "kind": "initials",
+      "cue": "unicorn necklace · U + N"
+    },
+    {
+      "word": "utility notebook",
+      "kind": "initials",
+      "cue": "utility notebook · U + N"
+    },
+    {
+      "word": "upturned nest",
+      "kind": "initials",
+      "cue": "upturned nest · U + N"
+    },
+    {
+      "word": "ukulele neck",
+      "kind": "initials",
+      "cue": "ukulele neck · U + N"
+    }
+  ],
+  "UO": [
+    {
+      "word": "underwater octopus",
+      "kind": "initials",
+      "cue": "underwater octopus · U + O"
+    },
+    {
+      "word": "utility overalls",
+      "kind": "initials",
+      "cue": "utility overalls · U + O"
+    },
+    {
+      "word": "unicorn ornament",
+      "kind": "initials",
+      "cue": "unicorn ornament · U + O"
+    },
+    {
+      "word": "upturned omelet",
+      "kind": "initials",
+      "cue": "upturned omelet · U + O"
+    },
+    {
+      "word": "ukulele orchestra",
+      "kind": "initials",
+      "cue": "ukulele orchestra · U + O"
+    }
+  ],
+  "UP": [
+    {
+      "word": "underwater periscope",
+      "kind": "initials",
+      "cue": "underwater periscope · U + P"
+    },
+    {
+      "word": "utility pole",
+      "kind": "initials",
+      "cue": "utility pole · U + P"
+    },
+    {
+      "word": "unicorn pinata",
+      "kind": "initials",
+      "cue": "unicorn pinata · U + P"
+    },
+    {
+      "word": "ukulele pick",
+      "kind": "initials",
+      "cue": "ukulele pick · U + P"
+    },
+    {
+      "word": "upturned pumpkin",
+      "kind": "initials",
+      "cue": "upturned pumpkin · U + P"
+    }
+  ],
+  "UQ": [
+    {
+      "word": "underwater quarry",
+      "kind": "initials",
+      "cue": "underwater quarry · U + Q"
+    },
+    {
+      "word": "unicorn quilt",
+      "kind": "initials",
+      "cue": "unicorn quilt · U + Q"
+    },
+    {
+      "word": "ukulele queen",
+      "kind": "initials",
+      "cue": "ukulele queen · U + Q"
+    },
+    {
+      "word": "upturned quill",
+      "kind": "initials",
+      "cue": "upturned quill · U + Q"
+    }
+  ],
+  "UR": [
+    {
+      "word": "underwater reef",
+      "kind": "initials",
+      "cue": "underwater reef · U + R"
+    },
+    {
+      "word": "utility rope",
+      "kind": "initials",
+      "cue": "utility rope · U + R"
+    },
+    {
+      "word": "unicorn rainbow",
+      "kind": "initials",
+      "cue": "unicorn rainbow · U + R"
+    },
+    {
+      "word": "ukulele repair",
+      "kind": "initials",
+      "cue": "ukulele repair · U + R"
+    }
+  ],
+  "US": [
+    {
+      "word": "umbrella stand",
+      "kind": "initials",
+      "cue": "umbrella stand · U + S"
+    },
+    {
+      "word": "unicycle saddle",
+      "kind": "initials",
+      "cue": "unicycle saddle · U + S"
+    },
+    {
+      "word": "underwater submarine",
+      "kind": "initials",
+      "cue": "underwater submarine · U + S"
+    },
+    {
+      "word": "utility sink",
+      "kind": "initials",
+      "cue": "utility sink · U + S"
+    }
+  ],
+  "UT": [
+    {
+      "word": "utility truck",
+      "kind": "initials",
+      "cue": "utility truck · U + T"
+    },
+    {
+      "word": "umbrella tassel",
+      "kind": "initials",
+      "cue": "umbrella tassel · U + T"
+    },
+    {
+      "word": "underwater tunnel",
+      "kind": "initials",
+      "cue": "underwater tunnel · U + T"
+    },
+    {
+      "word": "unicorn tiara",
+      "kind": "initials",
+      "cue": "unicorn tiara · U + T"
+    },
+    {
+      "word": "ukulele tuner",
+      "kind": "initials",
+      "cue": "ukulele tuner · U + T"
+    }
+  ],
+  "UV": [
+    {
+      "word": "utility van",
+      "kind": "initials",
+      "cue": "utility van · U + V"
+    },
+    {
+      "word": "unicorn vase",
+      "kind": "initials",
+      "cue": "unicorn vase · U + V"
+    },
+    {
+      "word": "underwater violin",
+      "kind": "initials",
+      "cue": "underwater violin · U + V"
+    }
+  ],
+  "UW": [
+    {
+      "word": "utility wagon",
+      "kind": "initials",
+      "cue": "utility wagon · U + W"
+    },
+    {
+      "word": "umbrella walking stick",
+      "kind": "initials",
+      "cue": "umbrella walking stick · U + W"
+    },
+    {
+      "word": "underwater watch",
+      "kind": "initials",
+      "cue": "underwater watch · U + W"
+    }
+  ],
+  "UX": [
+    {
+      "word": "unicorn X-ray",
+      "kind": "initials",
+      "cue": "unicorn X-ray · U + X"
+    },
+    {
+      "word": "umbrella X-frame",
+      "kind": "initials",
+      "cue": "umbrella X-frame · U + X"
+    },
+    {
+      "word": "ukulele X-ray",
+      "kind": "initials",
+      "cue": "ukulele X-ray · U + X"
+    },
+    {
+      "word": "underwater Xylophone",
+      "kind": "initials",
+      "cue": "underwater Xylophone · U + X"
+    },
+    {
+      "word": "unicycle X-ray",
+      "kind": "initials",
+      "cue": "unicycle X-ray · U + X"
+    }
+  ],
+  "VA": [
+    {
+      "word": "viola",
+      "kind": "letters",
+      "cue": "ViolA · V…A"
+    },
+    {
+      "word": "vampire apple",
+      "kind": "initials",
+      "cue": "vampire apple · V + A"
+    },
+    {
+      "word": "vacuum attachment",
+      "kind": "initials",
+      "cue": "vacuum attachment · V + A"
+    },
+    {
+      "word": "Venetian arch",
+      "kind": "initials",
+      "cue": "Venetian arch · V + A"
+    },
+    {
+      "word": "violet amethyst",
+      "kind": "initials",
+      "cue": "violet amethyst · V + A"
+    }
+  ],
+  "VB": [
+    {
+      "word": "violin bow",
+      "kind": "initials",
+      "cue": "violin bow · V + B"
+    },
+    {
+      "word": "vintage briefcase",
+      "kind": "initials",
+      "cue": "vintage briefcase · V + B"
+    },
+    {
+      "word": "vintage bicycle",
+      "kind": "initials",
+      "cue": "vintage bicycle · V + B"
+    },
+    {
+      "word": "velvet boots",
+      "kind": "initials",
+      "cue": "velvet boots · V + B"
+    }
+  ],
+  "VC": [
+    {
+      "word": "violin case",
+      "kind": "initials",
+      "cue": "violin case · V + C"
+    },
+    {
+      "word": "Venetian canal",
+      "kind": "initials",
+      "cue": "Venetian canal · V + C"
+    },
+    {
+      "word": "vintage car",
+      "kind": "initials",
+      "cue": "vintage car · V + C"
+    },
+    {
+      "word": "velvet cushion",
+      "kind": "initials",
+      "cue": "velvet cushion · V + C"
+    }
+  ],
+  "VD": [
+    {
+      "word": "vending machine",
+      "kind": "letters",
+      "cue": "vending machine · V…D"
+    },
+    {
+      "word": "Venetian door",
+      "kind": "initials",
+      "cue": "Venetian door · V + D"
+    },
+    {
+      "word": "vintage desk",
+      "kind": "initials",
+      "cue": "vintage desk · V + D"
+    }
+  ],
+  "VE": [
+    {
+      "word": "velvet earmuffs",
+      "kind": "initials",
+      "cue": "velvet earmuffs · V + E"
+    },
+    {
+      "word": "Venetian elephant",
+      "kind": "initials",
+      "cue": "Venetian elephant · V + E"
+    },
+    {
+      "word": "vegetable eggroll",
+      "kind": "initials",
+      "cue": "vegetable eggroll · V + E"
+    }
+  ],
+  "VF": [
+    {
+      "word": "vintage fan",
+      "kind": "initials",
+      "cue": "vintage fan · V + F"
+    },
+    {
+      "word": "Venetian fountain",
+      "kind": "initials",
+      "cue": "Venetian fountain · V + F"
+    },
+    {
+      "word": "violet flower",
+      "kind": "initials",
+      "cue": "violet flower · V + F"
+    }
+  ],
+  "VG": [
+    {
+      "word": "video game",
+      "kind": "initials",
+      "cue": "video game · V + G"
+    },
+    {
+      "word": "vineyard grapes",
+      "kind": "initials",
+      "cue": "vineyard grapes · V + G"
+    },
+    {
+      "word": "vintage gramophone",
+      "kind": "initials",
+      "cue": "vintage gramophone · V + G"
+    },
+    {
+      "word": "velvet gloves",
+      "kind": "initials",
+      "cue": "velvet gloves · V + G"
+    },
+    {
+      "word": "violin guitar duet",
+      "kind": "initials",
+      "cue": "violin guitar duet · V + G"
+    }
+  ],
+  "VH": [
+    {
+      "word": "victorian house",
+      "kind": "initials",
+      "cue": "victorian house · V + H"
+    },
+    {
+      "word": "vintage helicopter",
+      "kind": "initials",
+      "cue": "vintage helicopter · V + H"
+    },
+    {
+      "word": "velvet handbag",
+      "kind": "initials",
+      "cue": "velvet handbag · V + H"
+    }
+  ],
+  "VI": [
+    {
+      "word": "video intercom",
+      "kind": "initials",
+      "cue": "Video Intercom · V + I"
+    },
+    {
+      "word": "vintage iron",
+      "kind": "initials",
+      "cue": "vintage iron · V + I"
+    }
+  ],
+  "VJ": [
+    {
+      "word": "vintage jukebox",
+      "kind": "initials",
+      "cue": "vintage jukebox · V + J"
+    },
+    {
+      "word": "video jockey",
+      "kind": "initials",
+      "cue": "video jockey · V + J"
+    },
+    {
+      "word": "vegetable juice",
+      "kind": "initials",
+      "cue": "vegetable juice · V + J"
+    }
+  ],
+  "VK": [
+    {
+      "word": "vintage kettle",
+      "kind": "initials",
+      "cue": "vintage kettle · V + K"
+    },
+    {
+      "word": "vampire kitten",
+      "kind": "initials",
+      "cue": "vampire kitten · V + K"
+    },
+    {
+      "word": "velvet kimono",
+      "kind": "initials",
+      "cue": "velvet kimono · V + K"
+    },
+    {
+      "word": "violin keychain",
+      "kind": "initials",
+      "cue": "violin keychain · V + K"
+    }
+  ],
+  "VL": [
+    {
+      "word": "vintage lantern",
+      "kind": "initials",
+      "cue": "vintage lantern · V + L"
+    },
+    {
+      "word": "velvet loafers",
+      "kind": "initials",
+      "cue": "velvet loafers · V + L"
+    },
+    {
+      "word": "volleyball locker",
+      "kind": "initials",
+      "cue": "volleyball locker · V + L"
+    },
+    {
+      "word": "Venetian lion",
+      "kind": "initials",
+      "cue": "Venetian lion · V + L"
+    },
+    {
+      "word": "vine leaf",
+      "kind": "initials",
+      "cue": "vine leaf · V + L"
+    }
+  ],
+  "VM": [
+    {
+      "word": "vocal microphone",
+      "kind": "initials",
+      "cue": "vocal microphone · V + M"
+    },
+    {
+      "word": "Venetian mask",
+      "kind": "initials",
+      "cue": "Venetian mask · V + M"
+    },
+    {
+      "word": "velvet monkey",
+      "kind": "initials",
+      "cue": "velvet monkey · V + M"
+    },
+    {
+      "word": "vintage motorcycle",
+      "kind": "initials",
+      "cue": "vintage motorcycle · V + M"
+    }
+  ],
+  "VN": [
+    {
+      "word": "violin neck",
+      "kind": "initials",
+      "cue": "violin neck · V + N"
+    },
+    {
+      "word": "vintage notebook",
+      "kind": "initials",
+      "cue": "vintage notebook · V + N"
+    },
+    {
+      "word": "vegetable noodles",
+      "kind": "initials",
+      "cue": "vegetable noodles · V + N"
+    },
+    {
+      "word": "violet necklace",
+      "kind": "initials",
+      "cue": "violet necklace · V + N"
+    },
+    {
+      "word": "velvet napkin",
+      "kind": "initials",
+      "cue": "velvet napkin · V + N"
+    }
+  ],
+  "VO": [
+    {
+      "word": "vintage oven",
+      "kind": "initials",
+      "cue": "vintage oven · V + O"
+    },
+    {
+      "word": "Venetian oar",
+      "kind": "initials",
+      "cue": "Venetian oar · V + O"
+    },
+    {
+      "word": "velvet otter",
+      "kind": "initials",
+      "cue": "velvet otter · V + O"
+    },
+    {
+      "word": "viola orchestra",
+      "kind": "initials",
+      "cue": "viola orchestra · V + O"
+    }
+  ],
+  "VP": [
+    {
+      "word": "vintage plane",
+      "kind": "initials",
+      "cue": "vintage plane · V + P"
+    },
+    {
+      "word": "Venetian palace",
+      "kind": "initials",
+      "cue": "Venetian palace · V + P"
+    },
+    {
+      "word": "violin peg",
+      "kind": "initials",
+      "cue": "violin peg · V + P"
+    },
+    {
+      "word": "vegetable pizza",
+      "kind": "initials",
+      "cue": "vegetable pizza · V + P"
+    }
+  ],
+  "VQ": [
+    {
+      "word": "vocal quartet",
+      "kind": "initials",
+      "cue": "vocal quartet · V + Q"
+    },
+    {
+      "word": "Venetian queen",
+      "kind": "initials",
+      "cue": "Venetian queen · V + Q"
+    },
+    {
+      "word": "violet quartz",
+      "kind": "initials",
+      "cue": "violet quartz · V + Q"
+    }
+  ],
+  "VR": [
+    {
+      "word": "vintage radio",
+      "kind": "initials",
+      "cue": "vintage radio · V + R"
+    },
+    {
+      "word": "velvet rose",
+      "kind": "initials",
+      "cue": "velvet rose · V + R"
+    },
+    {
+      "word": "virtual reality headset",
+      "kind": "initials",
+      "cue": "virtual reality headset · V + R"
+    },
+    {
+      "word": "Viking rowing boat",
+      "kind": "initials",
+      "cue": "Viking rowing boat · V + R"
+    },
+    {
+      "word": "vineyard rake",
+      "kind": "initials",
+      "cue": "vineyard rake · V + R"
+    }
+  ],
+  "VS": [
+    {
+      "word": "violin strings",
+      "kind": "initials",
+      "cue": "violin strings · V + S"
+    },
+    {
+      "word": "velvet slippers",
+      "kind": "initials",
+      "cue": "velvet slippers · V + S"
+    },
+    {
+      "word": "Venetian statue",
+      "kind": "initials",
+      "cue": "Venetian statue · V + S"
+    },
+    {
+      "word": "vegetable soup",
+      "kind": "initials",
+      "cue": "vegetable soup · V + S"
+    },
+    {
+      "word": "volleyball serve",
+      "kind": "initials",
+      "cue": "volleyball serve · V + S"
+    }
+  ],
+  "VT": [
+    {
+      "word": "vintage typewriter",
+      "kind": "initials",
+      "cue": "vintage typewriter · V + T"
+    },
+    {
+      "word": "velvet tie",
+      "kind": "initials",
+      "cue": "velvet tie · V + T"
+    },
+    {
+      "word": "vine tomato",
+      "kind": "initials",
+      "cue": "vine tomato · V + T"
+    },
+    {
+      "word": "Viking torch",
+      "kind": "initials",
+      "cue": "Viking torch · V + T"
+    },
+    {
+      "word": "Venetian tower",
+      "kind": "initials",
+      "cue": "Venetian tower · V + T"
+    }
+  ],
+  "VU": [
+    {
+      "word": "vintage umbrella",
+      "kind": "initials",
+      "cue": "vintage umbrella · V + U"
+    },
+    {
+      "word": "velvet unicorn",
+      "kind": "initials",
+      "cue": "velvet unicorn · V + U"
+    },
+    {
+      "word": "volleyball uniform",
+      "kind": "initials",
+      "cue": "volleyball uniform · V + U"
+    },
+    {
+      "word": "vegetable utensil",
+      "kind": "initials",
+      "cue": "vegetable utensil · V + U"
+    }
+  ],
+  "VW": [
+    {
+      "word": "vintage watch",
+      "kind": "initials",
+      "cue": "vintage watch · V + W"
+    },
+    {
+      "word": "velvet waistcoat",
+      "kind": "initials",
+      "cue": "velvet waistcoat · V + W"
+    },
+    {
+      "word": "Venetian window",
+      "kind": "initials",
+      "cue": "Venetian window · V + W"
+    }
+  ],
+  "VX": [
+    {
+      "word": "vulture X-ray",
+      "kind": "initials",
+      "cue": "vulture X-ray · V + X"
+    },
+    {
+      "word": "vintage X-ray machine",
+      "kind": "initials",
+      "cue": "vintage X-ray machine · V + X"
+    },
+    {
+      "word": "van X-ray",
+      "kind": "initials",
+      "cue": "van X-ray · V + X"
+    }
+  ],
+  "WB": [
+    {
+      "word": "wicker basket",
+      "kind": "initials",
+      "cue": "wicker basket · W + B"
+    },
+    {
+      "word": "work boots",
+      "kind": "initials",
+      "cue": "work boots · W + B"
+    },
+    {
+      "word": "water bottle",
+      "kind": "initials",
+      "cue": "water bottle · W + B"
+    },
+    {
+      "word": "whiteboard",
+      "kind": "letters",
+      "cue": "whiteboard · W…B"
+    }
+  ],
+  "WC": [
+    {
+      "word": "watercolor",
+      "kind": "letters",
+      "cue": "watercolor · W…C"
+    },
+    {
+      "word": "wool coat",
+      "kind": "initials",
+      "cue": "wool coat · W + C"
+    },
+    {
+      "word": "wind chime",
+      "kind": "initials",
+      "cue": "wind chime · W + C"
+    },
+    {
+      "word": "waffle cone",
+      "kind": "initials",
+      "cue": "waffle cone · W + C"
+    }
+  ],
+  "WD": [
+    {
+      "word": "wooden door",
+      "kind": "initials",
+      "cue": "wooden door · W + D"
+    },
+    {
+      "word": "wedding dress",
+      "kind": "initials",
+      "cue": "wedding dress · W + D"
+    },
+    {
+      "word": "water dispenser",
+      "kind": "initials",
+      "cue": "water dispenser · W + D"
+    },
+    {
+      "word": "watch dog",
+      "kind": "initials",
+      "cue": "watch dog · W + D"
+    },
+    {
+      "word": "wind-up duck",
+      "kind": "initials",
+      "cue": "wind-up duck · W + D"
+    }
+  ],
+  "WE": [
+    {
+      "word": "water eagle",
+      "kind": "initials",
+      "cue": "water eagle · W + E"
+    },
+    {
+      "word": "wool earmuffs",
+      "kind": "initials",
+      "cue": "wool earmuffs · W + E"
+    },
+    {
+      "word": "wooden egg",
+      "kind": "initials",
+      "cue": "wooden egg · W + E"
+    },
+    {
+      "word": "welding equipment",
+      "kind": "initials",
+      "cue": "welding equipment · W + E"
+    }
+  ],
+  "WF": [
+    {
+      "word": "water fountain",
+      "kind": "initials",
+      "cue": "water fountain · W + F"
+    },
+    {
+      "word": "waffle fries",
+      "kind": "initials",
+      "cue": "waffle fries · W + F"
+    },
+    {
+      "word": "wooden flute",
+      "kind": "initials",
+      "cue": "wooden flute · W + F"
+    },
+    {
+      "word": "wildfire",
+      "kind": "letters",
+      "cue": "wildfire · W…F"
+    },
+    {
+      "word": "wool felt",
+      "kind": "initials",
+      "cue": "wool felt · W + F"
+    }
+  ],
+  "WG": [
+    {
+      "word": "wine glass",
+      "kind": "initials",
+      "cue": "wine glass · W + G"
+    },
+    {
+      "word": "winter gloves",
+      "kind": "initials",
+      "cue": "winter gloves · W + G"
+    },
+    {
+      "word": "water gate",
+      "kind": "initials",
+      "cue": "water gate · W + G"
+    },
+    {
+      "word": "water gun",
+      "kind": "initials",
+      "cue": "water gun · W + G"
+    },
+    {
+      "word": "wooden guitar",
+      "kind": "initials",
+      "cue": "wooden guitar · W + G"
+    }
+  ],
+  "WH": [
+    {
+      "word": "wizard hat",
+      "kind": "initials",
+      "cue": "wizard hat · W + H"
+    },
+    {
+      "word": "wooden horse",
+      "kind": "initials",
+      "cue": "wooden horse · W + H"
+    },
+    {
+      "word": "water hose",
+      "kind": "initials",
+      "cue": "water hose · W + H"
+    }
+  ],
+  "WI": [
+    {
+      "word": "winter igloo",
+      "kind": "initials",
+      "cue": "winter igloo · W + I"
+    },
+    {
+      "word": "wicker ice bucket",
+      "kind": "initials",
+      "cue": "wicker ice bucket · W + I"
+    }
+  ],
+  "WJ": [
+    {
+      "word": "winter jacket",
+      "kind": "initials",
+      "cue": "winter jacket · W + J"
+    },
+    {
+      "word": "wooden jigsaw",
+      "kind": "initials",
+      "cue": "wooden jigsaw · W + J"
+    },
+    {
+      "word": "water jet",
+      "kind": "initials",
+      "cue": "water jet · W + J"
+    }
+  ],
+  "WK": [
+    {
+      "word": "wooden key",
+      "kind": "initials",
+      "cue": "wooden key · W + K"
+    },
+    {
+      "word": "winter kite",
+      "kind": "initials",
+      "cue": "winter kite · W + K"
+    },
+    {
+      "word": "water kettle",
+      "kind": "initials",
+      "cue": "water kettle · W + K"
+    },
+    {
+      "word": "wicker kennel",
+      "kind": "initials",
+      "cue": "wicker kennel · W + K"
+    },
+    {
+      "word": "waffle kebab",
+      "kind": "initials",
+      "cue": "waffle kebab · W + K"
+    }
+  ],
+  "WL": [
+    {
+      "word": "wooden ladder",
+      "kind": "initials",
+      "cue": "wooden ladder · W + L"
+    },
+    {
+      "word": "water lily",
+      "kind": "initials",
+      "cue": "water lily · W + L"
+    },
+    {
+      "word": "wool leggings",
+      "kind": "initials",
+      "cue": "wool leggings · W + L"
+    },
+    {
+      "word": "winter lantern",
+      "kind": "initials",
+      "cue": "winter lantern · W + L"
+    },
+    {
+      "word": "wicker lampshade",
+      "kind": "initials",
+      "cue": "wicker lampshade · W + L"
+    }
+  ],
+  "WM": [
+    {
+      "word": "washing machine",
+      "kind": "initials",
+      "cue": "washing machine · W + M"
+    },
+    {
+      "word": "watermelon",
+      "kind": "letters",
+      "cue": "watermelon · W…M"
+    },
+    {
+      "word": "wool mitten",
+      "kind": "initials",
+      "cue": "wool mitten · W + M"
+    },
+    {
+      "word": "wooden mallet",
+      "kind": "initials",
+      "cue": "wooden mallet · W + M"
+    },
+    {
+      "word": "wild mushroom",
+      "kind": "initials",
+      "cue": "wild mushroom · W + M"
+    }
+  ],
+  "WN": [
+    {
+      "word": "wooden nutcracker",
+      "kind": "initials",
+      "cue": "wooden nutcracker · W + N"
+    },
+    {
+      "word": "walnut necklace",
+      "kind": "initials",
+      "cue": "walnut necklace · W + N"
+    },
+    {
+      "word": "water nozzle",
+      "kind": "initials",
+      "cue": "water nozzle · W + N"
+    },
+    {
+      "word": "wasp nest",
+      "kind": "initials",
+      "cue": "wasp nest · W + N"
+    },
+    {
+      "word": "wool necktie",
+      "kind": "initials",
+      "cue": "wool necktie · W + N"
+    }
+  ],
+  "WO": [
+    {
+      "word": "wooden owl",
+      "kind": "initials",
+      "cue": "wooden owl · W + O"
+    },
+    {
+      "word": "waffle oven",
+      "kind": "initials",
+      "cue": "waffle oven · W + O"
+    },
+    {
+      "word": "wooden organ",
+      "kind": "initials",
+      "cue": "wooden organ · W + O"
+    },
+    {
+      "word": "wool overcoat",
+      "kind": "initials",
+      "cue": "wool overcoat · W + O"
+    },
+    {
+      "word": "wind orchestra",
+      "kind": "initials",
+      "cue": "wind orchestra · W + O"
+    }
+  ],
+  "WP": [
+    {
+      "word": "water polo",
+      "kind": "initials",
+      "cue": "water polo · W + P"
+    },
+    {
+      "word": "wooden pencil",
+      "kind": "initials",
+      "cue": "wooden pencil · W + P"
+    },
+    {
+      "word": "wool pompom",
+      "kind": "initials",
+      "cue": "wool pompom · W + P"
+    },
+    {
+      "word": "waffle plate",
+      "kind": "initials",
+      "cue": "waffle plate · W + P"
+    },
+    {
+      "word": "wicker picnic basket",
+      "kind": "initials",
+      "cue": "wicker picnic basket · W + P"
+    }
+  ],
+  "WQ": [
+    {
+      "word": "white queen",
+      "kind": "initials",
+      "cue": "white queen · W + Q"
+    },
+    {
+      "word": "wooden quiver",
+      "kind": "initials",
+      "cue": "wooden quiver · W + Q"
+    },
+    {
+      "word": "water quenching",
+      "kind": "initials",
+      "cue": "water quenching · W + Q"
+    }
+  ],
+  "WR": [
+    {
+      "word": "wrestling ring",
+      "kind": "initials",
+      "cue": "wrestling ring · W + R"
+    },
+    {
+      "word": "wedding ring",
+      "kind": "initials",
+      "cue": "wedding ring · W + R"
+    },
+    {
+      "word": "wool rug",
+      "kind": "initials",
+      "cue": "wool rug · W + R"
+    },
+    {
+      "word": "wooden rocking chair",
+      "kind": "initials",
+      "cue": "wooden rocking chair · W + R"
+    },
+    {
+      "word": "white rose",
+      "kind": "initials",
+      "cue": "white rose · W + R"
+    }
+  ],
+  "WS": [
+    {
+      "word": "water slide",
+      "kind": "initials",
+      "cue": "water slide · W + S"
+    },
+    {
+      "word": "wooden spoon",
+      "kind": "initials",
+      "cue": "wooden spoon · W + S"
+    },
+    {
+      "word": "wool sock",
+      "kind": "initials",
+      "cue": "wool sock · W + S"
+    },
+    {
+      "word": "winter scarf",
+      "kind": "initials",
+      "cue": "winter scarf · W + S"
+    },
+    {
+      "word": "wind sock",
+      "kind": "initials",
+      "cue": "wind sock · W + S"
+    }
+  ],
+  "WT": [
+    {
+      "word": "water tower",
+      "kind": "initials",
+      "cue": "water tower · W + T"
+    },
+    {
+      "word": "work table",
+      "kind": "initials",
+      "cue": "work table · W + T"
+    },
+    {
+      "word": "wooden train",
+      "kind": "initials",
+      "cue": "wooden train · W + T"
+    },
+    {
+      "word": "wool tapestry",
+      "kind": "initials",
+      "cue": "wool tapestry · W + T"
+    },
+    {
+      "word": "wire tongs",
+      "kind": "initials",
+      "cue": "wire tongs · W + T"
+    }
+  ],
+  "WU": [
+    {
+      "word": "wool umbrella",
+      "kind": "initials",
+      "cue": "wool umbrella · W + U"
+    },
+    {
+      "word": "wall unit",
+      "kind": "initials",
+      "cue": "wall unit · W + U"
+    },
+    {
+      "word": "white unicorn",
+      "kind": "initials",
+      "cue": "white unicorn · W + U"
+    },
+    {
+      "word": "water urn",
+      "kind": "initials",
+      "cue": "water urn · W + U"
+    },
+    {
+      "word": "work uniform",
+      "kind": "initials",
+      "cue": "work uniform · W + U"
+    }
+  ],
+  "WV": [
+    {
+      "word": "wool vest",
+      "kind": "initials",
+      "cue": "wool vest · W + V"
+    },
+    {
+      "word": "wooden vase",
+      "kind": "initials",
+      "cue": "wooden vase · W + V"
+    },
+    {
+      "word": "wedding veil",
+      "kind": "initials",
+      "cue": "wedding veil · W + V"
+    },
+    {
+      "word": "water valve",
+      "kind": "initials",
+      "cue": "water valve · W + V"
+    },
+    {
+      "word": "winter village",
+      "kind": "initials",
+      "cue": "winter village · W + V"
+    }
+  ],
+  "WX": [
+    {
+      "word": "wrist X-ray",
+      "kind": "initials",
+      "cue": "wrist X-ray · W + X"
+    },
+    {
+      "word": "wolf X-ray",
+      "kind": "initials",
+      "cue": "wolf X-ray · W + X"
+    },
+    {
+      "word": "wing X-ray",
+      "kind": "initials",
+      "cue": "wing X-ray · W + X"
+    },
+    {
+      "word": "wooden xylophone",
+      "kind": "initials",
+      "cue": "wooden xylophone · W + X"
+    }
+  ],
+  "XA": [
+    {
+      "word": "X-ray alligator",
+      "kind": "initials",
+      "cue": "X-ray alligator · X + A"
+    },
+    {
+      "word": "X-ray airplane",
+      "kind": "initials",
+      "cue": "X-ray airplane · X + A"
+    },
+    {
+      "word": "X-ray ant",
+      "kind": "initials",
+      "cue": "X-ray ant · X + A"
+    },
+    {
+      "word": "X-ray avocado",
+      "kind": "initials",
+      "cue": "X-ray avocado · X + A"
+    }
+  ],
+  "XB": [
+    {
+      "word": "X-ray bat",
+      "kind": "initials",
+      "cue": "X-ray bat · X + B"
+    },
+    {
+      "word": "X-ray boot",
+      "kind": "initials",
+      "cue": "X-ray boot · X + B"
+    }
+  ],
+  "XC": [
+    {
+      "word": "X-ray cat",
+      "kind": "initials",
+      "cue": "X-ray cat · X + C"
+    },
+    {
+      "word": "X-ray car",
+      "kind": "initials",
+      "cue": "X-ray car · X + C"
+    },
+    {
+      "word": "X-ray camera",
+      "kind": "initials",
+      "cue": "X-ray camera · X + C"
+    }
+  ],
+  "XD": [
+    {
+      "word": "X-ray dog",
+      "kind": "initials",
+      "cue": "X-ray dog · X + D"
+    },
+    {
+      "word": "X-ray drum",
+      "kind": "initials",
+      "cue": "X-ray drum · X + D"
+    }
+  ],
+  "XE": [
+    {
+      "word": "X-ray egg",
+      "kind": "initials",
+      "cue": "X-ray egg · X + E"
+    },
+    {
+      "word": "X-ray eel",
+      "kind": "initials",
+      "cue": "X-ray eel · X + E"
+    },
+    {
+      "word": "X-ray engine",
+      "kind": "initials",
+      "cue": "X-ray engine · X + E"
+    },
+    {
+      "word": "X-ray eagle",
+      "kind": "initials",
+      "cue": "X-ray eagle · X + E"
+    }
+  ],
+  "XF": [
+    {
+      "word": "X-ray flower",
+      "kind": "initials",
+      "cue": "X-ray flower · X + F"
+    },
+    {
+      "word": "X-ray frog",
+      "kind": "initials",
+      "cue": "X-ray frog · X + F"
+    },
+    {
+      "word": "X-ray flamingo",
+      "kind": "initials",
+      "cue": "X-ray flamingo · X + F"
+    }
+  ],
+  "XG": [
+    {
+      "word": "X-ray guitar",
+      "kind": "initials",
+      "cue": "X-ray guitar · X + G"
+    },
+    {
+      "word": "X-ray gorilla",
+      "kind": "initials",
+      "cue": "X-ray gorilla · X + G"
+    },
+    {
+      "word": "X-ray goose",
+      "kind": "initials",
+      "cue": "X-ray goose · X + G"
+    },
+    {
+      "word": "X-ray glasses",
+      "kind": "initials",
+      "cue": "X-ray glasses · X + G"
+    }
+  ],
+  "XH": [
+    {
+      "word": "X-ray harmonica",
+      "kind": "initials",
+      "cue": "X-ray harmonica · X + H"
+    },
+    {
+      "word": "X-ray hammer",
+      "kind": "initials",
+      "cue": "X-ray hammer · X + H"
+    },
+    {
+      "word": "X-ray hedgehog",
+      "kind": "initials",
+      "cue": "X-ray hedgehog · X + H"
+    },
+    {
+      "word": "X-ray helmet",
+      "kind": "initials",
+      "cue": "X-ray helmet · X + H"
+    }
+  ],
+  "XI": [
+    {
+      "word": "X-ray iguana",
+      "kind": "initials",
+      "cue": "X-ray iguana · X + I"
+    },
+    {
+      "word": "X-ray ice skate",
+      "kind": "initials",
+      "cue": "X-ray ice skate · X + I"
+    },
+    {
+      "word": "X-ray iron",
+      "kind": "initials",
+      "cue": "X-ray iron · X + I"
+    },
+    {
+      "word": "X-ray igloo",
+      "kind": "initials",
+      "cue": "X-ray igloo · X + I"
+    },
+    {
+      "word": "X-ray inhaler",
+      "kind": "initials",
+      "cue": "X-ray inhaler · X + I"
+    }
+  ],
+  "XJ": [
+    {
+      "word": "X-ray jackrabbit",
+      "kind": "initials",
+      "cue": "X-ray jackrabbit · X + J"
+    },
+    {
+      "word": "X-ray jackhammer",
+      "kind": "initials",
+      "cue": "X-ray jackhammer · X + J"
+    },
+    {
+      "word": "X-ray joystick",
+      "kind": "initials",
+      "cue": "X-ray joystick · X + J"
+    }
+  ],
+  "XK": [
+    {
+      "word": "X-ray kangaroo",
+      "kind": "initials",
+      "cue": "X-ray kangaroo · X + K"
+    },
+    {
+      "word": "X-ray key",
+      "kind": "initials",
+      "cue": "X-ray key · X + K"
+    },
+    {
+      "word": "X-ray kettle",
+      "kind": "initials",
+      "cue": "X-ray kettle · X + K"
+    }
+  ],
+  "XL": [
+    {
+      "word": "X-ray lion",
+      "kind": "initials",
+      "cue": "X-ray lion · X + L"
+    },
+    {
+      "word": "X-ray lizard",
+      "kind": "initials",
+      "cue": "X-ray lizard · X + L"
+    },
+    {
+      "word": "X-ray leaf",
+      "kind": "initials",
+      "cue": "X-ray leaf · X + L"
+    },
+    {
+      "word": "X-ray luggage",
+      "kind": "initials",
+      "cue": "X-ray luggage · X + L"
+    }
+  ],
+  "XM": [
+    {
+      "word": "X-ray moose",
+      "kind": "initials",
+      "cue": "X-ray moose · X + M"
+    },
+    {
+      "word": "X-ray mouse",
+      "kind": "initials",
+      "cue": "X-ray mouse · X + M"
+    },
+    {
+      "word": "X-ray mushroom",
+      "kind": "initials",
+      "cue": "X-ray mushroom · X + M"
+    },
+    {
+      "word": "X-ray microphone",
+      "kind": "initials",
+      "cue": "X-ray microphone · X + M"
+    }
+  ],
+  "XN": [
+    {
+      "word": "X-ray notebook",
+      "kind": "initials",
+      "cue": "X-ray notebook · X + N"
+    },
+    {
+      "word": "X-ray necklace",
+      "kind": "initials",
+      "cue": "X-ray necklace · X + N"
+    },
+    {
+      "word": "X-ray narwhal",
+      "kind": "initials",
+      "cue": "X-ray narwhal · X + N"
+    },
+    {
+      "word": "X-ray nest",
+      "kind": "initials",
+      "cue": "X-ray nest · X + N"
+    },
+    {
+      "word": "X-ray nutcracker",
+      "kind": "initials",
+      "cue": "X-ray nutcracker · X + N"
+    }
+  ],
+  "XO": [
+    {
+      "word": "X-ray onion",
+      "kind": "initials",
+      "cue": "X-ray onion · X + O"
+    },
+    {
+      "word": "X-ray owl",
+      "kind": "initials",
+      "cue": "X-ray owl · X + O"
+    },
+    {
+      "word": "X-ray oven",
+      "kind": "initials",
+      "cue": "X-ray oven · X + O"
+    },
+    {
+      "word": "X-ray ostrich",
+      "kind": "initials",
+      "cue": "X-ray ostrich · X + O"
+    },
+    {
+      "word": "X-ray orange",
+      "kind": "initials",
+      "cue": "X-ray orange · X + O"
+    }
+  ],
+  "XP": [
+    {
+      "word": "X-ray pineapple",
+      "kind": "initials",
+      "cue": "X-ray pineapple · X + P"
+    },
+    {
+      "word": "X-ray piano",
+      "kind": "initials",
+      "cue": "X-ray piano · X + P"
+    },
+    {
+      "word": "X-ray pumpkin",
+      "kind": "initials",
+      "cue": "X-ray pumpkin · X + P"
+    }
+  ],
+  "XQ": [
+    {
+      "word": "X-ray quesadilla",
+      "kind": "initials",
+      "cue": "X-ray quesadilla · X + Q"
+    },
+    {
+      "word": "X-ray quiver",
+      "kind": "initials",
+      "cue": "X-ray quiver · X + Q"
+    },
+    {
+      "word": "X-ray quilt",
+      "kind": "initials",
+      "cue": "X-ray quilt · X + Q"
+    }
+  ],
+  "XR": [
+    {
+      "word": "X-ray rabbit",
+      "kind": "initials",
+      "cue": "X-ray rabbit · X + R"
+    },
+    {
+      "word": "X-ray rose",
+      "kind": "initials",
+      "cue": "X-ray rose · X + R"
+    },
+    {
+      "word": "X-ray rocket",
+      "kind": "initials",
+      "cue": "X-ray rocket · X + R"
+    },
+    {
+      "word": "X-ray radio",
+      "kind": "initials",
+      "cue": "X-ray radio · X + R"
+    },
+    {
+      "word": "X-ray rattlesnake",
+      "kind": "initials",
+      "cue": "X-ray rattlesnake · X + R"
+    }
+  ],
+  "XS": [
+    {
+      "word": "X-ray scissors",
+      "kind": "initials",
+      "cue": "X-ray scissors · X + S"
+    },
+    {
+      "word": "X-ray shoe",
+      "kind": "initials",
+      "cue": "X-ray shoe · X + S"
+    },
+    {
+      "word": "X-ray scooter",
+      "kind": "initials",
+      "cue": "X-ray scooter · X + S"
+    },
+    {
+      "word": "X-ray sunflower",
+      "kind": "initials",
+      "cue": "X-ray sunflower · X + S"
+    },
+    {
+      "word": "X-ray saxophone",
+      "kind": "initials",
+      "cue": "X-ray saxophone · X + S"
+    }
+  ],
+  "XT": [
+    {
+      "word": "X-ray tennis racket",
+      "kind": "initials",
+      "cue": "X-ray tennis racket · X + T"
+    },
+    {
+      "word": "X-ray trumpet",
+      "kind": "initials",
+      "cue": "X-ray trumpet · X + T"
+    },
+    {
+      "word": "X-ray tree",
+      "kind": "initials",
+      "cue": "X-ray tree · X + T"
+    },
+    {
+      "word": "X-ray teapot",
+      "kind": "initials",
+      "cue": "X-ray teapot · X + T"
+    },
+    {
+      "word": "X-ray toaster",
+      "kind": "initials",
+      "cue": "X-ray toaster · X + T"
+    }
+  ],
+  "XU": [
+    {
+      "word": "X-ray urn",
+      "kind": "initials",
+      "cue": "X-ray urn · X + U"
+    },
+    {
+      "word": "X-ray USB drive",
+      "kind": "initials",
+      "cue": "X-ray USB drive · X + U"
+    },
+    {
+      "word": "X-ray utility knife",
+      "kind": "initials",
+      "cue": "X-ray utility knife · X + U"
+    }
+  ],
+  "XV": [
+    {
+      "word": "X-ray vending machine",
+      "kind": "initials",
+      "cue": "X-ray vending machine · X + V"
+    },
+    {
+      "word": "X-ray vase",
+      "kind": "initials",
+      "cue": "X-ray vase · X + V"
+    },
+    {
+      "word": "X-ray Venus flytrap",
+      "kind": "initials",
+      "cue": "X-ray Venus flytrap · X + V"
+    },
+    {
+      "word": "X-ray vacuum",
+      "kind": "initials",
+      "cue": "X-ray vacuum · X + V"
+    }
+  ],
+  "XW": [
+    {
+      "word": "X-ray watch",
+      "kind": "initials",
+      "cue": "X-ray watch · X + W"
+    },
+    {
+      "word": "X-ray waffle iron",
+      "kind": "initials",
+      "cue": "X-ray waffle iron · X + W"
+    },
+    {
+      "word": "X-ray watermelon",
+      "kind": "initials",
+      "cue": "X-ray watermelon · X + W"
+    },
+    {
+      "word": "X-ray wheelbarrow",
+      "kind": "initials",
+      "cue": "X-ray wheelbarrow · X + W"
+    }
+  ]
+}

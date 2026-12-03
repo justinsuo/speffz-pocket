@@ -1,0 +1,221 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>M2 setup explorer · archive</title><style>:root{color-scheme:light dark;--background:light-dark(#f6f9f9,#13272d);--foreground:light-dark(#142d33,#edf7f7);--border:light-dark(#d6e2e3,#3c555d);--muted-foreground:light-dark(#52686d,#b4c7cb);--primary:light-dark(#17695e,#b4e7d8);--primary-foreground:var(--background);--font-size-base:16px;--viz-series-1:light-dark(#217e9b,#7dcde3);--viz-series-2:light-dark(#ae7131,#e7b779);--viz-series-3:light-dark(#8661ad,#c7a4e8);--viz-series-4:light-dark(#66864a,#b7d58d);--paper:var(--background);--ink:var(--foreground);--line:var(--border);--muted:var(--muted-foreground);font:16px/1.5 system-ui}body{margin:0;padding:20px;background:var(--background);color:var(--foreground)}.archive-nav{max-width:900px;margin:0 auto 18px;font:14px/1.5 system-ui}.archive-nav a{color:var(--primary)}</style></head><body><nav class="archive-nav"><a href="index.html">← Archived labs</a> · <a href="../../commutator-examples.html">Current teacher with saved progress</a></nav><div id="m2-setup-lab">
+  <div class="viz-controls">
+    <label class="form-label">Base algorithm
+      <select class="form-select" id="m2-case"><option value="A">A · UB</option>
+<option value="B">B · UR</option>
+<option value="C">C · UF · special recipe</option>
+<option value="D">D · UL</option>
+<option value="E">E · LU</option>
+<option value="F">F · LF</option>
+<option value="G">G · LD</option>
+<option value="H">H · LB</option>
+<option value="I">I · FU · special recipe</option>
+<option value="J">J · FR</option>
+<option value="L">L · FL</option>
+<option value="M">M · RU</option>
+<option value="N">N · RB</option>
+<option value="O">O · RD</option>
+<option value="P">P · RF</option>
+<option value="Q">Q · BU · setup version</option>
+<option value="Qmu" selected>Q · BU · M/U rhythm</option>
+<option value="R">R · BL</option>
+<option value="S">S · BD · special recipe</option>
+<option value="T">T · BR</option>
+<option value="V">V · DR</option>
+<option value="W">W · DB · special recipe</option>
+<option value="X">X · DL</option></select>
+    </label>
+  <label class="form-label">Playback speed<select class="form-select" id="m2-speed"><option value="0.25">0.25× · Very slow</option><option value="0.5">0.5× · Slow</option><option value="0.75">0.75×</option><option value="1" selected>1× · Normal</option><option value="1.5">1.5×</option><option value="2">2× · Fast</option></select></label></div>
+  <div id="m2-alg" class="m2-alg" aria-label="Algorithm phases"></div>
+  <div class="m2-scene">
+    <div class="m2-perspective">
+      <svg id="m2-cube" role="img" aria-label="Three-dimensional M2 cube: sticker 1 starts at the buffer; sticker 2 is the selected target"></svg>
+      <div class="viz-row"><span class="text-small text-muted">View</span><button class="btn" id="m2-front" type="button" aria-pressed="true">Front / top</button><button class="btn" id="m2-back" type="button" aria-pressed="false">Back / bottom</button></div>
+    </div>
+    <div class="m2-flat">
+      <svg id="m2-net" role="img" aria-label="All six faces unfolded; numbers identify the two tracked stickers"></svg>
+      <div class="text-small text-muted">1 = buffer sticker · 2 = selected target sticker</div>
+    </div>
+  </div>
+  <div class="m2-locations" id="m2-locations" aria-label="Tracked sticker locations"></div>
+  <div class="viz-controls">
+    <button class="btn" id="m2-start" type="button">Start</button>
+    <button class="btn" id="m2-prev" type="button">Previous move</button>
+    <button class="btn btn-primary" id="m2-next" type="button">Next move</button>
+    <button class="btn" id="m2-play" type="button">Play to end</button>
+  </div>
+  <div class="text-small" id="m2-status" aria-live="polite"></div>
+  <div class="m2-key text-small"><span><i class="m2-temp"></i>Other moved pieces</span><span>Edge letters = original Speffz stickers; centers = faces</span></div>
+</div>
+<style>
+#m2-setup-lab { display:grid; gap:calc(var(--font-size-base)*1); color:var(--foreground); }
+#m2-setup-lab .m2-alg { display:flex; flex-wrap:wrap; gap:calc(var(--font-size-base)*.7); }
+#m2-setup-lab .m2-phase { display:grid; gap:calc(var(--font-size-base)*.25); }
+#m2-setup-lab .m2-moves { display:flex; gap:calc(var(--font-size-base)*.25); }
+#m2-setup-lab .m2-move { padding:calc(var(--font-size-base)*.3); border-radius:3px; color:var(--muted-foreground); }
+#m2-setup-lab .m2-move.done { color:var(--foreground); background:var(--muted); }
+#m2-setup-lab .m2-move.current { color:var(--primary-foreground); background:var(--primary); }
+#m2-setup-lab .m2-scene { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:calc(var(--font-size-base)*1); }
+#m2-setup-lab .m2-perspective, #m2-setup-lab .m2-flat { min-width:0; text-align:center; }
+#m2-setup-lab .m2-perspective .viz-row { justify-content:center; }
+#m2-setup-lab svg { display:block; width:100%; overflow:visible; }
+#m2-setup-lab svg text { fill:var(--foreground); font:inherit; }
+#m2-setup-lab .m2-locations { display:flex; flex-wrap:wrap; gap:calc(var(--font-size-base)*1); }
+#m2-setup-lab .m2-location { display:flex; align-items:center; gap:calc(var(--font-size-base)*.4); }
+#m2-setup-lab .m2-dot { width:calc(var(--font-size-base)*1.4); height:calc(var(--font-size-base)*1.4); display:inline-grid; place-items:center; border-radius:50%; background:color-mix(in srgb,var(--c) 30%,var(--background)); }
+#m2-setup-lab .m2-key { display:flex; flex-wrap:wrap; gap:calc(var(--font-size-base)*1); color:var(--muted-foreground); }
+#m2-setup-lab .m2-key span { display:inline-flex; align-items:center; gap:calc(var(--font-size-base)*.4); }
+#m2-setup-lab .m2-temp { display:inline-block; width:12px; height:12px; background:color-mix(in srgb,var(--viz-series-4) 35%,var(--background)); }
+@media(max-width:560px) { #m2-setup-lab .m2-scene { grid-template-columns:1fr; } }
+</style>
+<script>
+(() => {
+  const root=document.getElementById('m2-setup-lab');
+  const $=s=>root.querySelector(s);
+  const cases={"A": {"name": "A · UB", "phases": [["M2", ["M2"]]], "tracked": ["DF", "UB"]}, "B": {"name": "B · UR", "phases": [["Setup", ["R", "U", "R'", "U'"]], ["M2", ["M2"]], ["Undo setup", ["U", "R", "U'", "R'"]]], "tracked": ["DF", "UR"]}, "C": {"name": "C · UF", "phases": [["C recipe", ["U2", "M'", "U2", "M'"]]], "tracked": ["DF", "UF"]}, "D": {"name": "D · UL", "phases": [["Setup", ["L'", "U'", "L", "U"]], ["M2", ["M2"]], ["Undo setup", ["U'", "L'", "U", "L"]]], "tracked": ["DF", "UL"]}, "E": {"name": "E · LU", "phases": [["Setup", ["B", "L'", "B'"]], ["M2", ["M2"]], ["Undo setup", ["B", "L", "B'"]]], "tracked": ["DF", "LU"]}, "F": {"name": "F · LF", "phases": [["Setup", ["B", "L2", "B'"]], ["M2", ["M2"]], ["Undo setup", ["B", "L2", "B'"]]], "tracked": ["DF", "LF"]}, "G": {"name": "G · LD", "phases": [["Setup", ["B", "L", "B'"]], ["M2", ["M2"]], ["Undo setup", ["B", "L'", "B'"]]], "tracked": ["DF", "LD"]}, "H": {"name": "H · LB", "phases": [["Setup", ["L", "B", "L'", "B'"]], ["M2", ["M2"]], ["Undo setup", ["B", "L", "B'", "L'"]]], "tracked": ["DF", "LB"]}, "I": {"name": "I · FU", "phases": [["D M′", ["D", "M'"]], ["Trigger", ["U", "R2", "U'"]], ["M", ["M"]], ["Trigger", ["U", "R2", "U'"]], ["Finish", ["D'", "M2"]]], "tracked": ["DF", "FU"]}, "J": {"name": "J · FR", "phases": [["Setup", ["U", "R", "U'"]], ["M2", ["M2"]], ["Undo setup", ["U", "R'", "U'"]]], "tracked": ["DF", "FR"]}, "L": {"name": "L · FL", "phases": [["Setup", ["U'", "L'", "U"]], ["M2", ["M2"]], ["Undo setup", ["U'", "L", "U"]]], "tracked": ["DF", "FL"]}, "M": {"name": "M · RU", "phases": [["Setup", ["B'", "R", "B"]], ["M2", ["M2"]], ["Undo setup", ["B'", "R'", "B"]]], "tracked": ["DF", "RU"]}, "N": {"name": "N · RB", "phases": [["Setup", ["R'", "B'", "R", "B"]], ["M2", ["M2"]], ["Undo setup", ["B'", "R'", "B", "R"]]], "tracked": ["DF", "RB"]}, "O": {"name": "O · RD", "phases": [["Setup", ["B'", "R'", "B"]], ["M2", ["M2"]], ["Undo setup", ["B'", "R", "B"]]], "tracked": ["DF", "RD"]}, "P": {"name": "P · RF", "phases": [["Setup", ["B'", "R2", "B"]], ["M2", ["M2"]], ["Undo setup", ["B'", "R2", "B"]]], "tracked": ["DF", "RF"]}, "Q": {"name": "Q · BU", "phases": [["Setup", ["U", "B'", "R", "U'", "B"]], ["M2", ["M2"]], ["Undo setup", ["B'", "U", "R'", "B", "U'"]]], "tracked": ["DF", "BU"]}, "R": {"name": "R · BL", "phases": [["Setup", ["U'", "L", "U"]], ["M2", ["M2"]], ["Undo setup", ["U'", "L'", "U"]]], "tracked": ["DF", "BL"]}, "S": {"name": "S · BD", "phases": [["Start", ["M2", "D"]], ["Trigger", ["U", "R2", "U'"]], ["M′", ["M'"]], ["Trigger", ["U", "R2", "U'"]], ["Finish", ["M", "D'"]]], "tracked": ["DF", "BD"]}, "T": {"name": "T · BR", "phases": [["Setup", ["U", "R'", "U'"]], ["M2", ["M2"]], ["Undo setup", ["U", "R", "U'"]]], "tracked": ["DF", "BR"]}, "V": {"name": "V · DR", "phases": [["Setup", ["U", "R2", "U'"]], ["M2", ["M2"]], ["Undo setup", ["U", "R2", "U'"]]], "tracked": ["DF", "DR"]}, "W": {"name": "W · DB", "phases": [["W recipe", ["M", "U2", "M", "U2"]]], "tracked": ["DF", "DB"]}, "X": {"name": "X · DL", "phases": [["Setup", ["U'", "L2", "U"]], ["M2", ["M2"]], ["Undo setup", ["U'", "L2", "U"]]], "tracked": ["DF", "DL"]}, "Qmu": {"name": "Q · BU · M/U rhythm", "phases": [["3 × U M′", ["U", "M'", "U", "M'", "U", "M'"]], ["1 × U M", ["U", "M"]], ["4 × U M′", ["U", "M'", "U", "M'", "U", "M'", "U", "M'"]]], "tracked": ["DF", "BU"]}};
+  const speffz={"UB": "A", "UR": "B", "UF": "C", "UL": "D", "LU": "E", "LF": "F", "LD": "G", "LB": "H", "FU": "I", "FR": "J", "FD": "K", "FL": "L", "RU": "M", "RB": "N", "RD": "O", "RF": "P", "BU": "Q", "BL": "R", "BD": "S", "BR": "T", "DF": "U", "DR": "V", "DB": "W", "DL": "X"};
+  const normals={U:[0,1,0],D:[0,-1,0],F:[0,0,1],B:[0,0,-1],R:[1,0,0],L:[-1,0,0]};
+  const moveDefs={R:[0,1,-1],L:[0,-1,1],U:[1,1,-1],D:[1,-1,1],F:[2,1,-1],B:[2,-1,1],M:[0,0,1]};
+  const colors=['var(--viz-series-1)','var(--viz-series-2)','var(--viz-series-3)'];
+  const eq=(a,b)=>a.every((v,i)=>v===b[i]);
+  function label(p,n) {
+    const f=Object.keys(normals).find(k=>eq(normals[k],n));
+    const fs=[p[1]===0?'':p[1]>0?'U':'D',p[2]===0?'':p[2]>0?'F':'B',p[0]===0?'':p[0]>0?'R':'L'];
+    return f+fs.filter(x=>x&&x!==f).join('');
+  }
+  const initial=[];
+  for(const [face,n] of Object.entries(normals)) {
+    const axes=[0,1,2].filter(i=>n[i]===0);
+    for(let a=-1;a<=1;a++) for(let b=-1;b<=1;b++) {
+      const p=n.slice(); p[axes[0]]=a;p[axes[1]]=b;
+      initial.push({p,n:n.slice(),home:p.slice(),normal:n.slice(),face,id:label(p,n)});
+    }
+  }
+  function rotate(v,axis,t) {
+    const [x,y,z]=v,c=Math.cos(t),s=Math.sin(t);
+    return axis===0?[x,y*c-z*s,y*s+z*c]:axis===1?[x*c+z*s,y,-x*s+z*c]:[x*c-y*s,x*s+y*c,z];
+  }
+  function moveInfo(m) { const [axis,layer,sign]=moveDefs[m[0]]; return {axis,layer,angle:sign*Math.PI/2*(m.endsWith('2')?2:m.endsWith("'")?-1:1)}; }
+  function apply(state,m) {
+    const {axis,layer,angle}=moveInfo(m);
+    return state.map(s=>s.p[axis]===layer?{...s,p:rotate(s.p,axis,angle).map(Math.round),n:rotate(s.n,axis,angle).map(Math.round)}:s);
+  }
+  const inverse=m=>m.endsWith('2')?m:m.endsWith("'")?m.slice(0,-1):m+"'";
+  let selection='Qmu',step=0,backView=false,playing=false,busy=false,epoch=0,playRun=0,playbackSpeed=1;
+  let frames=[],moves=[],tracked=[],trackedPositions=[],size=14;
+  let rotAnim=null;
+  function build() {
+    const c=cases[selection];moves=c.phases.flatMap(p=>p[1]);tracked=c.tracked;
+    trackedPositions=tracked.map(t=>initial.find(s=>s.id===t).p);
+    let state=initial;
+    frames=[state];for(const m of moves) {state=apply(state,m);frames.push(state);}
+    $('#m2-alg').innerHTML=c.phases.map(([title,ms],p)=>'<div class="m2-phase"><span class="text-small text-muted">'+title+'</span><div class="m2-moves">'+ms.map((m,j)=>'<code class="m2-move" data-move="'+(c.phases.slice(0,p).reduce((a,x)=>a+x[1].length,0)+j)+'">'+m+'</code>').join('')+'</div></div>').join('');
+  }
+  function pieceGroup(s) {return trackedPositions.findIndex(p=>eq(p,s.home));}
+  function trackedIndex(s) {return tracked.indexOf(s.id);}
+  function fill(s) {
+    const g=pieceGroup(s);
+    if(g>=0)return 'color-mix(in srgb,'+colors[g]+' 34%,var(--background))';
+    return (!eq(s.p,s.home)||!eq(s.n,s.normal))?'color-mix(in srgb,var(--viz-series-4) 28%,var(--background))':'color-mix(in srgb,var(--foreground) 5%,var(--background))';
+  }
+  const svgNS='http://www.w3.org/2000/svg';
+  function el(tag,attrs,text) {const e=document.createElementNS(svgNS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(text!==undefined)e.textContent=text;return e;}
+  function drawCube(state) {
+    const svg=$('#m2-cube'),w=svg.clientWidth||320,h=Math.max(238,Math.min(280,w*.85));
+    svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.style.height=h+'px';svg.replaceChildren();
+    const yaw=backView?Math.PI+.57:.57,pitch=backView?-.48:.48;
+    const sy=Math.sin(yaw),cy=Math.cos(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch);
+    const scale=Math.min(w/4.7,h/4.6);
+    function project(p) {return [w/2+scale*(cy*p[0]-sy*p[2]),h/2+scale*(sp*(sy*p[0]+cy*p[2])-cp*p[1]),cp*(sy*p[0]+cy*p[2])+sp*p[1]];}
+    const camera=[sy*cp,sp,cy*cp];
+    const polys=[];
+    for(const s of state) {
+      let p=s.p,n=s.n;
+      const a=rotAnim&&s.p[rotAnim.axis]===rotAnim.layer?rotAnim:null;
+      if(a){p=rotate(p,a.axis,a.angle);n=rotate(n,a.axis,a.angle);}
+      if(n.reduce((v,x,i)=>v+x*camera[i],0)<.02)continue;
+      const axes=[0,1,2].filter(i=>s.n[i]===0),base=s.p.map((v,i)=>v+s.n[i]*.502);
+      const corners=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>{let q=base.slice();q[axes[0]]+=u*.465;q[axes[1]]+=v*.465;if(a)q=rotate(q,a.axis,a.angle);return project(q);});
+      const center=project(p.map((v,i)=>v+n[i]*.51));
+      polys.push({s,corners,center});
+    }
+    polys.sort((a,b)=>a.center[2]-b.center[2]);
+    for(const {s,corners,center} of polys) {
+      svg.append(el('polygon',{points:corners.map(p=>p[0]+','+p[1]).join(' '),fill:fill(s),stroke:'color-mix(in srgb,var(--foreground) 35%,var(--background))','stroke-width':.8}));
+      const ti=trackedIndex(s);
+      const labelText=ti>=0?String(ti+1):(speffz[s.id]||(s.id.length===1?s.face:''));
+      const area=Math.abs(corners.reduce((t,p,i)=>{const q=corners[(i+1)%4];return t+p[0]*q[1]-q[0]*p[1]},0))/2;
+      if(area>size*size*.8) {
+        if(ti>=0)svg.append(el('circle',{cx:center[0],cy:center[1],r:size*.67,fill:'var(--background)'}));
+        svg.append(el('text',{x:center[0],y:center[1],'text-anchor':'middle','dominant-baseline':'central'},labelText));
+      }
+    }
+  }
+  function faceXY(p,n) {
+    const f=Object.keys(normals).find(k=>eq(normals[k],n));
+    if(f==='U')return [f,p[0]+1,p[2]+1];
+    if(f==='D')return [f,p[0]+1,1-p[2]];
+    if(f==='F')return [f,p[0]+1,1-p[1]];
+    if(f==='B')return [f,1-p[0],1-p[1]];
+    if(f==='R')return [f,1-p[2],1-p[1]];
+    return [f,p[2]+1,1-p[1]];
+  }
+  function drawNet(state) {
+    const svg=$('#m2-net'),w=svg.clientWidth||320,gap=7,cell=Math.min(27,(w-3*gap-4)/12),face=cell*3;
+    const width=face*4+gap*3,height=face*3+gap*2+size*2.3;
+    svg.setAttribute('viewBox','0 0 '+w+' '+height);svg.style.height=height+'px';svg.replaceChildren();
+    const dx=(w-width)/2,dy=size*1.2,layout={U:[1,0],L:[0,1],F:[1,1],R:[2,1],B:[3,1],D:[1,2]};
+    for(const s of state) {
+      const [f,x,y]=faceXY(s.p,s.n),[gx,gy]=layout[f],sx=dx+gx*(face+gap)+x*cell,sy=dy+gy*(face+gap)+y*cell,ti=trackedIndex(s);
+      svg.append(el('rect',{x:sx+.7,y:sy+.7,width:cell-1.4,height:cell-1.4,rx:1,fill:fill(s),stroke:'color-mix(in srgb,var(--foreground) 26%,var(--background))','stroke-width':.6}));
+      if(ti>=0)svg.append(el('circle',{cx:sx+cell/2,cy:sy+cell/2,r:cell*.39,fill:'var(--background)'}));
+      svg.append(el('text',{x:sx+cell/2,y:sy+cell/2,'text-anchor':'middle','dominant-baseline':'central'},ti>=0?String(ti+1):(speffz[s.id]||(s.id.length===1?s.face:''))));
+    }
+  }
+  function currentPhase() {let n=0;for(const [title,ms] of cases[selection].phases){n+=ms.length;if(step<=n)return title;}return '';}
+  function render() {
+    size=parseFloat(getComputedStyle(root).fontSize)||14;
+    const state=frames[step];drawCube(state);drawNet(state);
+    root.querySelectorAll('.m2-move').forEach(e=>{const i=Number(e.dataset.move);e.classList.toggle('done',i<step);e.classList.toggle('current',i===step-1);});
+    $('#m2-locations').innerHTML=tracked.map((t,i)=>{const s=state.find(s=>s.id===t);return '<span class="m2-location"><span class="m2-dot" style="--c:'+colors[i]+'">'+(i+1)+'</span><span>'+t+' → <strong>'+label(s.p,s.n)+'</strong></span></span>';}).join('');
+    const target=state.find(s=>s.id===tracked[1]);
+    const status=step===0?'Solved demonstration start':step===moves.length?'Base recipe complete':currentPhase()+' · '+moves[step-1];
+    $('#m2-status').textContent=status+' · '+step+'/'+moves.length+' moves · target sticker at '+label(target.p,target.n);
+    $('#m2-prev').disabled=step===0||busy;$('#m2-next').disabled=step===moves.length||busy;
+    $('#m2-start').disabled=busy||step===0;$('#m2-case').disabled=busy;
+    $('#m2-play').textContent=playing?'Pause':'Play to end';$('#m2-play').disabled=step===moves.length&&!playing;
+    $('#m2-front').setAttribute('aria-pressed',String(!backView));$('#m2-back').setAttribute('aria-pressed',String(backView));
+  }
+  function save() {}
+  async function advance(delta) {
+    if(busy||step+delta<0||step+delta>moves.length)return;
+    busy=true;render();const marker=epoch,info=moveInfo(delta>0?moves[step]:inverse(moves[step-1]));
+    const duration=window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:420/playbackSpeed;
+    await new Promise(resolve=>{let start;function tick(t){if(marker!==epoch){resolve();return;}if(start===undefined)start=t;const f=duration===0?1:Math.min(1,(t-start)/duration);rotAnim={...info,angle:info.angle*(.5-Math.cos(f*Math.PI)/2)};drawCube(frames[step]);if(f<1)requestAnimationFrame(tick);else resolve();}requestAnimationFrame(tick);});
+    if(marker!==epoch)return;
+    step+=delta;rotAnim=null;busy=false;render();save();
+  }
+  async function play() {
+    const run=++playRun;
+    if(playing){playing=false;render();return;}
+    playing=true;render();
+    while(playing&&run===playRun&&step<moves.length){
+      if(!busy)await advance(1);
+      if(!playing||run!==playRun)break;
+      await new Promise(r=>setTimeout(r,280/playbackSpeed));
+    }
+    if(run===playRun){playing=false;render();}
+  }
+  $('#m2-next').addEventListener('click',()=>{playing=false;advance(1);});
+  $('#m2-prev').addEventListener('click',()=>{playing=false;advance(-1);});
+  $('#m2-start').addEventListener('click',()=>{playing=false;step=0;render();save();});
+  $('#m2-play').addEventListener('click',play);
+  $('#m2-speed').addEventListener('change',e=>{const speed=Number(e.target.value);if([0.25,0.5,0.75,1,1.5,2].includes(speed)){playbackSpeed=speed;save();}});
+  $('#m2-case').addEventListener('change',e=>{playing=false;selection=e.target.value;step=0;build();render();save();});
+  $('#m2-front').addEventListener('click',()=>{backView=false;render();save();});
+  $('#m2-back').addEventListener('click',()=>{backView=true;render();save();});
+  build();render();
+  new ResizeObserver(()=>{if(!busy)render();}).observe(root);
+})();
+</script>
+</body></html>

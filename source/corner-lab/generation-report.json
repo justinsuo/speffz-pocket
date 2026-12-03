@@ -1,0 +1,38 @@
+{
+  "pureSeedPermutations": 528,
+  "allOrientedCorner3Cycles": 1008,
+  "buffers": {
+    "UFR": {
+      "cases": 378,
+      "maxSetupLength": 3,
+      "simplifiedMoveCounts": {
+        "8": 196,
+        "9": 124,
+        "10": 16,
+        "11": 36,
+        "13": 6
+      },
+      "classifications": {
+        "cancellation": 166,
+        "direct": 196,
+        "setup": 16
+      }
+    },
+    "UBL": {
+      "cases": 378,
+      "maxSetupLength": 3,
+      "simplifiedMoveCounts": {
+        "8": 198,
+        "9": 124,
+        "10": 14,
+        "11": 36,
+        "13": 6
+      },
+      "classifications": {
+        "cancellation": 166,
+        "direct": 198,
+        "setup": 14
+      }
+    }
+  }
+}

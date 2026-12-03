@@ -1,0 +1,53 @@
+<section id="front-face-primer" aria-labelledby="ff-title">
+  <style>
+    #front-face-primer{scroll-margin-top:20px}
+    #front-face-primer .ff-intro{max-width:66ch}
+    #front-face-primer .ff-layout{display:grid;grid-template-columns:minmax(260px,1fr) minmax(260px,1fr);gap:30px;align-items:center;margin:24px 0}
+    #front-face-primer #ff-face{display:block;width:100%;max-width:430px;height:auto;margin:auto;overflow:visible}
+    #front-face-primer .ff-address{font:650 clamp(2.6rem,7vw,4.2rem)/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em;margin:12px 0 20px}
+    #front-face-primer .ff-address-first{color:var(--accent);text-decoration:underline;text-underline-offset:9px}
+    #front-face-primer .ff-meaning{display:grid;gap:8px;margin:0 0 23px}
+    #front-face-primer .ff-meaning div{display:flex;align-items:baseline;gap:12px}
+    #front-face-primer .ff-meaning strong{font:650 1.15rem ui-monospace,monospace;min-width:24px}
+    #front-face-primer .ff-meaning span{font-size:1rem}
+    #front-face-primer #ff-turn{min-height:48px;font-size:1rem}
+    #front-face-primer #ff-explanation{margin-top:18px;min-height:4.8em;max-width:55ch}
+    #front-face-primer .ff-caption{font-size:.86rem;color:var(--muted);max-width:48ch;margin:0 auto;text-align:center}
+    #front-face-primer .ff-sticker{stroke:var(--paper);stroke-width:3;fill:color-mix(in srgb,var(--accent) 24%,var(--paper))}
+    #front-face-primer .ff-sticker.ff-marked{fill:var(--blue)}
+    #front-face-primer .ff-face-letter{fill:var(--ink);font:650 24px ui-sans-serif,system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}
+    #front-face-primer .ff-direction{fill:var(--ink);font:650 22px ui-sans-serif,system-ui,sans-serif;text-anchor:middle}
+    #front-face-primer .ff-direction-word{fill:var(--muted);font:13px ui-sans-serif,system-ui,sans-serif;text-anchor:middle}
+    #front-face-primer .ff-marker{fill:var(--paper);font:750 24px ui-sans-serif,system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}
+    #front-face-primer .ff-arc{stroke:var(--accent);stroke-width:3;fill:none;stroke-linecap:round}
+    #front-face-primer .ff-arrowhead{fill:var(--accent)}
+    @media(max-width:650px){#front-face-primer .ff-layout{grid-template-columns:1fr;gap:12px}#front-face-primer #ff-face{max-width:350px}#front-face-primer .ff-address{font-size:3rem}#front-face-primer #ff-explanation{min-height:5em}}
+  </style>
+  <div class="section-heading"><span class="section-kicker">Start with just the front face</span><h2 id="ff-title">Front. Bottom. Right.</h2></div>
+  <p class="ff-intro">Look straight at the cube’s <strong>Front</strong> face. The marked sticker is at the <strong>bottom-right</strong>. That location is called <strong>FDR</strong>.</p>
+  <div class="ff-layout">
+    <div>
+      <svg id="ff-face" viewBox="0 0 360 400" role="img" aria-label="Front face of a cube. Sticker 1 is at the bottom-right position, FDR.">
+        <title>Front face: follow sticker 1 from bottom-right to bottom-left</title>
+        <text class="ff-direction" x="180" y="29">U</text><text class="ff-direction-word" x="180" y="47">Up</text>
+        <text class="ff-direction" x="180" y="365">D</text><text class="ff-direction-word" x="180" y="387">Down</text>
+        <text class="ff-direction" x="29" y="202">L</text><text class="ff-direction-word" x="29" y="222">Left</text>
+        <text class="ff-direction" x="331" y="202">R</text><text class="ff-direction-word" x="331" y="222">Right</text>
+        <g id="ff-squares"></g>
+        <text class="ff-face-letter" x="180" y="200">F</text>
+        <text id="ff-mark" class="ff-marker" x="240" y="260">1</text>
+        <path id="ff-arc" class="ff-arc" d="M294 254 A125 125 0 0 1 228 314"/>
+        <path id="ff-arrowhead" class="ff-arrowhead" d="M234 306 L219 317 L238 319 Z"/>
+      </svg>
+      <p class="ff-caption">Only the Front face is shown. U, D, L, and R tell you which faces meet its edges.</p>
+    </div>
+    <div>
+      <span class="kicker">The marked sticker is currently at</span>
+      <div class="ff-address" aria-live="polite"><span class="ff-address-first">F</span><span id="ff-address-rest">DR</span></div>
+      <div class="ff-meaning"><div><strong>F</strong><span>Front-facing sticker</span></div><div><strong>D</strong><span>Down · bottom row</span></div><div><strong id="ff-side-letter">R</strong><span id="ff-side-word">Right · right column</span></div></div>
+      <button id="ff-turn" type="button" class="button primary">Turn F clockwise</button>
+      <p id="ff-explanation" aria-live="polite">Press the button once. Watch the same sticker travel from bottom-right to bottom-left.</p>
+    </div>
+  </div>
+  <p class="note"><strong>FDR is an address, not three turns.</strong> It means “Front sticker at the Down–Right corner.” The single move <strong>F</strong> means “turn the Front face clockwise.” After that turn, our marked sticker’s new address is <strong>FDL</strong>.</p>
+</section>

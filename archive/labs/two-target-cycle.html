@@ -1,0 +1,128 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Two-target cycle · archive</title><style>:root{color-scheme:light dark;--background:light-dark(#f6f9f9,#13272d);--foreground:light-dark(#142d33,#edf7f7);--border:light-dark(#d6e2e3,#3c555d);--muted-foreground:light-dark(#52686d,#b4c7cb);--primary:light-dark(#17695e,#b4e7d8);--primary-foreground:var(--background);--font-size-base:16px;--viz-series-1:light-dark(#217e9b,#7dcde3);--viz-series-2:light-dark(#ae7131,#e7b779);--viz-series-3:light-dark(#8661ad,#c7a4e8);--viz-series-4:light-dark(#66864a,#b7d58d);--paper:var(--background);--ink:var(--foreground);--line:var(--border);--muted:var(--muted-foreground);font:16px/1.5 system-ui}body{margin:0;padding:20px;background:var(--background);color:var(--foreground)}.archive-nav{max-width:900px;margin:0 auto 18px;font:14px/1.5 system-ui}.archive-nav a{color:var(--primary)}</style></head><body><nav class="archive-nav"><a href="index.html">← Archived labs</a> · <a href="../../commutator-examples.html">Current teacher with saved progress</a></nav><div id="two-target-cycle">
+  <style>
+    #two-target-cycle { display: grid; gap: calc(var(--font-size-base) * .75); color: var(--foreground); }
+    #two-target-cycle .cycle-stage { width: 100%; display: block; overflow: visible; }
+    #two-target-cycle .cycle-stage text { fill: var(--foreground); font-weight: 400; }
+    #two-target-cycle .cycle-stage .slot-text { font-weight: 500; }
+    #two-target-cycle .cycle-stage .route { stroke: color-mix(in srgb, var(--foreground) 48%, var(--background)); stroke-width: 1.4; fill: none; }
+    #two-target-cycle .cycle-stage .cube-face { stroke: color-mix(in srgb, var(--foreground) 40%, var(--background)); stroke-width: 1; stroke-linejoin: round; }
+  </style>
+  <div>One isolated memo pair: <span style="font-weight:500">X → Y</span></div>
+  <svg class="cycle-stage" role="img" aria-label="Three positions: buffer B, target X, target Y. The X piece starts at the buffer, the Y piece at target X, and the B piece at target Y. A three-cycle places all three pieces home.">
+    <defs>
+      <marker id="pair-cycle-head" orient="auto" markerUnits="userSpaceOnUse" refX="8" refY="5" markerWidth="10" markerHeight="10">
+        <path d="M1 1L8 5 1 9" fill="none" stroke="var(--foreground)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path>
+      </marker>
+    </defs>
+    <g class="routes"></g>
+    <g class="slots"></g>
+    <g class="pieces"></g>
+  </svg>
+  <div class="viz-controls"><button type="button" class="btn btn-primary" data-cycle-action>Solve X → Y</button><span data-cycle-status aria-live="polite">Two targets + the buffer</span></div>
+  <div class="text-small text-muted">Position labels stay fixed; the pieces move.</div>
+</div>
+<script>
+(() => {
+  const root = document.getElementById('two-target-cycle');
+  const svg = root.querySelector('.cycle-stage');
+  const routes = root.querySelector('.routes');
+  const slots = root.querySelector('.slots');
+  const pieces = root.querySelector('.pieces');
+  const button = root.querySelector('[data-cycle-action]');
+  const status = root.querySelector('[data-cycle-status]');
+  const NS = 'http://www.w3.org/2000/svg';
+  const homeNames = ['B', 'X', 'Y'];
+  const initialSlots = [2, 0, 1];
+  let solved = window.openai?.widgetState?.modelContent?.pairCycleSolved === true;
+  let centers = [];
+  let animationId = null;
+  let active = false;
+  const make = (name, attrs, text) => {
+    const el = document.createElementNS(NS, name);
+    for (const [key, value] of Object.entries(attrs || {})) el.setAttribute(key, value);
+    if (text !== undefined) el.textContent = text;
+    return el;
+  };
+  const cubeElements = homeNames.map((name, i) => {
+    const group = make('g');
+    const tint = `var(--viz-series-${i + 1})`;
+    group.append(make('path', {d:'M-29-16L-8-29L30-16L9-3Z', class:'cube-face', fill:`color-mix(in srgb, ${tint} 16%, var(--background))`}));
+    group.append(make('path', {d:'M9-3L30-16V20L9 33Z', class:'cube-face', fill:`color-mix(in srgb, ${tint} 35%, var(--background))`}));
+    group.append(make('path', {d:'M-29-16L9-3V33L-29 20Z', class:'cube-face', fill:`color-mix(in srgb, ${tint} 24%, var(--background))`}));
+    group.append(make('text', {x:-10, y:10, 'text-anchor':'middle', 'dominant-baseline':'middle'}, name));
+    group.append(make('title', {}, `Piece whose home is ${name}`));
+    pieces.append(group);
+    return group;
+  });
+  function locate(isSolved) {
+    return homeNames.map((_, i) => centers[isSolved ? i : initialSlots[i]]);
+  }
+  function place(points) {
+    cubeElements.forEach((el, i) => el.setAttribute('transform', `translate(${points[i].x},${points[i].y})`));
+  }
+  function updateText() {
+    button.textContent = solved ? 'Show unsolved pair' : 'Solve X → Y';
+    status.textContent = solved ? 'X and Y solved; buffer restored' : 'Two targets + the buffer';
+    svg.setAttribute('aria-label', solved ? 'Solved isolated pair. Piece B is at the buffer. Piece X is at target X. Piece Y is at target Y.' : 'Unsolved isolated pair. Piece X is at the buffer. Piece Y is at target X. Piece B is at target Y.');
+  }
+  function draw() {
+    if (animationId) cancelAnimationFrame(animationId);
+    active = false;
+    button.disabled = false;
+    const width = Math.max(280, root.getBoundingClientRect().width);
+    const height = 264;
+    svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    svg.style.height = `${height}px`;
+    const inset = width < 450 ? 74 : width * .25;
+    centers = [{x:width / 2, y:45}, {x:inset, y:187}, {x:width-inset, y:187}];
+    const [b,x,y] = centers;
+    routes.replaceChildren();
+    const paths = [
+      `M${b.x-42} ${b.y+17}Q${x.x-10} ${b.y+54} ${x.x-1} ${x.y-43}`,
+      `M${x.x+43} ${x.y}L${y.x-43} ${y.y}`,
+      `M${y.x+1} ${y.y-43}Q${y.x+10} ${b.y+54} ${b.x+42} ${b.y+17}`
+    ];
+    paths.forEach(d => routes.append(make('path', {d, class:'route', 'marker-end':'url(#pair-cycle-head)'})));
+    slots.replaceChildren();
+    ['Buffer B','Target X','Target Y'].forEach((label, i) => {
+      const p = centers[i];
+      slots.append(make('text', {x:p.x, y:p.y+57, 'text-anchor':'middle', class:'slot-text'}, label));
+    });
+    place(locate(solved));
+    updateText();
+  }
+  button.addEventListener('click', () => {
+    if (active) return;
+    const from = locate(solved);
+    solved = !solved;
+    const to = locate(solved);
+    const duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 950;
+    const start = performance.now();
+    active = true;
+    button.disabled = true;
+    status.textContent = solved ? 'Cycling all three pieces…' : 'Returning to the example…';
+    function frame(now) {
+      const t = duration ? Math.min(1, (now-start)/duration) : 1;
+      const eased = t < .5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2;
+      const points = from.map((p,i) => ({x:p.x+(to[i].x-p.x)*eased, y:p.y+(to[i].y-p.y)*eased}));
+      place(points);
+      if (t < 1) animationId = requestAnimationFrame(frame);
+      else {
+        active = false;
+        animationId = null;
+        button.disabled = false;
+        updateText();
+        window.openai?.setWidgetState?.({modelContent:{pairCycleSolved:solved},privateContent:null}).catch(() => {});
+      }
+    }
+    animationId = requestAnimationFrame(frame);
+  });
+  window.addEventListener('openai:set_globals', event => {
+    const next = event.detail?.globals?.widgetState?.modelContent?.pairCycleSolved;
+    if (typeof next === 'boolean') { solved = next; draw(); }
+  });
+  new ResizeObserver(draw).observe(root);
+  draw();
+})();
+</script>
+</body></html>

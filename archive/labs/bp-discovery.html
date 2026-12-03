@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Discover BP · archive</title><style>:root{color-scheme:light dark;--background:light-dark(#f6f9f9,#13272d);--foreground:light-dark(#142d33,#edf7f7);--border:light-dark(#d6e2e3,#3c555d);--muted-foreground:light-dark(#52686d,#b4c7cb);--primary:light-dark(#17695e,#b4e7d8);--primary-foreground:var(--background);--font-size-base:16px;--viz-series-1:light-dark(#217e9b,#7dcde3);--viz-series-2:light-dark(#ae7131,#e7b779);--viz-series-3:light-dark(#8661ad,#c7a4e8);--viz-series-4:light-dark(#66864a,#b7d58d);--paper:var(--background);--ink:var(--foreground);--line:var(--border);--muted:var(--muted-foreground);font:16px/1.5 system-ui}body{margin:0;padding:20px;background:var(--background);color:var(--foreground)}.archive-nav{max-width:900px;margin:0 auto 18px;font:14px/1.5 system-ui}.archive-nav a{color:var(--primary)}</style></head><body><nav class="archive-nav"><a href="index.html">← Archived labs</a> · <a href="../../commutator-examples.html">Current teacher with saved progress</a></nav><div id="bp-discovery">
+  <h3 id="bp-title">1 · Find the interchange: B → C</h3>
+  <div class="viz-row"><button type="button" class="btn" id="bp-back">Back</button><span id="bp-stage" class="text-small">1 / 6</span><button type="button" class="btn" id="bp-forward">Continue →</button></div>
+  <svg id="bp-cube" role="img" aria-label="UFR buffer C and target B are on Up; target P faces Right in the bottom layer."></svg>
+  <div class="bp-positions" id="bp-positions"></div>
+  <div class="viz-controls" id="bp-choices" aria-label="Try a move"></div>
+  <div class="viz-controls"><button type="button" class="btn" id="bp-pause" hidden>Pause</button><label class="form-label">Speed<select class="form-select" id="bp-speed"><option value="0.25">0.25×</option><option value="0.5" selected>0.5×</option><option value="1">1×</option><option value="2">2×</option></select></label></div>
+  <div id="bp-result" aria-live="polite">Goal: B at UBR → C at UFR</div>
+  <div id="bp-sequence" class="bp-sequence" aria-label="Current move sequence"></div>
+  <div class="text-small text-muted" id="bp-key">C, B, P follow stickers from a solved start · outlined square = destination</div>
+</div>
+<style>
+  #bp-discovery{display:grid;gap:calc(var(--font-size-base)*.85);color:var(--foreground)}
+  #bp-discovery svg{display:block;width:100%;overflow:visible}
+  #bp-discovery svg text{font:inherit;font-weight:500;fill:var(--foreground)}
+  #bp-discovery .bp-positions{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(var(--font-size-base)*.8)}
+  #bp-discovery .bp-position{display:flex;align-items:center;gap:calc(var(--font-size-base)*.3)}
+  #bp-discovery .bp-dot{display:inline-grid;place-items:center;width:calc(var(--font-size-base)*1.45);height:calc(var(--font-size-base)*1.45);border-radius:50%;background:color-mix(in srgb,var(--bp-color) 40%,var(--background))}
+  #bp-discovery .bp-sequence{display:flex;gap:calc(var(--font-size-base)*.35);flex-wrap:wrap}
+  #bp-discovery .bp-move{padding:calc(var(--font-size-base)*.2) calc(var(--font-size-base)*.3);border-radius:3px;color:var(--muted-foreground)}
+  #bp-discovery .bp-done{background:var(--muted);color:var(--foreground)}
+  #bp-discovery .bp-current{background:var(--primary);color:var(--primary-foreground)}
+</style>
+<script>
+(()=>{
+ 'use strict';
+ const root=document.getElementById('bp-discovery'),$=id=>root.querySelector('#'+id),ns='http://www.w3.org/2000/svg';
+ const normals={U:[0,1,0],D:[0,-1,0],F:[0,0,1],B:[0,0,-1],R:[1,0,0],L:[-1,0,0]},defs={U:[1,1,-1],D:[1,-1,1],R:[0,1,-1],L:[0,-1,1],F:[2,1,-1],B:[2,-1,1]},same=(a,b)=>a.every((v,i)=>v===b[i]);
+ function address(p,n){const f=Object.keys(normals).find(f=>same(normals[f],n));return f+[p[1]?(p[1]>0?'U':'D'):'',p[2]?(p[2]>0?'F':'B'):'',p[0]?(p[0]>0?'R':'L'):''].filter(x=>x&&x!==f).join('');}
+ function rot(v,a,t){const[x,y,z]=v,c=Math.cos(t),s=Math.sin(t);return a===0?[x,y*c-z*s,y*s+z*c]:a===1?[x*c+z*s,y,-x*s+z*c]:[x*c-y*s,x*s+y*c,z];}
+ function info(m){const[axis,layer,sign]=defs[m[0]];return{axis,layer,angle:sign*Math.PI/2*(m.endsWith('2')?2:m.endsWith("'")?-1:1)};}
+ const home=[];for(const[f,n]of Object.entries(normals)){const a=[0,1,2].filter(i=>!n[i]);for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++){const p=n.slice();p[a[0]]=x;p[a[1]]=y;home.push({id:address(p,n),p,n:n.slice(),face:f,home:p.slice(),normal:n.slice()});}}
+ function apply(state,m){const a=info(m);return state.map(s=>s.p[a.axis]===a.layer?{...s,p:rot(s.p,a.axis,a.angle).map(Math.round),n:rot(s.n,a.axis,a.angle).map(Math.round)}:s);}
+ const run=(moves,state=home)=>moves.reduce((s,m)=>apply(s,m),state),A=["R'","D'",'R'],full=[...A,'U',"R'",'D','R',"U'"],reverse=['U',...A,"U'","R'",'D','R'];
+ const colors=['var(--viz-series-1)','var(--viz-series-2)','var(--viz-series-3)'],pretty=ms=>ms.map(m=>m.replace("'",'′')).join(' ');
+ const lessons=[
+  {title:'1 · Find the interchange: B → C',base:[],focus:'UBR',target:'UFR',tracked:['UFR','UBR','RDF'],labels:['C','B','P'],choices:[['U',['U']],['R',['R']],['F',['F']]],correct:0,prompt:'Goal: B at UBR → C at UFR',success:'U carries B into C · P stays outside the U layer'},
+  {title:'2 · Work backward: find the final lift',base:[],focus:'FDR',target:'UFR',tracked:['FDR'],labels:['●'],choices:[['R',['R']],["R′",["R'"]],['F',['F']]],correct:0,prompt:'Goal: FDR → C at UFR',success:'R lifts FDR into C · this can be the final insertion move'},
+  {title:'3 · Open that route',base:[],focus:'UFR',target:'FDR',tracked:['UFR','UBR','RDF'],labels:['C','B','P'],choices:[["R′",["R'"]],['R',['R']],['R2',['R2']]],correct:0,prompt:'Goal: lower C to FDR · reverse the lift',success:'R′: C goes down to FDR · P moves to RDB'},
+  {title:'4 · Load P into the lifting position',base:["R'"],focus:'RDF',target:'FDR',tracked:['UFR','UBR','RDF'],labels:['C','B','P'],choices:[["D′",["D'"]],['D',['D']],['D2',['D2']]],correct:0,prompt:'After R′: P is at RDB · goal FDR',success:'D′: P moves RDB → FDR and now faces Front'},
+  {title:'5 · Close the insertion',base:["R'","D'"],focus:'RDF',target:'UFR',tracked:['UFR','UBR','RDF'],labels:['C','B','P'],choices:[['R',['R']],["R′",["R'"]],['U',['U']]],correct:0,prompt:'After R′ D′: P is at FDR · goal C',success:'R′ D′ R inserts P into C · every other U-layer piece returns'},
+  {title:'6 · Choose the order for BP',base:[],focus:'RDF',target:'UFR',tracked:['UFR','UBR','RDF'],labels:['C','B','P'],choices:[['Insertion, U, undo insertion, undo U',full],['U, insertion, undo U, undo insertion',reverse]],correct:0,prompt:'Desired slot cycle: C → B → P → C',success:'BP complete: C → B → P → C · all other pieces restored'}
+ ];
+ let stage=0,choice=-1,step=0,speed=.5,state=home,frames=[],moves=[],busy=false,playing=false,anim=null,epoch=0;
+ const source=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+ const html=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
+ const svg=(tag,attrs,text)=>{const e=document.createElementNS(ns,tag);for(const[k,v]of Object.entries(attrs||{}))e.setAttribute(k,String(v));if(text!==undefined)e.textContent=text;return e;};
+ const now=id=>{const s=state.find(s=>s.id===id);return address(s.p,s.n);};
+ function init(){const l=lessons[stage];state=run(l.base);moves=choice<0?[]:l.choices[choice][1];frames=[state];for(const m of moves)frames.push(apply(frames.at(-1),m));step=0;}
+ function stop(){epoch++;busy=false;playing=false;anim=null;}
+ function save(){window.openai?.setWidgetState?.({modelContent:{lesson:'Discover BP',stage:stage+1,title:lessons[stage].title,attempt:choice<0?null:lessons[stage].choices[choice][0],completed:step===moves.length&&choice>=0,correct:choice===lessons[stage].correct},privateContent:{stage,choice,step,speed,source}}).catch(()=>{});}
+ function draw(){
+  const l=lessons[stage],out=$('bp-cube'),w=Math.max(280,root.clientWidth||736),h=Math.min(385,w*.9+40),scale=Math.min((w-40)/5.6,(h-45)/5.6),yaw=.63,pitch=.57,sy=Math.sin(yaw),cy=Math.cos(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch),eye=[sy*cp,sp,cy*cp];
+  const project=p=>[w/2+scale*(cy*p[0]-sy*p[2]),h/2+8+scale*(sp*(sy*p[0]+cy*p[2])-cp*p[1]),cp*(sy*p[0]+cy*p[2])+sp*p[1]];
+  const text=(x,y,label,attrs={})=>out.append(svg('text',{x,y,'text-anchor':'middle','dominant-baseline':'central',...attrs},label));
+  out.setAttribute('viewBox',`0 0 ${w} ${h}`);out.style.height=h+'px';out.replaceChildren(svg('title',{},l.title),svg('desc',{},'Fixed front/right/top view. Labels follow stickers from a solved start. The outline is a fixed destination.'));text(w/2,15,'Front · Right · Up',{'class':'text-small'});
+  const surfaces=[];for(const s of state){let p=s.p,n=s.n;const a=anim&&s.p[anim.axis]===anim.layer?anim:null;if(a){p=rot(p,a.axis,a.angle);n=rot(n,a.axis,a.angle);}if(n.reduce((sum,v,i)=>sum+v*eye[i],0)<.02)continue;const axes=[0,1,2].filter(i=>!s.n[i]),base=s.p.map((v,i)=>v+s.n[i]*.503),corners=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>{let q=base.slice();q[axes[0]]+=u*.46;q[axes[1]]+=v*.46;if(a)q=rot(q,a.axis,a.angle);return project(q);}),center=project(p.map((v,i)=>v+n[i]*.515)),area=Math.abs(corners.reduce((sum,p,i)=>{const q=corners[(i+1)%4];return sum+p[0]*q[1]-q[0]*p[1];},0))/2;surfaces.push({s,corners,center,area,active:!!a});}
+  surfaces.sort((a,b)=>a.center[2]-b.center[2]);for(const{s,corners,center,area,active}of surfaces){const ti=l.tracked.indexOf(s.id),group=l.tracked.findIndex(id=>same(home.find(h=>h.id===id).p,s.home)),moved=!same(s.p,s.home)||!same(s.n,s.normal);let fill=ti>=0?'color-mix(in srgb,'+colors[ti]+' 48%,var(--background))':group>=0?'color-mix(in srgb,'+colors[group]+' 13%,var(--background))':moved?'color-mix(in srgb,var(--viz-series-4) 16%,var(--background))':'color-mix(in srgb,var(--foreground) 5%,var(--background))';out.append(svg('polygon',{points:corners.map(p=>p.slice(0,2).join(',')).join(' '),fill,stroke:active?'var(--foreground)':'var(--border)','stroke-width':active?1.3:.8}));if(ti>=0&&area>95){out.append(svg('circle',{cx:center[0],cy:center[1],r:10,fill:'var(--background)',stroke:colors[ti],'stroke-width':1.4}));text(center[0],center[1],l.labels[ti]);}else if(s.home.filter(Boolean).length===1&&area>150)text(center[0],center[1],s.face);}
+  if(!busy){const goal=home.find(s=>s.id===l.target),axes=[0,1,2].filter(i=>!goal.n[i]),base=goal.p.map((v,i)=>v+goal.n[i]*.52),pts=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>{const q=base.slice();q[axes[0]]+=u*.48;q[axes[1]]+=v*.48;return project(q);});out.append(svg('polygon',{points:pts.map(p=>p.slice(0,2).join(',')).join(' '),fill:'none',stroke:'var(--foreground)','stroke-width':2.2,'stroke-dasharray':'4 3'}));}
+  out.setAttribute('aria-label',busy?'Turning '+pretty([anim.move]):l.tracked.map((id,i)=>l.labels[i]+' now at '+now(id)).join('; ')+'. Destination '+l.target+'.');
+ }
+ function result(){const l=lessons[stage];if(busy)return pretty([anim.move])+' · '+(step+1)+' / '+moves.length;if(choice<0)return l.prompt;if(step<moves.length)return 'Paused · '+step+' / '+moves.length+' moves';if(choice===l.correct)return l.success;if(stage===5)return 'Opposite cycle: C → P → B → C';return l.choices[choice][0]+' ends at '+now(l.focus)+' · goal '+l.target;}
+ function render(){const l=lessons[stage];draw();$('bp-title').textContent=l.title;$('bp-stage').textContent=(stage+1)+' / '+lessons.length;$('bp-speed').value=String(speed);$('bp-back').disabled=stage===0;$('bp-forward').disabled=stage===lessons.length-1;$('bp-result').textContent=result();$('bp-key').textContent=stage===1?'Dot follows the sticker initially at FDR · outlined square = C':'C, B, P follow stickers from a solved start · outlined square = destination';
+  $('bp-positions').replaceChildren();l.tracked.forEach((id,i)=>{const s=state.find(s=>s.id===id),line=html('span',undefined,'bp-position'),dot=html('span',l.labels[i],'bp-dot');dot.style.setProperty('--bp-color',colors[i]);line.append(dot,html('span',busy&&s.p[anim.axis]===anim.layer?'turning…':now(id)));$('bp-positions').append(line);});
+  if($('bp-choices').dataset.stage!==String(stage)){$('bp-choices').replaceChildren();$('bp-choices').dataset.stage=String(stage);l.choices.forEach(([name],i)=>{const b=html('button',name,'btn');b.type='button';b.addEventListener('click',()=>tryMove(i));$('bp-choices').append(b);});}Array.from($('bp-choices').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(choice===i)));
+  $('bp-pause').hidden=choice<0||step===moves.length;$('bp-pause').textContent=playing?'Pause':'Resume';$('bp-sequence').replaceChildren();moves.forEach((m,i)=>$('bp-sequence').append(html('code',pretty([m]),'bp-move'+(i<step?' bp-done':'')+(busy&&i===step?' bp-current':''))));
+ }
+ async function play(){if(playing){stop();render();save();return;}const token=++epoch;playing=true;while(token===epoch&&playing&&step<moves.length){const move=moves[step],a=info(move),duration=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?0:650/speed;busy=true;anim={...a,angle:0,move};render();await new Promise(resolve=>{let start;function tick(t){if(token!==epoch){resolve();return;}if(start===undefined)start=t;const f=duration?Math.min(1,(t-start)/duration):1;anim.angle=a.angle*(.5-Math.cos(f*Math.PI)/2);draw();if(f<1)requestAnimationFrame(tick);else resolve();}requestAnimationFrame(tick);});if(token!==epoch)return;step++;state=frames[step];anim=null;busy=false;render();save();if(step<moves.length)await new Promise(resolve=>setTimeout(resolve,window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?0:250/speed));}if(token===epoch){playing=false;render();save();}}
+ function tryMove(i){if(!lessons[stage].choices[i])return;stop();choice=i;init();render();save();return play();}
+ function select(n){if(n<0||n>=lessons.length)return;stop();stage=n;choice=-1;init();render();save();}
+ $('bp-back').addEventListener('click',()=>select(stage-1));$('bp-forward').addEventListener('click',()=>select(stage+1));$('bp-pause').addEventListener('click',play);$('bp-speed').addEventListener('change',e=>{const n=Number(e.target.value);if([.25,.5,1,2].includes(n)){speed=n;save();}});
+ function restore(snapshot){const s=snapshot?.privateContent||{};stop();stage=Number.isInteger(s.stage)?Math.max(0,Math.min(lessons.length-1,s.stage)):0;choice=Number.isInteger(s.choice)&&lessons[stage].choices[s.choice]?s.choice:-1;speed=[.25,.5,1,2].includes(s.speed)?s.speed:.5;init();step=Number.isInteger(s.step)?Math.max(0,Math.min(moves.length,s.step)):0;state=frames[step];render();}
+ restore(window.openai?.widgetState);window.addEventListener('openai:set_globals',e=>{if(e.detail?.globals&&Object.hasOwn(e.detail.globals,'widgetState')){const s=e.detail.globals.widgetState;if(s?.privateContent?.source!==source)restore(s);}});new ResizeObserver(draw).observe(root);
+ window.BPDiscoveryDebug={select,tryMove,play,restore,getState:()=>({stage,choice,step,state,moves,busy,playing}),home,run,address};
+})();
+</script>
+</body></html>

@@ -1,0 +1,190 @@
+[
+  {
+    "name": "Direct Insert",
+    "sourceURL": "https://www.speedcubing.com/chris/bhcorners.html",
+    "publishedCycle": [
+      "URB",
+      "UBL",
+      "FUL"
+    ],
+    "algorithm": "L F R' F' L' F R F'",
+    "expanded": [
+      "L",
+      "F",
+      "R'",
+      "F'",
+      "L'",
+      "F",
+      "R",
+      "F'"
+    ],
+    "publishedHTM": 8,
+    "description": "Watch the insertion and interchange restore every unmarked piece after eight turns."
+  },
+  {
+    "name": "Drop and Catch",
+    "sourceURL": "https://www.speedcubing.com/chris/bhcorners.html",
+    "publishedCycle": [
+      "URB",
+      "UBL",
+      "FLD"
+    ],
+    "algorithm": "U' B D' B' U B D B'",
+    "expanded": [
+      "U'",
+      "B",
+      "D'",
+      "B'",
+      "U",
+      "B",
+      "D",
+      "B'"
+    ],
+    "publishedHTM": 8,
+    "description": "Track where each marked sticker waits while the other two move."
+  },
+  {
+    "name": "Toss Up",
+    "sourceURL": "https://www.speedcubing.com/chris/bhcorners.html",
+    "publishedCycle": [
+      "URB",
+      "FDR",
+      "LDF"
+    ],
+    "algorithm": "D' F U2 F' D F U2 F'",
+    "expanded": [
+      "D'",
+      "F",
+      "U2",
+      "F'",
+      "D",
+      "F",
+      "U2",
+      "F'"
+    ],
+    "publishedHTM": 8,
+    "description": "Watch the half-turn insertion repeat while the outer D turns cancel."
+  },
+  {
+    "name": "A9",
+    "sourceURL": "https://www.speedcubing.com/chris/bhcorners.html",
+    "publishedCycle": [
+      "URB",
+      "UBL",
+      "UFR"
+    ],
+    "algorithm": "R2 B2 R F R' B2 R F' R",
+    "expanded": [
+      "R2",
+      "B2",
+      "R",
+      "F",
+      "R'",
+      "B2",
+      "R",
+      "F'",
+      "R"
+    ],
+    "publishedHTM": 9,
+    "description": "In this example, the initial two R-prime turns of the setup construction combine into R2."
+  },
+  {
+    "name": "Orthogonals",
+    "sourceURL": "https://www.speedcubing.com/chris/bhcorners.html",
+    "publishedCycle": [
+      "URB",
+      "FDR",
+      "LBD"
+    ],
+    "algorithm": "U F' L2 F R F' L2 F R' U'",
+    "expanded": [
+      "U",
+      "F'",
+      "L2",
+      "F",
+      "R",
+      "F'",
+      "L2",
+      "F",
+      "R'",
+      "U'"
+    ],
+    "publishedHTM": 10,
+    "description": "Follow the U setup, central commutator, and U-prime restoring the frame."
+  },
+  {
+    "name": "Cyclic Shift",
+    "sourceURL": "https://www.speedcubing.com/chris/bhcorners.html",
+    "publishedCycle": [
+      "URB",
+      "RUF",
+      "FDR"
+    ],
+    "algorithm": "B' D R2 D' B D B' R2 B D'",
+    "expanded": [
+      "B'",
+      "D",
+      "R2",
+      "D'",
+      "B",
+      "D",
+      "B'",
+      "R2",
+      "B",
+      "D'"
+    ],
+    "publishedHTM": 10,
+    "description": "Follow all three exact sticker destinations through this ten-turn example."
+  },
+  {
+    "name": "Columns",
+    "sourceURL": "https://www.speedcubing.com/chris/bhcorners.html",
+    "publishedCycle": [
+      "URB",
+      "ULF",
+      "DFL"
+    ],
+    "algorithm": "R U2 R' U' L2 U R U' L2 U' R'",
+    "expanded": [
+      "R",
+      "U2",
+      "R'",
+      "U'",
+      "L2",
+      "U",
+      "R",
+      "U'",
+      "L2",
+      "U'",
+      "R'"
+    ],
+    "publishedHTM": 11,
+    "description": "Pause along this eleven-turn example and follow the highlighted corner stickers."
+  },
+  {
+    "name": "Per Special",
+    "sourceURL": "https://www.speedcubing.com/chris/bhcorners.html",
+    "publishedCycle": [
+      "URB",
+      "ULF",
+      "DRF"
+    ],
+    "algorithm": "U F2 U' F2 U' R2 U F2 U F2 U' R2",
+    "expanded": [
+      "U",
+      "F2",
+      "U'",
+      "F2",
+      "U'",
+      "R2",
+      "U",
+      "F2",
+      "U",
+      "F2",
+      "U'",
+      "R2"
+    ],
+    "publishedHTM": 12,
+    "description": "A twelve-turn example: track the three stickers while the other pieces return home."
+  }
+]

@@ -1,8 +1,8 @@
 {
   "format": "cube-pocket-offline",
   "version": 1,
-  "revision": "9efdbe3bcf06160e78fc",
-  "bytes": 35373928,
+  "revision": "07996f321a883e5745b7",
+  "bytes": 35382448,
   "resources": [
     {
       "path": "app.js",
@@ -952,12 +952,12 @@
     {
       "path": "guides/3style-corner-guide.html",
       "size": 133154,
-      "sha256": "cbab04094c10ff98de653c8af94901468886e2f2ead0e0b732c07682940b63de"
+      "sha256": "b4bc1a1d1584a46e5bfc1a0bd98dadfc0654be0788f42559ea4acaa196489b48"
     },
     {
       "path": "guides/3style-visual-atlas.html",
       "size": 54036,
-      "sha256": "3e0e28605b6fc60c97127845cab3edd266185a7f2207c6c8cda76696c1910cb6"
+      "sha256": "c7a1fc77209abee21f19023508d16cde9780c3481e64879e3030ce39611c5d6b"
     },
     {
       "path": "guides/corner-lab-assets/atlas-app.js",
@@ -1082,7 +1082,7 @@
     {
       "path": "guides/m2-edge-guide.html",
       "size": 904447,
-      "sha256": "254c63ede3f4269758baa29227705f79787c636bb70a2af0c97ff48df12a364b"
+      "sha256": "36b825d3070a554c958422c384ac2d6efe0275948dff2895dd47395922fc6258"
     },
     {
       "path": "icon-192.png",
@@ -1102,7 +1102,7 @@
     {
       "path": "index.html",
       "size": 10211,
-      "sha256": "c1b9152e58f9586ebfd6f156bbd0031bdf17773cfda50ecc1300ece3a6afc892"
+      "sha256": "cba7a22f88e0c329093d2662ca0d932f051c282e293a3955013a54d38b6cf92e"
     },
     {
       "path": "learn.css",
@@ -1162,7 +1162,7 @@
     {
       "path": "offline-documents.json",
       "size": 1247930,
-      "sha256": "a1c29741c53c9ed4caf76794a42223f45401a31403d5075a8083654a9377fc3d"
+      "sha256": "3f4942af3f825d75f7321714134ae7ea92cfd005653f79e4f5e7e04560f75bab"
     },
     {
       "path": "offline.css",
@@ -1181,8 +1181,8 @@
     },
     {
       "path": "styles.css",
-      "size": 10976,
-      "sha256": "a3b6d0749ed55671542659f0efb0adc7728c5dc07d1f17ea8533d21bc65943b6"
+      "size": 11962,
+      "sha256": "760b80cfdcd73583fde1f29e18beaf14f9e175881609ef5975e6e57ef15d1ed5"
     },
     {
       "path": "sw.js",
@@ -1191,8 +1191,8 @@
     },
     {
       "path": "sync.js",
-      "size": 799,
-      "sha256": "5c745d6dd4c97733101abe4fd9b78adde9c0e992bfe9774b0d6f1d3bd2ac3310"
+      "size": 8333,
+      "sha256": "70fab8071e8816d05b7910feea66340ea82b3589fc4739491b6c49c212d0bb5b"
     }
   ]
 }
