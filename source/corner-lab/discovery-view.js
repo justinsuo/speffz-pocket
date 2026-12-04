@@ -82,7 +82,7 @@
           this.cam.panX = clamp(this.cam.panX + dx, -this.width * 0.24, this.width * 0.24);
           this.cam.panY = clamp(this.cam.panY + dy, -this.height * 0.24, this.height * 0.24);
         } else {
-          this.cam.yaw += dx * 0.009;
+          this.cam.yaw -= dx * 0.009;
           this.cam.pitch = clamp(this.cam.pitch + dy * 0.009, -1.43, 1.43);
         }
         this.draw();

@@ -235,6 +235,35 @@ async function main() {
     D.restore({ example: 'custom', first: 'B', second: 'P' }); assert.equal(h.memo.get('cw-memo-card'), 'BP');
     D.restore({ example: 'custom', first: 'P', second: 'B' }); assert.equal(h.memo.get('cw-memo-card'), 'PB');
   });
+  await test('Front and rear cubes follow drag direction without changing stickers', () => {
+    const drag = (svg, dx, dy, shiftKey = false) => {
+      svg.dispatchEvent({ type: 'pointerdown', pointerId: 1, button: 0, clientX: 100, clientY: 100 });
+      svg.dispatchEvent({ type: 'pointermove', pointerId: 1, clientX: 100 + dx, clientY: 100 + dy, shiftKey });
+      svg.dispatchEvent({ type: 'pointerup', pointerId: 1 });
+    };
+    const classicSvg = new Element('svg'), classic = new C.View(classicSvg, null);
+    classic.set(C.run(['R']), []);
+    const state = JSON.stringify(D.getState().state), classicState = JSON.stringify(classic.state);
+    for (const [preset, face, yaw, pitch] of [['front', 'F', .57, .48], ['back', 'B', .57 + Math.PI, -.48]]) {
+      const position = (svg, label) => {
+        const text = svg.querySelectorAll('text').find(n => n.textContent === label);
+        assert.ok(text, `${preset} center face is rendered`);
+        return [Number(text.getAttribute('x')), Number(text.getAttribute('y'))];
+      };
+      for (const [view, svg, reset] of [[D.view, $('cube'), () => D.view.camera(preset)], [classic, classicSvg, () => classic.camera(yaw, pitch)]]) {
+        reset(); const right = position(svg, face); drag(svg, 10, 0);
+        assert.ok(position(svg, face)[0] > right[0], `${preset} visible surface follows rightward drag`);
+        reset(); const down = position(svg, face); drag(svg, 0, 10);
+        assert.ok(position(svg, face)[1] > down[1], `${preset} visible surface follows downward drag`);
+      }
+      D.view.camera(preset); const beforePan = position($('cube'), face);
+      drag($('cube'), 10, 8, true); const afterPan = position($('cube'), face);
+      assert.ok(Math.abs(afterPan[0] - beforePan[0] - 10) < 1e-6, 'Shift-pan moves right by the pointer delta');
+      assert.ok(Math.abs(afterPan[1] - beforePan[1] - 8) < 1e-6, 'Shift-pan moves down by the pointer delta');
+    }
+    assert.equal(JSON.stringify(D.getState().state), state, 'Workshop camera motion preserves all stickers');
+    assert.equal(JSON.stringify(classic.state), classicState, 'Main-player camera motion preserves all stickers');
+  });
   console.log(JSON.stringify({ passed: reports.length, tests: reports }, null, 2));
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

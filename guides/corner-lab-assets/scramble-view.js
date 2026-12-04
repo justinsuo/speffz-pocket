@@ -101,7 +101,7 @@
           drag.x = event.clientX;
           drag.y = event.clientY;
           if (this.navigation === 'pan' || event.shiftKey) this.pan(dx, dy, index);
-          else this.orbit(dx * 0.009, dy * 0.009, index);
+          else this.orbit(-dx * 0.009, dy * 0.009, index);
         });
         const endDrag = () => { drag = null; svg.style.cursor = 'grab'; };
         svg.addEventListener('pointerup', endDrag);
@@ -112,7 +112,7 @@
           if (event.key === 'Home') { this.resetView(index); event.preventDefault(); }
           else if (direction) {
             if (this.navigation === 'pan' || event.shiftKey) this.pan(direction[0] * 14, direction[1] * 14, index);
-            else this.orbit(direction[0] * 0.14, direction[1] * 0.14, index);
+            else this.orbit(-direction[0] * 0.14, direction[1] * 0.14, index);
             event.preventDefault();
           }
         });

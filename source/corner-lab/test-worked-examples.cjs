@@ -45,6 +45,25 @@ const cubeBefore=JSON.stringify(d.getState().state),camera=d.view.cameras[0].yaw
 t.fire('we-camera-left');assert.notEqual(d.view.cameras[0].yaw,camera);assert.equal(d.view.cameras[1].yaw,secondCamera);
 t.el('we-navigation').value='pan';t.fire('we-camera-right');assert.equal(d.view.cameras[0].panX,16);assert.equal(JSON.stringify(d.getState().state),cubeBefore);
 t.fire('we-camera-reset');assert.equal(d.view.cameras[0].panX,0);assert.equal(d.view.cameras[0].yaw,camera);
+// Read rendered sticker geometry, so the checks catch reversed input mappings
+// rather than just comparing camera-variable signs.
+const point=(svg,face)=>{const polygon=svg.querySelector(`[data-sticker="${face}"] polygon`);assert(polygon,face+' center is visible');const corners=polygon.getAttribute('points').split(' ').map(p=>p.split(',').map(Number));return [0,1].map(axis=>corners.reduce((sum,p)=>sum+p[axis],0)/corners.length);};
+const send=(svg,type,values={})=>{const event=new t.document.defaultView.Event(type);Object.assign(event,values);svg.dispatchEvent(event);};
+const drag=(svg,dx,dy,shiftKey=false)=>{send(svg,'pointerdown',{pointerId:1,button:0,clientX:100,clientY:100});send(svg,'pointermove',{pointerId:1,clientX:100+dx,clientY:100+dy,shiftKey});send(svg,'pointerup',{pointerId:1});};
+for(const [index,id,face] of [[0,'we-front','F'],[1,'we-back','B']]){
+ const svg=t.el(id),reset=()=>d.view.resetView();
+ t.el('we-navigation').value='orbit';d.view.setNavigation('orbit');
+ reset();let before=point(svg,face);drag(svg,10,0);assert(point(svg,face)[0]>before[0],id+' surface follows a rightward drag');
+ reset();before=point(svg,face);drag(svg,0,10);assert(point(svg,face)[1]>before[1],id+' surface follows a downward drag');
+ reset();before=point(svg,face);drag(svg,10,8,true);let after=point(svg,face);assert(after[0]>before[0]&&after[1]>before[1],id+' Shift-pan follows both pointer axes');
+ reset();before=point(svg,face);send(svg,'keydown',{key:'ArrowRight'});assert(point(svg,face)[0]>before[0],id+' right key moves surface right');
+ reset();before=point(svg,face);send(svg,'keydown',{key:'ArrowUp'});assert(point(svg,face)[1]<before[1],id+' up key moves surface up');
+ t.el('we-camera-target').value=String(index);
+ reset();before=point(svg,face);const other=JSON.stringify(d.view.cameras[1-index]);t.fire('we-camera-right');assert(point(svg,face)[0]>before[0],id+' right button moves surface right');assert.equal(JSON.stringify(d.view.cameras[1-index]),other,'Only the chosen view moves');
+ reset();before=point(svg,face);t.fire('we-camera-up');assert(point(svg,face)[1]<before[1],id+' up button moves surface up');
+ assert.equal(JSON.stringify(d.getState().state),cubeBefore,'Dragging, keys and buttons preserve all sticker positions');
+}
+d.view.resetView();
 fs.writeFileSync(path.join(require('os').tmpdir(),'worked-example-labeled-front.svg'),t.el('we-front').outerHTML);fs.writeFileSync(path.join(require('os').tmpdir(),'worked-example-labeled-back.svg'),t.el('we-back').outerHTML);
 
 console.log('PASS: four actual scrambles; insertion/interchange trials and restoration rules; physical-piece labels; fixed buffer; type and discovery labels; camera controls preserve cube state; trial save/restore; exact memo trace; current-slot highlights; pair targets solved; edges restored; final whole cube solved; backward/replay controls; cancellation; saved stage.');})().catch(e=>{console.error(e);process.exitCode=1});
