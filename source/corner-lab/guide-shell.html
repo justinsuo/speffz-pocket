@@ -30,7 +30,7 @@
 
   <div id="player" class="player" aria-label="Interactive commutator player">
     <div class="player-heading"><div><span class="kicker" id="player-kind">Ordinary corner cycle</span><h3 id="player-title">BP · UFR buffer</h3></div><button class="button" id="return-case" type="button" hidden>Return to selected case</button></div>
-    <div class="cycle-route" id="cycle-route" aria-label="Intended sticker cycle"></div><div id="cm-player-card" hidden></div>
+    <div class="cycle-route" id="cycle-route" aria-label="Intended sticker cycle"></div>
     <div id="algorithm-panel" class="algorithm-panel">
       <h4 id="algorithm-title">Choose a construction</h4>
       <p>Different moves, same two targets. Compare the working layer and insertion path, then keep the route that makes the most sense to you.</p>
@@ -48,7 +48,7 @@
     </div>
     <div class="scene">
       <div class="cube-area"><svg id="cube" role="img" aria-label="Animated cube. Drag to change the viewpoint."></svg><div class="camera-controls"><span>Drag to look around · or</span><button class="button quiet" id="view-front" type="button">Front / top</button><button class="button quiet" id="view-back" type="button">Back / bottom</button></div></div>
-      <div class="net-area"><span class="kicker">See the hidden faces too</span><svg id="net" role="img" aria-label="Unfolded cube showing all six faces"></svg><p class="small">Numbers follow <strong>exact stickers</strong>. The other two stickers of each tracked corner move with it. Pink shading and a small dot mark other pieces that are temporarily displaced.</p></div>
+      <div class="net-area"><div id="cm-player-card" hidden></div><span class="kicker">See the hidden faces too</span><svg id="net" role="img" aria-label="Unfolded cube showing all six faces"></svg><p class="small">Numbers follow <strong>exact stickers</strong>. The other two stickers of each tracked corner move with it. Pink shading and a small dot mark other pieces that are temporarily displaced.</p></div>
     </div>
     <div id="locations" class="locations" aria-label="Current tracked sticker locations"></div>
     <div class="play-controls"><button class="button" id="reset" type="button">Start</button><button class="button" id="previous" type="button">← Move</button><button class="button primary" id="play" type="button">Play</button><button class="button" id="next" type="button">Move →</button><button class="button" id="phase" type="button">Next phase →</button><button class="button" id="finish" type="button">End state</button></div>

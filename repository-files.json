@@ -114,6 +114,7 @@
   "source/corner-lab/test-guide.cjs",
   "source/corner-lab/test-memo-host.cjs",
   "source/corner-lab/test-memo-scopes.cjs",
+  "source/corner-lab/test-section02-images.cjs",
   "source/corner-lab/test-worked-examples.cjs",
   "source/corner-lab/verification.json",
   "source/corner-lab/verify_cases.py",

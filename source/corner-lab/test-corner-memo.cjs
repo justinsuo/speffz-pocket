@@ -70,6 +70,32 @@ async function run(){
   await t.ui.open('QD');Object.defineProperty(input,'files',{value:[{type:'text/html',size:15,data:'bad'}],configurable:true});t.fire(input,'change');await t.flush();assert.match(t.el('cm-picker-status').textContent,/PNG, JPEG, or WebP/);
  }
  {
+  const t=mount();t.ui.show('one','QD');t.ui.show('two','QD',{compact:true});await t.flush();
+  assert.equal(t.el('one').querySelector('img').alt,'queen duck','An unsaved pair displays its pictured suggestion');
+  assert.match(t.el('one').textContent,/Suggested image · not saved/);
+  assert.equal(t.state.QD.word,'');assert.equal(t.requests.filter(r=>r.action==='choose').length,0,'Showing suggestions never saves a choice');
+  const use=[...t.el('one').querySelectorAll('button')].find(b=>b.textContent==='Use queen duck');assert(use,'Suggested image has an explicit save action');
+  t.fire(use);await t.flush();assert.equal(t.state.QD.word,'queen duck');assert.equal(t.requests.filter(r=>r.action==='choose').length,1);
+  for(const id of ['one','two']){assert.equal(t.el(id).querySelector('img').alt,'queen duck');assert.match(t.el(id).textContent,/Your saved image/);assert(!/not saved/.test(t.el(id).textContent));}
+ }
+ {
+  const t=mount();t.state.QD.word='quiet dinosaur';t.ui.show('one','QD');await t.flush();
+  assert.match(t.el('one').textContent,/Suggested alternative · not saved/);assert.match(t.el('one').textContent,/Your saved word: quiet dinosaur · still needs a picture/);
+  assert.equal(t.el('one').querySelector('img').alt,'queen duck','Alternative photo must never be labeled as the pending custom word');
+  assert.equal(t.state.QD.word,'quiet dinosaur');assert.equal(t.state.QD.photo,null);assert.equal(t.requests.filter(r=>r.action==='choose').length,0);
+  await t.ui.open('QD');assert.equal(t.el('cm-custom-word').value,'quiet dinosaur','The saved custom word is preserved in the chooser');
+  t.fire(t.el('cm-picker').querySelector('.cm-dialog-top button'));
+  const use=[...t.el('one').querySelectorAll('button')].find(b=>b.textContent==='Use queen duck instead');assert(use);t.fire(use);await t.flush();
+  assert.equal(t.state.QD.word,'queen duck','Only an explicit replacement action changes the pending custom word');
+ }
+ {
+  const t=mount({auto:false});t.ui.show('one','QD');t.respond(t.requests.at(-1));await t.flush();
+  const use=[...t.el('one').querySelectorAll('button')].find(b=>b.textContent==='Use queen duck');t.fire(use);
+  const request=t.requests.at(-1);assert.equal(request.action,'choose');assert(use.disabled,'Prevent duplicate saves while a suggestion write is pending');
+  t.emit('message',{source:t.host,data:{channel,id:request.id,ok:false,error:'Browser storage is full.'}});await t.flush();
+  assert.equal(t.state.QD.word,'');assert.equal(t.state.QD.photo,null);assert.match(t.el('one').textContent,/Browser storage is full/);assert(!use.disabled,'A failed save remains retryable');
+ }
+ {
   const t=mount({manualFiles:true});t.ui.show('one','QD');await t.flush();await t.ui.open('QD');
   const input=t.el('cm-custom-photo'),submit=t.el('cm-custom-form').querySelector('button[type="submit"]');
   const chooseFile=(data,size=15)=>{Object.defineProperty(input,'files',{value:[{type:'image/png',size,data}],configurable:true});t.fire(input,'change');};
@@ -94,6 +120,6 @@ async function run(){
  {
   const t=mount();t.ui.show('one','BP');await t.flush();t.state.BP.word='custom updated elsewhere';t.state.BP.photo=null;t.emit('focus');await t.flush();assert.match(t.el('one').textContent,/custom updated elsewhere/,'Returning to the guide refreshes memo choices');
  }
- console.log('PASS: corner memo client crops/photos, ordered pairs, stable rendering, shared card updates, rechoice, duplicate rejection, word-only/upload workflow, asynchronous file races and size limit, stale and foreign responses, timeout recovery, focus refresh.');
+ console.log('PASS: corner memo client crops/photos, ordered pairs, stable rendering, shared card updates, unsaved suggestions and explicit replacement, failed suggestion saves, rechoice, duplicate rejection, word-only/upload workflow, asynchronous file races and size limit, stale and foreign responses, timeout recovery, focus refresh.');
 }
 run().catch(error=>{console.error(error);process.exitCode=1;});

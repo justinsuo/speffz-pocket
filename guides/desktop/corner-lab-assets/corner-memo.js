@@ -30,18 +30,32 @@
   function paint(node,record,data,error){
     if(cards.get(node)!==record)return;
     const {pair,options}=record;node.className='cm-card'+(options.compact?' cm-compact':'');node.hidden=false;node.dataset.memoPair=pair;
+    const suggestion=data&&!data.photo?data.options?.find(option=>option.photo):null;
+    const displayedPhoto=data?.photo||suggestion?.photo,displayedWord=data?.photo?data.word:suggestion?.word||data?.word||'';
+    node.dataset.memoImageState=data?.photo?'saved':suggestion?'suggested':'missing';
     const copy=el('div',undefined,'cm-copy');copy.append(el('span',options.context||'Your corner memo','cm-eyebrow'));
     copy.append(el('strong',`${pair} · ${pair[0]} → ${pair[1]}`,'cm-pair'));
-    copy.append(el('span',error?'Could not connect to your memo grid':data?(data.word||'Choose your image for this pair'):'Connecting to your saved memo…','cm-word'));
+    if(suggestion)copy.append(el('span',data.word?'Suggested alternative · not saved':'Suggested image · not saved','cm-suggestion-label'));
+    copy.append(el('span',error?'Could not connect to your memo grid':data?(displayedWord||'Choose your image for this pair'):'Connecting to your saved memo…','cm-word'));
     const actions=el('div',undefined,'cm-actions');
     if(data){
-      copy.append(el('small',data.word?(data.photo?'Your saved image · shared with the corner memo grid':'Word saved · still needs a picture'):'Use one vivid image to recall these two letters in this order.'));
+      copy.append(el('small',data.word?(data.photo?'Your saved image · shared with the corner memo grid':`Your saved word: ${data.word} · still needs a picture.`):'Picture this as you follow the two target stickers. Save it if it works for you.'));
+      if(suggestion&&data.word)copy.append(el('small','Add a photo for your saved word, or use this alternative.'));
       actions.append(button(data.word?(data.photo?'Change image':'Choose / add photo'):'Choose an image',()=>openPicker(pair)));
+      if(suggestion)actions.append(button('Use '+suggestion.word+(data.word?' instead':''),()=>useSuggestion(node,record,suggestion.word),'cm-button cm-use-suggestion'));
     }else if(error){
       copy.append(el('small',error.message));actions.append(button('Retry',()=>update(node,record,true)));
       const a=el('a','Open memo grid');a.href='m2-edge-guide.html#memo-picker';a.target='_blank';a.rel='noopener';actions.append(a);
     }
-    node.replaceChildren(photo(data?.photo,data?.word||''),copy,actions);
+    node.replaceChildren(photo(displayedPhoto,displayedWord),copy,actions);
+  }
+  async function useSuggestion(node,record,word){
+    if(cards.get(node)!==record)return;
+    const controls=[...node.querySelectorAll('button')];controls.forEach(n=>n.disabled=true);
+    const status=el('small','Saving this image to your corner memo grid…','cm-inline-status');status.setAttribute('role','status');node.querySelector('.cm-copy').append(status);
+    try{const data=await request('choose',record.pair,{word});if(!data.storageOK)throw Error('The browser could not save this choice. Try again or export a backup from your memo grid.');refreshPair(record.pair,data);}
+    catch(error){if(cards.get(node)===record&&status.isConnected)status.textContent=error.message;}
+    finally{controls.forEach(n=>n.disabled=false);}
   }
   async function update(node,record,force=false){try{const data=await read(record.pair,force);paint(node,record,data);}catch(error){paint(node,record,null,error);}}
   function show(container,pair,options={}){
@@ -52,7 +66,7 @@
     const record={pair,options};cards.set(node,record);paint(node,record,cache.get(pair));update(node,record);
   }
   function clear(container,message=''){
-    const node=target(container);if(!node)return;cards.delete(node);delete node.dataset.memoPair;node.replaceChildren();node.hidden=!message;
+    const node=target(container);if(!node)return;cards.delete(node);delete node.dataset.memoPair;delete node.dataset.memoImageState;node.replaceChildren();node.hidden=!message;
     if(message){node.className='cm-unrevealed';node.textContent=message;}
   }
   function refreshPair(pair,data){cache.set(pair,data);for(const[node,record]of cards)if(node.isConnected&&record.pair===pair)paint(node,record,data);}

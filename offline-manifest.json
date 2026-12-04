@@ -1,8 +1,8 @@
 {
   "format": "cube-pocket-offline",
   "version": 1,
-  "revision": "239e19facf057f3cd570",
-  "bytes": 43534935,
+  "revision": "467f1228a7a5227d29e8",
+  "bytes": 43537471,
   "resources": [
     {
       "path": "app.js",
@@ -1082,7 +1082,7 @@
     {
       "path": "guides/desktop/3style-corner-guide.html",
       "size": 101574,
-      "sha256": "02fab9ac00a519ecca61d0bfb62a8e63f5d330cf03800354c2a4e49976c853c6"
+      "sha256": "eaf87f9cb8a6608104c35c0adf00b3b9c45af4476d0f8ea0f2b6c256a39a2d81"
     },
     {
       "path": "guides/desktop/3style-visual-atlas.html",
@@ -1141,13 +1141,13 @@
     },
     {
       "path": "guides/desktop/corner-lab-assets/corner-memo.css",
-      "size": 5040,
-      "sha256": "962ae5793be1bcb683963ca5e71501c285e55244261aa87218d3ea469ce67170"
+      "size": 5985,
+      "sha256": "b242b22b66ac1e22adb90d6f812d9f50f1a6d1010f14bd9b00f1a8759df0fcfd"
     },
     {
       "path": "guides/desktop/corner-lab-assets/corner-memo.js",
-      "size": 11774,
-      "sha256": "4a4dc1632f59dea78cd50d1013d0d6a35b0ac4130af1504ac4204d1f56263d08"
+      "size": 13320,
+      "sha256": "b69bd616f36d4a15f56f5ad881f8fd052f58da35c27c450f96aac120365a3981"
     },
     {
       "path": "guides/desktop/corner-lab-assets/cube-visual.js",
@@ -1171,8 +1171,8 @@
     },
     {
       "path": "guides/desktop/corner-lab-assets/guide.js",
-      "size": 31697,
-      "sha256": "fafa96d10ec1dae98ad849b0299d5149df1f87f57235a7a443d55eee99712d44"
+      "size": 31742,
+      "sha256": "f82f52db9a3b5e26771adee5aada0eea12e03d3585a22fdd9d032788d7139e47"
     },
     {
       "path": "guides/desktop/corner-lab-assets/memo-host.js",
@@ -1307,7 +1307,7 @@
     {
       "path": "offline-documents.json",
       "size": 2439889,
-      "sha256": "8b8bacff63b83339bfbe2881f8dc4436fffa21d0c0fe60b35655f04c2ed0073b"
+      "sha256": "9d259a5d74c684344d6867e533817ad1c03b433d67688f3e48aa3821305c3b76"
     },
     {
       "path": "offline.css",
