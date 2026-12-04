@@ -2,7 +2,7 @@
 from pathlib import Path
 
 HERE=Path(__file__).resolve().parent
-ROOT=HERE.parent/'generated'
+ROOT=HERE.parent/'desktop'
 ROOT.mkdir(exist_ok=True)
 INLINE=HERE.parents[1]/'archive/labs/every-corner-case.html'
 player=(HERE/'atlas-player.html').read_text()

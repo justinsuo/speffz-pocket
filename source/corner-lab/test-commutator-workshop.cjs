@@ -88,7 +88,8 @@ function documentFromHTML(html) {
 
 function harness(options = {}) {
   const document = documentFromHTML(fs.readFileSync(path.join(HERE, 'commutator-workshop-shell.html'), 'utf8'));
-  const window = new EventTarget(), raf = [], timers = [], storage = new Map();
+  const window = new EventTarget(), raf = [], timers = [], storage = new Map(), memo = new Map();
+  window.CornerMemoUI = { show: (container, pair) => memo.set(container, pair), clear: container => memo.delete(container) };
   let clock = 0, writes = 0, latest = null, reduced = options.reduced !== false;
   const examples = JSON.parse(fs.readFileSync(path.join(HERE, 'scramble-example-data.json'), 'utf8')).examples;
   window.COMMUTATOR_WORKSHOP_CASES = Object.fromEntries(['DG', 'AH', 'PH'].map(pair => [pair, examples.flatMap(e => e.solutions).find(s => s.pair === pair)]));
@@ -125,7 +126,7 @@ function harness(options = {}) {
       draft: { b: r.B[0], open: r.A[0], load: r.A[1], order: r.order, aText: r.A.join(' '), bText: r.B.join(' '), setup: r.setup.join(' '), ...(overrides.draft || {}) },
       ...Object.fromEntries(Object.entries(overrides).filter(([key]) => key !== 'draft')) });
   }
-  return { window, document, debug, $, pump, settle, finish, restore,
+  return { window, document, debug, $, pump, settle, finish, restore, memo,
     setReduced: value => { reduced = value; }, get writes() { return writes; }, get latest() { return latest; } };
 }
 
@@ -227,6 +228,12 @@ async function main() {
     second.debug.restore({ example: 'constructor', first: 'C', second: 'J', mode: 'evil', stage: -100, draft: { aText: 'invalid', order: 'evil' }, trial: 'full', step: -10 });
     assert.equal(second.debug.getState().example, 'DG'); assert.equal(second.debug.getState().stage, 0); assert.equal(second.debug.getState().step, 0);
     assert.ok(second.document.getElementById('cw-cube').querySelector('[data-dv-fixed-slot="UFR"]'));
+  });
+  await test('Memo image follows guided and ordered custom targets', () => {
+    D.chooseCase('AH'); assert.equal(h.memo.get('cw-memo-card'), 'AH');
+    D.chooseCase('PH'); assert.equal(h.memo.get('cw-memo-card'), 'PH');
+    D.restore({ example: 'custom', first: 'B', second: 'P' }); assert.equal(h.memo.get('cw-memo-card'), 'BP');
+    D.restore({ example: 'custom', first: 'P', second: 'B' }); assert.equal(h.memo.get('cw-memo-card'), 'PB');
   });
   console.log(JSON.stringify({ passed: reports.length, tests: reports }, null, 2));
 }

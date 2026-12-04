@@ -10,7 +10,7 @@
   const before=S.get(),legacy=read(KEY)||{};
   try{
     const ids=window.CUBE_REQUEST_IDS||[];
-    rawSet.call(localStorage,KEY,JSON.stringify({version:2,vocab:before.vocab,pictures:before.pictures,ui:{...legacy.ui,appliedRequests:ids,pairScopeVersion:1,edgeBuffer:legacy.ui?.edgeBuffer||'all',cornerBuffer:legacy.ui?.cornerBuffer||'all'}}));
+    rawSet.call(localStorage,KEY,JSON.stringify({version:2,vocab:before.vocab,pictures:before.pictures,ui:{...legacy.ui,appliedRequests:[...new Set([...(Array.isArray(legacy.ui?.appliedRequests)?legacy.ui.appliedRequests:[]),...ids])],pairScopeVersion:1,edgeBuffer:legacy.ui?.edgeBuffer||'all',cornerBuffer:legacy.ui?.cornerBuffer||'all'}}));
     for(const key of guideKeys){
       if(before.ui.legacy?.[key])rawSet.call(localStorage,key,JSON.stringify(before.ui.legacy[key]));
       else {const existing=read(key);if(existing)S.update(state=>{state.ui.legacy={...state.ui.legacy,[key]:existing};});}

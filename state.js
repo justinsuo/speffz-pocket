@@ -23,7 +23,7 @@
   }
   function assertObject(value, name) { if (!object(value)) throw Error(name + ' must be an object.'); }
   function validWord(word) {
-    if (typeof word !== 'string' || !word.trim() || word.trim().length > 80 || /[\u0000-\u001f]/.test(word)) throw Error('Memo words must contain 1–80 characters.');
+    if (typeof word !== 'string' || !word.trim() || word.trim().length > 100 || /[\u0000-\u001f]/.test(word)) throw Error('Memo words must contain 1–100 characters.');
     return word.trim();
   }
   function words(input) {

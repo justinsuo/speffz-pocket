@@ -101,7 +101,7 @@ window.CUBE_COURSE = [
       'There are two insertion tests: the outside sticker reaches the correct shared sticker slot, AND every other piece in the working layer returns exactly. Matching the corner position with the sticker facing the wrong way is not enough.'
     ],
     drill:'Work through BP without immediately revealing the solution. Predict Open, Load and Close separately. Explain where the outside sticker is after each move.',
-    links:[['Discover BP step by step','commutator-examples.html'],['Build and test your own blocks','guides/3style-corner-guide.html#build-your-commutator']],
+    links:[['Discover BP step by step','commutator-examples.html'],['Build and test your own blocks','guides/desktop/3style-corner-guide.html#build-your-commutator']],
     question:'An insertion puts the outside sticker in the shared slot but leaves another U-layer edge displaced. Is it a valid insertion for this construction?', answers:['Yes, the target is enough','Yes, because edges are solved separately','No, the rest of the working layer must return'], correct:2,
     explanation:'The insertion/interchange construction depends on restoring the other working-layer pieces. The final full commutator must also restore every unwanted corner and edge.'
   },

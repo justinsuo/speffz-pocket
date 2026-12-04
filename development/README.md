@@ -1,6 +1,6 @@
 # Development and preservation notes
 
-The maintained application is at the repository root. Tests in this directory resolve their application input paths there, so run them from any working directory. They use Node’s built-in modules and do not need a browser package. The offline-manifest builder also needs Python 3.
+The maintained application is at the repository root. Tests in this directory resolve their application input paths there, so run them from any working directory. Most use Node’s built-in modules. The desktop publication DOM check additionally needs `linkedom`, resolved normally or via `CORNER_QA_DOM`. The offline-manifest builder also needs Python 3.
 
 `test-pages-package.cjs` defines the runtime publication list used by the offline builder. Source archives and progress snapshots belong to the repository but need not be part of the phone’s offline lesson pack. Keep these two lists separate. Download the complete source archive through GitHub’s repository ZIP; it is not added to the phone’s offline lesson pack.
 
@@ -15,3 +15,5 @@ The maintained application is at the repository root. Tests in this directory re
 Private-host sync tests and backend configuration are intentionally not part of this static GitHub Pages project. A local browser save or exported snapshot does not imply automatic cross-device synchronization.
 
 `node development/validate-progress.cjs progress/latest.json` validates a saved snapshot against the real state model in isolated memory, checks its vocabulary/reviews/lesson records survive import unchanged, and prints counts without modifying browser progress.
+
+`build-desktop-guide.py` reproduces `guides/desktop/` from `source/desktop/` and `source/corner-lab/`, retaining the computer guide layout while reusing optimized `assets/` and injecting the shared hosted-progress bridge. Run this builder before rebuilding the offline manifest. `desktop-store-bridge.js` is hosted-only; the original local HTML keeps its legacy storage owner.

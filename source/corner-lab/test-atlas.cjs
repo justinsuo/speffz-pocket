@@ -1,8 +1,8 @@
 const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert');
 const {parseHTML}=require(process.env.CORNER_QA_DOM||'linkedom');
-const HERE=__dirname,ROOT=path.resolve(HERE,'../../guides');
+const HERE=__dirname,ROOT=path.resolve(HERE,'../desktop');
 function mount(width=736,{standalone=false,reduced=true,echo=false,saved=null}={}){
- const file=standalone?path.join(ROOT,'3style-visual-atlas.html'):path.join(__dirname,'../../archive/labs/every-corner-case.html');
+ const file=standalone?path.join(ROOT,'3style-visual-atlas.html'):path.join(HERE,'../../archive/labs/every-corner-case.html');
  const content=fs.readFileSync(file,'utf8'),dom=parseHTML(content),document=dom.document;
  const proto=dom.window.HTMLSelectElement.prototype;
  Object.defineProperty(proto,'value',{configurable:true,get(){const o=[...this.options].find(o=>o.hasAttribute('selected'))||this.options[0];return o?.getAttribute('value')||'';},set(v){for(const o of this.options)o.toggleAttribute('selected',o.getAttribute('value')===String(v));}});
@@ -11,7 +11,7 @@ function mount(width=736,{standalone=false,reduced=true,echo=false,saved=null}={
  const events={},store=new Map(),snapshots=[];let time=0;
  const window={matchMedia:()=>({matches:reduced}),addEventListener:(key,fn)=>events[key]=fn,openai:{widgetState:saved,setWidgetState:s=>{snapshots.push(s);if(echo)setImmediate(()=>events['openai:set_globals']?.({detail:{globals:{widgetState:s}}}));return Promise.resolve();}}};
  const ctx={window,document,console,localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v)},requestAnimationFrame:fn=>setImmediate(()=>{time+=150;fn(time);}),setTimeout:fn=>setImmediate(fn),ResizeObserver:class{constructor(fn){this.fn=fn;}observe(){this.fn();}}};
- vm.createContext(ctx);for(const script of document.querySelectorAll('script')){const src=script.getAttribute('src');vm.runInContext(src?fs.readFileSync(path.join(ROOT,src.split('?')[0]),'utf8'):script.textContent,ctx,{filename:src||'inline'});}
+ vm.createContext(ctx);for(const script of document.querySelectorAll('script')){const src=script.getAttribute('src');vm.runInContext(src?fs.readFileSync(path.join(HERE,src.replace(/^corner-lab-assets\//,'')),'utf8'):script.textContent,ctx,{filename:src||'inline'});}
  const el=id=>document.getElementById(id),fire=(id,type='click')=>{const e=typeof id==='string'?el(id):id;e.dispatchEvent(new dom.window.Event(type,{bubbles:true,cancelable:true}));};
  return{window,document,ctx,el,fire,events,snapshots,debug:window.CornerAtlasDebug,flush:async()=>{for(let i=0;i<160;i++)await new Promise(setImmediate);}};
 }
@@ -44,7 +44,7 @@ function mount(width=736,{standalone=false,reduced=true,echo=false,saved=null}={
   }
   d.choose('UFR','BP','all');d.setMode('full');await d.advance(1);await d.advance(-1);assert.equal(d.getState().step,0);
   const saved=ui.snapshots.length;ui.events['openai:set_globals']({detail:{globals:{widgetState:{privateContent:{buffer:'UFR',pair:'PB',mode:'interchange',step:1,speed:1,family:'all'}}}}});assert.equal(ui.snapshots.length,saved);assert.equal(d.getState().pair,'PB');assert.equal(d.getState().step,1);
-  d.choose('UFR','PS','all');d.setMode('setup');await d.play();for(const id of ['ca-front','ca-back','ca-connections'])fs.writeFileSync(path.join(require('node:os').tmpdir(),'atlas-')+id+'-'+width+'.svg',ui.el(id).outerHTML);
+  d.choose('UFR','PS','all');d.setMode('setup');await d.play();for(const id of ['ca-front','ca-back','ca-connections'])fs.writeFileSync(path.join(require('os').tmpdir(),'atlas-'+id+'-'+width+'.svg'),ui.el(id).outerHTML);
  }
  const moving=mount(320,{reduced:false});moving.debug.setMode('full');const run=moving.debug.play();moving.debug.choose('UFR','PB','all');await run;assert.equal(moving.debug.getState().pair,'PB');assert.equal(moving.debug.getState().step,0);moving.debug.setMode('full');const run2=moving.debug.play();moving.debug.play();await run2;assert.equal(moving.debug.getState().step,0);
  const page=mount(736,{standalone:true});assert.equal(page.el('ca-gallery').children.length,12);page.fire('ca-page-next');assert.equal(page.debug.getState().page,1);page.fire(page.el('ca-gallery').querySelector('button'));assert.equal(page.debug.getState().mode,'targets');

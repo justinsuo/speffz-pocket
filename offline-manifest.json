@@ -1,8 +1,8 @@
 {
   "format": "cube-pocket-offline",
   "version": 1,
-  "revision": "07996f321a883e5745b7",
-  "bytes": 35382448,
+  "revision": "239e19facf057f3cd570",
+  "bytes": 43534935,
   "resources": [
     {
       "path": "app.js",
@@ -917,7 +917,7 @@
     {
       "path": "challenge.html",
       "size": 5073,
-      "sha256": "5496b2baa5e913278ab17a57d93c9aec7302704f085823299af937423c9dab81"
+      "sha256": "f52e27dc327dacef68d77c561a1be5154d38ad686a64cde66e0428b158fe119d"
     },
     {
       "path": "challenges.css",
@@ -932,12 +932,12 @@
     {
       "path": "commutator-examples.html",
       "size": 5941,
-      "sha256": "d68738fb2fb46a0d2c2ce33147446fe96a6d491445a61676db8b3d2a082a3b72"
+      "sha256": "214b6c3dd3d63eb22cf658fc32dcf8a9247251713b38a03990f277f94d58a1e6"
     },
     {
       "path": "curriculum.js",
-      "size": 21706,
-      "sha256": "ce4150fd26d12276de3902cb52e4c4835ed6da9db1f155f07cd14f5717839fa7"
+      "size": 21714,
+      "sha256": "687c5573e4e158531c916cc3efebae8a6a03e6dc94d32ea6bce84d60dc6845c1"
     },
     {
       "path": "data.js",
@@ -946,18 +946,18 @@
     },
     {
       "path": "guide-bridge.js",
-      "size": 2662,
-      "sha256": "6448155f4cd9786dd98d4e09214ccdff1e13d6fd6507fd43c75f05fd0751c6e2"
+      "size": 2757,
+      "sha256": "7cb8f72e8e160fa77b934f1de3478bb203567aa7cea7bc7f296d3f571037e452"
     },
     {
       "path": "guides/3style-corner-guide.html",
       "size": 133154,
-      "sha256": "b4bc1a1d1584a46e5bfc1a0bd98dadfc0654be0788f42559ea4acaa196489b48"
+      "sha256": "3da9e4591cc9f2acbc209835fc9b33bda09c071b9bfd95208aa8d746d8eef3ab"
     },
     {
       "path": "guides/3style-visual-atlas.html",
       "size": 54036,
-      "sha256": "c7a1fc77209abee21f19023508d16cde9780c3481e64879e3030ce39611c5d6b"
+      "sha256": "122920237378b53ae4479d6bfc16635cb8c0a6b1067abd5ef8bff13f201c30e5"
     },
     {
       "path": "guides/corner-lab-assets/atlas-app.js",
@@ -1031,8 +1031,8 @@
     },
     {
       "path": "guides/corner-lab-assets/guide.js",
-      "size": 25817,
-      "sha256": "0107402b84235c17706f5863cc62ee50afafd3ddd6e34ac61b32b4bddf7be332"
+      "size": 26280,
+      "sha256": "b54d31b96741bea7f625e0e9ef5ab3ae7e0913ae8553a0c2caad3bfd75210e21"
     },
     {
       "path": "guides/corner-lab-assets/notation.js",
@@ -1080,9 +1080,154 @@
       "sha256": "f07565a0bce1b5b5e30021a9556e4b2935010c6b669226af6f7b2dbc5fa8a31e"
     },
     {
+      "path": "guides/desktop/3style-corner-guide.html",
+      "size": 101574,
+      "sha256": "02fab9ac00a519ecca61d0bfb62a8e63f5d330cf03800354c2a4e49976c853c6"
+    },
+    {
+      "path": "guides/desktop/3style-visual-atlas.html",
+      "size": 53041,
+      "sha256": "75296147eb91ad20f94aba0e4cee82abeff6fd64dec4ed407dd0855824c6a70c"
+    },
+    {
+      "path": "guides/desktop/corner-lab-assets/algorithm-options.css",
+      "size": 2371,
+      "sha256": "18f246da00067e0a824b3a4e880ed37718b1cce9d118797d810f34b02ceda8e9"
+    },
+    {
+      "path": "guides/desktop/corner-lab-assets/alternatives-data.js",
+      "size": 4652015,
+      "sha256": "125a93d26a7c899c5efbf0519b01815225c8f77410aee23844a5ac5be5453b96"
+    },
+    {
+      "path": "guides/desktop/corner-lab-assets/atlas-app.js",
+      "size": 21299,
+      "sha256": "cd831a1b3f10b4ed1d151bd2d44c6b6228f756136e1d4839f82d207cdf503bb4"
+    },
+    {
+      "path": "guides/desktop/corner-lab-assets/atlas-compact.js",
+      "size": 335615,
+      "sha256": "2dcffe1e3b199edc70ef6fdea3e5f199d47023db628ceb477816cb5c7d16ba40"
+    },
+    {
+      "path": "guides/desktop/corner-lab-assets/atlas-families.css",
+      "size": 5238,
+      "sha256": "c7a7fe3c1a5490be65d0eb7e64081fc5f08c42a0657eea45fa845bc6b0841c24"
+    },
+    {
+      "path": "guides/desktop/corner-lab-assets/atlas-loader.js",
+      "size": 1333,
+      "sha256": "00e22c5aead1fdcf41485b3e51eac9eaf292683d17e1a9ad7e6e24b0ac9483fd"
+    },
+    {
+      "path": "guides/desktop/corner-lab-assets/atlas-page.css",
+      "size": 2166,
+      "sha256": "b614bdc72d8257fb100cd8b672a4d9e0b4ed3750de82c29cbdf87104533e4e8d"
+    },
+    {
+      "path": "guides/desktop/corner-lab-assets/atlas-player.css",
+      "size": 1919,
+      "sha256": "bc512acddd8e3ba4922b789a3dd83333d6b7ddbc875e4c0bc5a0ccaa5e74038c"
+    },
+    {
+      "path": "guides/desktop/corner-lab-assets/cases-data.js",
+      "size": 627830,
+      "sha256": "233af9690580800df3bd591a039a3ad71536e509d258a40540ef2ec7d2be16e0"
+    },
+    {
+      "path": "guides/desktop/corner-lab-assets/commutator-workshop.js",
+      "size": 19452,
+      "sha256": "a5cbdb6304320b1b78d85d4f13cf83780f77ef531ceb95c68e5d73274ede157d"
+    },
+    {
+      "path": "guides/desktop/corner-lab-assets/corner-memo.css",
+      "size": 5040,
+      "sha256": "962ae5793be1bcb683963ca5e71501c285e55244261aa87218d3ea469ce67170"
+    },
+    {
+      "path": "guides/desktop/corner-lab-assets/corner-memo.js",
+      "size": 11774,
+      "sha256": "4a4dc1632f59dea78cd50d1013d0d6a35b0ac4130af1504ac4204d1f56263d08"
+    },
+    {
+      "path": "guides/desktop/corner-lab-assets/cube-visual.js",
+      "size": 7593,
+      "sha256": "319089a4503e94142e4f48aadf68fd283de0eb58ccb2dad41fc6fee97cac4aa1"
+    },
+    {
+      "path": "guides/desktop/corner-lab-assets/examples-data.js",
+      "size": 24384,
+      "sha256": "42dd3ed7298940100e74352645ee39f6b69d4252ea426b5ac9a94369b9f61e29"
+    },
+    {
+      "path": "guides/desktop/corner-lab-assets/front-face-primer.js",
+      "size": 2706,
+      "sha256": "a3b81c271e237541dba70ac091793126a4739c42364edd0647cdc5e594a27c89"
+    },
+    {
+      "path": "guides/desktop/corner-lab-assets/guide.css",
+      "size": 15213,
+      "sha256": "6728aecf3baafa2dd5a5d9eef5bb6c0560974a618e0e45c2bf7c7158d68abb13"
+    },
+    {
+      "path": "guides/desktop/corner-lab-assets/guide.js",
+      "size": 31697,
+      "sha256": "fafa96d10ec1dae98ad849b0299d5149df1f87f57235a7a443d55eee99712d44"
+    },
+    {
+      "path": "guides/desktop/corner-lab-assets/memo-host.js",
+      "size": 8722,
+      "sha256": "be08f597406e6fb068c10cff402502ac8138831430a404adfe10dbe1ea207807"
+    },
+    {
+      "path": "guides/desktop/corner-lab-assets/notation.js",
+      "size": 7063,
+      "sha256": "d947809bff0dc2c8f133d0473d154f6a5ca66c6a3e22f0a5bcd4eef140331868"
+    },
+    {
+      "path": "guides/desktop/corner-lab-assets/phone-transfer.js",
+      "size": 2640,
+      "sha256": "19fb15421c7c32273a9f4e7fd73f2a97daace40a48de5c2ea8a2f6d2c910d14e"
+    },
+    {
+      "path": "guides/desktop/corner-lab-assets/scramble-example-data.js",
+      "size": 56638,
+      "sha256": "bb94b713171256fb6c9e2c28a9fd52898da72c20697bb018f1e1040ac5d0cb38"
+    },
+    {
+      "path": "guides/desktop/corner-lab-assets/scramble-view.js",
+      "size": 17324,
+      "sha256": "0cf3ef9628539706235253b81974c1db85b570244d45b0fc229aaceb74eba5f3"
+    },
+    {
+      "path": "guides/desktop/corner-lab-assets/sticker-travel.js",
+      "size": 6131,
+      "sha256": "4195c44af71e1d1f35ebfeb4b2534cf398f04441f01228d3f617977a179501e0"
+    },
+    {
+      "path": "guides/desktop/corner-lab-assets/worked-examples.css",
+      "size": 4544,
+      "sha256": "a14db235d0d9e382b573274e99b4d646e9aff8fe6311709b4fb103a7aa854724"
+    },
+    {
+      "path": "guides/desktop/corner-lab-assets/worked-examples.js",
+      "size": 22270,
+      "sha256": "0d427af427a7f7ab1bd90aa6d0cf940020ee92827880f91e7bcd5ba3bf22f06d"
+    },
+    {
+      "path": "guides/desktop/desktop-store-bridge.js",
+      "size": 2594,
+      "sha256": "30c392a971fc9c829f238fce08f875ca2243b38f6ae88c64f9f064529f48fe03"
+    },
+    {
+      "path": "guides/desktop/m2-edge-guide.html",
+      "size": 909568,
+      "sha256": "162af05f9d8f608c575266da092673005b5753c3b265af8000640a076ef7ff1e"
+    },
+    {
       "path": "guides/m2-edge-guide.html",
       "size": 904447,
-      "sha256": "36b825d3070a554c958422c384ac2d6efe0275948dff2895dd47395922fc6258"
+      "sha256": "58d19cb080d20f33fa53f787bd6c3179b588047ee79b280de2a45112c19af4fe"
     },
     {
       "path": "icon-192.png",
@@ -1101,8 +1246,8 @@
     },
     {
       "path": "index.html",
-      "size": 10211,
-      "sha256": "cba7a22f88e0c329093d2662ca0d932f051c282e293a3955013a54d38b6cf92e"
+      "size": 10277,
+      "sha256": "6383a5a5e0a94c1275ed477876523975ebf3db7c51d2fba506fd9732ea82ed73"
     },
     {
       "path": "learn.css",
@@ -1111,8 +1256,8 @@
     },
     {
       "path": "learn.html",
-      "size": 5651,
-      "sha256": "2b4cbcd29b93a88bf8801a00b4987d0309f33fd4675e771a08b9ca77916ef444"
+      "size": 5791,
+      "sha256": "910728761348679f7d7d03a72d8a841316bb81404464fe0f0c985ebed52ac95b"
     },
     {
       "path": "learn.js",
@@ -1161,8 +1306,8 @@
     },
     {
       "path": "offline-documents.json",
-      "size": 1247930,
-      "sha256": "3f4942af3f825d75f7321714134ae7ea92cfd005653f79e4f5e7e04560f75bab"
+      "size": 2439889,
+      "sha256": "8b8bacff63b83339bfbe2881f8dc4436fffa21d0c0fe60b35655f04c2ed0073b"
     },
     {
       "path": "offline.css",
@@ -1176,8 +1321,8 @@
     },
     {
       "path": "state.js",
-      "size": 16388,
-      "sha256": "0281dd0b46c308a3ecef024264b926b01c5c104c592160a64c8aef517ec3f482"
+      "size": 16390,
+      "sha256": "a18f62aeccf96cf54a99bac6713d1b36bc770d6f7451b8ee47db6cec7e0c9216"
     },
     {
       "path": "styles.css",

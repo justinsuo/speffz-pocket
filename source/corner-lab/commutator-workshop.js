@@ -10,6 +10,11 @@ const targets=Object.keys(addresses).filter(l=>!C.same(C.home.find(s=>s.id===add
 const blank=()=>({b:'',open:'',load:'',order:'AB',aText:'',bText:'',setup:''});
 let example='DG',mode='guided',stage=0,first='D',second='G',draft=blank(),speed=.5,trial='geometry',frames=[C.home],moves=[],phases=[],step=0,busy=false,playing=false,anim=null,epoch=0,result=null,feedback='',hint='';
 const memory=new Map();
+const comparisonPanel=html('div',undefined,'cw-algorithm-comparison'),comparisonButton=html('button','Compare other algorithms','btn btn-ghost');
+comparisonPanel.id='cw-algorithm-comparison';comparisonButton.id='cw-compare-algorithms';comparisonButton.type='button';
+comparisonPanel.append(comparisonButton,html('p','Opens the case explorer to compare algorithms. Your workshop draft stays here.','text-small'));
+const comparisonAnchor=$('memo-card')||$('goal').parentElement;if(comparisonAnchor?.after)comparisonAnchor.after(comparisonPanel);else root.append(comparisonPanel);
+comparisonButton.addEventListener('click',()=>{stop();render();save();window.dispatchEvent(new CustomEvent('corner:compare-algorithms',{detail:{buffer:'UFR',pair:currentPair()}}));});
 function currentPair(){return example==='custom'?first+second:example;}
 function tracked(){return ['UFR',...currentPair().split('').map(l=>addresses[l])];}
 function reference(){return cases[example]||null;}
@@ -79,6 +84,8 @@ function prepare(kind){const t=makeTrial(kind);trial=kind;phases=t.ps;moves=phas
 function resetTrial(){stop();trial='geometry';frames=[C.home];phases=[];moves=[];step=0;result=null;feedback='';hint='';}
 function viewOptions(){const r=mode==='guided'?reference():null;return{tracked:tracked(),labels:tracked().map(label),buffer:'UFR',shared:r?.insertionTo||null,destination:stage===1?r?.insertionTo:stage===2&&draft.open?position(C.run([draft.open]),r.insertionTo):null,workingLayer:r?.interchangeFace||null,showWorkingLayer:!!r};}
 function render(){
+ comparisonButton.textContent='Compare other algorithms for '+currentPair();
+ window.CornerMemoUI?.show('cw-memo-card',currentPair(),{context:'Buffer C · UFR · target 1 → target 2',compact:true});
  $('case').value=example;$('mode').value=mode;$('stage').value=String(stage);$('speed').value=String(speed);$('b').value=draft.b;$('open').value=draft.open;$('load').value=draft.load;$('order').value=draft.order;
  $('free-a').value=draft.aText;$('free-b').value=draft.bText;$('setup').value=draft.setup;
  $('custom').hidden=example!=='custom';$('mode').disabled=example==='custom';for(const o of $('stage').options)o.disabled=mode==='free'&&['1','2'].includes(o.value);

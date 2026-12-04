@@ -2,13 +2,14 @@
 
 A visual, offline-capable Rubik’s Cube blindfold-learning app: M2 edges, corner 3-Style, and a personal letter-pair vocabulary.
 
-**[Open the app](https://justinsuo.github.io/speffz-pocket/) · [Visual commutator teacher](https://justinsuo.github.io/speffz-pocket/commutator-examples.html) · [Complete corner guide](https://justinsuo.github.io/speffz-pocket/guides/3style-corner-guide.html)**
+**[Your desktop 3-Style guide](https://justinsuo.github.io/speffz-pocket/guides/desktop/3style-corner-guide.html) · [Open the app](https://justinsuo.github.io/speffz-pocket/) · [Visual commutator teacher](https://justinsuo.github.io/speffz-pocket/commutator-examples.html) · [Complete corner guide](https://justinsuo.github.io/speffz-pocket/guides/3style-corner-guide.html)**
 
 ## What is saved here
 
 - The complete maintained HTML/CSS/JavaScript application, its offline worker, and all optimized picture assets.
 - M2 setups, C/W and I/S exception practice, parity, notation and Speffz addresses.
 - Corner 3-Style construction, five guided examples, scramble/trace/solve lessons, corner twists, orientation pairs, and the matching M2 + UFR parity finish.
+- The desktop `3style-corner-guide.html` interface, with memo-photo selection inside lessons and six selectable algorithms for every ordinary case in each supported corner buffer (4,536 verified constructions). Preferred algorithms save per pair and buffer.
 - The 378 ordinary-case explorer for each supported corner buffer; teaching constructions and independent verification tools.
 - A 12-chapter course, 111 practice questions, review schedules and learning checkpoints.
 - Separate A–X edge-sound and corner-image vocabulary grids, custom choices, reselection, and 3,548 pictured corner options.
@@ -19,6 +20,8 @@ A visual, offline-capable Rubik’s Cube blindfold-learning app: M2 edges, corne
 Git commits preserve changes to the app and to committed progress snapshots. The repository is public, including any committed vocabulary choices and progress files.
 
 ## Progress and phone use
+
+The desktop-style web guide shares choices and algorithm preferences with the app on this GitHub Pages origin. The local `file://` guide stays unchanged and keeps its own browser storage; use a progress backup to transfer choices between the local file and hosted site.
 
 The app saves choices, review history, custom pictures and lesson checkpoints in the current browser. Use **Save → Download my backup**, then **Restore or merge a backup** on another device. These are separate from the downloaded offline app files.
 
@@ -37,7 +40,9 @@ Examples BP, DG, AH, PH and AX introduce loading direction, interchange-first or
 | Location | Contents |
 | --- | --- |
 | Root pages and scripts | Maintained application and visual teacher |
-| `guides/` | Full M2/corner guides and visual atlas |
+| `guides/desktop/` | The computer guide, memo-grid companion and visual atlas, published with their original layout |
+| `guides/` | Expanded M2/corner guides, twist/full-solve helpers and visual atlas |
+| `source/desktop/` | Unmodified local HTML source for the computer guides |
 | `assets/` | Optimized local images used by the app |
 | `development/` | Current tests, offline-manifest builder and static packaging tools |
 | `source/corner-lab/` | Original mathematical generators, templates, source datasets and legacy tests |
@@ -60,6 +65,8 @@ Open `http://localhost:8000`. Current checks use Node.js and Python 3:
 
 ```sh
 node development/test-state.cjs
+node development/test-desktop-store-bridge.cjs
+CORNER_QA_DOM=/path/to/linkedom node development/test-desktop-publish.cjs
 node development/test-github-backup.cjs
 node development/test-repository-archive.cjs
 node development/test-lesson-data.cjs

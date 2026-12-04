@@ -23,3 +23,7 @@ The course has twelve chapters. The challenge bank has 111 model-derived questio
 The maintained site is public GitHub Pages and works offline after the complete verified library download. Images and cube logic are local runtime files; optional source videos remain online. Browser progress belongs to its origin/device. A GitHub progress JSON is an exported snapshot unless a separate synchronization mechanism is explicitly configured.
 
 The original twelve in-conversation labs are retained under `archive/labs/`. Some use their host’s widget state API; copying their HTML alone does not copy historical widget state. The maintained app is the preferred place to continue studying.
+
+## Desktop guide publication — December 4, 2026
+
+The familiar computer `3style-corner-guide.html` is published at `guides/desktop/3style-corner-guide.html`, alongside its M2 memo-grid companion and visual atlas. It includes saved corner photos in target selection and worked examples, picture reselection/custom uploads, and six independently verified commutator choices for each of378ordinary pairs per buffer. Preferred routes save per ordered pair and buffer; reversing a preview uses its exact inverse. The existing expanded guide and corner-twist/full-solve helpers remain available.

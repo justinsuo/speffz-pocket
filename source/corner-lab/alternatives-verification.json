@@ -1,0 +1,26 @@
+{
+  "maximumChoices": 6,
+  "buffers": {
+    "UFR": {
+      "pairs": 378,
+      "routes": 2268,
+      "choiceCounts": {
+        "6": 378
+      },
+      "pairsWithShorterRouteThanOriginal": 4
+    },
+    "UBL": {
+      "pairs": 378,
+      "routes": 2268,
+      "choiceCounts": {
+        "6": 378
+      },
+      "pairsWithShorterRouteThanOriginal": 2
+    }
+  },
+  "allExactStickerCycles": "pass",
+  "independentCubieModel": "pass",
+  "insertionLayerPreserved": "pass",
+  "reverseRoutesAreExactInverses": "pass",
+  "originalLessonRoutesPreserved": "pass"
+}
