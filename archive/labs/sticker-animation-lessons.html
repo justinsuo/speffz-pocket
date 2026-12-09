@@ -1,4 +1,125 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Animated sticker lessons · archive</title><style>:root{color-scheme:light dark;--background:light-dark(#f6f9f9,#13272d);--foreground:light-dark(#142d33,#edf7f7);--border:light-dark(#d6e2e3,#3c555d);--muted-foreground:light-dark(#52686d,#b4c7cb);--primary:light-dark(#17695e,#b4e7d8);--primary-foreground:var(--background);--font-size-base:16px;--viz-series-1:light-dark(#217e9b,#7dcde3);--viz-series-2:light-dark(#ae7131,#e7b779);--viz-series-3:light-dark(#8661ad,#c7a4e8);--viz-series-4:light-dark(#66864a,#b7d58d);--paper:var(--background);--ink:var(--foreground);--line:var(--border);--muted:var(--muted-foreground);font:16px/1.5 system-ui}body{margin:0;padding:20px;background:var(--background);color:var(--foreground)}.archive-nav{max-width:900px;margin:0 auto 18px;font:14px/1.5 system-ui}.archive-nav a{color:var(--primary)}</style></head><body><nav class="archive-nav"><a href="index.html">← Archived labs</a> · <a href="../../commutator-examples.html">Current teacher with saved progress</a></nav><section id="sticker-animation-lessons" aria-labelledby="sal-title">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Animated sticker lessons · archive</title><style>:root{color-scheme:light dark;--background:light-dark(#f6f9f9,#13272d);--foreground:light-dark(#142d33,#edf7f7);--border:light-dark(#d6e2e3,#3c555d);--muted-foreground:light-dark(#52686d,#b4c7cb);--primary:light-dark(#17695e,#b4e7d8);--primary-foreground:var(--background);--font-size-base:16px;--viz-series-1:light-dark(#217e9b,#7dcde3);--viz-series-2:light-dark(#ae7131,#e7b779);--viz-series-3:light-dark(#8661ad,#c7a4e8);--viz-series-4:light-dark(#66864a,#b7d58d);--paper:var(--background);--ink:var(--foreground);--line:var(--border);--muted:var(--muted-foreground);font:16px/1.5 system-ui}body{margin:0;padding:20px;background:var(--background);color:var(--foreground)}.archive-nav{max-width:900px;margin:0 auto 18px;font:14px/1.5 system-ui}.archive-nav a{color:var(--primary)}</style></head><body><nav class="archive-nav"><a href="index.html">← Archived labs</a> · <a href="../../commutator-examples.html">Current teacher with saved progress</a></nav><script>
+(function(global){
+  'use strict';
+  if(global.CubeLab?.render3D)return;
+  const normals={U:[0,1,0],D:[0,-1,0],F:[0,0,1],B:[0,0,-1],R:[1,0,0],L:[-1,0,0]};
+  const defs={R:[0,1,-1],L:[0,-1,1],U:[1,1,-1],D:[1,-1,1],F:[2,1,-1],B:[2,-1,1]};
+  const same=(a,b)=>a.every((n,i)=>n===b[i]);
+  function address(p,n){const f=Object.keys(normals).find(k=>same(normals[k],n));return f+[p[1]?(p[1]>0?'U':'D'):'',p[2]?(p[2]>0?'F':'B'):'',p[0]?(p[0]>0?'R':'L'):''].filter(x=>x&&x!==f).join('');}
+  const home=[];
+  Object.entries(normals).forEach(([face,n])=>{const axes=[0,1,2].filter(i=>!n[i]);for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const p=n.slice();p[axes[0]]=a;p[axes[1]]=b;home.push({id:address(p,n),face,p,n:n.slice(),home:p.slice(),normal:n.slice()});}});
+  function rotate(v,axis,t){const[x,y,z]=v,c=Math.cos(t),s=Math.sin(t);return axis===0?[x,y*c-z*s,y*s+z*c]:axis===1?[x*c+z*s,y,-x*s+z*c]:[x*c-y*s,x*s+y*c,z];}
+  function info(move){const[axis,layer,sign]=defs[move[0]];return{axis,layer,angle:sign*Math.PI/2*(move.endsWith('2')?2:move.endsWith("'")?-1:1)};}
+  function apply(state,move){const a=info(move);return state.map(s=>s.p[a.axis]===a.layer?{...s,p:rotate(s.p,a.axis,a.angle).map(Math.round),n:rotate(s.n,a.axis,a.angle).map(Math.round)}:s);}
+  const inverseMove=m=>m.endsWith('2')?m:m.endsWith("'")?m.slice(0,-1):m+"'";
+  const inverse=moves=>moves.slice().reverse().map(inverseMove);
+  const run=(moves,state=home)=>moves.reduce((s,m)=>apply(s,m),state);
+  function parse(value){const s=value.trim().replace(/[’′]/g,"'");if(!s)return[];const tokens=s.split(/\s+/);if(tokens.length>80||tokens.some(x=>!/^([UDRLFB])('|2)?$/.test(x)))throw Error('Use spaced face turns only, such as R\u2032 D\u2032 R. Allowed faces: U D R L F B; suffix: \u2032 or 2.');return tokens;}
+  function moved(state){return state.filter(s=>!same(s.p,s.home)||!same(s.n,s.normal));}
+  function verify(moves,tracked){const final=run(moves),wanted=tracked.map(id=>home.find(s=>s.id===id));const mapping=tracked.map((id,i)=>{const s=final.find(x=>x.id===id),expected=wanted[(i+1)%3];return{from:id,to:address(s.p,s.n),expected:expected.id,correct:same(s.p,expected.p)&&same(s.n,expected.n)};});const extra=moved(final).filter(s=>!wanted.some(t=>same(t.p,s.home)));return{ok:mapping.every(x=>x.correct)&&extra.length===0,mapping,extraPieces:new Set(extra.map(s=>s.home.join(','))).size,movedStickers:moved(final).length};}
+  function frames(moves,scramble=false){let state=scramble?run(inverse(moves)):home;const out=[state];for(const m of moves){state=apply(state,m);out.push(state);}return out;}
+  const ns='http://www.w3.org/2000/svg';
+  function svgEl(tag,attrs={},text){const e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,String(v)));if(text!==undefined)e.textContent=text;return e;}
+  const hues=['#2679ab','#c1741e','#8c53a0'];
+  const faceColors={U:'#f4f0df',D:'#e4c948',F:'#45a783',B:'#568ac8',R:'#d96a5f',L:'#edaa60'};
+  // Actual chamfered cubies, shared by every lesson renderer. The cube state
+  // stays exact; only these projected meshes move between integer positions.
+  const render3D=(()=>{
+    const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),unit=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l);};
+    const plastic={U:'#f5f5eb',D:'#ffd42a',F:'#16b87a',B:'#337fe5',R:'#eb4b42',L:'#ff922d'};
+    const mesh=[],cubies=[],half=.485,flat=.427;
+    for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)for(let z=-1;z<=1;z++)if(x||y||z)cubies.push([x,y,z]);
+    for(const normal of Object.values(normals)){
+      const axes=[0,1,2].filter(i=>!normal[i]);
+      const vertices=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>{const p=normal.map(n=>n*half);p[axes[0]]=u*flat;p[axes[1]]=v*flat;return p;});
+      mesh.push({normal,vertices,kind:'face',axes});
+    }
+    for(let a=0;a<3;a++)for(let b=a+1;b<3;b++)for(const sa of [-1,1])for(const sb of [-1,1]){
+      const c=3-a-b,n=[0,0,0];n[a]=sa;n[b]=sb;
+      const vertices=[[-1,0],[1,0],[1,1],[-1,1]].map(([end,side])=>{const p=[0,0,0];p[a]=sa*(side?flat:half);p[b]=sb*(side?half:flat);p[c]=end*flat;return p;});
+      mesh.push({normal:unit(n),vertices,kind:'bevel'});
+    }
+    for(const x of [-1,1])for(const y of [-1,1])for(const z of [-1,1]){
+      const signs=[x,y,z],vertices=[0,1,2].map(axis=>signs.map((s,i)=>s*(i===axis?half:flat)));
+      mesh.push({normal:unit(signs),vertices,kind:'bevel'});
+    }
+    function surfaces(state,anim,project,eye){
+      const stickers=new Map(state.map(s=>[s.p.join(',')+'/'+s.n.join(','),s])),out=[];
+      for(const position of cubies){
+        const turning=!!(anim&&position[anim.axis]===anim.layer),transform=v=>turning?rotate(v,anim.axis,anim.angle):v;
+        for(const part of mesh){
+          const normal=transform(part.normal),visibility=dot(normal,eye);if(visibility<=.018)continue;
+          const body=part.vertices.map(v=>project(transform(v.map((x,i)=>x+position[i]))));
+          const s=part.kind==='face'?stickers.get(position.join(',')+'/'+part.normal.join(',')):null;
+          const sticker=s?[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>{const p=position.map((x,i)=>x+part.normal[i]*.493);p[part.axes[0]]+=u*.405;p[part.axes[1]]+=v*.405;return project(transform(p));}):null;
+          const center=s?project(transform(position.map((x,i)=>x+part.normal[i]*.496))):[0,1,2].map(i=>body.reduce((sum,p)=>sum+p[i],0)/body.length);
+          out.push({s:s||null,body,sticker,center,normal,visibility,turning,position,kind:part.kind});
+        }
+      }
+      return out.sort((a,b)=>a.center[2]-b.center[2]);
+    }
+    function light(normal,eye){
+      const right=unit([eye[2],0,-eye[0]]),up=[eye[1]*right[2],eye[2]*right[0]-eye[0]*right[2],-eye[1]*right[0]];
+      const lamp=unit(eye.map((v,i)=>v*.65+up[i]*.85-right[i]*.45));
+      return Math.max(0,dot(normal,lamp));
+    }
+    function tint(hex,factor,shine=0){return '#'+[1,3,5].map(i=>Math.round(Math.max(0,Math.min(255,parseInt(hex.slice(i,i+2),16)*factor+shine))).toString(16).padStart(2,'0')).join('');}
+    function bodyFill(normal,eye,kind){const l=light(normal,eye);return tint('#303947',.48+l*.67,kind==='bevel'?7:0);}
+    function stickerFill(face,normal,eye){return tint(plastic[face]||'#9ba9ba',.68+light(normal,eye)*.30,4);}
+    function roundedPath(q,f=.13){
+      const lerp=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),fmt=p=>p.slice(0,2).map(v=>Number(v.toFixed(3))).join(' ');
+      let d='';for(let i=0;i<q.length;i++){const p=q[i],prev=q[(i+q.length-1)%q.length],next=q[(i+1)%q.length],a=lerp(p,prev,f),b=lerp(p,next,f);d+=(i?' L ':'M ')+fmt(a)+' Q '+fmt(p)+' '+fmt(b);}return d+' Z';
+    }
+    let shadowId=0;
+    function stage(el,w,h,{cx=w/2,cy=h/2,scale=Math.min(w,h)/5}={}){
+      const id='cube-contact-'+(++shadowId),defs=el('defs'),gradient=el('radialGradient',{id});
+      gradient.append(el('stop',{offset:'0%','stop-color':'#020813','stop-opacity':'.28'}),el('stop',{offset:'60%','stop-color':'#020813','stop-opacity':'.11'}),el('stop',{offset:'100%','stop-color':'#020813','stop-opacity':'0'}));defs.append(gradient);
+      return[defs,el('ellipse',{cx,cy:Math.min(h-12,cy+scale*2.12),rx:scale*1.94,ry:scale*.32,fill:'url(#'+id+')','pointer-events':'none','data-cube-shadow':'true'})];
+    }
+    function stickerNodes(el,surface,fill,{accent=null,working=false}={}){
+      const q=surface.sticker,d=roundedPath(q),nodes=[el('path',{d,fill,stroke:'#0b1220','stroke-width':.7,'stroke-linejoin':'round','data-cube-sticker-surface':'true','data-quad':q.map(p=>p.slice(0,2).join(',')).join(' ')})];
+      if(accent||working){nodes.push(el('path',{d,fill:'none',stroke:'#101926','stroke-width':4.4,'pointer-events':'none'}),el('path',{d,fill:'none',stroke:accent||'#f5bb46','stroke-width':2.5,'pointer-events':'none'}));}
+      const a=q[0],b=q[1],c=q[3],p=(u,v)=>[a[0]+(b[0]-a[0])*u+(c[0]-a[0])*v,a[1]+(b[1]-a[1])*u+(c[1]-a[1])*v];
+      const top=[p(.16,.07),p(.84,.07)],bottom=[p(.16,.94),p(.84,.94)];
+      nodes.push(el('path',{d:'M '+top[0].join(' ')+' L '+top[1].join(' '),stroke:'#fff','stroke-opacity':'.38','stroke-width':1.05,'stroke-linecap':'round','pointer-events':'none'}),el('path',{d:'M '+bottom[0].join(' ')+' L '+bottom[1].join(' '),stroke:'#000','stroke-opacity':'.16','stroke-width':1,'stroke-linecap':'round','pointer-events':'none'}));return nodes;
+    }
+    return{surfaces,bodyFill,stickerFill,roundedPath,stage,stickerNodes};
+  })();
+  class View{
+    constructor(cube,net){this.cube=cube;this.net=net;this.yaw=.57;this.pitch=.48;this.state=home;this.tracked=[];this.layer=null;this.anim=null;this.drag=null;cube.addEventListener('pointerdown',e=>{this.drag={x:e.clientX,y:e.clientY,yaw:this.yaw,pitch:this.pitch};cube.setPointerCapture?.(e.pointerId);});cube.addEventListener('pointermove',e=>{if(!this.drag)return;this.yaw=this.drag.yaw-(e.clientX-this.drag.x)*.012;this.pitch=Math.max(-1.2,Math.min(1.2,this.drag.pitch+(e.clientY-this.drag.y)*.01));this.drawCube();});cube.addEventListener('pointerup',()=>this.drag=null);cube.addEventListener('pointercancel',()=>this.drag=null);}
+    set(state,tracked,anim=null,layer=null){this.state=state;this.tracked=tracked;this.anim=anim;this.layer=layer;this.drawCube();if(!anim)this.drawNet();}
+    camera(yaw,pitch){this.yaw=yaw;this.pitch=pitch;this.drawCube();}
+    otherDisplaced(s){return this.group(s)<0&&(!same(s.p,s.home)||!same(s.n,s.normal));}
+    group(s){return this.tracked.findIndex(id=>same(home.find(h=>h.id===id).p,s.home));}
+    paint(s){const group=this.group(s),exact=this.tracked.indexOf(s.id);if(exact>=0)return hues[exact];if(group>=0)return 'color-mix(in srgb,'+hues[group]+' 23%,var(--paper))';if(!same(s.p,s.home)||!same(s.n,s.normal))return 'color-mix(in srgb,#c54580 30%,var(--paper))';return 'color-mix(in srgb,'+faceColors[s.face]+' 40%,var(--paper))';}
+    drawCube(){
+      const svg=this.cube,w=480,h=380,scale=78;svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.replaceChildren(svgEl('title',{},'Drag to rotate the cube. Numbered stickers remain attached to their corner pieces.'));
+      const sy=Math.sin(this.yaw),cy=Math.cos(this.yaw),sp=Math.sin(this.pitch),cp=Math.cos(this.pitch),camera=[sy*cp,sp,cy*cp];
+      const project=p=>[w/2+scale*(cy*p[0]-sy*p[2]),h/2+scale*(sp*(sy*p[0]+cy*p[2])-cp*p[1]),cp*(sy*p[0]+cy*p[2])+sp*p[1]];
+      svg.append(...render3D.stage(svgEl,w,h,{cx:w/2,cy:h/2,scale}));
+      for(const surface of render3D.surfaces(this.state,this.anim,project,camera)){
+        const bodyColor=render3D.bodyFill(surface.normal,camera,surface.kind);
+        svg.append(svgEl('polygon',{points:surface.body.map(p=>p.slice(0,2).join(',')).join(' '),fill:bodyColor,stroke:bodyColor,'stroke-width':.35,'stroke-linejoin':'round'}));
+        const s=surface.s;if(!s)continue;
+        const group=this.group(s),index=this.tracked.indexOf(s.id),lit=this.layer&&surface.position[this.layer.axis]===this.layer.layer;
+        const sticker=svgEl('g',{'data-cube-sticker':s.id});
+        sticker.append(...render3D.stickerNodes(svgEl,surface,render3D.stickerFill(s.face,surface.normal,camera),{accent:group>=0?hues[group]:null,working:lit}));
+        const corners=surface.sticker,center=surface.center,area=Math.abs(corners.reduce((t,p,i)=>{const q=corners[(i+1)%4];return t+p[0]*q[1]-q[0]*p[1]},0))/2;
+        if(area>120&&this.otherDisplaced(s))sticker.append(svgEl('circle',{cx:center[0]+Math.sqrt(area)*.22,cy:center[1]+Math.sqrt(area)*.22,r:3,fill:'#d94188',stroke:'#fff','stroke-width':1}));
+        if(area>180&&(index>=0||s.p.filter(Boolean).length===1)){
+          if(index>=0)sticker.append(svgEl('circle',{cx:center[0],cy:center[1],r:13,fill:hues[index],stroke:'#fff','stroke-width':2}));
+          sticker.append(svgEl('text',{x:center[0],y:center[1],'text-anchor':'middle','dominant-baseline':'central',fill:index>=0?'#fff':(['U','D','L'].includes(s.face)?'#142333':'#fff'),'font-size':index>=0?18:16,'font-weight':750,'pointer-events':'none'},index>=0?String(index+1):s.face));
+        }
+        svg.append(sticker);
+      }
+    }
+    drawNet(){if(!this.net)return;const svg=this.net,cell=24,gap=9,face=72,layout={U:[1,0],L:[0,1],F:[1,1],R:[2,1],B:[3,1],D:[1,2]};svg.setAttribute('viewBox','0 0 327 261');svg.replaceChildren(svgEl('title',{},'All six faces unfolded. Numbers mark the same tracked stickers as the three-dimensional cube.'));for(const s of this.state){const f=Object.keys(normals).find(k=>same(normals[k],s.n)),p=s.p;let x,y;if(f==='U'){x=p[0]+1;y=p[2]+1;}else if(f==='D'){x=p[0]+1;y=1-p[2];}else if(f==='F'){x=p[0]+1;y=1-p[1];}else if(f==='B'){x=1-p[0];y=1-p[1];}else if(f==='R'){x=1-p[2];y=1-p[1];}else{x=p[2]+1;y=1-p[1];}const[gx,gy]=layout[f],sx=6+gx*(face+gap)+x*cell,sy=13+gy*(face+gap)+y*cell,ti=this.tracked.indexOf(s.id),center=p.filter(Boolean).length===1;svg.append(svgEl('rect',{x:sx,y:sy,width:cell-2,height:cell-2,rx:2,fill:this.paint(s),stroke:'var(--line)','stroke-width':.7}));if(this.otherDisplaced(s))svg.append(svgEl('circle',{cx:sx+4,cy:sy+4,r:2,fill:'#9c275d'}));if(ti>=0||center)svg.append(svgEl('text',{x:sx+11,y:sy+11,'text-anchor':'middle','dominant-baseline':'central',fill:ti>=0?'#fff':'var(--ink)','font-size':12,'font-weight':700},ti>=0?String(ti+1):f));}}
+  }
+  global.CubeLab={normals,defs,home,same,address,rotate,info,apply,inverseMove,inverse,run,parse,moved,verify,frames,View,hues,render3D};
+})(window);
+
+</script>
+<section id="sticker-animation-lessons" aria-labelledby="sal-title">
   <h3 id="sal-title">Follow the sticker, then build a commutator</h3>
   <div class="sal-pickers">
     <label class="form-label">Animation
@@ -95,18 +216,19 @@
     svg.setAttribute('aria-label',busy?'Turning '+pretty(anim?.move||moves[step]||'')+'. Numbered stickers move with their corner pieces.':tracked.map((id,i)=>{const s=state.find(x=>x.id===id);return 'Sticker '+(i+1)+' is at '+address(s.p,s.n)+(visible(s)?'':' on a hidden face');}).join('. '));
     text(cx,15,flat?'Front face only':'Fixed view · Front / Right / Up',{'class':'text-small'});
     if(flat){const d=scale*2.05;text(cx,cy-d,'U · Up');text(cx,cy+d,'D · Down');text(cx-d-17,cy,'L');text(cx+d+17,cy,'R');}
-    const shapes=[];
-    for(const s of state){let p=s.p,n=s.n;const a=anim&&s.p[anim.axis]===anim.layer?anim:null;if(a){p=rotate(p,a.axis,a.angle);n=rotate(n,a.axis,a.angle);}if(n.reduce((sum,x,i)=>sum+x*cam[i],0)<.02)continue;
-      const axes=[0,1,2].filter(i=>s.n[i]===0),base=s.p.map((v,i)=>v+s.n[i]*.502),points=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>{let q=base.slice();q[axes[0]]+=u*.455;q[axes[1]]+=v*.455;if(a)q=rotate(q,a.axis,a.angle);return project(q);}),center=project(p.map((v,i)=>v+n[i]*.513));
-      const area=Math.abs(points.reduce((sum,p,i)=>{const q=points[(i+1)%4];return sum+p[0]*q[1]-q[0]*p[1];},0))/2;
-      shapes.push({s,points,center,area,active:!!a});
-    }
-    shapes.sort((a,b)=>a.center[2]-b.center[2]);
-    for(const{s,points,center,area,active}of shapes){const exact=tracked.indexOf(s.id),isCenter=s.home.filter(Boolean).length===1;
-      svg.append(svgNode('polygon',{points:points.map(p=>p.slice(0,2).join(',')).join(' '),fill:fill(s),stroke:active?'color-mix(in srgb,var(--foreground) 65%,var(--background))':'var(--border)','stroke-width':active?1.5:1}));
-      if(lesson==='commutator'&&otherMoved(s)&&area>110)svg.append(svgNode('circle',{cx:center[0],cy:center[1],r:2,fill:'var(--foreground)'}));
-      if(isCenter&&area>140)text(center[0],center[1],s.face);
-      if(exact>=0&&area>80){svg.append(svgNode('circle',{cx:center[0],cy:center[1],r:10,fill:'var(--background)',stroke:colors[exact],'stroke-width':1.5}));text(center[0],center[1],String(exact+1));}
+    const kit=window.CubeLab.render3D;
+    if(!flat)svg.append(...kit.stage(svgNode,w,h,{cx,cy,scale}));
+    svg.setAttribute('data-cube-renderer','solid-3d');
+    for(const surface of kit.surfaces(state,anim,project,cam)){
+      svg.append(svgNode('polygon',{points:surface.body.map(p=>p.slice(0,2).join(',')).join(' '),fill:kit.bodyFill(surface.normal,cam,surface.kind),'stroke-linejoin':'round'}));
+      const s=surface.s;if(!s)continue;
+      const exact=tracked.indexOf(s.id),piece=group(s),isCenter=s.home.filter(Boolean).length===1;
+      const accent=exact>=0?colors[exact]:piece>=0?colors[piece]:lesson==='commutator'&&otherMoved(s)?'var(--viz-series-4)':undefined;
+      svg.append(...kit.stickerNodes(svgNode,surface,kit.stickerFill(s.face,surface.normal,cam),{accent,working:!!anim&&surface.turning}));
+      const points=surface.sticker,center=surface.center,area=Math.abs(points.reduce((sum,p,i)=>{const q=points[(i+1)%4];return sum+p[0]*q[1]-q[0]*p[1];},0))/2;
+      if(lesson==='commutator'&&otherMoved(s)&&exact<0&&area>110)svg.append(svgNode('circle',{cx:center[0],cy:center[1],r:2.5,fill:'#ffffff',stroke:'#172b36','stroke-width':1}));
+      if(isCenter&&area>140)text(center[0],center[1],s.face,{style:'fill:'+(['U','D','L'].includes(s.face)?'#172b36':'#ffffff')+';font-weight:700'});
+      if(exact>=0&&area>80){svg.append(svgNode('circle',{cx:center[0],cy:center[1],r:11,fill:'var(--background)',stroke:colors[exact],'stroke-width':2}));text(center[0],center[1],String(exact+1),{style:'fill:var(--foreground);font-weight:750'});}
     }
     if(anim&&tracked.length===1){const s=state.find(x=>x.id===tracked[0]);if(s.p[anim.axis]===anim.layer){let path='',pen=false;for(let i=0;i<=32;i++){const angle=anim.angle*i/32,n=rotate(s.n,anim.axis,angle),p=rotate(s.p.map((v,j)=>v+s.n[j]*.56),anim.axis,angle);if(n.reduce((sum,x,j)=>sum+x*cam[j],0)>.05){const[x,y]=project(p);path+=(pen?' L':' M')+x+' '+y;pen=true;}else pen=false;}svg.append(svgNode('path',{d:path,fill:'none',stroke:colors[0],'stroke-width':2.5,'stroke-linecap':'round','pointer-events':'none'}));}}
   }
@@ -142,4 +264,5 @@
   window.StickerAnimationDebug={select,advance,play,restore,getState:()=>({lesson,step,speed,busy,playing,moves:moves.slice(),addresses:tracked.map(id=>{const s=frames[step].find(x=>x.id===id);return address(s.p,s.n);}),frames,tracked:tracked.slice()}),draw};
 })();
 </script>
+
 </body></html>

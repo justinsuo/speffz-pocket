@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Understand 3-Style · a visual corner laboratory</title><link rel="stylesheet" href="corner-lab-assets/guide.css"><link rel="stylesheet" href="corner-lab-assets/worked-examples.css"><link rel="stylesheet" href="corner-lab-assets/corner-memo.css"><script src="corner-lab-assets/corner-memo.js"></script><link rel="stylesheet" href="corner-lab-assets/algorithm-options.css"></head>
+<head>
+<script src="corner-lab-assets/cube-visual.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Understand 3-Style · a visual corner laboratory</title><link rel="stylesheet" href="corner-lab-assets/guide.css"><link rel="stylesheet" href="corner-lab-assets/worked-examples.css"><link rel="stylesheet" href="corner-lab-assets/corner-memo.css"><script src="corner-lab-assets/corner-memo.js"></script><link rel="stylesheet" href="corner-lab-assets/algorithm-options.css"></head>
 <body><main>
 <header class="hero">
   <a class="back-link" href="m2-edge-guide.html">← M2 edges &amp; your memo grids</a>
@@ -48,7 +49,7 @@
     </div>
     <div class="scene">
       <div class="cube-area"><svg id="cube" role="img" aria-label="Animated cube. Drag to change the viewpoint."></svg><div class="camera-controls"><span>Drag to look around · or</span><button class="button quiet" id="view-front" type="button">Front / top</button><button class="button quiet" id="view-back" type="button">Back / bottom</button></div></div>
-      <div class="net-area"><div id="cm-player-card" hidden></div><span class="kicker">See the hidden faces too</span><svg id="net" role="img" aria-label="Unfolded cube showing all six faces"></svg><p class="small">Numbers follow <strong>exact stickers</strong>. The other two stickers of each tracked corner move with it. Pink shading and a small dot mark other pieces that are temporarily displaced.</p></div>
+      <div class="net-area"><div id="cm-player-card" hidden></div><span class="kicker">See the hidden faces too</span><svg id="net" role="img" aria-label="Unfolded cube showing all six faces"></svg><p class="small">Numbers follow <strong>exact stickers</strong>. The other two stickers of each tracked corner move with it. Pink dots mark other pieces that are temporarily displaced; the unfolded net also shades them pink.</p></div>
     </div>
     <div id="locations" class="locations" aria-label="Current tracked sticker locations"></div>
     <div class="play-controls"><button class="button" id="reset" type="button">Start</button><button class="button" id="previous" type="button">← Move</button><button class="button primary" id="play" type="button">Play</button><button class="button" id="next" type="button">Move →</button><button class="button" id="phase" type="button">Next phase →</button><button class="button" id="finish" type="button">End state</button></div>

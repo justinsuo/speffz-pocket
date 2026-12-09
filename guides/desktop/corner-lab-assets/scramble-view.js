@@ -9,7 +9,7 @@
     B: '#0046AD', R: '#B71234', L: '#FF5800'
   });
   const INK = Object.freeze({
-    U: '#101820', D: '#101820', F: '#071B12',
+    U: '#101820', D: '#101820', F: '#FFFFFF',
     B: '#FFFFFF', R: '#FFFFFF', L: '#101820'
   });
   const LETTERS = Object.freeze({
@@ -20,18 +20,10 @@
     BUR: 'Q', BUL: 'R', BDL: 'S', BDR: 'T',
     DFL: 'U', DFR: 'V', DBR: 'W', DBL: 'X'
   });
-  const CUBIES = [];
-  for (let x = -1; x <= 1; x++) {
-    for (let y = -1; y <= 1; y++) {
-      for (let z = -1; z <= 1; z++) CUBIES.push([x, y, z]);
-    }
-  }
-  const NORMALS = Object.values(C.normals);
   const CAMERAS = [
     { yaw: 0.57, pitch: 0.48, name: 'Front, Right and Up faces' },
     { yaw: 0.57 + Math.PI, pitch: -0.48, name: 'Back, Left and Down faces' }
   ];
-  const key = (p, n) => p.join(',') + '/' + n.join(',');
   const dot = (a, b) => a.reduce((sum, v, i) => sum + v * b[i], 0);
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
   const HOME = new Map(C.home.map(s => [s.id, s]));
@@ -51,8 +43,8 @@
   }
 
   function depthAt(point, polygon) {
-    for (const indexes of [[0, 1, 2], [0, 2, 3]]) {
-      const [a, b, c] = indexes.map(i => polygon[i]);
+    for (let i = 1; i + 1 < polygon.length; i++) {
+      const [a, b, c] = [polygon[0], polygon[i], polygon[i + 1]];
       const denominator = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1]);
       if (Math.abs(denominator) < 1e-8) continue;
       const u = ((b[1] - c[1]) * (point[0] - c[0]) + (c[0] - b[0]) * (point[1] - c[1])) / denominator;
@@ -180,7 +172,6 @@
     }
 
     draw() {
-      const stickers = new Map(this.state.map(s => [key(s.p, s.n), s]));
       const activePieces = new Map();
       (this.options.activeStickerIdentities || []).forEach((id, index) => {
         const home = HOME.get(id);
@@ -201,51 +192,30 @@
           centerY + camera.panY + scale * (sp * (sy * p[0] + cy * p[2]) - cp * p[1]),
           cp * (sy * p[0] + cy * p[2]) + sp * p[1]
         ];
-        const surfaces = [];
+        const surfaces = C.render3D.surfaces(this.state, this.anim, project, eye);
         const badges = new Map();
-        for (const position of CUBIES) {
-          const turning = this.anim && position[this.anim.axis] === this.anim.layer;
+        for (const surface of surfaces) {
+          const { s, position, normal, turning } = surface;
+          if (!s) continue;
           const transform = v => turning ? C.rotate(v, this.anim.axis, this.anim.angle) : v;
-          for (const normal of NORMALS) {
-            const orientedNormal = transform(normal);
-            const visibility = dot(orientedNormal, eye);
-            if (visibility <= 0.025) continue;
-            const axes = [0, 1, 2].filter(i => normal[i] === 0);
-            const quad = (half, offset) => {
-              const base = position.map((v, i) => v + normal[i] * offset);
-              return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, v]) => {
-                const point = base.slice();
-                point[axes[0]] += u * half;
-                point[axes[1]] += v * half;
-                return project(transform(point));
-              });
-            };
-            const s = stickers.get(key(position, normal));
-            const active = s ? activePieces.get((s.home || HOME.get(s.id).p).join(',')) : null;
-            const p = transform(position);
-            const body = quad(0.49, 0.49);
-            const center = project(p.map((v, i) => v + orientedNormal[i] * 0.502));
-            surfaces.push({
-              body, s, center, visibility, turning, active,
-              sticker: s ? quad(0.435, 0.502) : null,
-              slot: s ? alignedAddress(p, orientedNormal) : ''
+          surface.active = activePieces.get((s.home || HOME.get(s.id).p).join(','));
+          surface.slot = alignedAddress(transform(position), normal);
+          if (surface.active && surface.visibility > 0.17) {
+            badges.set(surface.active.number, {
+              ...surface.active, point: project(transform(position.map(v => v * 1.53)))
             });
-            if (active && visibility > 0.17) {
-              badges.set(active.number, { ...active, point: project(transform(position.map(v => v * 1.53))) });
-            }
           }
         }
-        surfaces.sort((a, b) => a.center[2] - b.center[2]);
         const title = `Cube view ${viewIndex + 1}; starts with ${CAMERAS[viewIndex].name}. Drag to orbit; Shift-drag to pan. Arrow keys move the view; Home resets it. Letters stay attached to stickers; numbered badges follow active corner pieces. The buffer label marks a fixed position.`;
         svg.setAttribute('aria-label', title);
-        const nodes = [element('title', {}, title)];
+        const nodes = [element('title', {}, title), ...C.render3D.stage(element, 320, 320, { cx: 160 + camera.panX, cy: centerY + camera.panY, scale })];
         const points = corners => corners.map(p => p.slice(0, 2).join(',')).join(' ');
         for (const surface of surfaces) {
           nodes.push(element('polygon', {
             points: points(surface.body),
-            fill: surface.turning && this.options.showTurningLayer ? '#465364' : '#151A1F',
-            stroke: surface.turning && this.options.showTurningLayer ? '#CAD5E2' : '#151A1F',
-            'stroke-width': surface.turning && this.options.showTurningLayer ? 0.8 : 0.45,
+            fill: C.render3D.bodyFill(surface.normal, eye, surface.kind),
+            stroke: C.render3D.bodyFill(surface.normal, eye, surface.kind),
+            'stroke-width': 0.45,
             'stroke-linejoin': 'round'
           }));
           if (!surface.s) continue;
@@ -257,29 +227,14 @@
             'data-active-piece': surface.active ? surface.active.number : '',
             'data-turning': surface.turning ? 'true' : 'false'
           });
-          group.append(element('polygon', {
-            points: points(surface.sticker), fill: COLORS[s.face],
-            stroke: '#111820', 'stroke-width': 0.6, 'stroke-linejoin': 'round'
-          }));
-          if (surface.active) {
-            group.append(element('polygon', {
-              points: points(surface.sticker), fill: 'none', stroke: '#FFFFFF',
-              'stroke-width': 3.1, 'stroke-linejoin': 'round'
-            }));
-            group.append(element('polygon', {
-              points: points(surface.sticker), fill: 'none', stroke: '#101820',
-              'stroke-width': 1.3, 'stroke-linejoin': 'round'
-            }));
-          }
+          const accent = surface.active ? ['#2c97e8', '#f2a431', '#b77ce8'][surface.active.number - 1] : undefined;
+          group.append(...C.render3D.stickerNodes(element, surface,
+            C.render3D.stickerFill(s.face, surface.normal, eye),
+            { accent, working: surface.turning && this.options.showTurningLayer }));
           if (this.highlightSlots.has(slot)) {
-            group.append(element('polygon', {
-              points: points(surface.sticker), fill: 'none', stroke: '#101820',
-              'stroke-width': 5.2, 'stroke-linejoin': 'round'
-            }));
-            group.append(element('polygon', {
-              points: points(surface.sticker), fill: 'none', stroke: '#FFFFFF',
-              'stroke-width': 2.2, 'stroke-linejoin': 'round'
-            }));
+            const d = C.render3D.roundedPath(surface.sticker);
+            group.append(element('path', { d, fill: 'none', stroke: '#101820', 'stroke-width': 5.2 }));
+            group.append(element('path', { d, fill: 'none', stroke: '#FFFFFF', 'stroke-width': 2.2 }));
           }
           const centerSticker = s.p.filter(Boolean).length === 1;
           const label = LETTERS[s.id] || (centerSticker ? s.face : '');
@@ -294,7 +249,8 @@
               'text-anchor': 'middle', 'dominant-baseline': 'central',
               'font-family': 'ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif',
               'font-size': centerSticker ? 16 : 15,
-              'font-weight': centerSticker ? 600 : 750,
+              'font-weight': centerSticker ? 650 : 750,
+              'paint-order': 'stroke', stroke: INK[s.face] === '#FFFFFF' ? '#00000030' : '#FFFFFF40', 'stroke-width': 0.7,
               'pointer-events': 'none'
             }, label));
           }
@@ -332,7 +288,7 @@
           const callout = element('g', { 'data-buffer-slot': fixedBuffer.id, 'data-buffer-visible': visible ? 'true' : 'false' });
           if (visible) {
             for (const [stroke, width] of [['#FFFFFF', 4], ['#101820', 1.5]]) {
-              callout.append(element('polygon', { points: points(corners), fill: 'none', stroke, 'stroke-width': width, 'stroke-dasharray': '4 3', 'stroke-linejoin': 'round' }));
+              callout.append(element('path', { d: C.render3D.roundedPath(corners), fill: 'none', stroke, 'stroke-width': width, 'stroke-dasharray': '4 3', 'stroke-linejoin': 'round' }));
             }
           }
           const boxX = visible && anchor[0] > 160 ? 136 : 8;

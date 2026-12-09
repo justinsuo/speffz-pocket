@@ -51,6 +51,7 @@
 if (!window.CubeLab) {
 (function(global){
   'use strict';
+  if(global.CubeLab?.render3D)return;
   const normals={U:[0,1,0],D:[0,-1,0],F:[0,0,1],B:[0,0,-1],R:[1,0,0],L:[-1,0,0]};
   const defs={R:[0,1,-1],L:[0,-1,1],U:[1,1,-1],D:[1,-1,1],F:[2,1,-1],B:[2,-1,1]};
   const same=(a,b)=>a.every((n,i)=>n===b[i]);
@@ -71,6 +72,69 @@ if (!window.CubeLab) {
   function svgEl(tag,attrs={},text){const e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,String(v)));if(text!==undefined)e.textContent=text;return e;}
   const hues=['#2679ab','#c1741e','#8c53a0'];
   const faceColors={U:'#f4f0df',D:'#e4c948',F:'#45a783',B:'#568ac8',R:'#d96a5f',L:'#edaa60'};
+  // Actual chamfered cubies, shared by every lesson renderer. The cube state
+  // stays exact; only these projected meshes move between integer positions.
+  const render3D=(()=>{
+    const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),unit=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l);};
+    const plastic={U:'#f5f5eb',D:'#ffd42a',F:'#16b87a',B:'#337fe5',R:'#eb4b42',L:'#ff922d'};
+    const mesh=[],cubies=[],half=.485,flat=.427;
+    for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)for(let z=-1;z<=1;z++)if(x||y||z)cubies.push([x,y,z]);
+    for(const normal of Object.values(normals)){
+      const axes=[0,1,2].filter(i=>!normal[i]);
+      const vertices=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>{const p=normal.map(n=>n*half);p[axes[0]]=u*flat;p[axes[1]]=v*flat;return p;});
+      mesh.push({normal,vertices,kind:'face',axes});
+    }
+    for(let a=0;a<3;a++)for(let b=a+1;b<3;b++)for(const sa of [-1,1])for(const sb of [-1,1]){
+      const c=3-a-b,n=[0,0,0];n[a]=sa;n[b]=sb;
+      const vertices=[[-1,0],[1,0],[1,1],[-1,1]].map(([end,side])=>{const p=[0,0,0];p[a]=sa*(side?flat:half);p[b]=sb*(side?half:flat);p[c]=end*flat;return p;});
+      mesh.push({normal:unit(n),vertices,kind:'bevel'});
+    }
+    for(const x of [-1,1])for(const y of [-1,1])for(const z of [-1,1]){
+      const signs=[x,y,z],vertices=[0,1,2].map(axis=>signs.map((s,i)=>s*(i===axis?half:flat)));
+      mesh.push({normal:unit(signs),vertices,kind:'bevel'});
+    }
+    function surfaces(state,anim,project,eye){
+      const stickers=new Map(state.map(s=>[s.p.join(',')+'/'+s.n.join(','),s])),out=[];
+      for(const position of cubies){
+        const turning=!!(anim&&position[anim.axis]===anim.layer),transform=v=>turning?rotate(v,anim.axis,anim.angle):v;
+        for(const part of mesh){
+          const normal=transform(part.normal),visibility=dot(normal,eye);if(visibility<=.018)continue;
+          const body=part.vertices.map(v=>project(transform(v.map((x,i)=>x+position[i]))));
+          const s=part.kind==='face'?stickers.get(position.join(',')+'/'+part.normal.join(',')):null;
+          const sticker=s?[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>{const p=position.map((x,i)=>x+part.normal[i]*.493);p[part.axes[0]]+=u*.405;p[part.axes[1]]+=v*.405;return project(transform(p));}):null;
+          const center=s?project(transform(position.map((x,i)=>x+part.normal[i]*.496))):[0,1,2].map(i=>body.reduce((sum,p)=>sum+p[i],0)/body.length);
+          out.push({s:s||null,body,sticker,center,normal,visibility,turning,position,kind:part.kind});
+        }
+      }
+      return out.sort((a,b)=>a.center[2]-b.center[2]);
+    }
+    function light(normal,eye){
+      const right=unit([eye[2],0,-eye[0]]),up=[eye[1]*right[2],eye[2]*right[0]-eye[0]*right[2],-eye[1]*right[0]];
+      const lamp=unit(eye.map((v,i)=>v*.65+up[i]*.85-right[i]*.45));
+      return Math.max(0,dot(normal,lamp));
+    }
+    function tint(hex,factor,shine=0){return '#'+[1,3,5].map(i=>Math.round(Math.max(0,Math.min(255,parseInt(hex.slice(i,i+2),16)*factor+shine))).toString(16).padStart(2,'0')).join('');}
+    function bodyFill(normal,eye,kind){const l=light(normal,eye);return tint('#303947',.48+l*.67,kind==='bevel'?7:0);}
+    function stickerFill(face,normal,eye){return tint(plastic[face]||'#9ba9ba',.68+light(normal,eye)*.30,4);}
+    function roundedPath(q,f=.13){
+      const lerp=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),fmt=p=>p.slice(0,2).map(v=>Number(v.toFixed(3))).join(' ');
+      let d='';for(let i=0;i<q.length;i++){const p=q[i],prev=q[(i+q.length-1)%q.length],next=q[(i+1)%q.length],a=lerp(p,prev,f),b=lerp(p,next,f);d+=(i?' L ':'M ')+fmt(a)+' Q '+fmt(p)+' '+fmt(b);}return d+' Z';
+    }
+    let shadowId=0;
+    function stage(el,w,h,{cx=w/2,cy=h/2,scale=Math.min(w,h)/5}={}){
+      const id='cube-contact-'+(++shadowId),defs=el('defs'),gradient=el('radialGradient',{id});
+      gradient.append(el('stop',{offset:'0%','stop-color':'#020813','stop-opacity':'.28'}),el('stop',{offset:'60%','stop-color':'#020813','stop-opacity':'.11'}),el('stop',{offset:'100%','stop-color':'#020813','stop-opacity':'0'}));defs.append(gradient);
+      return[defs,el('ellipse',{cx,cy:Math.min(h-12,cy+scale*2.12),rx:scale*1.94,ry:scale*.32,fill:'url(#'+id+')','pointer-events':'none','data-cube-shadow':'true'})];
+    }
+    function stickerNodes(el,surface,fill,{accent=null,working=false}={}){
+      const q=surface.sticker,d=roundedPath(q),nodes=[el('path',{d,fill,stroke:'#0b1220','stroke-width':.7,'stroke-linejoin':'round','data-cube-sticker-surface':'true','data-quad':q.map(p=>p.slice(0,2).join(',')).join(' ')})];
+      if(accent||working){nodes.push(el('path',{d,fill:'none',stroke:'#101926','stroke-width':4.4,'pointer-events':'none'}),el('path',{d,fill:'none',stroke:accent||'#f5bb46','stroke-width':2.5,'pointer-events':'none'}));}
+      const a=q[0],b=q[1],c=q[3],p=(u,v)=>[a[0]+(b[0]-a[0])*u+(c[0]-a[0])*v,a[1]+(b[1]-a[1])*u+(c[1]-a[1])*v];
+      const top=[p(.16,.07),p(.84,.07)],bottom=[p(.16,.94),p(.84,.94)];
+      nodes.push(el('path',{d:'M '+top[0].join(' ')+' L '+top[1].join(' '),stroke:'#fff','stroke-opacity':'.38','stroke-width':1.05,'stroke-linecap':'round','pointer-events':'none'}),el('path',{d:'M '+bottom[0].join(' ')+' L '+bottom[1].join(' '),stroke:'#000','stroke-opacity':'.16','stroke-width':1,'stroke-linecap':'round','pointer-events':'none'}));return nodes;
+    }
+    return{surfaces,bodyFill,stickerFill,roundedPath,stage,stickerNodes};
+  })();
   class View{
     constructor(cube,net){this.cube=cube;this.net=net;this.yaw=.57;this.pitch=.48;this.state=home;this.tracked=[];this.layer=null;this.anim=null;this.drag=null;cube.addEventListener('pointerdown',e=>{this.drag={x:e.clientX,y:e.clientY,yaw:this.yaw,pitch:this.pitch};cube.setPointerCapture?.(e.pointerId);});cube.addEventListener('pointermove',e=>{if(!this.drag)return;this.yaw=this.drag.yaw-(e.clientX-this.drag.x)*.012;this.pitch=Math.max(-1.2,Math.min(1.2,this.drag.pitch+(e.clientY-this.drag.y)*.01));this.drawCube();});cube.addEventListener('pointerup',()=>this.drag=null);cube.addEventListener('pointercancel',()=>this.drag=null);}
     set(state,tracked,anim=null,layer=null){this.state=state;this.tracked=tracked;this.anim=anim;this.layer=layer;this.drawCube();if(!anim)this.drawNet();}
@@ -82,14 +146,26 @@ if (!window.CubeLab) {
       const svg=this.cube,w=480,h=380,scale=78;svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.replaceChildren(svgEl('title',{},'Drag to rotate the cube. Numbered stickers remain attached to their corner pieces.'));
       const sy=Math.sin(this.yaw),cy=Math.cos(this.yaw),sp=Math.sin(this.pitch),cp=Math.cos(this.pitch),camera=[sy*cp,sp,cy*cp];
       const project=p=>[w/2+scale*(cy*p[0]-sy*p[2]),h/2+scale*(sp*(sy*p[0]+cy*p[2])-cp*p[1]),cp*(sy*p[0]+cy*p[2])+sp*p[1]];
-      const polygons=[];
-      for(const s of this.state){let p=s.p,n=s.n;const a=this.anim&&s.p[this.anim.axis]===this.anim.layer?this.anim:null;if(a){p=rotate(p,a.axis,a.angle);n=rotate(n,a.axis,a.angle);}if(n.reduce((v,x,i)=>v+x*camera[i],0)<.02)continue;const axes=[0,1,2].filter(i=>s.n[i]===0),base=s.p.map((v,i)=>v+s.n[i]*.502),corners=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>{let q=base.slice();q[axes[0]]+=u*.46;q[axes[1]]+=v*.46;if(a)q=rotate(q,a.axis,a.angle);return project(q);}),center=project(p.map((v,i)=>v+n[i]*.51));polygons.push({s,corners,center});}
-      polygons.sort((a,b)=>a.center[2]-b.center[2]);
-      for(const {s,corners,center} of polygons){const lit=this.layer&&s.p[this.layer.axis]===this.layer.layer;svg.append(svgEl('polygon',{points:corners.map(p=>p.slice(0,2).join(',')).join(' '),fill:this.paint(s),stroke:lit?'#b36b18':'var(--line)','stroke-width':lit?2.7:1.1}));const index=this.tracked.indexOf(s.id),isCenter=s.p.filter(Boolean).length===1;const area=Math.abs(corners.reduce((t,p,i)=>{const q=corners[(i+1)%4];return t+p[0]*q[1]-q[0]*p[1]},0))/2;if(area>90&&this.otherDisplaced(s))svg.append(svgEl('circle',{cx:center[0],cy:center[1],r:2.7,fill:'#9c275d'}));if(area>160&&(index>=0||isCenter)){const text=svgEl('text',{x:center[0],y:center[1],'text-anchor':'middle','dominant-baseline':'central',fill:index>=0?'#fff':'var(--ink)','font-size':index>=0?22:16,'font-weight':700},index>=0?String(index+1):s.face);svg.append(text);}}
+      svg.append(...render3D.stage(svgEl,w,h,{cx:w/2,cy:h/2,scale}));
+      for(const surface of render3D.surfaces(this.state,this.anim,project,camera)){
+        const bodyColor=render3D.bodyFill(surface.normal,camera,surface.kind);
+        svg.append(svgEl('polygon',{points:surface.body.map(p=>p.slice(0,2).join(',')).join(' '),fill:bodyColor,stroke:bodyColor,'stroke-width':.35,'stroke-linejoin':'round'}));
+        const s=surface.s;if(!s)continue;
+        const group=this.group(s),index=this.tracked.indexOf(s.id),lit=this.layer&&surface.position[this.layer.axis]===this.layer.layer;
+        const sticker=svgEl('g',{'data-cube-sticker':s.id});
+        sticker.append(...render3D.stickerNodes(svgEl,surface,render3D.stickerFill(s.face,surface.normal,camera),{accent:group>=0?hues[group]:null,working:lit}));
+        const corners=surface.sticker,center=surface.center,area=Math.abs(corners.reduce((t,p,i)=>{const q=corners[(i+1)%4];return t+p[0]*q[1]-q[0]*p[1]},0))/2;
+        if(area>120&&this.otherDisplaced(s))sticker.append(svgEl('circle',{cx:center[0]+Math.sqrt(area)*.22,cy:center[1]+Math.sqrt(area)*.22,r:3,fill:'#d94188',stroke:'#fff','stroke-width':1}));
+        if(area>180&&(index>=0||s.p.filter(Boolean).length===1)){
+          if(index>=0)sticker.append(svgEl('circle',{cx:center[0],cy:center[1],r:13,fill:hues[index],stroke:'#fff','stroke-width':2}));
+          sticker.append(svgEl('text',{x:center[0],y:center[1],'text-anchor':'middle','dominant-baseline':'central',fill:index>=0?'#fff':(['U','D','L'].includes(s.face)?'#142333':'#fff'),'font-size':index>=0?18:16,'font-weight':750,'pointer-events':'none'},index>=0?String(index+1):s.face));
+        }
+        svg.append(sticker);
+      }
     }
     drawNet(){if(!this.net)return;const svg=this.net,cell=24,gap=9,face=72,layout={U:[1,0],L:[0,1],F:[1,1],R:[2,1],B:[3,1],D:[1,2]};svg.setAttribute('viewBox','0 0 327 261');svg.replaceChildren(svgEl('title',{},'All six faces unfolded. Numbers mark the same tracked stickers as the three-dimensional cube.'));for(const s of this.state){const f=Object.keys(normals).find(k=>same(normals[k],s.n)),p=s.p;let x,y;if(f==='U'){x=p[0]+1;y=p[2]+1;}else if(f==='D'){x=p[0]+1;y=1-p[2];}else if(f==='F'){x=p[0]+1;y=1-p[1];}else if(f==='B'){x=1-p[0];y=1-p[1];}else if(f==='R'){x=1-p[2];y=1-p[1];}else{x=p[2]+1;y=1-p[1];}const[gx,gy]=layout[f],sx=6+gx*(face+gap)+x*cell,sy=13+gy*(face+gap)+y*cell,ti=this.tracked.indexOf(s.id),center=p.filter(Boolean).length===1;svg.append(svgEl('rect',{x:sx,y:sy,width:cell-2,height:cell-2,rx:2,fill:this.paint(s),stroke:'var(--line)','stroke-width':.7}));if(this.otherDisplaced(s))svg.append(svgEl('circle',{cx:sx+4,cy:sy+4,r:2,fill:'#9c275d'}));if(ti>=0||center)svg.append(svgEl('text',{x:sx+11,y:sy+11,'text-anchor':'middle','dominant-baseline':'central',fill:ti>=0?'#fff':'var(--ink)','font-size':12,'font-weight':700},ti>=0?String(ti+1):f));}}
   }
-  global.CubeLab={normals,defs,home,same,address,rotate,info,apply,inverseMove,inverse,run,parse,moved,verify,frames,View,hues};
+  global.CubeLab={normals,defs,home,same,address,rotate,info,apply,inverseMove,inverse,run,parse,moved,verify,frames,View,hues,render3D};
 })(window);
 
 }
@@ -103,7 +179,6 @@ if (!window.CubeLab) {
   const NS = 'http://www.w3.org/2000/svg';
   const BG = 'var(--background)', FG = 'var(--foreground)', BORDER = 'var(--border)';
   const SERIES = [1, 2, 3].map(n => `var(--viz-series-${n})`);
-  const NORMALS = Object.values(C.normals);
   const HOME = new Map(C.home.map(s => [s.id, s]));
   const LETTERS = Object.freeze({
     UBL: 'A', UBR: 'B', UFR: 'C', UFL: 'D',
@@ -117,11 +192,8 @@ if (!window.CubeLab) {
     front: { yaw: 0.57, pitch: 0.48, panX: 0, panY: 0 },
     back: { yaw: 0.57 + Math.PI, pitch: -0.48, panX: 0, panY: 0 }
   };
-  const CUBIES = [];
-  for (let x = -1; x <= 1; x++) for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) CUBIES.push([x, y, z]);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const dot = (a, b) => a.reduce((sum, v, i) => sum + v * b[i], 0);
-  const key = (p, n) => p.join(',') + '/' + n.join(',');
   const mix = (color, percent) => `color-mix(in srgb,${color} ${percent}%,${BG})`;
   const points = vertices => vertices.map(p => p.slice(0, 2).join(',')).join(' ');
 
@@ -139,8 +211,8 @@ if (!window.CubeLab) {
   }
 
   function depthAt(point, polygon) {
-    for (const indexes of [[0, 1, 2], [0, 2, 3]]) {
-      const [a, b, c] = indexes.map(i => polygon[i]);
+    for (let i = 1; i + 1 < polygon.length; i++) {
+      const [a, b, c] = [polygon[0], polygon[i], polygon[i + 1]];
       const denominator = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1]);
       if (Math.abs(denominator) < 1e-8) continue;
       const u = ((b[1] - c[1]) * (point[0] - c[0]) + (c[0] - b[0]) * (point[1] - c[1])) / denominator;
@@ -265,65 +337,45 @@ if (!window.CubeLab) {
       const tracked = (options.tracked || []).slice(0, 3);
       const physicalGroups = new Map();
       tracked.forEach((id, i) => { const home = HOME.get(id); if (home) physicalGroups.set(home.p.join(','), i); });
-      const stickers = new Map(this.state.map(s => [key(s.p, s.n), s]));
       const workingY = options.showWorkingLayer && /^[UD]$/.test(options.workingLayer) ? (options.workingLayer === 'U' ? 1 : -1) : null;
-      const surfaces = [];
-      for (const position of CUBIES) {
-        const turning = this.anim && position[this.anim.axis] === this.anim.layer;
-        const transform = v => turning ? C.rotate(v, this.anim.axis, this.anim.angle) : v;
-        const working = workingY !== null && position[1] === workingY;
-        for (const normal of NORMALS) {
-          const n = transform(normal), visibility = dot(n, eye);
-          if (visibility <= 0.025) continue;
-          const axes = [0, 1, 2].filter(i => normal[i] === 0);
-          const quad = (half, offset) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, v]) => {
-            const p = position.map((value, i) => value + normal[i] * offset);
-            p[axes[0]] += u * half;
-            p[axes[1]] += v * half;
-            return project(transform(p));
-          });
-          const s = stickers.get(key(position, normal)), p = transform(position);
-          surfaces.push({ s, working, turning, visibility,
-            body: quad(0.49, 0.49), sticker: s ? quad(0.435, 0.502) : null,
-            center: project(p.map((v, i) => v + n[i] * 0.502)),
-            slot: s ? slotAddress(p, n) : ''
-          });
-        }
-      }
-      surfaces.sort((a, b) => a.center[2] - b.center[2]);
+      const surfaces = C.render3D.surfaces(this.state, this.anim, project, eye).map(surface => {
+        const position = surface.turning ? C.rotate(surface.position, this.anim.axis, this.anim.angle) : surface.position;
+        return { ...surface,
+          working: workingY !== null && surface.position[1] === workingY,
+          slot: surface.s ? slotAddress(position, surface.normal) : ''
+        };
+      });
       const occluded = p => surfaces.some(surface => {
         const depth = depthAt(p, surface.body);
         return depth !== null && depth > p[2] + 0.016;
       });
       const description = 'Interactive discovery cube. Drag to orbit; Shift-drag to pan. Colored letters stay on their original stickers. Buffer and shared-slot outlines mark fixed positions.';
       svg.setAttribute('aria-label', description);
-      const nodes = [el('title', {}, description)];
+      const nodes = [el('title', {}, description), ...C.render3D.stage(el, w, h, { cx: w / 2 + this.cam.panX, cy: h / 2 + 15 + this.cam.panY, scale })];
       const protectedLabels = [];
       this.visibleLabels = new Set();
       for (const surface of surfaces) {
-        nodes.push(el('polygon', { points: points(surface.body), fill: mix(FG, surface.turning ? 28 : 18), stroke: BORDER, 'stroke-width': 0.45, 'stroke-linejoin': 'round' }));
+        nodes.push(el('polygon', { points: points(surface.body), fill: C.render3D.bodyFill(surface.normal, eye, surface.kind), 'stroke-linejoin': 'round', 'data-cube-body': surface.kind }));
         const s = surface.s;
         if (!s) continue;
         const index = tracked.indexOf(s.id), home = HOME.get(s.id);
         const piece = home ? physicalGroups.get(home.p.join(',')) : undefined;
-        const fill = index >= 0 ? SERIES[index] : piece !== undefined ? mix(SERIES[piece], 22) : surface.working ? mix(SERIES[1], 8) : mix(FG, 3);
+        const fill = C.render3D.stickerFill(s.face, surface.normal, eye);
+        const accent = index >= 0 ? SERIES[index] : piece !== undefined ? SERIES[piece] : null;
         const group = el('g', { 'data-dv-sticker': s.id, 'data-dv-slot': surface.slot, 'data-dv-tracked': index, 'data-dv-working': surface.working ? 'true' : 'false' });
-        group.append(el('polygon', { points: points(surface.sticker), fill,
-          stroke: surface.working ? mix(SERIES[1], 58) : BORDER,
-          'stroke-width': surface.working ? 1.35 : 0.8, 'stroke-linejoin': 'round'
-        }));
+        group.append(...C.render3D.stickerNodes(el, surface, fill, { accent, working: surface.working }));
         const minEdge = Math.min(...surface.sticker.map((p, i, list) => Math.hypot(p[0] - list[(i + 1) % 4][0], p[1] - list[(i + 1) % 4][1])));
         const area = Math.abs(surface.sticker.reduce((sum, p, i, list) => { const q = list[(i + 1) % 4]; return sum + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
         const center = surface.center, radius = fontSize * 0.72;
         const inView = center[0] >= radius && center[0] <= w - radius && center[1] >= 43 + radius && center[1] <= h - radius;
         const canLabel = surface.visibility > 0.17 && minEdge > fontSize * 1.1 && area > fontSize * fontSize * 2.1 && inView && !occluded(center);
         if (index >= 0 && canLabel) {
-          group.append(el('circle', { cx: center[0], cy: center[1], r: radius, fill: BG, stroke: FG, 'stroke-width': 0.7 }));
-          group.append(el('text', { x: center[0], y: center[1], fill: FG, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': fontSize, 'font-weight': 500, 'font-family': 'ui-sans-serif,system-ui,sans-serif', 'pointer-events': 'none' }, (options.labels || [])[index] || LETTERS[s.id] || s.id));
+          group.append(el('circle', { cx: center[0], cy: center[1], r: radius + 1, fill: SERIES[index], stroke: '#ffffff', 'stroke-width': 1.6 }));
+          group.append(el('text', { x: center[0], y: center[1], fill: '#ffffff', 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': fontSize, 'font-weight': 750, 'font-family': 'ui-sans-serif,system-ui,sans-serif', 'pointer-events': 'none' }, (options.labels || [])[index] || LETTERS[s.id] || s.id));
           this.visibleLabels.add(s.id);
           protectedLabels.push({ point: center, radius: radius + 3 });
         } else if (index < 0 && s.p.filter(Boolean).length === 1 && canLabel) {
-          group.append(el('text', { x: center[0], y: center[1], fill: mix(FG, 65), 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': Math.max(11, fontSize - 1), 'font-weight': 500, 'font-family': 'ui-sans-serif,system-ui,sans-serif', 'pointer-events': 'none' }, s.face));
+          group.append(el('text', { x: center[0], y: center[1], fill: /^[UD]$/.test(s.face) ? '#172330' : '#ffffff', 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': Math.max(11, fontSize - 1), 'font-weight': 500, 'font-family': 'ui-sans-serif,system-ui,sans-serif', 'pointer-events': 'none' }, s.face));
           protectedLabels.push({ point: center, radius: fontSize * 0.65 });
         }
         nodes.push(group);

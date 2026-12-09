@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <title>M2 edges — a visual field guide</title>
 <script src="corner-lab-assets/memo-host.js?v=be08f597406e"></script>
+<script src="corner-lab-assets/cube-visual.js?v=16af7c048db5"></script>
 <style>
 .memo-bridge-frame body{display:none!important}
 :root{color-scheme:light dark;--background:#fcfbf7;--foreground:#202c33;--muted:#eceeea;--muted-foreground:#56636a;--primary:#213d47;--primary-foreground:#fff;--border:#d7ddda;--card:#f4f5ef;--card-foreground:var(--foreground);--accent:#e4eee9;--accent-foreground:var(--foreground);--secondary:var(--muted);--secondary-foreground:var(--foreground);--font-size-base:15px;--viz-series-1:#197ca2;--viz-series-2:#c2792c;--viz-series-3:#348268;--viz-series-4:#a75c86;--viz-series-5:#7260a2;--viz-series-6:#777645;--ring:#197ca2;--red:#ad4949;--blue:#197ca2;--orange:#c2792c;--green:#348268;--purple:#7260a2;--yellow:#a1812b}
@@ -168,7 +169,7 @@
     return (!eq(s.p,s.home)||!eq(s.n,s.normal))?'color-mix(in srgb,var(--viz-series-4) 28%,var(--background))':'color-mix(in srgb,var(--foreground) 5%,var(--background))';
   }
   const svgNS='http://www.w3.org/2000/svg';
-  function el(tag,attrs,text) {const e=document.createElementNS(svgNS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(text!==undefined)e.textContent=text;return e;}
+  function el(tag,attrs={},text) {const e=document.createElementNS(svgNS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(text!==undefined)e.textContent=text;return e;}
   function drawCube(state) {
     const svg=$('#m2-cube'),w=svg.clientWidth||320,h=Math.max(238,Math.min(280,w*.85));
     svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.style.height=h+'px';svg.replaceChildren();
@@ -176,27 +177,22 @@
     const sy=Math.sin(yaw),cy=Math.cos(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch);
     const scale=Math.min(w/4.7,h/4.6);
     function project(p) {return [w/2+scale*(cy*p[0]-sy*p[2]),h/2+scale*(sp*(sy*p[0]+cy*p[2])-cp*p[1]),cp*(sy*p[0]+cy*p[2])+sp*p[1]];}
-    const camera=[sy*cp,sp,cy*cp];
-    const polys=[];
-    for(const s of state) {
-      let p=s.p,n=s.n;
-      const a=rotAnim&&s.p[rotAnim.axis]===rotAnim.layer?rotAnim:null;
-      if(a){p=rotate(p,a.axis,a.angle);n=rotate(n,a.axis,a.angle);}
-      if(n.reduce((v,x,i)=>v+x*camera[i],0)<.02)continue;
-      const axes=[0,1,2].filter(i=>s.n[i]===0),base=s.p.map((v,i)=>v+s.n[i]*.502);
-      const corners=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>{let q=base.slice();q[axes[0]]+=u*.465;q[axes[1]]+=v*.465;if(a)q=rotate(q,a.axis,a.angle);return project(q);});
-      const center=project(p.map((v,i)=>v+n[i]*.51));
-      polys.push({s,corners,center});
-    }
-    polys.sort((a,b)=>a.center[2]-b.center[2]);
-    for(const {s,corners,center} of polys) {
-      svg.append(el('polygon',{points:corners.map(p=>p[0]+','+p[1]).join(' '),fill:fill(s),stroke:'color-mix(in srgb,var(--foreground) 35%,var(--background))','stroke-width':.8}));
-      const ti=trackedIndex(s);
+    const camera=[sy*cp,sp,cy*cp],kit=window.CubeLab.render3D;
+    svg.append(...kit.stage(el,w,h,{cx:w/2,cy:h/2,scale}));
+    svg.setAttribute('data-cube-renderer','solid-3d');
+    for(const surface of kit.surfaces(state,rotAnim,project,camera)) {
+      svg.append(el('polygon',{points:surface.body.map(p=>p[0]+','+p[1]).join(' '),fill:kit.bodyFill(surface.normal,camera,surface.kind),'stroke-linejoin':'round'}));
+      const s=surface.s;if(!s)continue;
+      const ti=trackedIndex(s),piece=pieceGroup(s),displaced=!eq(s.p,s.home)||!eq(s.n,s.normal);
+      const accent=piece>=0?colors[piece]:displaced?'var(--viz-series-4)':undefined;
+      svg.append(...kit.stickerNodes(el,surface,kit.stickerFill(s.face,surface.normal,camera),{accent,working:!!rotAnim&&surface.turning}));
+      const corners=surface.sticker,center=surface.center;
       const labelText=ti>=0?String(ti+1):(speffz[s.id]||(s.id.length===1?s.face:''));
       const area=Math.abs(corners.reduce((t,p,i)=>{const q=corners[(i+1)%4];return t+p[0]*q[1]-q[0]*p[1]},0))/2;
-      if(area>size*size*.8) {
-        if(ti>=0)svg.append(el('circle',{cx:center[0],cy:center[1],r:size*.67,fill:'var(--background)'}));
-        svg.append(el('text',{x:center[0],y:center[1],'text-anchor':'middle','dominant-baseline':'central'},labelText));
+      if(area>size*size*.8&&labelText) {
+        if(ti>=0)svg.append(el('circle',{cx:center[0],cy:center[1],r:size*.76,fill:'var(--background)',stroke:colors[ti],'stroke-width':1.8}));
+        const ink=ti>=0?'var(--foreground)':['U','D','L'].includes(s.face)?'#172b36':'#ffffff';
+        svg.append(el('text',{x:center[0],y:center[1],'text-anchor':'middle','dominant-baseline':'central',style:'fill:'+ink+';font-weight:700;paint-order:stroke;stroke:'+(ti>=0?'none':'#00000020')+';stroke-width:1.5px'},labelText));
       }
     }
   }
@@ -504,7 +500,7 @@
     return (!eq(s.p,s.home)||!eq(s.n,s.normal))?'color-mix(in srgb,var(--viz-series-4) 28%,var(--background))':'color-mix(in srgb,var(--foreground) 5%,var(--background))';
   }
   const svgNS='http://www.w3.org/2000/svg';
-  function el(tag,attrs,text) {const e=document.createElementNS(svgNS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(text!==undefined)e.textContent=text;return e;}
+  function el(tag,attrs={},text) {const e=document.createElementNS(svgNS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(text!==undefined)e.textContent=text;return e;}
   function drawCube(state) {
     const svg=$('#cx-cube'),w=svg.clientWidth||320,h=Math.max(238,Math.min(280,w*.85));
     svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.style.height=h+'px';svg.replaceChildren();
@@ -512,27 +508,22 @@
     const sy=Math.sin(yaw),cy=Math.cos(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch);
     const scale=Math.min(w/4.7,h/4.6);
     function project(p) {return [w/2+scale*(cy*p[0]-sy*p[2]),h/2+scale*(sp*(sy*p[0]+cy*p[2])-cp*p[1]),cp*(sy*p[0]+cy*p[2])+sp*p[1]];}
-    const camera=[sy*cp,sp,cy*cp];
-    const polys=[];
-    for(const s of state) {
-      let p=s.p,n=s.n;
-      const a=rotAnim&&s.p[rotAnim.axis]===rotAnim.layer?rotAnim:null;
-      if(a){p=rotate(p,a.axis,a.angle);n=rotate(n,a.axis,a.angle);}
-      if(n.reduce((v,x,i)=>v+x*camera[i],0)<.02)continue;
-      const axes=[0,1,2].filter(i=>s.n[i]===0),base=s.p.map((v,i)=>v+s.n[i]*.502);
-      const corners=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>{let q=base.slice();q[axes[0]]+=u*.465;q[axes[1]]+=v*.465;if(a)q=rotate(q,a.axis,a.angle);return project(q);});
-      const center=project(p.map((v,i)=>v+n[i]*.51));
-      polys.push({s,corners,center});
-    }
-    polys.sort((a,b)=>a.center[2]-b.center[2]);
-    for(const {s,corners,center} of polys) {
-      svg.append(el('polygon',{points:corners.map(p=>p[0]+','+p[1]).join(' '),fill:fill(s),stroke:'color-mix(in srgb,var(--foreground) 35%,var(--background))','stroke-width':.8}));
-      const ti=trackedIndex(s);
+    const camera=[sy*cp,sp,cy*cp],kit=window.CubeLab.render3D;
+    svg.append(...kit.stage(el,w,h,{cx:w/2,cy:h/2,scale}));
+    svg.setAttribute('data-cube-renderer','solid-3d');
+    for(const surface of kit.surfaces(state,rotAnim,project,camera)) {
+      svg.append(el('polygon',{points:surface.body.map(p=>p[0]+','+p[1]).join(' '),fill:kit.bodyFill(surface.normal,camera,surface.kind),'stroke-linejoin':'round'}));
+      const s=surface.s;if(!s)continue;
+      const ti=trackedIndex(s),piece=pieceGroup(s),displaced=!eq(s.p,s.home)||!eq(s.n,s.normal);
+      const accent=piece>=0?colors[piece]:displaced?'var(--viz-series-4)':undefined;
+      svg.append(...kit.stickerNodes(el,surface,kit.stickerFill(s.face,surface.normal,camera),{accent,working:!!rotAnim&&surface.turning}));
+      const corners=surface.sticker,center=surface.center;
       const labelText=ti>=0?String(ti+1):(speffz[s.id]||(s.id.length===1?s.face:''));
       const area=Math.abs(corners.reduce((t,p,i)=>{const q=corners[(i+1)%4];return t+p[0]*q[1]-q[0]*p[1]},0))/2;
-      if(area>size*size*.8) {
-        if(ti>=0)svg.append(el('circle',{cx:center[0],cy:center[1],r:size*.67,fill:'var(--background)'}));
-        svg.append(el('text',{x:center[0],y:center[1],'text-anchor':'middle','dominant-baseline':'central'},labelText));
+      if(area>size*size*.8&&labelText) {
+        if(ti>=0)svg.append(el('circle',{cx:center[0],cy:center[1],r:size*.76,fill:'var(--background)',stroke:colors[ti],'stroke-width':1.8}));
+        const ink=ti>=0?'var(--foreground)':['U','D','L'].includes(s.face)?'#172b36':'#ffffff';
+        svg.append(el('text',{x:center[0],y:center[1],'text-anchor':'middle','dominant-baseline':'central',style:'fill:'+ink+';font-weight:700;paint-order:stroke;stroke:'+(ti>=0?'none':'#00000020')+';stroke-width:1.5px'},labelText));
       }
     }
   }
@@ -753,7 +744,7 @@
     return (!eq(s.p,s.home)||!eq(s.n,s.normal))?'color-mix(in srgb,var(--viz-series-4) 28%,var(--background))':'color-mix(in srgb,var(--foreground) 5%,var(--background))';
   }
   const svgNS='http://www.w3.org/2000/svg';
-  function el(tag,attrs,text) {const e=document.createElementNS(svgNS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(text!==undefined)e.textContent=text;return e;}
+  function el(tag,attrs={},text) {const e=document.createElementNS(svgNS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(text!==undefined)e.textContent=text;return e;}
   function drawCube(state) {
     const svg=$('#pa-cube'),w=svg.clientWidth||320,h=Math.max(238,Math.min(280,w*.85));
     svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.style.height=h+'px';svg.replaceChildren();
@@ -761,27 +752,22 @@
     const sy=Math.sin(yaw),cy=Math.cos(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch);
     const scale=Math.min(w/4.7,h/4.6);
     function project(p) {return [w/2+scale*(cy*p[0]-sy*p[2]),h/2+scale*(sp*(sy*p[0]+cy*p[2])-cp*p[1]),cp*(sy*p[0]+cy*p[2])+sp*p[1]];}
-    const camera=[sy*cp,sp,cy*cp];
-    const polys=[];
-    for(const s of state) {
-      let p=s.p,n=s.n;
-      const a=rotAnim&&s.p[rotAnim.axis]===rotAnim.layer?rotAnim:null;
-      if(a){p=rotate(p,a.axis,a.angle);n=rotate(n,a.axis,a.angle);}
-      if(n.reduce((v,x,i)=>v+x*camera[i],0)<.02)continue;
-      const axes=[0,1,2].filter(i=>s.n[i]===0),base=s.p.map((v,i)=>v+s.n[i]*.502);
-      const corners=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>{let q=base.slice();q[axes[0]]+=u*.465;q[axes[1]]+=v*.465;if(a)q=rotate(q,a.axis,a.angle);return project(q);});
-      const center=project(p.map((v,i)=>v+n[i]*.51));
-      polys.push({s,corners,center});
-    }
-    polys.sort((a,b)=>a.center[2]-b.center[2]);
-    for(const {s,corners,center} of polys) {
-      svg.append(el('polygon',{points:corners.map(p=>p[0]+','+p[1]).join(' '),fill:fill(s),stroke:'color-mix(in srgb,var(--foreground) 35%,var(--background))','stroke-width':.8}));
-      const ti=trackedIndex(s);
+    const camera=[sy*cp,sp,cy*cp],kit=window.CubeLab.render3D;
+    svg.append(...kit.stage(el,w,h,{cx:w/2,cy:h/2,scale}));
+    svg.setAttribute('data-cube-renderer','solid-3d');
+    for(const surface of kit.surfaces(state,rotAnim,project,camera)) {
+      svg.append(el('polygon',{points:surface.body.map(p=>p[0]+','+p[1]).join(' '),fill:kit.bodyFill(surface.normal,camera,surface.kind),'stroke-linejoin':'round'}));
+      const s=surface.s;if(!s)continue;
+      const ti=trackedIndex(s),piece=pieceGroup(s),displaced=!eq(s.p,s.home)||!eq(s.n,s.normal);
+      const accent=piece>=0?colors[piece]:displaced?'var(--viz-series-4)':undefined;
+      svg.append(...kit.stickerNodes(el,surface,kit.stickerFill(s.face,surface.normal,camera),{accent,working:!!rotAnim&&surface.turning}));
+      const corners=surface.sticker,center=surface.center;
       const labelText=ti>=0?String(ti+1):(speffz[s.id]||(s.id.length===1?s.face:''));
       const area=Math.abs(corners.reduce((t,p,i)=>{const q=corners[(i+1)%4];return t+p[0]*q[1]-q[0]*p[1]},0))/2;
-      if(area>size*size*.8) {
-        if(ti>=0)svg.append(el('circle',{cx:center[0],cy:center[1],r:size*.67,fill:'var(--background)'}));
-        svg.append(el('text',{x:center[0],y:center[1],'text-anchor':'middle','dominant-baseline':'central'},labelText));
+      if(area>size*size*.8&&labelText) {
+        if(ti>=0)svg.append(el('circle',{cx:center[0],cy:center[1],r:size*.76,fill:'var(--background)',stroke:colors[ti],'stroke-width':1.8}));
+        const ink=ti>=0?'var(--foreground)':['U','D','L'].includes(s.face)?'#172b36':'#ffffff';
+        svg.append(el('text',{x:center[0],y:center[1],'text-anchor':'middle','dominant-baseline':'central',style:'fill:'+ink+';font-weight:700;paint-order:stroke;stroke:'+(ti>=0?'none':'#00000020')+';stroke-width:1.5px'},labelText));
       }
     }
   }

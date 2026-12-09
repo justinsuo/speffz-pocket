@@ -95,18 +95,19 @@
     svg.setAttribute('aria-label',busy?'Turning '+pretty(anim?.move||moves[step]||'')+'. Numbered stickers move with their corner pieces.':tracked.map((id,i)=>{const s=state.find(x=>x.id===id);return 'Sticker '+(i+1)+' is at '+address(s.p,s.n)+(visible(s)?'':' on a hidden face');}).join('. '));
     text(cx,15,flat?'Front face only':'Fixed view · Front / Right / Up',{'class':'text-small'});
     if(flat){const d=scale*2.05;text(cx,cy-d,'U · Up');text(cx,cy+d,'D · Down');text(cx-d-17,cy,'L');text(cx+d+17,cy,'R');}
-    const shapes=[];
-    for(const s of state){let p=s.p,n=s.n;const a=anim&&s.p[anim.axis]===anim.layer?anim:null;if(a){p=rotate(p,a.axis,a.angle);n=rotate(n,a.axis,a.angle);}if(n.reduce((sum,x,i)=>sum+x*cam[i],0)<.02)continue;
-      const axes=[0,1,2].filter(i=>s.n[i]===0),base=s.p.map((v,i)=>v+s.n[i]*.502),points=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>{let q=base.slice();q[axes[0]]+=u*.455;q[axes[1]]+=v*.455;if(a)q=rotate(q,a.axis,a.angle);return project(q);}),center=project(p.map((v,i)=>v+n[i]*.513));
-      const area=Math.abs(points.reduce((sum,p,i)=>{const q=points[(i+1)%4];return sum+p[0]*q[1]-q[0]*p[1];},0))/2;
-      shapes.push({s,points,center,area,active:!!a});
-    }
-    shapes.sort((a,b)=>a.center[2]-b.center[2]);
-    for(const{s,points,center,area,active}of shapes){const exact=tracked.indexOf(s.id),isCenter=s.home.filter(Boolean).length===1;
-      svg.append(svgNode('polygon',{points:points.map(p=>p.slice(0,2).join(',')).join(' '),fill:fill(s),stroke:active?'color-mix(in srgb,var(--foreground) 65%,var(--background))':'var(--border)','stroke-width':active?1.5:1}));
-      if(lesson==='commutator'&&otherMoved(s)&&area>110)svg.append(svgNode('circle',{cx:center[0],cy:center[1],r:2,fill:'var(--foreground)'}));
-      if(isCenter&&area>140)text(center[0],center[1],s.face);
-      if(exact>=0&&area>80){svg.append(svgNode('circle',{cx:center[0],cy:center[1],r:10,fill:'var(--background)',stroke:colors[exact],'stroke-width':1.5}));text(center[0],center[1],String(exact+1));}
+    const kit=window.CubeLab.render3D;
+    if(!flat)svg.append(...kit.stage(svgNode,w,h,{cx,cy,scale}));
+    svg.setAttribute('data-cube-renderer','solid-3d');
+    for(const surface of kit.surfaces(state,anim,project,cam)){
+      svg.append(svgNode('polygon',{points:surface.body.map(p=>p.slice(0,2).join(',')).join(' '),fill:kit.bodyFill(surface.normal,cam,surface.kind),'stroke-linejoin':'round'}));
+      const s=surface.s;if(!s)continue;
+      const exact=tracked.indexOf(s.id),piece=group(s),isCenter=s.home.filter(Boolean).length===1;
+      const accent=exact>=0?colors[exact]:piece>=0?colors[piece]:lesson==='commutator'&&otherMoved(s)?'var(--viz-series-4)':undefined;
+      svg.append(...kit.stickerNodes(svgNode,surface,kit.stickerFill(s.face,surface.normal,cam),{accent,working:!!anim&&surface.turning}));
+      const points=surface.sticker,center=surface.center,area=Math.abs(points.reduce((sum,p,i)=>{const q=points[(i+1)%4];return sum+p[0]*q[1]-q[0]*p[1];},0))/2;
+      if(lesson==='commutator'&&otherMoved(s)&&exact<0&&area>110)svg.append(svgNode('circle',{cx:center[0],cy:center[1],r:2.5,fill:'#ffffff',stroke:'#172b36','stroke-width':1}));
+      if(isCenter&&area>140)text(center[0],center[1],s.face,{style:'fill:'+(['U','D','L'].includes(s.face)?'#172b36':'#ffffff')+';font-weight:700'});
+      if(exact>=0&&area>80){svg.append(svgNode('circle',{cx:center[0],cy:center[1],r:11,fill:'var(--background)',stroke:colors[exact],'stroke-width':2}));text(center[0],center[1],String(exact+1),{style:'fill:var(--foreground);font-weight:750'});}
     }
     if(anim&&tracked.length===1){const s=state.find(x=>x.id===tracked[0]);if(s.p[anim.axis]===anim.layer){let path='',pen=false;for(let i=0;i<=32;i++){const angle=anim.angle*i/32,n=rotate(s.n,anim.axis,angle),p=rotate(s.p.map((v,j)=>v+s.n[j]*.56),anim.axis,angle);if(n.reduce((sum,x,j)=>sum+x*cam[j],0)>.05){const[x,y]=project(p);path+=(pen?' L':' M')+x+' '+y;pen=true;}else pen=false;}svg.append(svgNode('path',{d:path,fill:'none',stroke:colors[0],'stroke-width':2.5,'stroke-linecap':'round','pointer-events':'none'}));}}
   }

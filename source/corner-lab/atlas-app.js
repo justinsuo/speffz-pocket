@@ -32,25 +32,27 @@
   function group(s){return origins.findIndex(p=>C.same(p,s.home));}
   function otherMoved(s){return group(s)<0&&(!C.same(s.p,s.home)||!C.same(s.n,s.normal));}
   function slotVisible(){return mode==='insert'||mode==='interchange'||(mode==='setup'&&step===moves.length);}
-  function tint(s){const exact=tracked.indexOf(s.id),g=group(s);if(exact>=0)return 'color-mix(in srgb,'+colors[exact]+' 58%,var(--background))';if(g>=0)return 'color-mix(in srgb,'+colors[g]+' 14%,var(--background))';return otherMoved(s)?'color-mix(in srgb,var(--viz-series-4) 17%,var(--background))':'color-mix(in srgb,var(--foreground) 5%,var(--background))';}
   function drawCube(target,state,back=false,compact=false){
     const w=Math.max(140,target.clientWidth||(compact?170:Math.max(280,(root.clientWidth||736)/2-10))),h=compact?145:Math.min(345,w*.9+30),scale=Math.min((w-24)/5.5,(h-38)/5.5),yaw=back?Math.PI+.62:.62,pitch=back?-.50:.50;
     const sy=Math.sin(yaw),cy=Math.cos(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch),cam=[sy*cp,sp,cy*cp],project=p=>[w/2+scale*(cy*p[0]-sy*p[2]),h/2+8+scale*(sp*(sy*p[0]+cy*p[2])-cp*p[1]),cp*(sy*p[0]+cy*p[2])+sp*p[1]];
-    target.setAttribute('viewBox',`0 0 ${w} ${h}`);target.style.height=h+'px';target.replaceChildren(svg('title',{},back?'Same cube: Back, Left, Down':'Cube: Front, Right, Up'));
+    target.setAttribute('viewBox',`0 0 ${w} ${h}`);target.style.height=h+'px';target.replaceChildren(svg('title',{},back?'Same cube: Back, Left, Down':'Cube: Front, Right, Up'),...C.render3D.stage(svg,w,h,{cx:w/2,cy:h/2+8,scale}));
     const text=(x,y,label,extra={})=>target.append(svg('text',{x,y,'text-anchor':'middle','dominant-baseline':'central',...extra},label));
     text(w/2,12,back?'Back · Left · Down':'Front · Right · Up',{'class':'text-small'});
-    const shapes=[];
-    for(const s of state){let p=s.p,n=s.n;const a=!compact&&anim&&s.p[anim.axis]===anim.layer?anim:null;if(a){p=C.rotate(p,a.axis,a.angle);n=C.rotate(n,a.axis,a.angle);}if(n.reduce((sum,x,i)=>sum+x*cam[i],0)<.02)continue;
-      const axes=[0,1,2].filter(i=>!s.n[i]),base=s.p.map((v,i)=>v+s.n[i]*.503),points=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>{let q=base.slice();q[axes[0]]+=u*.455;q[axes[1]]+=v*.455;if(a)q=C.rotate(q,a.axis,a.angle);return project(q);}),center=project(p.map((v,i)=>v+n[i]*.514)),area=Math.abs(points.reduce((sum,p,i)=>{const q=points[(i+1)%4];return sum+p[0]*q[1]-q[0]*p[1];},0))/2;
-      const shared=!compact&&slotVisible()&&!a&&C.address(s.p,s.n)===route.insertionTo;
-      shapes.push({s,points,center,area,a,shared});
-    }
-    shapes.sort((a,b)=>a.center[2]-b.center[2]);
-    for(const{s,points,center,area,a,shared}of shapes){const exact=tracked.indexOf(s.id),centerSticker=s.home.filter(Boolean).length===1;
-      target.append(svg('polygon',{points:points.map(p=>p.slice(0,2).join(',')).join(' '),fill:tint(s),stroke:shared||a?'var(--foreground)':'var(--border)','stroke-width':shared?2.6:a?1.5:.8}));
-      if(!compact&&otherMoved(s)&&area>80)target.append(svg('circle',{cx:center[0],cy:center[1],r:2,fill:'var(--foreground)'}));
-      if(exact>=0&&area>(compact?12:65)){const r=compact?7:10;target.append(svg('circle',{cx:center[0],cy:center[1],r,fill:'var(--background)',stroke:colors[exact],'stroke-width':1}));text(center[0],center[1],String(exact+1),compact?{'class':'text-small'}:{});}
-      else if(centerSticker&&area>65&&!compact)text(center[0],center[1],s.face);
+    const shapes=C.render3D.surfaces(state,compact?null:anim,project,cam);
+    for(const surface of shapes){
+      target.append(svg('polygon',{points:surface.body.map(p=>p.slice(0,2).join(',')).join(' '),fill:C.render3D.bodyFill(surface.normal,cam,surface.kind),stroke:C.render3D.bodyFill(surface.normal,cam,surface.kind),'stroke-width':.35,'stroke-linejoin':'round'}));
+      const s=surface.s;if(!s)continue;
+      const {sticker:quad,center}=surface,exact=tracked.indexOf(s.id),physical=group(s),centerSticker=s.home.filter(Boolean).length===1;
+      const area=Math.abs(quad.reduce((sum,p,i)=>{const q=quad[(i+1)%4];return sum+p[0]*q[1]-q[0]*p[1];},0))/2;
+      const shared=!compact&&slotVisible()&&!surface.turning&&C.address(s.p,s.n)===route.insertionTo;
+      target.append(...C.render3D.stickerNodes(svg,surface,C.render3D.stickerFill(s.face,surface.normal,cam),{accent:exact>=0?colors[exact]:physical>=0?colors[physical]:undefined,working:shared||(!compact&&surface.turning)}));
+      if(shared)target.append(svg('path',{d:C.render3D.roundedPath(quad),fill:'none',stroke:'var(--foreground)','stroke-width':2.6,'stroke-dasharray':'3 2'}));
+      if(!compact&&otherMoved(s)&&area>80)target.append(svg('circle',{cx:center[0]+Math.sqrt(area)*.2,cy:center[1]+Math.sqrt(area)*.2,r:2.4,fill:'#e65491',stroke:'#ffffff','stroke-width':.8}));
+      if(exact>=0&&area>(compact?12:65)){
+        const r=compact?7:10;
+        target.append(svg('circle',{cx:center[0],cy:center[1],r,fill:'#101d2b',stroke:colors[exact],'stroke-width':2}));
+        text(center[0],center[1],String(exact+1),{fill:'#ffffff','font-size':compact?10:13,'font-weight':750});
+      }else if(centerSticker&&area>65&&!compact)text(center[0],center[1],s.face,{fill:['U','D','L'].includes(s.face)?'#142333':'#ffffff','font-weight':700});
     }
     if(!compact&&anim){const focus=mode==='insert'?route.insertionFrom:mode==='interchange'?route.interchangeFrom:null,origin=focus&&tracked.find((id,i)=>route.setupTargets[i]===focus),s=origin&&state.find(x=>x.id===origin);if(s&&s.p[anim.axis]===anim.layer){let d='',pen=false;for(let i=0;i<=28;i++){const t=anim.angle*i/28,n=C.rotate(s.n,anim.axis,t),p=C.rotate(s.p.map((v,j)=>v+s.n[j]*.57),anim.axis,t);if(n.reduce((sum,x,j)=>sum+x*cam[j],0)>.04){const[x,y]=project(p);d+=(pen?' L':' M')+x+' '+y;pen=true;}else pen=false;}target.append(svg('path',{d,fill:'none',stroke:colors[tracked.indexOf(origin)],'stroke-width':2.7,'stroke-linecap':'round'}));}}
   }

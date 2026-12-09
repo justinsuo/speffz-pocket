@@ -5,7 +5,6 @@
   const NS = 'http://www.w3.org/2000/svg';
   const BG = 'var(--background)', FG = 'var(--foreground)', BORDER = 'var(--border)';
   const SERIES = [1, 2, 3].map(n => `var(--viz-series-${n})`);
-  const NORMALS = Object.values(C.normals);
   const HOME = new Map(C.home.map(s => [s.id, s]));
   const LETTERS = Object.freeze({
     UBL: 'A', UBR: 'B', UFR: 'C', UFL: 'D',
@@ -22,11 +21,8 @@
     D: { yaw: 0.57, pitch: -0.78, panX: 0, panY: 0 }
   };
   let nextViewId = 0;
-  const CUBIES = [];
-  for (let x = -1; x <= 1; x++) for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) CUBIES.push([x, y, z]);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const dot = (a, b) => a.reduce((sum, v, i) => sum + v * b[i], 0);
-  const key = (p, n) => p.join(',') + '/' + n.join(',');
   const mix = (color, percent) => `color-mix(in srgb,${color} ${percent}%,${BG})`;
   const points = vertices => vertices.map(p => p.slice(0, 2).join(',')).join(' ');
 
@@ -44,8 +40,8 @@
   }
 
   function depthAt(point, polygon) {
-    for (const indexes of [[0, 1, 2], [0, 2, 3]]) {
-      const [a, b, c] = indexes.map(i => polygon[i]);
+    for (let i = 1; i + 1 < polygon.length; i++) {
+      const [a, b, c] = [polygon[0], polygon[i], polygon[i + 1]];
       const denominator = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1]);
       if (Math.abs(denominator) < 1e-8) continue;
       const u = ((b[1] - c[1]) * (point[0] - c[0]) + (c[0] - b[0]) * (point[1] - c[1])) / denominator;
@@ -213,34 +209,14 @@
       const tracked = (options.tracked || []).slice(0, 3);
       const physicalGroups = new Map();
       tracked.forEach((id, i) => { const home = HOME.get(id); if (home) physicalGroups.set(home.p.join(','), i); });
-      const stickers = new Map(this.state.map(s => [key(s.p, s.n), s]));
       const workingY = options.showWorkingLayer && /^[UD]$/.test(options.workingLayer) ? (options.workingLayer === 'U' ? 1 : -1) : null;
-      const surfaces = [];
-      for (const position of CUBIES) {
-        const turning = this.anim && position[this.anim.axis] === this.anim.layer;
-        const transform = v => turning ? C.rotate(v, this.anim.axis, this.anim.angle) : v;
-        // The teaching band marks a place in space, not cubies selected before
-        // the turn. A piece can leave or enter this layer during an insertion.
-        const working = workingY !== null && (options.layerEmphasis ? transform(position)[1] * workingY > 0.5 : position[1] === workingY);
-        for (const normal of NORMALS) {
-          const n = transform(normal), visibility = dot(n, eye);
-          if (visibility <= 0.025) continue;
-          const axes = [0, 1, 2].filter(i => normal[i] === 0);
-          const quad = (half, offset) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, v]) => {
-            const p = position.map((value, i) => value + normal[i] * offset);
-            p[axes[0]] += u * half;
-            p[axes[1]] += v * half;
-            return project(transform(p));
-          });
-          const s = stickers.get(key(position, normal)), p = transform(position);
-          surfaces.push({ s, working, turning, visibility,
-            body: quad(0.49, 0.49), sticker: s ? quad(0.435, 0.502) : null,
-            center: project(p.map((v, i) => v + n[i] * 0.502)),
-            slot: s ? slotAddress(p, n) : ''
-          });
-        }
-      }
-      surfaces.sort((a, b) => a.center[2] - b.center[2]);
+      const surfaces = C.render3D.surfaces(this.state, this.anim, project, eye).map(surface => {
+        const position = surface.turning ? C.rotate(surface.position, this.anim.axis, this.anim.angle) : surface.position;
+        return { ...surface,
+          working: workingY !== null && (options.layerEmphasis ? position[1] * workingY > 0.5 : surface.position[1] === workingY),
+          slot: surface.s ? slotAddress(position, surface.normal) : ''
+        };
+      });
       const occluded = p => surfaces.some(surface => {
         const depth = depthAt(p, surface.body);
         return depth !== null && depth > p[2] + 0.016;
@@ -249,22 +225,20 @@
         (options.layerEmphasis && workingY !== null ? ` The outlined ${options.workingLayer} interchange layer contains all nine cubies, including their side-facing stickers.` : '') +
         (options.motionTrail ? ' The arrow follows a physical sticker through the actual moves; dashed portions pass behind the cube.' : '');
       svg.setAttribute('aria-label', description);
-      const nodes = [el('title', {}, description)];
+      const nodes = [el('title', {}, description), ...C.render3D.stage(el, w, h, { cx: w / 2 + this.cam.panX, cy: h / 2 + (teaching ? 3 : 15) + this.cam.panY, scale })];
       const protectedLabels = [];
       const stickerLabels = [];
       this.visibleLabels = new Set();
       for (const surface of surfaces) {
-        nodes.push(el('polygon', { points: points(surface.body), fill: mix(FG, surface.turning ? 28 : 18), stroke: BORDER, 'stroke-width': 0.45, 'stroke-linejoin': 'round' }));
+        nodes.push(el('polygon', { points: points(surface.body), fill: C.render3D.bodyFill(surface.normal, eye, surface.kind), 'stroke-linejoin': 'round', 'data-cube-body': surface.kind }));
         const s = surface.s;
         if (!s) continue;
         const index = tracked.indexOf(s.id), home = HOME.get(s.id);
         const piece = home ? physicalGroups.get(home.p.join(',')) : undefined;
-        const fill = index >= 0 ? SERIES[index] : piece !== undefined ? mix(SERIES[piece], surface.working && options.layerEmphasis ? 34 : 22) : surface.working ? mix(SERIES[1], options.layerEmphasis ? 22 : 8) : mix(FG, 3);
+        const fill = C.render3D.stickerFill(s.face, surface.normal, eye);
+        const accent = index >= 0 ? SERIES[index] : piece !== undefined ? SERIES[piece] : null;
         const group = el('g', { 'data-dv-sticker': s.id, 'data-dv-slot': surface.slot, 'data-dv-tracked': index, 'data-dv-working': surface.working ? 'true' : 'false' });
-        group.append(el('polygon', { points: points(surface.sticker), fill,
-          stroke: surface.working ? mix(SERIES[1], options.layerEmphasis ? 82 : 58) : BORDER,
-          'stroke-width': surface.working ? (options.layerEmphasis ? 1.75 : 1.35) : 0.8, 'stroke-linejoin': 'round'
-        }));
+        group.append(...C.render3D.stickerNodes(el, surface, fill, { accent, working: surface.working }));
         const minEdge = Math.min(...surface.sticker.map((p, i, list) => Math.hypot(p[0] - list[(i + 1) % 4][0], p[1] - list[(i + 1) % 4][1])));
         const area = Math.abs(surface.sticker.reduce((sum, p, i, list) => { const q = list[(i + 1) % 4]; return sum + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
         const center = surface.center, radius = fontSize * 0.72;
@@ -272,13 +246,13 @@
         const canLabel = surface.visibility > 0.17 && minEdge > fontSize * 1.1 && area > fontSize * fontSize * 2.1 && inView && !occluded(center);
         const labelGroup = teaching ? el('g', { 'data-dv-label': s.id }) : group;
         if (index >= 0 && canLabel) {
-          labelGroup.append(el('circle', { cx: center[0], cy: center[1], r: radius, fill: BG, stroke: FG, 'stroke-width': 0.7 }));
-          labelGroup.append(el('text', { x: center[0], y: center[1], fill: FG, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': fontSize, 'font-weight': 500, 'font-family': 'ui-sans-serif,system-ui,sans-serif', 'pointer-events': 'none' }, (options.labels || [])[index] || LETTERS[s.id] || s.id));
+          labelGroup.append(el('circle', { cx: center[0], cy: center[1], r: radius + 1, fill: SERIES[index], stroke: '#ffffff', 'stroke-width': 1.6 }));
+          labelGroup.append(el('text', { x: center[0], y: center[1], fill: '#ffffff', 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': fontSize, 'font-weight': 750, 'font-family': 'ui-sans-serif,system-ui,sans-serif', 'pointer-events': 'none' }, (options.labels || [])[index] || LETTERS[s.id] || s.id));
           this.visibleLabels.add(s.id);
           protectedLabels.push({ point: center, radius: radius + 3 });
         } else if (index < 0 && s.p.filter(Boolean).length === 1 && canLabel) {
           if (teaching) labelGroup.append(el('circle', { cx: center[0], cy: center[1], r: fontSize * 0.65, fill, 'fill-opacity': 0.96 }));
-          labelGroup.append(el('text', { x: center[0], y: center[1], fill: mix(FG, 65), 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': Math.max(11, fontSize - 1), 'font-weight': 500, 'font-family': 'ui-sans-serif,system-ui,sans-serif', 'pointer-events': 'none' }, s.face));
+          labelGroup.append(el('text', { x: center[0], y: center[1], fill: /^[UD]$/.test(s.face) ? '#172330' : '#ffffff', 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': Math.max(11, fontSize - 1), 'font-weight': 500, 'font-family': 'ui-sans-serif,system-ui,sans-serif', 'pointer-events': 'none' }, s.face));
           protectedLabels.push({ point: center, radius: fontSize * 0.65 });
         }
         if (teaching && (labelGroup.childNodes?.length || labelGroup.children?.length)) stickerLabels.push(labelGroup);

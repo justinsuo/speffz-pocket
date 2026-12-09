@@ -47,7 +47,7 @@ t.el('we-navigation').value='pan';t.fire('we-camera-right');assert.equal(d.view.
 t.fire('we-camera-reset');assert.equal(d.view.cameras[0].panX,0);assert.equal(d.view.cameras[0].yaw,camera);
 // Read rendered sticker geometry, so the checks catch reversed input mappings
 // rather than just comparing camera-variable signs.
-const point=(svg,face)=>{const polygon=svg.querySelector(`[data-sticker="${face}"] polygon`);assert(polygon,face+' center is visible');const corners=polygon.getAttribute('points').split(' ').map(p=>p.split(',').map(Number));return [0,1].map(axis=>corners.reduce((sum,p)=>sum+p[axis],0)/corners.length);};
+const point=(svg,face)=>{const sticker=svg.querySelector(`[data-sticker="${face}"] [data-cube-sticker-surface]`);assert(sticker,face+' center is visible');const corners=sticker.getAttribute('data-quad').split(' ').map(p=>p.split(',').map(Number));return [0,1].map(axis=>corners.reduce((sum,p)=>sum+p[axis],0)/corners.length);};
 const send=(svg,type,values={})=>{const event=new t.document.defaultView.Event(type);Object.assign(event,values);svg.dispatchEvent(event);};
 const drag=(svg,dx,dy,shiftKey=false)=>{send(svg,'pointerdown',{pointerId:1,button:0,clientX:100,clientY:100});send(svg,'pointermove',{pointerId:1,clientX:100+dx,clientY:100+dy,shiftKey});send(svg,'pointerup',{pointerId:1});};
 for(const [index,id,face] of [[0,'we-front','F'],[1,'we-back','B']]){
