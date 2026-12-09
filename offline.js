@@ -1,5 +1,10 @@
 (function(){
  'use strict';
+ if(window.__CUBE_DESKTOP__){
+  const nativePanel=document.getElementById('offline-panel');
+  if(nativePanel)nativePanel.textContent='Ready offline. All lessons, cubes and memo pictures are included in Cube Studio.';
+  return;
+ }
  const scriptURL=document.currentScript?.src||new URL('offline.js',location.href).href,base=new URL('./',scriptURL),panel=document.getElementById('offline-panel');
  let registration=null,latest=null,busy=false;
  const $=id=>document.getElementById(id),format=bytes=>(bytes/1024/1024).toFixed(1)+' MB';

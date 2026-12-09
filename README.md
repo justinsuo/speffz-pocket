@@ -1,8 +1,18 @@
-# Speffz Pocket
+# Cube Studio · Speffz Pocket
 
 A visual, offline-capable Rubik’s Cube blindfold-learning app: M2 edges, corner 3-Style, and a personal letter-pair vocabulary.
 
 **[Your desktop 3-Style guide](https://justinsuo.github.io/speffz-pocket/guides/desktop/3style-corner-guide.html) · [Open the app](https://justinsuo.github.io/speffz-pocket/) · [Visual commutator teacher](https://justinsuo.github.io/speffz-pocket/commutator-examples.html) · [Complete corner guide](https://justinsuo.github.io/speffz-pocket/guides/3style-corner-guide.html)**
+
+## Desktop app
+
+[Open the desktop workspace](https://justinsuo.github.io/speffz-pocket/desktop.html) or [download Cube Studio for macOS](https://github.com/justinsuo/speffz-pocket/releases/tag/v1.0.0).
+
+Cube Studio is a native Mac app with an organized sidebar, focused lesson screens, quick search (Command-K), full A–X memo grids, flashcards, progress dashboard, and native backup import/export. All lessons, cube animations and images are bundled for offline use. Optional videos and external websites still need internet. Edge speech uses an installed device voice.
+
+The application supports Apple Silicon and Intel Macs with macOS 13 or later. The downloadable build has a local ad-hoc signature; it is not Apple notarized. Source and reproducible build instructions are in [source/cube-desktop/native/README.md](source/cube-desktop/native/README.md). From a clone on a Mac: `python3 source/cube-desktop/build.py --runtime .`.
+
+Browser progress and native-app progress are separate. Import a full Cube Pocket backup through **Progress & backups** to bring current choices across. Imported files are validated and previewed before merging. Newer local choices are protected. The 32 explicit memo choices already recorded in the project are included; the older GitHub snapshot is available through a separate preview/merge action. Nothing uploads automatically.
 
 ## What is saved here
 

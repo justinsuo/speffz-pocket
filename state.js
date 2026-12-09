@@ -250,6 +250,7 @@
   const api = {
     key: KEY, get: () => clone(state), update, choose, importObject, setReview, mergeRemote, normalize,
     exportObject: () => ({ format: 'speffz-pocket', alphabet: ALPHABET, ...clone(state) }),
+    validate: input => clone(decode(input)),
     status: () => ({ saved, message }),
     onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); },
     getWord: (type, pair) => state.vocab[type]?.[pair] || '',

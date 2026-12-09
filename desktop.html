@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#172936"><title>Cube Studio</title>
+  <link rel="icon" href="icon.svg"><link rel="stylesheet" href="desktop.css?v=ecf2b5928581">
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to workspace</a>
+  <aside class="sidebar" aria-label="Cube Studio navigation">
+    <a class="studio-brand" href="#home"><img src="icon.svg" alt="" width="36" height="36"><span>Cube Studio<small>Your blindfold learning space</small></span></a>
+    <button class="search-trigger" id="open-search" type="button"><span>Search your library</span><kbd>⌘ K</kbd></button>
+    <nav id="studio-navigation" aria-label="Learning and practice"></nav>
+    <div class="sidebar-bottom"><span class="offline-badge" id="runtime-label">Desktop workspace</span><p>Speffz · M2 edges · 3-Style corners</p><button type="button" id="sidebar-backup">Back up your progress</button></div>
+  </aside>
+  <div class="workspace-shell">
+    <header class="workspace-header">
+      <button class="icon-button" id="toggle-sidebar" type="button" aria-label="Toggle sidebar" aria-expanded="true">☰</button>
+      <div class="workspace-heading"><span id="route-group">Your workspace</span><h1 id="route-title">Welcome back</h1></div>
+      <div class="header-actions"><button type="button" id="focus-toggle" hidden aria-pressed="false">Focus view</button><button id="header-save" class="save-status" type="button">Saved on this Mac</button></div>
+    </header>
+    <main id="workspace" tabindex="-1">
+      <section id="home-screen" class="home-screen" aria-label="Your practice dashboard">
+        <div class="dashboard-heading"><div><p class="eyebrow">SEE IT. UNDERSTAND IT. MAKE IT YOURS.</p><h2>A little discovery.<br>A lot more intuition.</h2><p>Your examples, memo pictures and practice, together.</p></div><span class="library-badge">Complete visual library</span></div>
+        <div class="dashboard-main">
+          <article class="continue-card">
+            <div class="continue-copy"><span class="card-kicker">YOUR NEXT SESSION</span><h3 id="resume-title">Make sense of the commutator.</h3><p id="resume-copy">Follow the outside sticker. See the interchange layer. Learn why the undo moves work.</p><button class="primary" id="resume-button" type="button">Start a visual example</button><button class="quiet" type="button" data-route="workshop">Try building one yourself</button></div>
+            <div class="home-cube-stage"><svg id="home-cube" role="img" aria-label="Three-dimensional cube. Drag to look around."></svg><span>Grab the cube to look around</span></div>
+          </article>
+          <article class="daily-card"><span class="card-kicker">SMALL CHALLENGES, REAL UNDERSTANDING</span><div class="quest-mark" aria-hidden="true">✦</div><h3>Your daily five</h3><p>Find a sticker, predict a turn, and test your intuition.</p><div class="quest-progress"><span id="home-xp">0 learning XP</span><span id="home-checkpoints">0 checkpoints</span></div><button type="button" data-route="challenges">Enter practice</button></article>
+        </div>
+        <div class="section-heading"><h3>Learn by doing</h3><button class="text-button" data-route="course" type="button">Open the complete course</button></div>
+        <div class="learning-cards">
+          <button type="button" class="learning-card" data-route="notation"><span class="tile-icon blue">FDR</span><strong>Read the cube</strong><span>Sticker addresses, Speffz letters, and what a turn actually moves.</span><small>FOUNDATIONS</small></button>
+          <button type="button" class="learning-card" data-route="walkthrough"><span class="tile-icon teal">[A, B]</span><strong>See why it works</strong><span>Five guided examples. Watch the insertion and interchange separately.</span><small>GUIDED DISCOVERY</small></button>
+          <button type="button" class="learning-card" data-route="cases"><span class="tile-icon violet">BP</span><strong>Explore any pair</strong><span>Your memo photo, six routes to compare, and a cube you can control.</span><small>378 ORDINARY CASES PER BUFFER</small></button>
+        </div>
+        <div class="dashboard-bottom">
+          <article class="memo-summary"><div class="section-heading"><h3>Your memory library</h3><button class="text-button" type="button" data-route="flashcards">Review your cards</button></div><div class="memo-counts"><button type="button" data-route="corner-memo"><strong id="corner-count">0</strong><span>corner images</span></button><button type="button" data-route="edge-memo"><strong id="edge-count">0</strong><span>edge sounds</span></button><button type="button" data-route="flashcards"><strong id="due-count">0</strong><span>cards ready to review</span></button></div><div id="memo-preview" class="memo-preview" aria-label="A few of your saved corner images"></div></article>
+          <article class="migration-card"><span class="card-kicker">KEEP EVERYTHING TOGETHER</span><h3>Bring your progress with you.</h3><p>Your browser and the Mac app save separately. Import a backup for your latest choices and lesson progress.</p><button type="button" data-route="backups">Progress & backups</button><small>Manual backups. No account required.</small></article>
+        </div>
+      </section>
+      <section id="backups-screen" class="backups-screen" hidden aria-labelledby="backup-heading">
+        <p class="eyebrow">YOUR WORK, ON YOUR TERMS</p><h2 id="backup-heading">Keep your discoveries.</h2><p class="section-description">Memo words, custom photos, flashcard reviews, lesson progress, and preferred algorithms travel together in one backup.</p>
+        <div class="backup-stats" id="backup-stats"></div>
+        <div class="backup-cards"><article><span class="tile-icon teal">↓</span><h3>Save a backup</h3><p>Export a JSON file to keep on your Mac, move to your phone, or upload to your GitHub backup.</p><button class="primary" id="export-studio" type="button">Export progress</button><p class="small" id="last-backup">No backup exported from this workspace yet.</p></article><article><span class="tile-icon blue">↥</span><h3>Import your latest progress</h3><p>Choose a backup from your browser, phone, or this app. Preview it before merging; newer saved changes are kept.</p><button id="import-studio" type="button">Choose a backup file</button><input type="file" id="backup-file" accept="application/json,.json" hidden><p class="small">Existing progress is merged, never reset.</p></article></div>
+        <div id="import-preview" class="import-preview" hidden><h3>Ready to merge</h3><p id="import-summary"></p><div><button type="button" class="primary" id="confirm-import">Merge this backup</button><button type="button" id="cancel-import">Cancel</button></div></div>
+        <p id="backup-status" class="backup-status" role="status" aria-live="polite"></p>
+        <article class="backup-notes"><h3>Continue from your old guide</h3><ol><li>In your browser guide, use <strong>Save my progress for phone</strong>. In Cube Pocket, choose <strong>Save → Download my backup</strong>.</li><li>Import that file here. The full Cube Pocket backup includes your memo pictures and all the lesson records it has captured.</li><li>Use the same export and import process whenever you move between the app and your phone.</li></ol><p>The repository also contains an earlier saved snapshot. It may be older than your browser progress.</p><button type="button" id="load-snapshot">Preview saved GitHub snapshot</button></article>
+        <article class="backup-notes"><h3>GitHub backups when you want them</h3><p>Export here, then replace <code>progress/latest.json</code> in your repository with that file. Your public repository makes uploaded progress public. Nothing is uploaded automatically.</p><a href="https://github.com/justinsuo/speffz-pocket/tree/main/progress" target="_blank" rel="noopener">Open your GitHub backup folder</a><p class="small" id="offline-explanation">The Mac app includes the complete offline library. Optional videos and external source pages still need an internet connection.</p></article>
+      </section>
+      <section id="lesson-screen" class="lesson-screen" hidden aria-label="Learning workspace"><div id="lesson-toolbar" class="lesson-toolbar"><p id="lesson-context"></p><div id="lesson-shortcuts"></div></div><div id="frame-loading" class="frame-loading" role="status">Opening your lesson…</div><iframe id="lesson-frame" title="Interactive cube lesson"></iframe><div id="frame-error" class="frame-error" hidden><h2>This lesson couldn’t open.</h2><p id="frame-error-message"></p><button id="frame-retry" type="button">Try again</button></div></section>
+    </main>
+    <footer class="workspace-footer"><span id="footer-location">Cube Studio</span><span id="footer-hint">⌘ K to find a lesson</span></footer>
+  </div>
+  <dialog id="command-dialog" aria-label="Find a lesson or practice tool"><div class="command-head"><input id="command-input" type="search" placeholder="Search lessons, memo, M2, twists…" aria-label="Search the library"><button type="button" id="close-search" aria-label="Close search">Esc</button></div><div id="command-results"></div><p class="command-foot">Type a topic. Use Tab and Enter to open a result.</p></dialog>
+  <div id="studio-toast" class="studio-toast" role="status" hidden></div>
+  <script src="data.js?v=1c03b61b4276"></script><script src="state.js?v=fa3f86d14604"></script><script src="desktop-progress.js?v=19656d16af9d"></script><script src="guides/corner-lab-assets/cube-visual.js?v=16af7c048db5"></script><script src="desktop-focus.js?v=e0010044932a"></script><script src="desktop.js?v=e076e44b3d9e"></script><script src="offline.js?v=a4095a2f9e3c"></script>
+</body></html>

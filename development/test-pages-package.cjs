@@ -9,6 +9,7 @@ const rootFlag = process.argv.indexOf('--root');
 const ROOT = rootFlag < 0 ? require('node:path').resolve(__dirname,'..') : path.resolve(process.argv[rootFlag + 1] || '.');
 const BASE = 'https://justinsuo.github.io/speffz-pocket/';
 const ROOT_FILES = [
+  'desktop.html', 'desktop.css', 'desktop.js', 'desktop-focus.js', 'desktop-progress.js', 'saved-progress.json',
   'index.html', 'styles.css', 'data.js', 'state.js', 'app.js', 'sync.js',
   'guide-bridge.js', 'manifest.webmanifest', 'sw.js', 'icon.svg',
   'icon-192.png', 'icon-512.png', 'commutator-examples.html',
@@ -110,7 +111,7 @@ function audit() {
     const text = fs.readFileSync(full, 'utf8');
     assert(!/\/Users\/|\/private\/tmp\/|\b(?:ghp_|github_pat_|sk-proj-)[A-Za-z0-9_]{12,}|siwc_bypass_bearer_token/.test(text), 'Private host path or credential material in ' + name);
     assert(!/https:\/\/[^\s"']+\.chatgpt\.site/.test(text), 'Runtime must not route to a separate private Sites app: ' + name);
-    assert(!/\blocation\.(?:href\s*=|replace\s*\(|assign\s*\()|\blocation\s*=/.test(text), 'Unexpected JavaScript redirect in ' + name);
+    assert(!/\blocation\.(?:href\s*=(?!=)|replace\s*\(|assign\s*\()|\blocation\s*=/.test(text), 'Unexpected JavaScript redirect in ' + name);
     if (name.endsWith('.html')) {
       const withoutScripts = text.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
       for (const m of withoutScripts.matchAll(/\b(?:src|href|poster)\s*=\s*["']([^"']+)["']/g)) { checkLocal(name, m[1], selected); references++; }

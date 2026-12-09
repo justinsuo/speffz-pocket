@@ -9,6 +9,7 @@ DEST=parser.parse_args().destination.resolve()
 if DEST == SOURCE or DEST in SOURCE.parents:raise SystemExit('Choose a separate destination directory.')
 DEST.mkdir(parents=True,exist_ok=True)
 files=['index.html','styles.css','data.js','state.js','app.js','sync.js','guide-bridge.js','manifest.webmanifest','sw.js','icon.svg','icon-192.png','icon-512.png','commutator-examples.html','lessons.css','lessons.js','lesson-data.js','lesson-cube.js','mechanism-model.js','mechanism-coach.js','mechanism-coach.css','learn.html','learn.js','learn.css','curriculum.js','challenge.html','challenges.js','challenges.css','offline.js','offline.css','offline-manifest.json','offline-documents.json']
+files += ['desktop.html','desktop.css','desktop.js','desktop-focus.js','desktop-progress.js','saved-progress.json']
 for name in files:
     if not (SOURCE/name).is_file():raise SystemExit('Missing runtime file: '+name)
 for name in files:shutil.copy2(SOURCE/name,DEST/name)

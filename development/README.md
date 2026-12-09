@@ -17,3 +17,5 @@ Private-host sync tests and backend configuration are intentionally not part of 
 `node development/validate-progress.cjs progress/latest.json` validates a saved snapshot against the real state model in isolated memory, checks its vocabulary/reviews/lesson records survive import unchanged, and prints counts without modifying browser progress.
 
 `build-desktop-guide.py` reproduces `guides/desktop/` from `source/desktop/` and `source/corner-lab/`, retaining the computer guide layout while reusing optimized `assets/` and injecting the shared hosted-progress bridge. Run this builder before rebuilding the offline manifest. `desktop-store-bridge.js` is hosted-only; the original local HTML keeps its legacy storage owner.
+
+Desktop checks: `node development/test-desktop-progress.cjs` and `node development/test-desktop-shell.cjs` (the latter needs Linkedom). The desktop host source is in `source/cube-desktop/`. Native builds copy only the runtime allowlist, compile for both Mac architectures, and verify the application signature. Browser and native app storage are separate; manual backup import/export is the supported transfer workflow.
