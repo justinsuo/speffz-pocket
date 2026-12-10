@@ -1,9 +1,9 @@
-"""Derive several verified teaching routes for every ordinary corner pair.
+"""Rank all distinct routes in the searched insertion/interchange family.
 
-Keep the existing lesson route first. Enumerate every pure three-move-insertion
-commutator, then add one-face-turn conjugates of those routes and of the
-generator's complete shortest-setup corpus. The results are teaching choices,
-not an exhaustive or finger-trick-optimized algorithm list.
+Enumerate pure three-move-insertion commutators, then add one-face-turn
+conjugates of those routes and of the generator's shortest-setup corpus.
+Preserve previously published IDs and constructions while ranking each target
+direction independently. These are not globally optimal finger-trick results.
 """
 from collections import Counter, defaultdict
 from copy import deepcopy
@@ -15,7 +15,6 @@ import generate_cases as g
 from verify_cases import verify_record
 
 HERE = Path(__file__).resolve().parent
-LIMIT = 6
 
 
 def candidate(record):
@@ -64,51 +63,62 @@ def route_pool():
     return pool
 
 
-def structure(route):
-    return route['B'][0][0], route['order'], route['A'][0][0], route['A'][1][0]
+def ranking_key(route):
+    """Prefer fewer turns, simple teaching blocks, then an R/U/D heuristic."""
+    expanded = g.expanded(route)
+    simple = g.simplify(expanded)
+    return (len(simple), len(route['setup']), len(expanded),
+            len({move[0] for move in simple}), sum(move[0] in 'FBL' for move in simple),
+            tuple(simple), tuple(expanded))
 
 
-def select_routes(original, choices):
-    """Show a short alternative first, then short routes with different blocks."""
-    current = candidate(original)
-    unique = {sequence_key(route): route for route in choices}
-    unique.pop(sequence_key(current), None)
-    remaining = sorted(unique.values(), key=g.score)
-    chosen = [current]
-    if remaining:
-        chosen.append(remaining.pop(0))
-    shortest = min(g.score(route)[0] for route in chosen + remaining)
-    while remaining and len(chosen) < LIMIT:
-        short = [route for route in remaining if g.score(route)[0] <= shortest + 2]
-        available = short or remaining
-        seen = {structure(route) for route in chosen}
-        layers = {route['B'][0][0] for route in chosen}
-        # Every choice remains within two turns of the shortest route found,
-        # when enough such choices exist. Favor a different working layer, then
-        # insertion axes / block order; otherwise take the shortest sequence.
-        next_route = min(available, key=lambda route: (
-            route['B'][0][0] in layers,
-            structure(route) in seen,
-            g.score(route),
-        ))
-        chosen.append(next_route)
-        remaining.remove(next_route)
-    assert len(chosen) >= 3
-    return chosen
+def all_routes(original, choices, previous):
+    """Deduplicate execution sequences without changing an old construction."""
+    unique = {}
+    for route in choices:
+        key = sequence_key(route)
+        if key not in unique or ranking_key(route) < ranking_key(unique[key]):
+            unique[key] = candidate(route)
+    ids = {}
+    for record in previous:
+        key = sequence_key(record)
+        assert key not in ids, ('Duplicate saved execution sequence', record['pair'])
+        ids[key] = record['id']
+        unique[key] = candidate(record)
+    key = sequence_key(original)
+    assert key not in ids or ids[key] == 'original'
+    unique[key] = candidate(original)
+    ids[key] = 'original'
+    return [(route, ids.get(key) or 'route-' + hashlib.sha256(
+        ' '.join(key).encode()).hexdigest()[:12])
+        for key, route in sorted(unique.items())]
 
 
 def pretty(moves):
     return ' '.join(move.replace("'", '′') for move in moves)
 
 
-def describe(record, route_id, index):
+def describe(record, route_id):
     record['id'] = route_id
-    record['name'] = ('Original lesson route' if index == 0 else
+    record['name'] = ('Original lesson route' if route_id == 'original' else
                       f"{record['interchangeFace']}-layer · {'insert' if record['order'] == 'AB' else 'interchange'} first")
     setup = f"{pretty(record['setup'])} setup" if record['setup'] else 'No setup'
     record['description'] = f"{setup} · {pretty(record['A'])} insertion · {pretty(record['B'])} interchange"
-    record['originalRoute'] = index == 0
+    record['originalRoute'] = route_id == 'original'
+    record['metrics'] = {'moves': record['moveCount'], 'setupMoves': len(record['setup']),
+                         'faces': sorted({move[0] for move in record['simplified']}), 'rotations': 0}
     return record
+
+
+def rank(records):
+    records.sort(key=ranking_key)
+    shortest = records[0]['moveCount']
+    for index, record in enumerate(records):
+        record['rank'] = index + 1
+        record['recommended'] = index == 0
+        record['quality'] = ('recommended' if index == 0 else
+                             'shortlist' if record['moveCount'] <= shortest + 2 else 'extended')
+    return records
 
 
 def verify_insertion(record):
@@ -127,59 +137,77 @@ def verify_insertion(record):
 
 def build():
     base = json.loads((HERE / 'cases.json').read_text())
+    previous_path = HERE / 'alternatives.json'
+    previous = json.loads(previous_path.read_text()) if previous_path.exists() else {'buffers': {}}
     pool = route_pool()
     output = {
-        'version': 1,
-        'method': 'Locally derived and independently verified insertion/interchange teaching routes. Choices are not an exhaustive list or a claim of finger-trick optimality.',
+        'version': 2,
+        'method': 'All distinct execution sequences found in the local search of three-move insertions, one-face interchanges and their setup conjugates, independently verified. This is not an exhaustive list of commutator families or a claim of global or finger-trick optimality.',
+        'ranking': {'metric': 'HTM',
+                    'description': 'Fewer simplified face turns first (a half-turn counts as one), then fewer setup moves, fewer teaching moves and fewer distinct faces. Further ties favor fewer executed F/B/L turns, a beginner heuristic preferring R/U/D turns rather than a measured speed claim. Remaining ties use a deterministic move-sequence order. Shortlist routes are within two turns of the shortest found for this pair. Saved preferences remain personal choices.',
+                    'criteria': ['simplified face turns', 'setup moves', 'teaching moves', 'distinct faces', 'F/B/L turns (R/U/D beginner heuristic)', 'move-sequence order']},
         'buffers': {},
     }
-    report = {'maximumChoices': LIMIT, 'buffers': {}, 'allExactStickerCycles': 'pass',
+    report = {'buffers': {}, 'allExactStickerCycles': 'pass',
               'independentCubieModel': 'pass', 'insertionLayerPreserved': 'pass',
-              'reverseRoutesAreExactInverses': 'pass', 'originalLessonRoutesPreserved': 'pass'}
+              'reverseRoutesAreExactInverses': 'pass', 'originalLessonRoutesPreserved': 'pass',
+              'rankedBestFoundFirst': 'pass', 'allPoolSequencesIncluded': 'pass',
+              'previousIdsAndExecutionsPreserved': 'pass'}
     for buffer_name, buffer in base['buffers'].items():
         cases = {}
-        for pair, original in buffer['cases'].items():
+        previous_cases = previous['buffers'].get(buffer_name, {}).get('cases', {})
+        for pair, original in sorted(buffer['cases'].items()):
             if pair in cases:
                 continue
             permutation = g.algorithm(original['expanded'])
             choices = list(pool[permutation].values())
             inverse_permutation = g.algorithm(g.inverse(original['expanded']))
             choices += [reverse(route) for route in pool[inverse_permutation].values()]
-            # Select the same set for both orders, so reversing a chosen route
-            # never silently switches to a different insertion or working layer.
-            routes = select_routes(original, choices)
+            # IDs are anchored to the alphabetically first pair direction, not
+            # its display rank. Both directions keep exactly inverse executions.
+            routes = all_routes(original, choices, previous_cases.get(pair, []))
             forwards, backwards = [], []
-            for index, route in enumerate(routes):
-                route_id = 'original' if index == 0 else 'route-' + hashlib.sha256(
-                    ' '.join(sequence_key(route)).encode()).hexdigest()[:12]
-                if index == 0:
+            for route, route_id in routes:
+                if route_id == 'original':
                     forward_record = deepcopy(original)
                     reverse_record = deepcopy(buffer['cases'][pair[::-1]])
                 else:
                     forward_record = g.make_record(route, pair, buffer_name, buffer['letter'])
                     reverse_record = g.make_record(reverse(route), pair[::-1], buffer_name, buffer['letter'])
-                forwards.append(describe(forward_record, route_id, index))
-                backwards.append(describe(reverse_record, route_id, index))
-            cases[pair], cases[pair[::-1]] = forwards, backwards
+                forwards.append(describe(forward_record, route_id))
+                backwards.append(describe(reverse_record, route_id))
+            cases[pair], cases[pair[::-1]] = rank(forwards), rank(backwards)
 
+        preserved = 0
         for pair, records in cases.items():
-            assert 3 <= len(records) <= LIMIT
+            assert len(records) >= 3
+            assert len({record['id'] for record in records}) == len(records)
             assert len({tuple(record['simplified']) for record in records}) == len(records)
+            assert records == sorted(records, key=ranking_key)
             for record in records:
                 verify_record(record, buffer['letter'])
                 verify_insertion(record)
                 matching = next(r for r in cases[pair[::-1]] if r['id'] == record['id'])
                 assert matching['expanded'] == g.inverse(record['expanded'])
-            assert records[0]['expanded'] == buffer['cases'][pair]['expanded']
+            by_id = {record['id']: record for record in records}
+            assert by_id['original']['expanded'] == buffer['cases'][pair]['expanded']
+            for old in previous_cases.get(pair, []):
+                assert old['id'] in by_id, (buffer_name, pair, old['id'])
+                assert by_id[old['id']]['expanded'] == old['expanded'], (buffer_name, pair, old['id'])
+                preserved += 1
         assert len(cases) == 378
         output['buffers'][buffer_name] = {'cases': dict(sorted(cases.items()))}
         report['buffers'][buffer_name] = {
             'pairs': len(cases), 'routes': sum(map(len, cases.values())),
-            'choiceCounts': dict(Counter(map(len, cases.values()))),
+            'choiceCounts': dict(sorted(Counter(map(len, cases.values())).items())),
+            'minimumChoices': min(map(len, cases.values())), 'maximumChoices': max(map(len, cases.values())),
+            'previousRoutesPreserved': preserved,
+            'qualityCounts': dict(Counter(record['quality'] for records in cases.values() for record in records)),
             'pairsWithShorterRouteThanOriginal': sum(
-                min(record['moveCount'] for record in records) < records[0]['moveCount']
+                records[0]['moveCount'] < next(record['moveCount'] for record in records if record['originalRoute'])
                 for records in cases.values()),
         }
+    report['maximumChoices'] = max(item['maximumChoices'] for item in report['buffers'].values())
     serialized = json.dumps(output, ensure_ascii=False, separators=(',', ':'))
     (HERE / 'alternatives.json').write_text(serialized + '\n')
     (HERE / 'alternatives-data.js').write_text('window.CORNER_ALTERNATIVES=' + serialized + ';\n')

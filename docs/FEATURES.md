@@ -27,3 +27,7 @@ The original twelve in-conversation labs are retained under `archive/labs/`. Som
 ## Desktop guide publication — December 4, 2026
 
 The familiar computer `3style-corner-guide.html` is published at `guides/desktop/3style-corner-guide.html`, alongside its M2 memo-grid companion and visual atlas. It includes saved corner photos in target selection and worked examples, picture reselection/custom uploads, and six independently verified commutator choices for each of378ordinary pairs per buffer. Preferred routes save per ordered pair and buffer; reversing a preview uses its exact inverse. The existing expanded guide and corner-twist/full-solve helpers remain available.
+
+## Ranked algorithm choices — December 9, 2026
+
+Each ordinary pair now offers its complete searched set of verified insertion/interchange constructions. Recommendations use simplified face-turn count followed by setup length and teaching simplicity; they do not claim a global optimum or predict execution time. Shortlist cards compare moves, setup, working layer and turn faces. All other searched routes can be expanded, previewed and saved. The recommended default is distinct from the user’s saved choice; reordering retains all prior route IDs and exact algorithms. Both the desktop and expanded phone guides expose the same choices.

@@ -2,7 +2,7 @@
 
 These three files preserve the original computer guides:
 
-- `3style-corner-guide.html`: the visual 3-Style teacher, shared corner memo pictures, guided scramble/trace/solve examples and six selectable constructions per valid pair.
+- `3style-corner-guide.html`: the visual 3-Style teacher, shared corner memo pictures, guided scramble/trace/solve examples and ranked selectable constructions per valid pair.
 - `m2-edge-guide.html`: the M2 teacher and the desktop's existing memo grids and picture chooser.
 - `3style-visual-atlas.html`: the visual ordinary-case atlas.
 

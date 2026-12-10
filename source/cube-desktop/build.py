@@ -16,7 +16,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parent
 WORKSPACE = ROOT.parent
-VERSION = "1.0.2"
+VERSION = "1.0.3"
 
 
 def run(*args, **kwargs):

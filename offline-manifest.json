@@ -1,8 +1,8 @@
 {
   "format": "cube-pocket-offline",
   "version": 1,
-  "revision": "0b51b92a23d0bb6d81d5",
-  "bytes": 48561402,
+  "revision": "c324f36a413c084c7c16",
+  "bytes": 76216883,
   "resources": [
     {
       "path": "app.js",
@@ -971,13 +971,13 @@
     },
     {
       "path": "desktop.html",
-      "size": 9829,
-      "sha256": "3f57b20f7c7c5b1843b6fc91f0e79a522699377d79004c76acda174fa35b03d4"
+      "size": 9832,
+      "sha256": "6056aab4dbd575fe427093c0262383252c2a6edce427a7209aceffaa5bdf14f3"
     },
     {
       "path": "desktop.js",
-      "size": 22598,
-      "sha256": "e076e44b3d9ed77d8a9a70db6b9225134041ca6546abd77ffe3be9c8dd6801f6"
+      "size": 22607,
+      "sha256": "2f10d386c06851aa6ce9defe98c7bf7c78cb2f98e44d93b7b65acb1d53100b65"
     },
     {
       "path": "guide-bridge.js",
@@ -986,8 +986,8 @@
     },
     {
       "path": "guides/3style-corner-guide.html",
-      "size": 150691,
-      "sha256": "92a0c25f3b8075a865c89d75cef91faa75ffa69f8e7990cfab7f4af81f8e1242"
+      "size": 151216,
+      "sha256": "f0cf66af6e3c223fcdf9e1a14fc97e9cda14442797153752277648843a9ceb47"
     },
     {
       "path": "guides/3style-visual-atlas.html",
@@ -995,9 +995,14 @@
       "sha256": "a48e2e94a41c7a679a981b74292302e7d90d324554ea431d9e21e8767d5bdee0"
     },
     {
+      "path": "guides/corner-lab-assets/algorithm-options.css",
+      "size": 3953,
+      "sha256": "9e1a0aceca118f22ab48809796e4d9bf7c626821bf312c162d031169da319fd2"
+    },
+    {
       "path": "guides/corner-lab-assets/alternatives-data.js",
-      "size": 4652015,
-      "sha256": "125a93d26a7c899c5efbf0519b01815225c8f77410aee23844a5ac5be5453b96"
+      "size": 18472924,
+      "sha256": "573893e0dc1757576bb823b69f529a7115a8403161da5894890f6933b712c85a"
     },
     {
       "path": "guides/corner-lab-assets/atlas-app.js",
@@ -1071,8 +1076,8 @@
     },
     {
       "path": "guides/corner-lab-assets/guide.js",
-      "size": 36185,
-      "sha256": "d0764847bd930540b8531e1c78dd704af65dd0a7272f4cae756ed76ca97e2f6b"
+      "size": 39355,
+      "sha256": "5586317565b23c3351b0f39b564800dafb025cd2bc703f14d01101b133706914"
     },
     {
       "path": "guides/corner-lab-assets/memo-host.js",
@@ -1126,8 +1131,8 @@
     },
     {
       "path": "guides/desktop/3style-corner-guide.html",
-      "size": 136317,
-      "sha256": "d75f9ac90ccd9271c38865f25d927a55d51924713cc8442b73aec80f3dce5f00"
+      "size": 136660,
+      "sha256": "817cfaa1c22d621f31c2da009999ad405d716c3ec57ac924c53d75caef0e51e0"
     },
     {
       "path": "guides/desktop/3style-visual-atlas.html",
@@ -1136,13 +1141,13 @@
     },
     {
       "path": "guides/desktop/corner-lab-assets/algorithm-options.css",
-      "size": 2371,
-      "sha256": "18f246da00067e0a824b3a4e880ed37718b1cce9d118797d810f34b02ceda8e9"
+      "size": 3953,
+      "sha256": "9e1a0aceca118f22ab48809796e4d9bf7c626821bf312c162d031169da319fd2"
     },
     {
       "path": "guides/desktop/corner-lab-assets/alternatives-data.js",
-      "size": 4652015,
-      "sha256": "125a93d26a7c899c5efbf0519b01815225c8f77410aee23844a5ac5be5453b96"
+      "size": 18472924,
+      "sha256": "573893e0dc1757576bb823b69f529a7115a8403161da5894890f6933b712c85a"
     },
     {
       "path": "guides/desktop/corner-lab-assets/atlas-app.js",
@@ -1216,8 +1221,8 @@
     },
     {
       "path": "guides/desktop/corner-lab-assets/guide.js",
-      "size": 36185,
-      "sha256": "d0764847bd930540b8531e1c78dd704af65dd0a7272f4cae756ed76ca97e2f6b"
+      "size": 39355,
+      "sha256": "5586317565b23c3351b0f39b564800dafb025cd2bc703f14d01101b133706914"
     },
     {
       "path": "guides/desktop/corner-lab-assets/memo-host.js",
@@ -1291,8 +1296,8 @@
     },
     {
       "path": "index.html",
-      "size": 10277,
-      "sha256": "558e48b78ea2b292c0efa596135b9e8f96cf29bf167ec557e508158b07d5c92f"
+      "size": 10283,
+      "sha256": "e87c1d3677515d0674e09f04daa110776a7daccb51cd00df819c01f642dc4f60"
     },
     {
       "path": "learn.css",
@@ -1351,8 +1356,8 @@
     },
     {
       "path": "offline-documents.json",
-      "size": 2508267,
-      "sha256": "71c01e0c3076f786cbf0159eb7314dc24f0a24a04f943ce635a4e24c84472a59"
+      "size": 2509169,
+      "sha256": "a78b2d20b49236efaa2433ab66d6158363277893ad8a3d01ba437512125c6750"
     },
     {
       "path": "offline.css",

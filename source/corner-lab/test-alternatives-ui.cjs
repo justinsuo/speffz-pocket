@@ -26,12 +26,30 @@ async function importBackup(t,data){
     const cases=D.buffers[buffer].cases;assert.equal(Object.keys(cases).length,378);
     for(const[pair,routes]of Object.entries(cases)){
       assert(routes.length>=2,`${buffer}/${pair} needs a genuine choice`);
-      assert.equal(routes[0].id,'original');assert.equal(new Set(routes.map(r=>r.id)).size,routes.length);
+      assert(routes.some(r=>r.id==='original'),'Original teaching route must remain available by stable ID');
+      assert.equal(routes[0].recommended,true);assert.equal(routes.filter(r=>r.recommended).length,1);
+      assert.deepEqual(plain(routes.map(r=>r.rank)),routes.map((_,i)=>i+1));
+      assert.equal(new Set(routes.map(r=>r.id)).size,routes.length);
       assert.equal(new Set(routes.map(r=>r.simplified.join(' '))).size,routes.length,`${buffer}/${pair} repeats an algorithm`);
     }
   }
+  assert.equal(D.version,2);
   assert(!D.buffers.UBL.cases.EN,'EN includes the UBL buffer corner and is not an ordinary UBL case');
-  assert(debug.select('UFR','EN',false));const en=D.buffers.UFR.cases.EN,alternate=en[1];
+  assert(debug.select('UFR','EN',false));const en=D.buffers.UFR.cases.EN,alternate=en.find(r=>r.id==='route-263f1955f668');
+  assert(alternate,'Previously saved EN route must retain its stable ID');
+  assert.deepEqual(plain(alternate.expanded),['B2','L','B2','L',"F'","L'",'B2','L','F',"L'","L'",'B2'],'Legacy EN route must retain its exact teaching sequence');
+  assert.equal(debug.getState().algorithmId,en[0].id);assert.equal(debug.getState().preferredId,null);
+  assert(!el('algorithm-save').disabled,'A recommendation is not already a saved choice');
+  assert.match(el('algorithm-status').textContent,/not saved a choice/);
+  assert.equal(el('algorithm-options').querySelectorAll('.algorithm-preferred').length,0);
+  assert.equal(el('algorithm-options').querySelectorAll('.algorithm-recommended').length,1);
+  const gridCell=pair=>el('case-grid').querySelector(`[data-pair="${pair}"]`);
+  const visibleCards=()=>[...el('algorithm-options').children].filter(n=>n.classList.contains('algorithm-card'));
+  assert.equal(visibleCards().length,6,'Long shortlists must not push the case grid out of reach');
+  assert(!el('algorithm-options').querySelector('.algorithm-more').open);
+  assert.equal(gridCell('EN').dataset.routeId,en[0].id);
+  assert.match(el('algorithm-choice').options[0].textContent,/#1.*turns.*setup.*Recommended/);
+  assert.match(el('algorithm-order').textContent,/Faces used:/);
   assert.equal(el('algorithm-choice').options.length,en.length);
   assert.equal(el('algorithm-options').querySelectorAll('[data-algorithm-id]').length,en.length);
   assert.match(el('algorithm-count').textContent,/EN/);
@@ -39,6 +57,7 @@ async function importBackup(t,data){
   selectRoute(t,alternate.id);
   assert.equal(debug.getState().algorithmId,alternate.id);assert.deepEqual(plain(debug.getState().moves),plain(alternate.expanded));
   assert.notEqual(debug.getState().preferredId,alternate.id,'Trying a route must not silently save a preference');
+  assert.equal(gridCell('EN').dataset.routeId,en[0].id,'Previewing cannot change the grid starting route');
   assert.deepEqual(plain(JSON.parse(t.storage.get(key)).progress),beforeLearning,'Route selection must preserve learning progress');
   fire('hint-insertion');fire('hint-interchange');
   const pretty=moves=>moves.map(m=>m.replace("'",'′')).join(' ');
@@ -46,12 +65,14 @@ async function importBackup(t,data){
   fire('algorithm-insertion');assert.equal(debug.getState().kind,'partial');assert.deepEqual(plain(debug.getState().moves),plain([...alternate.setup,...alternate.A]));
   fire('return-case');fire('algorithm-interchange');assert.equal(debug.getState().kind,'partial');assert.deepEqual(plain(debug.getState().moves),plain([...alternate.setup,...alternate.B]));fire('return-case');
   fire('algorithm-full');assert.equal(debug.getState().kind,'case');assert.deepEqual(plain(debug.getState().moves),plain(alternate.expanded));
-  fire('finish');assert.match(el('player-status').textContent,/Exact three-cycle complete/);
+  el('start-mode').value='effect';fire('start-mode','change');fire('finish');assert.match(el('player-status').textContent,/Exact three-cycle complete/);
   el('start-mode').value='solve';fire('start-mode','change');fire('finish');assert.match(el('player-status').textContent,/All pieces solved/);
   fire('algorithm-save');assert.equal(debug.getState().preferredId,alternate.id);assert.equal(JSON.parse(t.storage.get(key)).preferred.UFR.EN,alternate.id);
+  assert.equal(gridCell('EN').dataset.routeId,alternate.id);assert.match(gridCell('EN').getAttribute('aria-label'),/your saved choice/);
+  assert(el('algorithm-save').disabled);assert.equal(el('algorithm-options').querySelectorAll('.algorithm-preferred').length,1);
   debug.select('UFR','BP',false);debug.select('UFR','EN',false);assert.equal(debug.getState().algorithmId,alternate.id,'Returning to a pair restores the saved preference');assert.deepEqual(plain(debug.getState().moves),plain(alternate.expanded),'The player must execute the same preferred route shown by the selector');
   const reloaded=mount(Object.fromEntries(t.storage));assert.equal(reloaded.debug.getState().algorithmId,alternate.id);assert.deepEqual(plain(reloaded.debug.getState().moves),plain(alternate.expanded));assert.equal(reloaded.el('mark-learning').getAttribute('aria-pressed'),'true');
-  fire('inverse-pair');assert.equal(debug.getState().pair,'NE');assert.equal(debug.getState().algorithmId,alternate.id);assert.equal(debug.getState().preferredId,'original','Trying the inverse must not silently replace the reverse pair preference');assert.deepEqual(plain(debug.getState().moves),plain(window.CubeLab.inverse(alternate.expanded)),'Reverse target order must reverse the exact route being compared');debug.select('UFR','EN',false);
+  fire('inverse-pair');assert.equal(debug.getState().pair,'NE');assert.equal(debug.getState().algorithmId,alternate.id);assert.equal(debug.getState().preferredId,null,'Trying the inverse must not silently save a reverse pair preference');assert.deepEqual(plain(debug.getState().moves),plain(window.CubeLab.inverse(alternate.expanded)),'Reverse target order must reverse the exact route being compared');debug.select('UFR','EN',false);
   fire('reset');fire('play');selectRoute(t,en[2]?.id||'original');await t.flush();assert.equal(debug.getState().step,0,'Switching routes cancels an in-flight animation');
   const original=el('algorithm-options').querySelector('[data-algorithm-id="original"]');fire(original);assert.equal(debug.getState().algorithmId,'original');
   const ufrBP=D.buffers.UFR.cases.BP[1],ublBP=D.buffers.UBL.cases.BP[1];
@@ -66,6 +87,31 @@ async function importBackup(t,data){
   fire('export-progress');const exported=JSON.parse(await t.exports.at(-1).text());assert.equal(exported.preferred.UFR.EN,alternate.id);assert.equal(exported.preferred.UBL.BP,ublBP.id);
   const restored=mount();await importBackup(restored,exported);restored.debug.select('UFR','EN',false);assert.equal(restored.debug.getState().algorithmId,alternate.id);assert.deepEqual(plain(restored.debug.getState().moves),plain(alternate.expanded));restored.debug.select('UBL','BP',false);assert.equal(restored.debug.getState().algorithmId,ublBP.id);assert.deepEqual(plain(restored.debug.getState().moves),plain(ublBP.expanded));
   const oldBackup={format:'three-style-corner-learning',version:1,buffer:'UFR',pair:'EN',progress:{UFR:{EN:'fluent'},UBL:{}}};await importBackup(restored,oldBackup);assert.equal(JSON.parse(restored.storage.get(key)).preferred.UBL.BP,ublBP.id,'Old backups must not erase existing route choices');
-  const unknown={version:1,buffer:'UFR',pair:'EN',progress:{UFR:{EN:'learning'},UBL:{}},preferred:{UFR:{EN:'removed-algorithm',ZZ:'original'},UBL:{BP:'invalid'}}};const invalid=mount({[key]:JSON.stringify(unknown)});assert.equal(invalid.debug.getState().algorithmId,'original');assert.equal(invalid.el('mark-learning').getAttribute('aria-pressed'),'true');
-  console.log('PASS: all valid pairs have distinct choices; EN route comparison and ingredient previews; exact cycle and inverse solve; explicit per-pair/per-buffer preferences; reload/export/import compatibility; stale-animation cancellation; fixed-lesson labels.');
+  const unknown={version:1,buffer:'UFR',pair:'EN',progress:{UFR:{EN:'learning'},UBL:{}},preferred:{UFR:{EN:'removed-algorithm',ZZ:'original'},UBL:{BP:'invalid'}}};const invalid=mount({[key]:JSON.stringify(unknown)});assert.equal(invalid.debug.getState().algorithmId,D.buffers.UFR.cases.EN[0].id);assert.equal(invalid.debug.getState().preferredId,null);assert.equal(invalid.el('mark-learning').getAttribute('aria-pressed'),'true');
+  // Recommendations can change order; an explicitly saved original remains authoritative.
+  const reordered=Object.entries(D.buffers.UFR.cases).find(([,routes])=>routes[0].id!=='original');assert(reordered,'Exercise a case whose recommendation differs from the original');
+  const [reorderedPair,reorderedRoutes]=reordered;
+  await importBackup(restored,{format:'three-style-corner-learning',version:1,buffer:'UFR',pair:reorderedPair,progress:{UFR:{},UBL:{}},preferred:{UFR:{[reorderedPair]:'original'},UBL:{}}});
+  restored.debug.select('UFR',reorderedPair,false);assert.equal(restored.debug.getState().algorithmId,'original');assert.equal(restored.debug.getState().preferredId,'original');
+  assert.deepEqual(plain(restored.debug.getState().moves),plain(reorderedRoutes.find(r=>r.id==='original').expanded));
+  assert.equal(restored.el('case-grid').querySelector(`[data-pair="${reorderedPair}"]`).dataset.routeId,'original');
+  // A saved or previewed route outside the first six stays above the collapsed drawer.
+  const [extendedPair,extendedRoutes]=Object.entries(D.buffers.UFR.cases).find(([,routes])=>routes.some(r=>r.quality==='extended'));
+  const extended=extendedRoutes.find(r=>r.quality==='extended');debug.select('UFR',extendedPair,false);
+  const card=id=>el('algorithm-options').querySelector(`[data-route-id="${id}"]`);
+  assert(card(extended.id).closest('.algorithm-more'),'Unselected longer routes start in the drawer');
+  el('algorithm-options').querySelector('.algorithm-more').open=true;
+  selectRoute(t,extended.id);assert(!card(extended.id).closest('.algorithm-more'),'Preview stays visible');
+  assert.equal(visibleCards().length,7);assert(el('algorithm-options').querySelector('.algorithm-more').open,'Keep comparison drawer open while trying routes');
+  fire('algorithm-save');selectRoute(t,extendedRoutes[0].id);assert(!card(extended.id).closest('.algorithm-more'),'Saved longer choice stays visible');
+  assert(card(extended.id).querySelector('.algorithm-preferred'));assert.match(card(extended.id).textContent,/Longer option/);
+  assert.equal(gridCell(extendedPair).dataset.routeId,extended.id,'Grid follows saved route while recommendation is previewed');
+  assert.equal(el('algorithm-options').querySelectorAll('[data-algorithm-id]').length,extendedRoutes.length,'Every route remains accessible');
+  // Inverting is an exact preview even when the reverse case has its own saved choice.
+  const reversePair=extendedPair.split('').reverse().join(''),reverseRoutes=D.buffers.UFR.cases[reversePair],reverseChoice=reverseRoutes.find(r=>r.id!==extended.id);
+  debug.select('UFR',reversePair,false);selectRoute(t,reverseChoice.id);fire('algorithm-save');
+  debug.select('UFR',extendedPair,false);fire('inverse-pair');assert.equal(debug.getState().algorithmId,extended.id);assert.equal(debug.getState().preferredId,reverseChoice.id);
+  assert.deepEqual(plain(debug.getState().moves),plain(window.CubeLab.inverse(extended.expanded)));debug.select('UFR',reversePair,false);assert.equal(debug.getState().algorithmId,reverseChoice.id);
+  const template=fs.readFileSync(path.join(__dirname,'guide-shell.html'),'utf8');assert.match(template,/Fewer moves isn’t always faster/);assert.match(template,/https:\/\/blddb.github.io\/docs\/en\//);
+  console.log('PASS: ranked recommendations distinct from saved choices; first-six comparison with retained longer routes; stable original and legacy IDs; all valid pairs have distinct choices; EN route comparison and ingredient previews; exact cycle and inverse solve; explicit per-pair/per-buffer preferences; reload/export/import compatibility; stale-animation cancellation; fixed-lesson labels.');
 })().catch(error=>{console.error(error);process.exitCode=1;});

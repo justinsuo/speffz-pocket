@@ -1,19 +1,59 @@
 {
-  "maximumChoices": 6,
   "buffers": {
     "UFR": {
       "pairs": 378,
-      "routes": 2268,
+      "routes": 7840,
       "choiceCounts": {
-        "6": 378
+        "15": 10,
+        "16": 12,
+        "17": 32,
+        "18": 66,
+        "19": 46,
+        "20": 56,
+        "21": 32,
+        "22": 52,
+        "23": 4,
+        "24": 26,
+        "25": 2,
+        "26": 2,
+        "29": 2,
+        "30": 36
+      },
+      "minimumChoices": 15,
+      "maximumChoices": 30,
+      "previousRoutesPreserved": 7840,
+      "qualityCounts": {
+        "recommended": 378,
+        "shortlist": 6494,
+        "extended": 968
       },
       "pairsWithShorterRouteThanOriginal": 4
     },
     "UBL": {
       "pairs": 378,
-      "routes": 2268,
+      "routes": 7862,
       "choiceCounts": {
-        "6": 378
+        "15": 10,
+        "16": 14,
+        "17": 38,
+        "18": 60,
+        "19": 40,
+        "20": 58,
+        "21": 30,
+        "22": 54,
+        "24": 26,
+        "25": 4,
+        "27": 4,
+        "28": 4,
+        "30": 36
+      },
+      "minimumChoices": 15,
+      "maximumChoices": 30,
+      "previousRoutesPreserved": 7862,
+      "qualityCounts": {
+        "recommended": 378,
+        "shortlist": 6524,
+        "extended": 960
       },
       "pairsWithShorterRouteThanOriginal": 2
     }
@@ -22,5 +62,9 @@
   "independentCubieModel": "pass",
   "insertionLayerPreserved": "pass",
   "reverseRoutesAreExactInverses": "pass",
-  "originalLessonRoutesPreserved": "pass"
+  "originalLessonRoutesPreserved": "pass",
+  "rankedBestFoundFirst": "pass",
+  "allPoolSequencesIncluded": "pass",
+  "previousIdsAndExecutionsPreserved": "pass",
+  "maximumChoices": 30
 }

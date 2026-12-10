@@ -6,7 +6,19 @@ for(const id of ['algorithm-choice','algorithm-save','algorithm-options','cm-tar
 for(const file of ['../../state.js','../../guide-bridge.js','desktop-store-bridge.js','corner-lab-assets/alternatives-data.js','corner-lab-assets/corner-memo.js'])assert(html.includes(file),file);
 assert(html.indexOf('../../guide-bridge.js')<html.indexOf('corner-lab-assets/corner-memo.js'));
 const window={};vm.runInNewContext(fs.readFileSync(path.join(DESKTOP,'corner-lab-assets/alternatives-data.js'),'utf8'),{window});
-for(const buffer of ['UFR','UBL']){const cases=window.CORNER_ALTERNATIVES.buffers[buffer].cases;assert.equal(Object.keys(cases).length,378);for(const list of Object.values(cases))assert.equal(list.length,6);}
+let routeCount=0;
+assert.equal(window.CORNER_ALTERNATIVES.version,2);
+for(const buffer of ['UFR','UBL']){
+ const cases=window.CORNER_ALTERNATIVES.buffers[buffer].cases;assert.equal(Object.keys(cases).length,378);
+ for(const list of Object.values(cases)){
+  assert(list.length>6,'Expanded choices for every ordinary pair');
+  assert(list[0].recommended,'Recommendation first');
+  assert.equal(list.filter(c=>c.recommended).length,1);
+  assert(list.some(c=>c.id==='original'),'Original route preserved');
+  for(let i=1;i<list.length;i++)assert(list[i-1].metrics.moves<=list[i].metrics.moves,'Shortest moves first');
+  routeCount+=list.length;
+ }
+}
 const m2=fs.readFileSync(path.join(DESKTOP,'m2-edge-guide.html'),'utf8');
 const photos=JSON.parse(m2.match(/<script type="application\/json" id="memo-photo-data">(.*?)<\/script>/s)[1]);
 for(const [word,photo]of Object.entries(photos)){assert(photo.src.startsWith('../../assets/'),word);assert(fs.existsSync(path.resolve(DESKTOP,photo.src)),photo.src);}
@@ -25,4 +37,4 @@ for(const f of ['cases-data.js','examples-data.js','cube-visual.js','guide.js'])
 assert.deepEqual(JSON.parse(storage.get('three-style-corner-learning-v1')).preferred,prefs);
 ctx.window.CornerGuideDebug.select('UFR','EN',false);
 assert.deepEqual(JSON.parse(storage.get('three-style-corner-learning-v1')).preferred,prefs);
-console.log('PASS desktop publication: original interface, all4536routes, optimized photos, sibling memo bridge, app links, existing twist helper, and cross-guide preference preservation.');
+console.log(`PASS desktop publication: ${routeCount} ranked routes, optimized photos, sibling memo bridge, app links, existing twist helper, and cross-guide preference preservation.`);

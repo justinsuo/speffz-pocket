@@ -6,7 +6,7 @@ A visual, offline-capable Rubik’s Cube blindfold-learning app: M2 edges, corne
 
 ## Desktop app
 
-[Open the desktop workspace](https://justinsuo.github.io/speffz-pocket/desktop.html) or [download Cube Studio for macOS](https://github.com/justinsuo/speffz-pocket/releases/tag/v1.0.2).
+[Open the desktop workspace](https://justinsuo.github.io/speffz-pocket/desktop.html) or [download Cube Studio for macOS](https://github.com/justinsuo/speffz-pocket/releases/tag/v1.0.3).
 
 Cube Studio is a native Mac app with an organized sidebar, focused lesson screens, quick search (Command-K), full A–X memo grids, flashcards, progress dashboard, and native backup import/export. All lessons, cube animations and images are bundled for offline use. Optional videos and external websites still need internet. Edge speech uses an installed device voice.
 
@@ -19,7 +19,7 @@ Browser progress and native-app progress are separate. Import a full Cube Pocket
 - The complete maintained HTML/CSS/JavaScript application, its offline worker, and all optimized picture assets.
 - M2 setups, C/W and I/S exception practice, parity, notation and Speffz addresses.
 - Corner 3-Style construction, five guided examples, scramble/trace/solve lessons, corner twists, orientation pairs, and the matching M2 + UFR parity finish.
-- The desktop `3style-corner-guide.html` interface, with memo-photo selection inside lessons and six selectable algorithms for every ordinary case in each supported corner buffer (4,536 verified constructions). Preferred algorithms save per pair and buffer. Every example shows its saved memo photo or a clearly labeled pictured suggestion beside the animated cube; suggestions are saved only when chosen.
+- The desktop `3style-corner-guide.html` interface, with memo-photo selection inside lessons and 15–30 ranked, selectable algorithms for every ordinary case in each supported corner buffer (15,702 verified routes across UFR and UBL). The recommendation appears first; shorter alternatives form a shortlist and every searched route remains available. Ranking uses executed face-turn count, then setup/teaching simplicity, with R/U/D turns favored in ties—not measured execution speed or a global optimum. Preferred algorithms save per pair and buffer, and existing favorites remain intact. Every example shows its saved memo photo or a clearly labeled pictured suggestion beside the animated cube; suggestions are saved only when chosen.
 - The 378 ordinary-case explorer for each supported corner buffer; teaching constructions and independent verification tools.
 - A 12-chapter course, 111 practice questions, review schedules and learning checkpoints.
 - Separate A–X edge-sound and corner-image vocabulary grids, custom choices, reselection, and 3,550 pictured corner options.
