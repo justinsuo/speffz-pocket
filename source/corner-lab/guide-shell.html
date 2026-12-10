@@ -47,7 +47,7 @@
       <label>Starting state<select id="start-mode"><option value="effect">From solved · inspect the cycle</option><option value="solve" selected>From scramble · solve this pair</option></select></label>
       <label>Playback speed<select id="speed"><option value="0.25">0.25× · very slow</option><option value="0.5" selected>0.5× · slow</option><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="3">3×</option></select></label>
       <label class="check"><input id="layer-highlight" type="checkbox">Outline the interchange layer</label>
-      <label class="check"><input id="xray-view" type="checkbox">See 1, 2, 3 through cube</label>
+      <label>Sticker tracking<select id="tracking-mode"><option value="normal">Visible stickers</option><option value="labels">Show hidden numbers · solid cube</option><option value="transparent">Transparent cube</option></select></label>
     </div>
     <div id="case-scramble" class="case-scramble" aria-labelledby="scramble-title">
       <div class="scramble-heading"><div><span class="kicker">Your exact practice case</span><h4 id="scramble-title">Scramble → trace BP → solve BP</h4></div><span id="scramble-mode-note" class="small" role="status"></span></div>
@@ -58,7 +58,7 @@
       <p class="small">This is a focused practice scramble: the inverse of the complete selected algorithm, including its setup. Alternative algorithms for the same pair create the same starting state. The numbered stickers keep their identities throughout the solve.</p>
     </div>
     <div class="scene">
-      <div class="cube-area"><div id="phase-now" class="phase-now" aria-live="polite"></div><svg id="cube" role="img" aria-label="Animated cube. Drag to change the viewpoint."></svg><p class="small xray-key">With see-through tracking on, <strong>BACK + a dashed badge</strong> means the numbered sticker is behind the cube.</p><div class="camera-controls"><span>Drag to look around · or</span><button class="button quiet" id="view-front" type="button">Front / top</button><button class="button quiet" id="view-back" type="button">Back / bottom</button></div></div>
+      <div class="cube-area"><div id="phase-now" class="phase-now" aria-live="polite"></div><svg id="cube" role="img" aria-label="Animated cube. Drag to change the viewpoint."></svg><p class="small xray-key">Choose <strong>Show hidden numbers</strong> to keep the cube solid, or <strong>Transparent cube</strong> to see the tracked sticker surfaces too. <strong>BACK + a dashed badge</strong> marks a sticker behind the cube.</p><div class="camera-controls"><span>Drag to look around · or</span><button class="button quiet" id="view-front" type="button">Front / top</button><button class="button quiet" id="view-back" type="button">Back / bottom</button></div></div>
       <div class="net-area"><div id="cm-player-card" hidden></div><span class="kicker">See the hidden faces too</span><svg id="net" role="img" aria-label="Unfolded cube showing all six faces"></svg><p class="small">Numbers follow <strong>exact stickers</strong>. The other two stickers of each tracked corner move with it. Pink dots mark other pieces that are temporarily displaced; the unfolded net also shades them pink.</p></div>
     </div>
     <div id="locations" class="locations" aria-label="Current tracked sticker locations"></div>

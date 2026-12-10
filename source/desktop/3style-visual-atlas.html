@@ -13,7 +13,7 @@
   <div class="viz-row"><button class="btn" id="ca-prev-case" type="button">← Case</button><strong id="ca-case-title"></strong><button class="btn" id="ca-next-case" type="button">Case →</button><span id="ca-count" class="text-small text-muted"></span></div>
   <div class="viz-controls ca-view-options">
     <label class="form-label">Starting position<select id="ca-start-mode" class="form-select"><option value="solve">Example scramble → solve it</option><option value="effect">Solved cube → demonstrate the cycle</option></select></label>
-    <button class="btn" id="ca-xray" type="button" aria-pressed="false">See 1, 2, 3 through cube</button>
+    <label class="form-label">Track pieces<select id="ca-tracking-mode" class="form-select"><option value="normal">Visible stickers</option><option value="labels">Show hidden numbers</option><option value="transparent">Transparent cube</option></select></label>
   </div>
   <div class="ca-scramble"><strong id="ca-start-note">The example scramble is already applied. Play the algorithm to solve it.</strong><details><summary>Scramble for your own cube</summary><code id="ca-scramble"></code><p class="text-small">Apply these moves to a solved cube, white Up and green Front. This is the exact inverse of the selected algorithm.</p></details></div>
   <div class="ca-modes" aria-label="Explore the selected case">
@@ -34,7 +34,7 @@
   </div>
   <div id="ca-moves" class="ca-moves" aria-label="Algorithm blocks"></div>
   <div id="ca-caption" aria-live="polite"></div>
-  <div id="ca-legend" class="text-small text-muted">Numbers follow the three pieces. The dashed buffer marker stays at its fixed slot. See-through mode reveals tracked stickers on the far side.</div>
+  <div id="ca-legend" class="text-small text-muted">Numbers follow the three pieces. The dashed buffer marker stays at its fixed slot. Show hidden numbers keeps the shell solid; Transparent cube reveals the tracked stickers too.</div>
 </div>
 
 <details><summary>Why the two previews restart · how to read the arrows</summary><div class="details-body"><p><strong>Inspect insertion</strong> and <strong>Inspect interchange</strong> each begin from the same position after setup. They show the two ingredients separately. Choose <strong>Full cycle</strong> to play them in the correct order with their undo moves.</p><p>The small arrow diagram shows <strong>destinations</strong>, not the physical path through the cube. Both moves deliver a sticker to the shared slot. The sticker that belongs there goes in first. The shared slot is not always the original buffer.</p><p>The full cycle starts with a solved cube so you can see what the algorithm moves: <strong>buffer → first target → second target → buffer</strong>. Apply its inverse to make a practice scramble that this algorithm solves. Number labels track the same physical stickers throughout.</p></div></details>

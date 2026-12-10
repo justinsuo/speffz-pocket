@@ -23,7 +23,7 @@
   <div class="viz-controls" id="cw-full-controls"><label class="form-label">Block order<select class="form-select" id="cw-order"><option value="AB">A → B → undo A → undo B</option><option value="BA">B → A → undo B → undo A</option></select></label><button type="button" class="btn btn-primary" id="cw-test">Test my commutator</button></div>
   <div id="cw-practice"><div class="viz-controls"><button type="button" class="btn" id="cw-scramble">Play practice scramble</button><button type="button" class="btn btn-primary" id="cw-solve">Solve with my commutator</button></div><div id="cw-trace" class="text-small"></div></div>
   <div class="viz-row"><button type="button" class="btn btn-ghost" id="cw-hint">Hint</button><button type="button" class="btn btn-ghost" id="cw-reveal">Show one solution</button><span id="cw-hint-text" class="text-small"></span></div>
-  <div class="viz-controls"><button type="button" class="btn btn-ghost" id="cw-front">Front view</button><button type="button" class="btn btn-ghost" id="cw-back">Back view</button><button type="button" class="btn btn-ghost" id="cw-xray" aria-pressed="false">See 1, 2, 3 through cube</button><span class="text-small">Drag: rotate · Shift + drag: pan</span></div>
+  <div class="viz-controls"><button type="button" class="btn btn-ghost" id="cw-front">Front view</button><button type="button" class="btn btn-ghost" id="cw-back">Back view</button><label class="form-label">Sticker tracking<select class="form-select" id="cw-tracking-mode"><option value="normal">Visible stickers</option><option value="labels">Show hidden numbers</option><option value="transparent">Transparent cube</option></select></label><span class="text-small">Drag: rotate · Shift + drag: pan</span></div>
   <svg id="cw-cube" role="img" class="cursor-interaction" aria-label="Speffz corner positions and your proposed moves"></svg>
   <div id="cw-positions" class="viz-row" aria-label="Follow a sticker; select to bring it into view"></div>
   <div class="text-small" id="cw-frame"></div>
@@ -140,35 +140,36 @@ if (!window.CubeLab) {
     return{surfaces,bodyFill,stickerFill,roundedPath,stage,stickerNodes};
   })();
   class View{
-    constructor(cube,net){this.cube=cube;this.net=net;this.yaw=.57;this.pitch=.48;this.state=home;this.tracked=[];this.layer=null;this.anim=null;this.xray=false;this.drag=null;cube.addEventListener('pointerdown',e=>{this.drag={x:e.clientX,y:e.clientY,yaw:this.yaw,pitch:this.pitch};cube.setPointerCapture?.(e.pointerId);});cube.addEventListener('pointermove',e=>{if(!this.drag)return;this.yaw=this.drag.yaw-(e.clientX-this.drag.x)*.012;this.pitch=Math.max(-1.2,Math.min(1.2,this.drag.pitch+(e.clientY-this.drag.y)*.01));this.drawCube();});cube.addEventListener('pointerup',()=>this.drag=null);cube.addEventListener('pointercancel',()=>this.drag=null);}
+    constructor(cube,net){this.cube=cube;this.net=net;this.yaw=.57;this.pitch=.48;this.state=home;this.tracked=[];this.layer=null;this.anim=null;this.xray=false;this.transparent=false;this.trackingMode='normal';this.drag=null;cube.addEventListener('pointerdown',e=>{this.drag={x:e.clientX,y:e.clientY,yaw:this.yaw,pitch:this.pitch};cube.setPointerCapture?.(e.pointerId);});cube.addEventListener('pointermove',e=>{if(!this.drag)return;this.yaw=this.drag.yaw-(e.clientX-this.drag.x)*.012;this.pitch=Math.max(-1.2,Math.min(1.2,this.drag.pitch+(e.clientY-this.drag.y)*.01));this.drawCube();});cube.addEventListener('pointerup',()=>this.drag=null);cube.addEventListener('pointercancel',()=>this.drag=null);}
     set(state,tracked,anim=null,layer=null){this.state=state;this.tracked=tracked;this.anim=anim;this.layer=layer;this.drawCube();if(!anim)this.drawNet();}
     camera(yaw,pitch){this.yaw=yaw;this.pitch=pitch;this.drawCube();}
-    setXray(enabled){this.xray=!!enabled;this.drawCube();return this;}
+    setTrackingMode(mode){this.trackingMode=['normal','labels','transparent'].includes(mode)?mode:'normal';this.xray=this.trackingMode!=='normal';this.transparent=this.trackingMode==='transparent';this.drawCube();return this;}
+    setXray(enabled){return this.setTrackingMode(enabled?'transparent':'normal');}
     otherDisplaced(s){return this.group(s)<0&&(!same(s.p,s.home)||!same(s.n,s.normal));}
     group(s){return this.tracked.findIndex(id=>same(home.find(h=>h.id===id).p,s.home));}
     paint(s){const group=this.group(s),exact=this.tracked.indexOf(s.id);if(exact>=0)return hues[exact];if(group>=0)return 'color-mix(in srgb,'+hues[group]+' 23%,var(--paper))';if(!same(s.p,s.home)||!same(s.n,s.normal))return 'color-mix(in srgb,#c54580 30%,var(--paper))';return 'color-mix(in srgb,'+faceColors[s.face]+' 40%,var(--paper))';}
     drawCube(){
-      const svg=this.cube,w=480,h=380,scale=78,description=this.xray?'See 1, 2, 3 through the cube. BACK labels and dashed badges mark stickers hidden on the other side. Drag to rotate.':'Drag to rotate the cube. Numbered stickers remain attached to their corner pieces.';
-      svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.setAttribute('data-cube-xray',String(this.xray));svg.setAttribute('aria-label',description);svg.replaceChildren(svgEl('title',{},description));
+      const svg=this.cube,w=480,h=380,scale=78,description=this.xray?(this.transparent?'Transparent cube. ':'Solid cube with hidden numbers. ')+'See 1, 2, 3 through the cube. BACK labels and dashed badges mark stickers hidden on the other side. Drag to rotate.':'Drag to rotate the cube. Numbered stickers remain attached to their corner pieces.';
+      svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.setAttribute('data-cube-xray',String(this.xray));svg.setAttribute('data-cube-tracking-mode',this.trackingMode);svg.setAttribute('aria-label',description);svg.replaceChildren(svgEl('title',{},description));
       const sy=Math.sin(this.yaw),cy=Math.cos(this.yaw),sp=Math.sin(this.pitch),cp=Math.cos(this.pitch),camera=[sy*cp,sp,cy*cp];
       const project=p=>[w/2+scale*(cy*p[0]-sy*p[2]),h/2+scale*(sp*(sy*p[0]+cy*p[2])-cp*p[1]),cp*(sy*p[0]+cy*p[2])+sp*p[1]];
       const context=svgEl('g',{'data-cube-layer':'context'}),focus=svgEl('g',{'data-cube-layer':'focus'}),labels=svgEl('g',{'data-cube-layer':'labels'}),badgePositions=[];
       context.append(...render3D.stage(svgEl,w,h,{cx:w/2,cy:h/2,scale}));
-      if(this.xray)context.setAttribute('opacity','.15');
+      context.setAttribute('opacity',this.transparent?'.15':'1');
       const surfaces=render3D.surfaces(this.state,this.anim,project,camera,{xray:this.xray});
       const depthAt=(p,q)=>{for(let i=1;i+1<q.length;i++){const[a,b,c]=[q[0],q[i],q[i+1]],d=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]);if(Math.abs(d)<1e-8)continue;const u=((b[1]-c[1])*(p[0]-c[0])+(c[0]-b[0])*(p[1]-c[1]))/d,v=((c[1]-a[1])*(p[0]-c[0])+(a[0]-c[0])*(p[1]-c[1]))/d;if(u>=0&&v>=0&&u+v<=1)return u*a[2]+v*b[2]+(1-u-v)*c[2];}return null;};
       for(const surface of surfaces){
         const bodyColor=render3D.bodyFill(surface.normal,camera,surface.kind);
-        if(!surface.backFacing)context.append(svgEl('polygon',{points:surface.body.map(p=>p.slice(0,2).join(',')).join(' '),fill:bodyColor,stroke:bodyColor,'stroke-width':.35,'stroke-linejoin':'round','opacity':this.xray?.28:1}));
+        if(!surface.backFacing)context.append(svgEl('polygon',{points:surface.body.map(p=>p.slice(0,2).join(',')).join(' '),fill:bodyColor,stroke:bodyColor,'stroke-width':.35,'stroke-linejoin':'round','opacity':this.transparent?.28:1}));
         const s=surface.s;if(!s)continue;
         const group=this.group(s),index=this.tracked.indexOf(s.id),lit=this.layer&&surface.position[this.layer.axis]===this.layer.layer;
         const hidden=surface.backFacing||(this.xray&&index>=0&&surfaces.some(other=>other!==surface&&!other.backFacing&&(depthAt(surface.center,other.body)??-Infinity)>surface.center[2]+.02));
-        // Keep the exact memo stickers prominent; their companion stickers stay
-        // faint so three opaque corner pieces cannot obscure each other again.
+        // Rear geometry locates the badges in both tracking modes. Only the
+        // transparent mode paints rear sticker surfaces above the cube shell.
         if(this.xray&&surface.backFacing&&index<0)continue;
         const sticker=svgEl('g',{'data-cube-sticker':s.id,'data-cube-rear':String(hidden),'data-cube-tracked':String(index>=0)});
         sticker.append(...render3D.stickerNodes(svgEl,surface,render3D.stickerFill(s.face,surface.normal,camera),{accent:group>=0?hues[group]:null,working:lit}));
-        if(this.xray&&index>=0&&hidden)sticker.append(svgEl('path',{d:render3D.roundedPath(surface.sticker),fill:'none',stroke:'#fff','stroke-width':1.6,'stroke-dasharray':'4 3','pointer-events':'none'}));
+        if(this.transparent&&index>=0&&hidden)sticker.append(svgEl('path',{d:render3D.roundedPath(surface.sticker),fill:'none',stroke:'#fff','stroke-width':1.6,'stroke-dasharray':'4 3','pointer-events':'none'}));
         const corners=surface.sticker,center=surface.center,area=Math.abs(corners.reduce((t,p,i)=>{const q=corners[(i+1)%4];return t+p[0]*q[1]-q[0]*p[1]},0))/2;
         if(area>120&&this.otherDisplaced(s))sticker.append(svgEl('circle',{cx:center[0]+Math.sqrt(area)*.22,cy:center[1]+Math.sqrt(area)*.22,r:3,fill:'#d94188',stroke:'#fff','stroke-width':1}));
         if((this.xray&&index>=0)||(area>180&&(index>=0||s.p.filter(Boolean).length===1))){
@@ -186,7 +187,8 @@ if (!window.CubeLab) {
           labelParent.append(svgEl('text',{x:at[0],y:at[1],'text-anchor':'middle','dominant-baseline':'central',fill:index>=0?'#fff':(['U','D','L'].includes(s.face)?'#142333':'#fff'),'font-size':index>=0?18:16,'font-weight':750,'pointer-events':'none','data-cube-label':s.id},index>=0?String(index+1):s.face));
           if(this.xray&&index>=0&&hidden){labelParent.append(svgEl('rect',{x:at[0]-19,y:at[1]+16,width:38,height:16,rx:4,fill:'#111b2b',stroke:hues[index],'stroke-width':1.5}),svgEl('text',{x:at[0],y:at[1]+24.5,'text-anchor':'middle','dominant-baseline':'central',fill:'#fff','font-size':9,'font-weight':800,'letter-spacing':'.5','data-cube-back-label':s.id},'BACK'));}
         }
-        (this.xray&&index>=0?focus:context).append(sticker);
+        if(this.transparent&&index>=0)focus.append(sticker);
+        else if(!surface.backFacing)context.append(sticker);
       }
       svg.append(context,focus,labels);
     }
@@ -256,7 +258,9 @@ if (!window.CubeLab) {
       this.state = C.home;
       this.options = {};
       this.anim = null;
+      this.trackingMode = 'normal';
       this.xray = false;
+      this.transparent = false;
       this.cam = { ...PRESETS.front };
       this.visibleLabels = new Set();
       this.width = 0;
@@ -320,7 +324,15 @@ if (!window.CubeLab) {
       return this;
     }
 
-    setXray(value) { this.xray = !!value; this.draw(); return this; }
+    setTrackingMode(mode) {
+      this.trackingMode = ['normal', 'labels', 'transparent'].includes(mode) ? mode : 'normal';
+      this.xray = this.trackingMode !== 'normal';
+      this.transparent = this.trackingMode === 'transparent';
+      this.draw();
+      return this;
+    }
+
+    setXray(value) { return this.setTrackingMode(value ? 'transparent' : 'normal'); }
 
     camera(preset = 'front') {
       this.cam = { ...(PRESETS[preset] || PRESETS.front) };
@@ -379,14 +391,15 @@ if (!window.CubeLab) {
         const depth = depthAt(p, surface.body);
         return depth !== null && depth > p[2] + 0.016;
       });
-      const description = 'Interactive discovery cube. Drag to orbit; Shift-drag to pan. Colored letters stay on their original stickers. Buffer and shared-slot outlines mark fixed positions.';
+      const description = 'Interactive discovery cube. Drag to orbit; Shift-drag to pan. ' + (this.xray ? (this.transparent ? 'Transparent cube. ' : 'Solid cube with hidden numbers. ') + 'Numbers follow their original stickers; BACK marks a sticker behind the shell. ' : 'Colored letters stay on their original stickers. ') + 'Buffer and shared-slot outlines mark fixed positions.';
       svg.setAttribute('aria-label', description);
+      svg.setAttribute('data-cube-tracking-mode', this.trackingMode);
       const nodes = [el('title', {}, description), ...C.render3D.stage(el, w, h, { cx: w / 2 + this.cam.panX, cy: h / 2 + 15 + this.cam.panY, scale })];
-      const context = el('g', { 'data-dv-context': 'true', opacity: this.xray ? .15 : 1 }), focus = el('g', { 'data-dv-focus': 'true' }), labels = el('g', { 'data-dv-labels': 'true' });
+      const context = el('g', { 'data-dv-context': 'true', opacity: this.transparent ? .15 : 1 }), focus = el('g', { 'data-dv-focus': 'true' }), labels = el('g', { 'data-dv-labels': 'true' });
       const protectedLabels = [];
       this.visibleLabels = new Set();
       for (const surface of surfaces) {
-        if (!surface.backFacing) context.append(el('polygon', { points: points(surface.body), fill: C.render3D.bodyFill(surface.normal, eye, surface.kind), 'stroke-linejoin': 'round', 'data-cube-body': surface.kind, opacity: this.xray ? .28 : 1 }));
+        if (!surface.backFacing) context.append(el('polygon', { points: points(surface.body), fill: C.render3D.bodyFill(surface.normal, eye, surface.kind), 'stroke-linejoin': 'round', 'data-cube-body': surface.kind, opacity: this.transparent ? .28 : 1 }));
         const s = surface.s;
         if (!s) continue;
         const index = tracked.indexOf(s.id), home = HOME.get(s.id);
@@ -402,7 +415,7 @@ if (!window.CubeLab) {
         const inView = center[0] >= radius && center[0] <= w - radius && center[1] >= 43 + radius && center[1] <= h - radius;
         const hidden = surface.backFacing || occluded(center);
         const canLabel = this.xray && index >= 0 || surface.visibility > 0.17 && minEdge > fontSize * 1.1 && area > fontSize * fontSize * 2.1 && inView && !hidden;
-        if (this.xray && index >= 0 && hidden) group.append(el('path', { d: C.render3D.roundedPath(surface.sticker), fill: 'none', stroke: '#ffffff', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }));
+        if (this.transparent && index >= 0 && hidden) group.append(el('path', { d: C.render3D.roundedPath(surface.sticker), fill: 'none', stroke: '#ffffff', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }));
         if (index >= 0 && canLabel) {
           const labelTarget = this.xray ? labels : group, at = center.slice();
           if (this.xray) {
@@ -418,7 +431,10 @@ if (!window.CubeLab) {
           group.append(el('text', { x: center[0], y: center[1], fill: /^[UD]$/.test(s.face) ? '#172330' : '#ffffff', 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': Math.max(11, fontSize - 1), 'font-weight': 500, 'font-family': 'ui-sans-serif,system-ui,sans-serif', 'pointer-events': 'none' }, s.face));
           protectedLabels.push({ point: center, radius: fontSize * 0.65 });
         }
-        (this.xray && index >= 0 ? focus : context).append(group);
+        // Solid tracking overlays only the badges. Keep every front surface in
+        // painter order, and never paint a hidden sticker over the opaque shell.
+        if (this.transparent && index >= 0) focus.append(group);
+        else if (!surface.backFacing) context.append(group);
       }
       nodes.push(context, focus, labels);
       const slots = new Map();
@@ -438,7 +454,7 @@ if (!window.CubeLab) {
         });
         const anchor = quad.reduce((best, p) => p[1] < best[1] ? p : best, quad[0]);
         const center = project(home.p.map((v, i) => v + home.n[i] * 0.515));
-        const visible = (this.xray || dot(home.n, eye) > 0.12) && anchor[0] > 3 && anchor[0] < w - 3 && anchor[1] > 43 && anchor[1] < h - 3 && (this.xray || !occluded(center));
+        const visible = (this.transparent || dot(home.n, eye) > 0.12) && anchor[0] > 3 && anchor[0] < w - 3 && anchor[1] > 43 && anchor[1] < h - 3 && (this.transparent || !occluded(center));
         const color = roles.includes('shared') ? SERIES[1] : roles.includes('destination') ? SERIES[2] : FG;
         const dash = roles.includes('shared') ? '' : roles.includes('destination') ? '2 3' : '5 3';
         const words = roles.map(role => ({ buffer: 'BUFFER', shared: 'SHARED', destination: 'DEST' })[role]).join(' + ');
@@ -573,6 +589,7 @@ function prepare(kind){const t=makeTrial(kind);trial=kind;phases=t.ps;moves=phas
 function resetTrial(){stop();trial='geometry';frames=[C.home];phases=[];moves=[];step=0;result=null;feedback='';hint='';}
 function viewOptions(){const r=mode==='guided'?reference():null;return{tracked:tracked(),labels:tracked().map(label),buffer:'UFR',shared:r?.insertionTo||null,destination:stage===1?r?.insertionTo:stage===2&&draft.open?position(C.run([draft.open]),r.insertionTo):null,workingLayer:r?.interchangeFace||null,showWorkingLayer:!!r};}
 function render(){
+ $('tracking-mode').value=view.trackingMode;
  comparisonButton.textContent='Compare other algorithms for '+currentPair();
  window.CornerMemoUI?.show('cw-memo-card',currentPair(),{context:'Buffer C · UFR · target 1 → target 2',compact:true});
  $('case').value=example;$('mode').value=mode;$('stage').value=String(stage);$('speed').value=String(speed);$('b').value=draft.b;$('open').value=draft.open;$('load').value=draft.load;$('order').value=draft.order;
@@ -595,7 +612,7 @@ function render(){
  $('sequence').replaceChildren();let k=0;for(const p of phases){const box=html('div',undefined,'cw-block'),row=html('div',undefined,'cw-tokens');box.append(html('span',p.name,'text-small'),row);for(const m of p.moves){const index=k++;row.append(html('code',pretty([m]),'cw-token'+(index<step?' cw-done':'')+(busy?index===anim.index?' cw-current':'':index===step-1?' cw-current':'')));}$('sequence').append(box);}
 }
 function renderPositions(){render();}
-function save(){const snapshot={example,mode,stage,first,second,draft:{...draft},speed,trial,step,source};try{localStorage.setItem(key,JSON.stringify(snapshot));}catch(e){}const p=window.openai?.setWidgetState?.({modelContent:{lesson:'Develop a Speffz corner commutator',pair:currentPair(),stage,mode,draft:{...draft},trial,result:step===moves.length?result:null},privateContent:snapshot});p?.catch(()=>{});}
+function save(){const snapshot={example,mode,stage,first,second,draft:{...draft},speed,trial,step,trackingMode:view.trackingMode,source};try{localStorage.setItem(key,JSON.stringify(snapshot));}catch(e){}const p=window.openai?.setWidgetState?.({modelContent:{lesson:'Develop a Speffz corner commutator',pair:currentPair(),stage,mode,draft:{...draft},trial,result:step===moves.length?result:null},privateContent:snapshot});p?.catch(()=>{});}
 async function move(delta,token=epoch){if(busy||step+delta<0||step+delta>moves.length)return;const m=delta>0?moves[step]:C.inverseMove(moves[step-1]),a=C.info(m),duration=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?0:700/speed;busy=true;anim={...a,move:m,index:delta>0?step:step-1,angle:0};render();await new Promise(resolve=>{let start;function tick(t){if(token!==epoch){resolve();return;}if(start===undefined)start=t;const f=duration?Math.min(1,(t-start)/duration):1;anim.angle=a.angle*(.5-Math.cos(f*Math.PI)/2);view.set(state(),viewOptions(),anim);if(f<1)requestAnimationFrame(tick);else resolve();}requestAnimationFrame(tick);});if(token!==epoch)return;step+=delta;busy=false;anim=null;render();save();}
 async function play(){if(playing){stop();render();save();return;}if(busy||!moves.length)return;if(step===moves.length)step=0;const token=++epoch;playing=true;render();while(playing&&token===epoch&&step<moves.length){await move(1,token);if(token!==epoch||!playing)break;if(step<moves.length)await new Promise(resolve=>setTimeout(resolve,window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?0:180/speed));}if(token===epoch){playing=false;render();save();}}
 function tryKind(kind,autoplay=true){stop();try{prepare(kind);}catch(e){feedback=e.message;result=null;render();save();return;}render();save();if(autoplay)return play();}
@@ -608,12 +625,12 @@ $('stage').addEventListener('change',e=>chooseStage(Number(e.target.value)));$('
 for(const id of ['b','open','load','order'])$(id).addEventListener('change',updateDraft);for(const id of ['free-a','free-b','setup'])$(id).addEventListener('input',updateDraft);
 for(const [id,kind] of [['try-b','interchange'],['try-open','open'],['try-load','load'],['try-a','insertion'],['preview-a','previewA'],['preview-b','previewB'],['test','full'],['scramble','scramble'],['solve','solve']])$(id).addEventListener('click',()=>tryKind(kind));
 $('prev-move').addEventListener('click',()=>move(-1));$('next-move').addEventListener('click',()=>move(1));$('play').addEventListener('click',play);$('speed').addEventListener('change',e=>{speed=Number(e.target.value);save();});
-$('xray')?.addEventListener('click',()=>{view.setXray(!view.xray);$('xray').setAttribute('aria-pressed',String(view.xray));$('xray').textContent=view.xray?'Show solid cube':'See 1, 2, 3 through cube';render();});
+$('tracking-mode').addEventListener('change',event=>{view.setTrackingMode(event.target.value);render();save();});
 $('front').addEventListener('click',()=>{view.camera('front');render();});$('back').addEventListener('click',()=>{view.camera('back');render();});
 $('cube').addEventListener('pointerup',renderPositions);
 $('hint').addEventListener('click',()=>{const r=reference();hint=!r?'Match exact stickers, then check that all other pieces return.':stage===0?'Look for two target slots connected by one face turn; the third stays outside.':stage===1?'Find a '+r.interchangeFace+' turn that takes '+label(r.interchangeFrom)+' into '+label(r.insertionTo)+'.':stage===2?'Open moves the shared slot out; Load puts the outside sticker there; Close undoes Open.':stage===3?'Swapping A-first and B-first reverses the cycle. Both can restore all other pieces.':'Read destinations from buffer C, then execute the same pair you tested.';render();});
 $('reveal').addEventListener('click',()=>{const r=reference();if(!r)return;draft={...draft,b:r.B[0],open:r.A[0],load:r.A[1],order:r.order,aText:pretty(r.A),bText:pretty(r.B),setup:pretty(r.setup)};resetTrial();hint='One working construction filled in. Other correct constructions are also accepted.';render();save();});
-function restore(snapshot){if(!snapshot||typeof snapshot!=='object')return;stop();example=Object.hasOwn(cases,snapshot.example)||snapshot.example==='custom'?snapshot.example:'DG';first=targets.includes(snapshot.first)?snapshot.first:'D';second=targets.includes(snapshot.second)?snapshot.second:'G';fillTargets();mode=example==='custom'?'free':['guided','free'].includes(snapshot.mode)?snapshot.mode:'guided';stage=Number.isInteger(snapshot.stage)?Math.max(0,Math.min(4,snapshot.stage)):0;if(mode==='free'&&stage<3)stage=3;draft={...blank()};for(const f of ['b','open','load'])if(turnList.includes(snapshot.draft?.[f]))draft[f]=snapshot.draft[f];for(const f of ['aText','bText','setup'])if(typeof snapshot.draft?.[f]==='string')draft[f]=snapshot.draft[f].slice(0,200);draft.order=snapshot.draft?.order==='BA'?'BA':'AB';speed=[.25,.5,1,2].includes(snapshot.speed)?snapshot.speed:.5;try{prepare(['geometry','interchange','open','load','insertion','previewA','previewB','full','scramble','solve'].includes(snapshot.trial)?snapshot.trial:'geometry');step=Number.isInteger(snapshot.step)?Math.max(0,Math.min(moves.length,snapshot.step)):0;}catch(e){resetTrial();}render();}
+function restore(snapshot){if(!snapshot||typeof snapshot!=='object')return;stop();view.setTrackingMode(snapshot.trackingMode);example=Object.hasOwn(cases,snapshot.example)||snapshot.example==='custom'?snapshot.example:'DG';first=targets.includes(snapshot.first)?snapshot.first:'D';second=targets.includes(snapshot.second)?snapshot.second:'G';fillTargets();mode=example==='custom'?'free':['guided','free'].includes(snapshot.mode)?snapshot.mode:'guided';stage=Number.isInteger(snapshot.stage)?Math.max(0,Math.min(4,snapshot.stage)):0;if(mode==='free'&&stage<3)stage=3;draft={...blank()};for(const f of ['b','open','load'])if(turnList.includes(snapshot.draft?.[f]))draft[f]=snapshot.draft[f];for(const f of ['aText','bText','setup'])if(typeof snapshot.draft?.[f]==='string')draft[f]=snapshot.draft[f].slice(0,200);draft.order=snapshot.draft?.order==='BA'?'BA':'AB';speed=[.25,.5,1,2].includes(snapshot.speed)?snapshot.speed:.5;try{prepare(['geometry','interchange','open','load','insertion','previewA','previewB','full','scramble','solve'].includes(snapshot.trial)?snapshot.trial:'geometry');step=Number.isInteger(snapshot.step)?Math.max(0,Math.min(moves.length,snapshot.step)):0;}catch(e){resetTrial();}render();}
 fillTargets();let saved=window.openai?.widgetState?.privateContent;if(!saved){try{saved=JSON.parse(localStorage.getItem(key));}catch(e){}}if(saved)restore(saved);else render();window.addEventListener('openai:set_globals',e=>{const s=e.detail?.globals?.widgetState?.privateContent;if(s&&s.source!==source)restore(s);});
 window.CommutatorWorkshopDebug={chooseCase,chooseStage,tryKind,play,move,restore,blocks,fullMoves,checkFull,makeTrial,view,getState:()=>({example,mode,stage,pair:currentPair(),draft:{...draft},trial,step,state:state(),moves:moves.slice(),busy,playing,result}),C};
 })();

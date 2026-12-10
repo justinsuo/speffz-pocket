@@ -55,7 +55,9 @@
       this.state = C.home;
       this.options = {};
       this.anim = null;
+      this.trackingMode = 'normal';
       this.xray = false;
+      this.transparent = false;
       this.cam = { ...PRESETS.front };
       this.visibleLabels = new Set();
       this.width = 0;
@@ -119,7 +121,15 @@
       return this;
     }
 
-    setXray(value) { this.xray = !!value; this.draw(); return this; }
+    setTrackingMode(mode) {
+      this.trackingMode = ['normal', 'labels', 'transparent'].includes(mode) ? mode : 'normal';
+      this.xray = this.trackingMode !== 'normal';
+      this.transparent = this.trackingMode === 'transparent';
+      this.draw();
+      return this;
+    }
+
+    setXray(value) { return this.setTrackingMode(value ? 'transparent' : 'normal'); }
 
     camera(preset = 'front') {
       this.cam = { ...(PRESETS[preset] || PRESETS.front) };
@@ -178,14 +188,15 @@
         const depth = depthAt(p, surface.body);
         return depth !== null && depth > p[2] + 0.016;
       });
-      const description = 'Interactive discovery cube. Drag to orbit; Shift-drag to pan. Colored letters stay on their original stickers. Buffer and shared-slot outlines mark fixed positions.';
+      const description = 'Interactive discovery cube. Drag to orbit; Shift-drag to pan. ' + (this.xray ? (this.transparent ? 'Transparent cube. ' : 'Solid cube with hidden numbers. ') + 'Numbers follow their original stickers; BACK marks a sticker behind the shell. ' : 'Colored letters stay on their original stickers. ') + 'Buffer and shared-slot outlines mark fixed positions.';
       svg.setAttribute('aria-label', description);
+      svg.setAttribute('data-cube-tracking-mode', this.trackingMode);
       const nodes = [el('title', {}, description), ...C.render3D.stage(el, w, h, { cx: w / 2 + this.cam.panX, cy: h / 2 + 15 + this.cam.panY, scale })];
-      const context = el('g', { 'data-dv-context': 'true', opacity: this.xray ? .15 : 1 }), focus = el('g', { 'data-dv-focus': 'true' }), labels = el('g', { 'data-dv-labels': 'true' });
+      const context = el('g', { 'data-dv-context': 'true', opacity: this.transparent ? .15 : 1 }), focus = el('g', { 'data-dv-focus': 'true' }), labels = el('g', { 'data-dv-labels': 'true' });
       const protectedLabels = [];
       this.visibleLabels = new Set();
       for (const surface of surfaces) {
-        if (!surface.backFacing) context.append(el('polygon', { points: points(surface.body), fill: C.render3D.bodyFill(surface.normal, eye, surface.kind), 'stroke-linejoin': 'round', 'data-cube-body': surface.kind, opacity: this.xray ? .28 : 1 }));
+        if (!surface.backFacing) context.append(el('polygon', { points: points(surface.body), fill: C.render3D.bodyFill(surface.normal, eye, surface.kind), 'stroke-linejoin': 'round', 'data-cube-body': surface.kind, opacity: this.transparent ? .28 : 1 }));
         const s = surface.s;
         if (!s) continue;
         const index = tracked.indexOf(s.id), home = HOME.get(s.id);
@@ -201,7 +212,7 @@
         const inView = center[0] >= radius && center[0] <= w - radius && center[1] >= 43 + radius && center[1] <= h - radius;
         const hidden = surface.backFacing || occluded(center);
         const canLabel = this.xray && index >= 0 || surface.visibility > 0.17 && minEdge > fontSize * 1.1 && area > fontSize * fontSize * 2.1 && inView && !hidden;
-        if (this.xray && index >= 0 && hidden) group.append(el('path', { d: C.render3D.roundedPath(surface.sticker), fill: 'none', stroke: '#ffffff', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }));
+        if (this.transparent && index >= 0 && hidden) group.append(el('path', { d: C.render3D.roundedPath(surface.sticker), fill: 'none', stroke: '#ffffff', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }));
         if (index >= 0 && canLabel) {
           const labelTarget = this.xray ? labels : group, at = center.slice();
           if (this.xray) {
@@ -217,7 +228,10 @@
           group.append(el('text', { x: center[0], y: center[1], fill: /^[UD]$/.test(s.face) ? '#172330' : '#ffffff', 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': Math.max(11, fontSize - 1), 'font-weight': 500, 'font-family': 'ui-sans-serif,system-ui,sans-serif', 'pointer-events': 'none' }, s.face));
           protectedLabels.push({ point: center, radius: fontSize * 0.65 });
         }
-        (this.xray && index >= 0 ? focus : context).append(group);
+        // Solid tracking overlays only the badges. Keep every front surface in
+        // painter order, and never paint a hidden sticker over the opaque shell.
+        if (this.transparent && index >= 0) focus.append(group);
+        else if (!surface.backFacing) context.append(group);
       }
       nodes.push(context, focus, labels);
       const slots = new Map();
@@ -237,7 +251,7 @@
         });
         const anchor = quad.reduce((best, p) => p[1] < best[1] ? p : best, quad[0]);
         const center = project(home.p.map((v, i) => v + home.n[i] * 0.515));
-        const visible = (this.xray || dot(home.n, eye) > 0.12) && anchor[0] > 3 && anchor[0] < w - 3 && anchor[1] > 43 && anchor[1] < h - 3 && (this.xray || !occluded(center));
+        const visible = (this.transparent || dot(home.n, eye) > 0.12) && anchor[0] > 3 && anchor[0] < w - 3 && anchor[1] > 43 && anchor[1] < h - 3 && (this.transparent || !occluded(center));
         const color = roles.includes('shared') ? SERIES[1] : roles.includes('destination') ? SERIES[2] : FG;
         const dash = roles.includes('shared') ? '' : roles.includes('destination') ? '2 3' : '5 3';
         const words = roles.map(role => ({ buffer: 'BUFFER', shared: 'SHARED', destination: 'DEST' })[role]).join(' + ');

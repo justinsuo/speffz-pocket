@@ -110,7 +110,23 @@ for (const width of [320, 600, 960]) {
     assert.equal(view.state, originalState, 'camera mode does not mutate the cube');
     assert(transparent.some(n => n.attrs['data-dv-trail']), 'Xray retains actual motion trails');
     assert(transparent.some(n => n.attrs['data-dv-layer']), 'Xray retains complete layer bands');
-    view.setXray(false);
+    view.setTrackingMode('labels');
+    const solid = all(svg), solidContext = solid.find(n => n.attrs['data-dv-context']), tracking = solid.find(n => n.attrs['data-dv-tracking-overlay']);
+    assert.equal(view.xray, true); assert.equal(view.transparent, false); assert.equal(view.trackingMode, 'labels');
+    assert.equal(solidContext.attrs.opacity, '1', 'hidden-number mode leaves the entire cube opaque');
+    assert(solid.filter(n => n.attrs['data-cube-body']).every(n => n.attrs.opacity === '1'), 'every visible cubie shell is fully opaque');
+    assert.equal(solid.filter(n => n.attrs['data-dv-target-label']).length, 3, 'solid mode shows all three physical targets');
+    assert(solid.filter(n => n.attrs['data-dv-sticker']).every(n => n.attrs['data-dv-rear'] === 'false'), 'hidden stickers never become foreground faces in solid mode');
+    assert.equal(solid.find(n => n.attrs['data-dv-focus']).children.length, 0, 'tracked faces remain in the depth-sorted cube');
+    assert.strictEqual(svg.children.at(-1), tracking, 'only the tracking badges occupy the final overlay');
+    assert(!all(tracking).some(n => n.attrs['data-cube-sticker-surface'] || n.attrs['data-cube-body']), 'number overlay contains no sticker faces or cubie bodies');
+    assert(solid.some(n => n.attrs['data-dv-trail']) && solid.some(n => n.attrs['data-dv-layer']), 'solid tracking preserves lesson paths and layer outlines');
+    if (camera === 'back') assert(solid.some(n => n.attrs['data-xray-back-label']), 'solid hidden numbers are honestly marked BACK');
+    const opaqueOrder = solidContext.children.map(n => n.attrs['data-dv-sticker'] || n.attrs.points);
+    view.setTrackingMode('normal');
+    const normalContext = all(svg).find(n => n.attrs['data-dv-context']);
+    assert.deepEqual(normalContext.children.map(n => n.attrs['data-dv-sticker'] || n.attrs.points), opaqueOrder, 'solid number tracking retains the normal painter order');
+    assert.equal(view.xray, false); assert.equal(view.transparent, false);
     const overlayIndex = svg.children.findIndex(n => n.attrs['clip-path']);
     for (let i = 0; i < svg.children.length; i++) if (svg.children[i].attrs['data-dv-label']) assert(i > overlayIndex, 'letter bubbles protect labels from crossing trails');
   }
@@ -119,7 +135,14 @@ for (const width of [320, 600, 960]) {
   view.setXray(true);
   assert.equal(all(svg).filter(n => n.attrs['data-dv-target-label']).length, 3, 'Xray labels persist during an in-progress turn');
   assert(all(svg).some(n => n.attrs['data-dv-trail']), 'Xray preserves in-progress motion trails');
+  view.setTrackingMode('labels');
+  assert.equal(all(svg).filter(n => n.attrs['data-dv-target-label']).length, 3, 'solid hidden numbers persist during a turn');
+  assert.equal(all(svg).find(n => n.attrs['data-dv-context']).attrs.opacity, '1');
+  assert(all(svg).some(n => n.attrs['data-dv-trail']), 'solid tracking preserves in-progress paths');
+  view.setXray(true); assert.equal(view.trackingMode, 'transparent', 'legacy setXray retains its transparent behavior');
+  view.setXray(false); assert.equal(view.trackingMode, 'normal');
+  view.setTrackingMode('invalid'); assert.equal(view.trackingMode, 'normal', 'unsupported modes fall back safely');
 }
 console.log('PASS opt-in compatibility; 320/600/960 widths; front/back/U/D cameras; complete layer bands; actual routes; label stacking; cache invalidation; animation geometry');
 
-console.log('PASS see-through physical identities, all numbered targets and BACK tags at every camera, preserved layer bands / trails, and mid-turn labels');
+console.log('PASS normal / solid-number / transparent modes: opaque depth order, three identities and BACK labels, final badge-only overlay, teaching trails, and mid-turn continuity');

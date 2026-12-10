@@ -39,7 +39,7 @@ The committed [`progress/latest.json`](progress/latest.json) is a snapshot, not 
 
 For offline use, choose **Save → Download full library** (or **Download update**) and wait for **Ready offline**. On your phone, add the app to the home screen. Videos and external reference websites still require a connection.
 
-The pair and atlas players start from each selected algorithm’s exact inverse scramble and solve it. Turn on **See 1, 2, 3 through cube** to keep tracked stickers visible; a dashed badge and BACK label identifies a hidden sticker. Family examples label each setup, core block and undo, including cancellation boundaries.
+The pair and atlas players start from each selected algorithm’s exact inverse scramble and solve it. Choose **Show hidden numbers** to see 1, 2 and 3 through a solid cube, or **Transparent cube** to reveal the tracked sticker surfaces too. A dashed badge and BACK label identifies a hidden sticker. Family examples label each setup, core block and undo, including cancellation boundaries.
 
 ## Learn by following the pieces
 

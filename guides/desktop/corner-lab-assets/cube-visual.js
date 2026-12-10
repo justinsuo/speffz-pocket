@@ -88,35 +88,36 @@
     return{surfaces,bodyFill,stickerFill,roundedPath,stage,stickerNodes};
   })();
   class View{
-    constructor(cube,net){this.cube=cube;this.net=net;this.yaw=.57;this.pitch=.48;this.state=home;this.tracked=[];this.layer=null;this.anim=null;this.xray=false;this.drag=null;cube.addEventListener('pointerdown',e=>{this.drag={x:e.clientX,y:e.clientY,yaw:this.yaw,pitch:this.pitch};cube.setPointerCapture?.(e.pointerId);});cube.addEventListener('pointermove',e=>{if(!this.drag)return;this.yaw=this.drag.yaw-(e.clientX-this.drag.x)*.012;this.pitch=Math.max(-1.2,Math.min(1.2,this.drag.pitch+(e.clientY-this.drag.y)*.01));this.drawCube();});cube.addEventListener('pointerup',()=>this.drag=null);cube.addEventListener('pointercancel',()=>this.drag=null);}
+    constructor(cube,net){this.cube=cube;this.net=net;this.yaw=.57;this.pitch=.48;this.state=home;this.tracked=[];this.layer=null;this.anim=null;this.xray=false;this.transparent=false;this.trackingMode='normal';this.drag=null;cube.addEventListener('pointerdown',e=>{this.drag={x:e.clientX,y:e.clientY,yaw:this.yaw,pitch:this.pitch};cube.setPointerCapture?.(e.pointerId);});cube.addEventListener('pointermove',e=>{if(!this.drag)return;this.yaw=this.drag.yaw-(e.clientX-this.drag.x)*.012;this.pitch=Math.max(-1.2,Math.min(1.2,this.drag.pitch+(e.clientY-this.drag.y)*.01));this.drawCube();});cube.addEventListener('pointerup',()=>this.drag=null);cube.addEventListener('pointercancel',()=>this.drag=null);}
     set(state,tracked,anim=null,layer=null){this.state=state;this.tracked=tracked;this.anim=anim;this.layer=layer;this.drawCube();if(!anim)this.drawNet();}
     camera(yaw,pitch){this.yaw=yaw;this.pitch=pitch;this.drawCube();}
-    setXray(enabled){this.xray=!!enabled;this.drawCube();return this;}
+    setTrackingMode(mode){this.trackingMode=['normal','labels','transparent'].includes(mode)?mode:'normal';this.xray=this.trackingMode!=='normal';this.transparent=this.trackingMode==='transparent';this.drawCube();return this;}
+    setXray(enabled){return this.setTrackingMode(enabled?'transparent':'normal');}
     otherDisplaced(s){return this.group(s)<0&&(!same(s.p,s.home)||!same(s.n,s.normal));}
     group(s){return this.tracked.findIndex(id=>same(home.find(h=>h.id===id).p,s.home));}
     paint(s){const group=this.group(s),exact=this.tracked.indexOf(s.id);if(exact>=0)return hues[exact];if(group>=0)return 'color-mix(in srgb,'+hues[group]+' 23%,var(--paper))';if(!same(s.p,s.home)||!same(s.n,s.normal))return 'color-mix(in srgb,#c54580 30%,var(--paper))';return 'color-mix(in srgb,'+faceColors[s.face]+' 40%,var(--paper))';}
     drawCube(){
-      const svg=this.cube,w=480,h=380,scale=78,description=this.xray?'See 1, 2, 3 through the cube. BACK labels and dashed badges mark stickers hidden on the other side. Drag to rotate.':'Drag to rotate the cube. Numbered stickers remain attached to their corner pieces.';
-      svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.setAttribute('data-cube-xray',String(this.xray));svg.setAttribute('aria-label',description);svg.replaceChildren(svgEl('title',{},description));
+      const svg=this.cube,w=480,h=380,scale=78,description=this.xray?(this.transparent?'Transparent cube. ':'Solid cube with hidden numbers. ')+'See 1, 2, 3 through the cube. BACK labels and dashed badges mark stickers hidden on the other side. Drag to rotate.':'Drag to rotate the cube. Numbered stickers remain attached to their corner pieces.';
+      svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.setAttribute('data-cube-xray',String(this.xray));svg.setAttribute('data-cube-tracking-mode',this.trackingMode);svg.setAttribute('aria-label',description);svg.replaceChildren(svgEl('title',{},description));
       const sy=Math.sin(this.yaw),cy=Math.cos(this.yaw),sp=Math.sin(this.pitch),cp=Math.cos(this.pitch),camera=[sy*cp,sp,cy*cp];
       const project=p=>[w/2+scale*(cy*p[0]-sy*p[2]),h/2+scale*(sp*(sy*p[0]+cy*p[2])-cp*p[1]),cp*(sy*p[0]+cy*p[2])+sp*p[1]];
       const context=svgEl('g',{'data-cube-layer':'context'}),focus=svgEl('g',{'data-cube-layer':'focus'}),labels=svgEl('g',{'data-cube-layer':'labels'}),badgePositions=[];
       context.append(...render3D.stage(svgEl,w,h,{cx:w/2,cy:h/2,scale}));
-      if(this.xray)context.setAttribute('opacity','.15');
+      context.setAttribute('opacity',this.transparent?'.15':'1');
       const surfaces=render3D.surfaces(this.state,this.anim,project,camera,{xray:this.xray});
       const depthAt=(p,q)=>{for(let i=1;i+1<q.length;i++){const[a,b,c]=[q[0],q[i],q[i+1]],d=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]);if(Math.abs(d)<1e-8)continue;const u=((b[1]-c[1])*(p[0]-c[0])+(c[0]-b[0])*(p[1]-c[1]))/d,v=((c[1]-a[1])*(p[0]-c[0])+(a[0]-c[0])*(p[1]-c[1]))/d;if(u>=0&&v>=0&&u+v<=1)return u*a[2]+v*b[2]+(1-u-v)*c[2];}return null;};
       for(const surface of surfaces){
         const bodyColor=render3D.bodyFill(surface.normal,camera,surface.kind);
-        if(!surface.backFacing)context.append(svgEl('polygon',{points:surface.body.map(p=>p.slice(0,2).join(',')).join(' '),fill:bodyColor,stroke:bodyColor,'stroke-width':.35,'stroke-linejoin':'round','opacity':this.xray?.28:1}));
+        if(!surface.backFacing)context.append(svgEl('polygon',{points:surface.body.map(p=>p.slice(0,2).join(',')).join(' '),fill:bodyColor,stroke:bodyColor,'stroke-width':.35,'stroke-linejoin':'round','opacity':this.transparent?.28:1}));
         const s=surface.s;if(!s)continue;
         const group=this.group(s),index=this.tracked.indexOf(s.id),lit=this.layer&&surface.position[this.layer.axis]===this.layer.layer;
         const hidden=surface.backFacing||(this.xray&&index>=0&&surfaces.some(other=>other!==surface&&!other.backFacing&&(depthAt(surface.center,other.body)??-Infinity)>surface.center[2]+.02));
-        // Keep the exact memo stickers prominent; their companion stickers stay
-        // faint so three opaque corner pieces cannot obscure each other again.
+        // Rear geometry locates the badges in both tracking modes. Only the
+        // transparent mode paints rear sticker surfaces above the cube shell.
         if(this.xray&&surface.backFacing&&index<0)continue;
         const sticker=svgEl('g',{'data-cube-sticker':s.id,'data-cube-rear':String(hidden),'data-cube-tracked':String(index>=0)});
         sticker.append(...render3D.stickerNodes(svgEl,surface,render3D.stickerFill(s.face,surface.normal,camera),{accent:group>=0?hues[group]:null,working:lit}));
-        if(this.xray&&index>=0&&hidden)sticker.append(svgEl('path',{d:render3D.roundedPath(surface.sticker),fill:'none',stroke:'#fff','stroke-width':1.6,'stroke-dasharray':'4 3','pointer-events':'none'}));
+        if(this.transparent&&index>=0&&hidden)sticker.append(svgEl('path',{d:render3D.roundedPath(surface.sticker),fill:'none',stroke:'#fff','stroke-width':1.6,'stroke-dasharray':'4 3','pointer-events':'none'}));
         const corners=surface.sticker,center=surface.center,area=Math.abs(corners.reduce((t,p,i)=>{const q=corners[(i+1)%4];return t+p[0]*q[1]-q[0]*p[1]},0))/2;
         if(area>120&&this.otherDisplaced(s))sticker.append(svgEl('circle',{cx:center[0]+Math.sqrt(area)*.22,cy:center[1]+Math.sqrt(area)*.22,r:3,fill:'#d94188',stroke:'#fff','stroke-width':1}));
         if((this.xray&&index>=0)||(area>180&&(index>=0||s.p.filter(Boolean).length===1))){
@@ -134,7 +135,8 @@
           labelParent.append(svgEl('text',{x:at[0],y:at[1],'text-anchor':'middle','dominant-baseline':'central',fill:index>=0?'#fff':(['U','D','L'].includes(s.face)?'#142333':'#fff'),'font-size':index>=0?18:16,'font-weight':750,'pointer-events':'none','data-cube-label':s.id},index>=0?String(index+1):s.face));
           if(this.xray&&index>=0&&hidden){labelParent.append(svgEl('rect',{x:at[0]-19,y:at[1]+16,width:38,height:16,rx:4,fill:'#111b2b',stroke:hues[index],'stroke-width':1.5}),svgEl('text',{x:at[0],y:at[1]+24.5,'text-anchor':'middle','dominant-baseline':'central',fill:'#fff','font-size':9,'font-weight':800,'letter-spacing':'.5','data-cube-back-label':s.id},'BACK'));}
         }
-        (this.xray&&index>=0?focus:context).append(sticker);
+        if(this.transparent&&index>=0)focus.append(sticker);
+        else if(!surface.backFacing)context.append(sticker);
       }
       svg.append(context,focus,labels);
     }

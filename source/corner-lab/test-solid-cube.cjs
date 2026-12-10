@@ -78,6 +78,27 @@ const stateBefore=JSON.stringify(view.state),angle=C.info('R');view.set(C.home,t
 assert.equal(view.xray,true,'Playback retains the viewing preference');
 assert.equal(all(svg.children.find(n=>n.attrs['data-cube-layer']==='labels')).filter(n=>n.attrs['data-cube-label']).length,3,'In-flight targets stay labeled');
 view.camera(0,0);assert.equal(all(svg.children.find(n=>n.attrs['data-cube-layer']==='labels')).filter(n=>n.attrs['data-cube-label']).length,3,'Edge-on targets remain readable');
-view.setXray(false);assert.equal(JSON.stringify(view.state),stateBefore,'X-ray never changes the solve state');
+// Solid hidden-number mode must expose labels without painting rear faces on top.
+view.setTrackingMode('labels');
+for(const [yaw,pitch] of [...cameras,[0,0]]){
+ view.camera(yaw,pitch);
+ for(const move of ['R','U','F']){
+  const turn=C.info(move);
+  for(const progress of [0,.5,1]){
+   view.set(C.home,targets,{...turn,angle:turn.angle*progress});
+   const context=svg.children.find(n=>n.attrs['data-cube-layer']==='context'),focus=svg.children.find(n=>n.attrs['data-cube-layer']==='focus'),labels=svg.children.find(n=>n.attrs['data-cube-layer']==='labels');
+   assert.equal(context.attrs.opacity,'1','Solid mode keeps the complete shell opaque');
+   assert.equal(focus.children.length,0,'Solid mode does not overlay any tracked sticker faces');
+   assert(all(context).filter(n=>n.tagName==='polygon').every(n=>n.attrs.opacity==='1'),'Body surfaces stay opaque');
+   assert.equal(all(labels).filter(n=>n.attrs['data-cube-target']).length,3,'All three badges remain visible during turns and edge-on views');
+   assert.equal(view.trackingMode,'labels','Playback retains solid hidden-number mode');
+  }
+ }
+}
+view.camera(.57,.48);view.set(C.home,targets);
+assert(!all(svg).some(n=>n.attrs['data-cube-sticker']==='LUB'),'Rear sticker is not painted onto the front of a solid cube');
+assert(all(svg).some(n=>n.attrs['data-cube-back-label']==='LUB'&&n.textContent==='BACK'),'Hidden badge still explicitly names the back side');
+view.setTrackingMode('transparent');assert.equal(svg.children.find(n=>n.attrs['data-cube-layer']==='context').attrs.opacity,'.15','Transparent option is still separately available');
+view.setXray(false);assert.equal(JSON.stringify(view.state),stateBefore,'Tracking modes never change the solve state');
 assert.equal(JSON.stringify(C.home),original,'Rendering never mutates the solve state');
 console.log(`PASS solid cube: ${frames} animated frames, four viewpoints, six faces, exact turn endpoints, M2 slices, bevels, materials, rear-target X-ray, in-flight labels and state preservation.`);

@@ -8,7 +8,7 @@
   <div class="viz-row"><button class="btn" id="ca-prev-case" type="button">← Case</button><strong id="ca-case-title"></strong><button class="btn" id="ca-next-case" type="button">Case →</button><span id="ca-count" class="text-small text-muted"></span></div>
   <div class="viz-controls ca-view-options">
     <label class="form-label">Starting position<select id="ca-start-mode" class="form-select"><option value="solve">Example scramble → solve it</option><option value="effect">Solved cube → demonstrate the cycle</option></select></label>
-    <button class="btn" id="ca-xray" type="button" aria-pressed="false">See 1, 2, 3 through cube</button>
+    <label class="form-label">Track pieces<select id="ca-tracking-mode" class="form-select"><option value="normal">Visible stickers</option><option value="labels">Show hidden numbers</option><option value="transparent">Transparent cube</option></select></label>
   </div>
   <div class="ca-scramble"><strong id="ca-start-note">The example scramble is already applied. Play the algorithm to solve it.</strong><details><summary>Scramble for your own cube</summary><code id="ca-scramble"></code><p class="text-small">Apply these moves to a solved cube, white Up and green Front. This is the exact inverse of the selected algorithm.</p></details></div>
   <div class="ca-modes" aria-label="Explore the selected case">
@@ -29,7 +29,7 @@
   </div>
   <div id="ca-moves" class="ca-moves" aria-label="Algorithm blocks"></div>
   <div id="ca-caption" aria-live="polite"></div>
-  <div id="ca-legend" class="text-small text-muted">Numbers follow the three pieces. The dashed buffer marker stays at its fixed slot. See-through mode reveals tracked stickers on the far side.</div>
+  <div id="ca-legend" class="text-small text-muted">Numbers follow the three pieces. The dashed buffer marker stays at its fixed slot. Show hidden numbers keeps the shell solid; Transparent cube reveals the tracked stickers too.</div>
 </div>
 
 <style>
@@ -146,35 +146,36 @@
     return{surfaces,bodyFill,stickerFill,roundedPath,stage,stickerNodes};
   })();
   class View{
-    constructor(cube,net){this.cube=cube;this.net=net;this.yaw=.57;this.pitch=.48;this.state=home;this.tracked=[];this.layer=null;this.anim=null;this.xray=false;this.drag=null;cube.addEventListener('pointerdown',e=>{this.drag={x:e.clientX,y:e.clientY,yaw:this.yaw,pitch:this.pitch};cube.setPointerCapture?.(e.pointerId);});cube.addEventListener('pointermove',e=>{if(!this.drag)return;this.yaw=this.drag.yaw-(e.clientX-this.drag.x)*.012;this.pitch=Math.max(-1.2,Math.min(1.2,this.drag.pitch+(e.clientY-this.drag.y)*.01));this.drawCube();});cube.addEventListener('pointerup',()=>this.drag=null);cube.addEventListener('pointercancel',()=>this.drag=null);}
+    constructor(cube,net){this.cube=cube;this.net=net;this.yaw=.57;this.pitch=.48;this.state=home;this.tracked=[];this.layer=null;this.anim=null;this.xray=false;this.transparent=false;this.trackingMode='normal';this.drag=null;cube.addEventListener('pointerdown',e=>{this.drag={x:e.clientX,y:e.clientY,yaw:this.yaw,pitch:this.pitch};cube.setPointerCapture?.(e.pointerId);});cube.addEventListener('pointermove',e=>{if(!this.drag)return;this.yaw=this.drag.yaw-(e.clientX-this.drag.x)*.012;this.pitch=Math.max(-1.2,Math.min(1.2,this.drag.pitch+(e.clientY-this.drag.y)*.01));this.drawCube();});cube.addEventListener('pointerup',()=>this.drag=null);cube.addEventListener('pointercancel',()=>this.drag=null);}
     set(state,tracked,anim=null,layer=null){this.state=state;this.tracked=tracked;this.anim=anim;this.layer=layer;this.drawCube();if(!anim)this.drawNet();}
     camera(yaw,pitch){this.yaw=yaw;this.pitch=pitch;this.drawCube();}
-    setXray(enabled){this.xray=!!enabled;this.drawCube();return this;}
+    setTrackingMode(mode){this.trackingMode=['normal','labels','transparent'].includes(mode)?mode:'normal';this.xray=this.trackingMode!=='normal';this.transparent=this.trackingMode==='transparent';this.drawCube();return this;}
+    setXray(enabled){return this.setTrackingMode(enabled?'transparent':'normal');}
     otherDisplaced(s){return this.group(s)<0&&(!same(s.p,s.home)||!same(s.n,s.normal));}
     group(s){return this.tracked.findIndex(id=>same(home.find(h=>h.id===id).p,s.home));}
     paint(s){const group=this.group(s),exact=this.tracked.indexOf(s.id);if(exact>=0)return hues[exact];if(group>=0)return 'color-mix(in srgb,'+hues[group]+' 23%,var(--paper))';if(!same(s.p,s.home)||!same(s.n,s.normal))return 'color-mix(in srgb,#c54580 30%,var(--paper))';return 'color-mix(in srgb,'+faceColors[s.face]+' 40%,var(--paper))';}
     drawCube(){
-      const svg=this.cube,w=480,h=380,scale=78,description=this.xray?'See 1, 2, 3 through the cube. BACK labels and dashed badges mark stickers hidden on the other side. Drag to rotate.':'Drag to rotate the cube. Numbered stickers remain attached to their corner pieces.';
-      svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.setAttribute('data-cube-xray',String(this.xray));svg.setAttribute('aria-label',description);svg.replaceChildren(svgEl('title',{},description));
+      const svg=this.cube,w=480,h=380,scale=78,description=this.xray?(this.transparent?'Transparent cube. ':'Solid cube with hidden numbers. ')+'See 1, 2, 3 through the cube. BACK labels and dashed badges mark stickers hidden on the other side. Drag to rotate.':'Drag to rotate the cube. Numbered stickers remain attached to their corner pieces.';
+      svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.setAttribute('data-cube-xray',String(this.xray));svg.setAttribute('data-cube-tracking-mode',this.trackingMode);svg.setAttribute('aria-label',description);svg.replaceChildren(svgEl('title',{},description));
       const sy=Math.sin(this.yaw),cy=Math.cos(this.yaw),sp=Math.sin(this.pitch),cp=Math.cos(this.pitch),camera=[sy*cp,sp,cy*cp];
       const project=p=>[w/2+scale*(cy*p[0]-sy*p[2]),h/2+scale*(sp*(sy*p[0]+cy*p[2])-cp*p[1]),cp*(sy*p[0]+cy*p[2])+sp*p[1]];
       const context=svgEl('g',{'data-cube-layer':'context'}),focus=svgEl('g',{'data-cube-layer':'focus'}),labels=svgEl('g',{'data-cube-layer':'labels'}),badgePositions=[];
       context.append(...render3D.stage(svgEl,w,h,{cx:w/2,cy:h/2,scale}));
-      if(this.xray)context.setAttribute('opacity','.15');
+      context.setAttribute('opacity',this.transparent?'.15':'1');
       const surfaces=render3D.surfaces(this.state,this.anim,project,camera,{xray:this.xray});
       const depthAt=(p,q)=>{for(let i=1;i+1<q.length;i++){const[a,b,c]=[q[0],q[i],q[i+1]],d=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]);if(Math.abs(d)<1e-8)continue;const u=((b[1]-c[1])*(p[0]-c[0])+(c[0]-b[0])*(p[1]-c[1]))/d,v=((c[1]-a[1])*(p[0]-c[0])+(a[0]-c[0])*(p[1]-c[1]))/d;if(u>=0&&v>=0&&u+v<=1)return u*a[2]+v*b[2]+(1-u-v)*c[2];}return null;};
       for(const surface of surfaces){
         const bodyColor=render3D.bodyFill(surface.normal,camera,surface.kind);
-        if(!surface.backFacing)context.append(svgEl('polygon',{points:surface.body.map(p=>p.slice(0,2).join(',')).join(' '),fill:bodyColor,stroke:bodyColor,'stroke-width':.35,'stroke-linejoin':'round','opacity':this.xray?.28:1}));
+        if(!surface.backFacing)context.append(svgEl('polygon',{points:surface.body.map(p=>p.slice(0,2).join(',')).join(' '),fill:bodyColor,stroke:bodyColor,'stroke-width':.35,'stroke-linejoin':'round','opacity':this.transparent?.28:1}));
         const s=surface.s;if(!s)continue;
         const group=this.group(s),index=this.tracked.indexOf(s.id),lit=this.layer&&surface.position[this.layer.axis]===this.layer.layer;
         const hidden=surface.backFacing||(this.xray&&index>=0&&surfaces.some(other=>other!==surface&&!other.backFacing&&(depthAt(surface.center,other.body)??-Infinity)>surface.center[2]+.02));
-        // Keep the exact memo stickers prominent; their companion stickers stay
-        // faint so three opaque corner pieces cannot obscure each other again.
+        // Rear geometry locates the badges in both tracking modes. Only the
+        // transparent mode paints rear sticker surfaces above the cube shell.
         if(this.xray&&surface.backFacing&&index<0)continue;
         const sticker=svgEl('g',{'data-cube-sticker':s.id,'data-cube-rear':String(hidden),'data-cube-tracked':String(index>=0)});
         sticker.append(...render3D.stickerNodes(svgEl,surface,render3D.stickerFill(s.face,surface.normal,camera),{accent:group>=0?hues[group]:null,working:lit}));
-        if(this.xray&&index>=0&&hidden)sticker.append(svgEl('path',{d:render3D.roundedPath(surface.sticker),fill:'none',stroke:'#fff','stroke-width':1.6,'stroke-dasharray':'4 3','pointer-events':'none'}));
+        if(this.transparent&&index>=0&&hidden)sticker.append(svgEl('path',{d:render3D.roundedPath(surface.sticker),fill:'none',stroke:'#fff','stroke-width':1.6,'stroke-dasharray':'4 3','pointer-events':'none'}));
         const corners=surface.sticker,center=surface.center,area=Math.abs(corners.reduce((t,p,i)=>{const q=corners[(i+1)%4];return t+p[0]*q[1]-q[0]*p[1]},0))/2;
         if(area>120&&this.otherDisplaced(s))sticker.append(svgEl('circle',{cx:center[0]+Math.sqrt(area)*.22,cy:center[1]+Math.sqrt(area)*.22,r:3,fill:'#d94188',stroke:'#fff','stroke-width':1}));
         if((this.xray&&index>=0)||(area>180&&(index>=0||s.p.filter(Boolean).length===1))){
@@ -192,7 +193,8 @@
           labelParent.append(svgEl('text',{x:at[0],y:at[1],'text-anchor':'middle','dominant-baseline':'central',fill:index>=0?'#fff':(['U','D','L'].includes(s.face)?'#142333':'#fff'),'font-size':index>=0?18:16,'font-weight':750,'pointer-events':'none','data-cube-label':s.id},index>=0?String(index+1):s.face));
           if(this.xray&&index>=0&&hidden){labelParent.append(svgEl('rect',{x:at[0]-19,y:at[1]+16,width:38,height:16,rx:4,fill:'#111b2b',stroke:hues[index],'stroke-width':1.5}),svgEl('text',{x:at[0],y:at[1]+24.5,'text-anchor':'middle','dominant-baseline':'central',fill:'#fff','font-size':9,'font-weight':800,'letter-spacing':'.5','data-cube-back-label':s.id},'BACK'));}
         }
-        (this.xray&&index>=0?focus:context).append(sticker);
+        if(this.transparent&&index>=0)focus.append(sticker);
+        else if(!surface.backFacing)context.append(sticker);
       }
       svg.append(context,focus,labels);
     }
@@ -236,12 +238,12 @@ window.CORNER_ATLAS_COMPACT={"version":1,"method":"U/D working-layer teaching ro
   const svg=(tag,attrs,text)=>{const e=document.createElementNS(ns,tag);for(const[k,v]of Object.entries(attrs||{}))e.setAttribute(k,String(v));if(text!==undefined)e.textContent=text;return e;};
   const has=(b,p)=>!!D.buffers[b]&&Object.hasOwn(D.buffers[b].cases,p),roleLabels={setup:'Setup',insertion:'Insert A',interchange:'Interchange B','undo-insertion':'Undo A','undo-interchange':'Undo B','undo-setup':'Undo setup'};
   const modeTitles={targets:'See the intended three-sticker cycle',setup:'Set up a U- or D-layer interchange',insert:'Insertion alone · begins after the setup',interchange:'Interchange alone · begins after the setup',full:'Solve the example scramble'};
-  let buffer='UFR',pair='BP',family='all',mode='full',startMode='solve',xray=false,step=0,speed=.5,frames=[],moves=[],phases=[],record,route,tracked=[],origins=[],anim=null,busy=false,playing=false,epoch=0,page=0;
+  let buffer='UFR',pair='BP',family='all',mode='full',startMode='solve',trackingMode='normal',xray=false,transparent=false,step=0,speed=.5,frames=[],moves=[],phases=[],record,route,tracked=[],origins=[],anim=null,busy=false,playing=false,epoch=0,page=0;
   const source=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);let revision=0;
   function currentCases(){return Object.values(D.buffers[buffer].cases).filter(c=>family==='all'||c.family===family).sort((a,b)=>a.route.pair.localeCompare(b.route.pair));}
   function familyInfo(id){return D.families[buffer].find(f=>f.id===id);}
   function stop(){epoch++;busy=false;playing=false;anim=null;}
-  function save(){const privateContent={buffer,pair,family,mode,startMode,xray,step,speed,page,source,revision:++revision};try{localStorage.setItem('three-style-visual-atlas-v1',JSON.stringify(privateContent));}catch(e){}window.openai?.setWidgetState?.({modelContent:{buffer,pair,family:familyInfo(record.family)?.label,view:mode,move:step},privateContent}).catch(()=>{});}
+  function save(){const privateContent={buffer,pair,family,mode,startMode,trackingMode,xray,step,speed,page,source,revision:++revision};try{localStorage.setItem('three-style-visual-atlas-v1',JSON.stringify(privateContent));}catch(e){}window.openai?.setWidgetState?.({modelContent:{buffer,pair,family:familyInfo(record.family)?.label,view:mode,move:step},privateContent}).catch(()=>{});}
   function options(){
     $('ca-buffer').value=buffer;$('ca-family').replaceChildren();const all=node('option','All 378 ordinary cases');all.value='all';$('ca-family').append(all);
     for(const f of D.families[buffer]){const o=node('option',f.label+' · '+f.count);o.value=f.id;$('ca-family').append(o);}$('ca-family').value=family;
@@ -270,10 +272,10 @@ window.CORNER_ATLAS_COMPACT={"version":1,"method":"U/D working-layer teaching ro
     target.setAttribute('viewBox',`0 0 ${w} ${h}`);target.style.height=h+'px';target.replaceChildren(svg('title',{},back?'Same cube: Back, Left, Down':'Cube: Front, Right, Up'),...C.render3D.stage(svg,w,h,{cx:w/2,cy:h/2+8,scale}));
     const text=(x,y,label,extra={})=>target.append(svg('text',{x,y,'text-anchor':'middle','dominant-baseline':'central',...extra},label));
     text(w/2,12,back?'Back · Left · Down':'Front · Right · Up',{'class':'text-small'});
-    const xr=xray&&!compact,context=svg('g',{'data-ca-context':'true',opacity:xr?.15:1}),focus=svg('g',{'data-ca-focus':'true'}),labels=svg('g',{'data-ca-labels':'true'}),badgePositions=[];
+    const xr=xray&&!compact,tr=transparent&&!compact,context=svg('g',{'data-ca-context':'true',opacity:tr?.15:1}),focus=svg('g',{'data-ca-focus':'true'}),labels=svg('g',{'data-ca-labels':'true'}),badgePositions=[];
     const shapes=C.render3D.surfaces(state,compact?null:anim,project,cam,{xray:xr});
     for(const surface of shapes){
-      if(!surface.backFacing)context.append(svg('polygon',{points:surface.body.map(p=>p.slice(0,2).join(',')).join(' '),fill:C.render3D.bodyFill(surface.normal,cam,surface.kind),stroke:C.render3D.bodyFill(surface.normal,cam,surface.kind),'stroke-width':.35,'stroke-linejoin':'round',opacity:xr?.28:1}));
+      if(!surface.backFacing)context.append(svg('polygon',{points:surface.body.map(p=>p.slice(0,2).join(',')).join(' '),fill:C.render3D.bodyFill(surface.normal,cam,surface.kind),stroke:C.render3D.bodyFill(surface.normal,cam,surface.kind),'stroke-width':.35,'stroke-linejoin':'round',opacity:tr?.28:1}));
       const s=surface.s;if(!s)continue;
       const {sticker:quad,center}=surface,exact=tracked.indexOf(s.id),physical=group(s),centerSticker=s.home.filter(Boolean).length===1;
       if(xr&&surface.backFacing&&exact<0)continue;
@@ -282,9 +284,9 @@ window.CORNER_ATLAS_COMPACT={"version":1,"method":"U/D working-layer teaching ro
       const tile=svg('g',{'data-ca-sticker':s.id,'data-ca-tracked':exact,'data-ca-rear':String(surface.backFacing)});
       tile.append(...C.render3D.stickerNodes(svg,surface,C.render3D.stickerFill(s.face,surface.normal,cam),{accent:exact>=0?colors[exact]:physical>=0?colors[physical]:undefined,working:shared||(!compact&&surface.turning)}));
       if(shared)tile.append(svg('path',{d:C.render3D.roundedPath(quad),fill:'none',stroke:'var(--foreground)','stroke-width':2.6,'stroke-dasharray':'3 2'}));
-      if(xr&&exact>=0&&surface.backFacing)tile.append(svg('path',{d:C.render3D.roundedPath(quad),fill:'none',stroke:'#ffffff','stroke-width':1.6,'stroke-dasharray':'4 3'}));
+      if(tr&&exact>=0&&surface.backFacing)tile.append(svg('path',{d:C.render3D.roundedPath(quad),fill:'none',stroke:'#ffffff','stroke-width':1.6,'stroke-dasharray':'4 3'}));
       if(!compact&&otherMoved(s)&&area>80)tile.append(svg('circle',{cx:center[0]+Math.sqrt(area)*.2,cy:center[1]+Math.sqrt(area)*.2,r:2.4,fill:'#e65491',stroke:'#ffffff','stroke-width':.8}));
-      const destination=xr&&exact>=0?focus:context;destination.append(tile);
+      const destination=tr&&exact>=0?focus:context;if(!surface.backFacing||tr)destination.append(tile);
       if(exact>=0&&(xr||area>(compact?12:65))){
         const r=compact?7:10,at=center.slice();
         for(let i=0;i<9&&badgePositions.some(p=>Math.hypot(at[0]-p[0],at[1]-p[1])<24);i++){at[0]=center[0]+(i%2?1:-1)*25;at[1]=center[1]+(Math.floor(i/2)+1)*13;}
@@ -295,15 +297,16 @@ window.CORNER_ATLAS_COMPACT={"version":1,"method":"U/D working-layer teaching ro
         if(hidden)labelTarget.append(svg('rect',{x:at[0]-17,y:at[1]+12,width:34,height:13,rx:3,fill:'#172333'}),svg('text',{x:at[0],y:at[1]+19,'text-anchor':'middle','dominant-baseline':'central',fill:'#ffe0a3','font-size':8,'font-weight':750,'data-xray-back-label':s.id},'BACK'));
       }else if(centerSticker&&area>65&&!compact)tile.append(svg('text',{x:center[0],y:center[1],'text-anchor':'middle','dominant-baseline':'central',fill:['U','D','L'].includes(s.face)?'#142333':'#ffffff','font-weight':700},s.face));
     }
-    target.append(context,focus,labels);
+    target.append(context,focus);
     if(!compact){
       const home=C.home.find(s=>s.id===buffer),axes=[0,1,2].filter(i=>!home.n[i]),q=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>{const p=home.p.map((x,i)=>x+home.n[i]*.515);p[axes[0]]+=u*.442;p[axes[1]]+=v*.442;return project(p);}),facing=home.n.reduce((sum,n,i)=>sum+n*cam[i],0)>.12;
       const mark=svg('g',{'data-ca-buffer-slot':buffer});
-      if(facing||xr){const d=C.render3D.roundedPath(q);mark.append(svg('path',{d,fill:'none',stroke:'#ffffff','stroke-width':4.5,'stroke-dasharray':'4 3'}),svg('path',{d,fill:'none',stroke:'#152333','stroke-width':1.8,'stroke-dasharray':'4 3'}));}
-      const letter=Object.keys(S).find(k=>S[k].label===buffer),label='BUFFER '+letter+' · '+buffer+(facing?'':xr?' · through cube':' · far side');
+      if(facing||tr){const d=C.render3D.roundedPath(q);mark.append(svg('path',{d,fill:'none',stroke:'#ffffff','stroke-width':4.5,'stroke-dasharray':'4 3'}),svg('path',{d,fill:'none',stroke:'#152333','stroke-width':1.8,'stroke-dasharray':'4 3'}));}
+      const letter=Object.keys(S).find(k=>S[k].label===buffer),label='BUFFER '+letter+' · '+buffer+(facing?'':tr?' · through cube':' · far side');
       mark.append(svg('text',{x:w/2,y:h-10,'text-anchor':'middle','font-size':11,'font-weight':650,fill:'var(--foreground)'},label));target.append(mark);
     }
-    if(!compact&&anim){const focus=mode==='insert'?route.insertionFrom:mode==='interchange'?route.interchangeFrom:null,origin=focus&&tracked.find((id,i)=>route.setupTargets[i]===focus),s=origin&&state.find(x=>x.id===origin);if(s&&s.p[anim.axis]===anim.layer){let d='',pen=false;for(let i=0;i<=28;i++){const t=anim.angle*i/28,n=C.rotate(s.n,anim.axis,t),p=C.rotate(s.p.map((v,j)=>v+s.n[j]*.57),anim.axis,t);if(xr||n.reduce((sum,x,j)=>sum+x*cam[j],0)>.04){const[x,y]=project(p);d+=(pen?' L':' M')+x+' '+y;pen=true;}else pen=false;}target.append(svg('path',{d,fill:'none',stroke:colors[tracked.indexOf(origin)],'stroke-width':2.7,'stroke-linecap':'round'}));}}
+    if(!compact&&anim){const focus=mode==='insert'?route.insertionFrom:mode==='interchange'?route.interchangeFrom:null,origin=focus&&tracked.find((id,i)=>route.setupTargets[i]===focus),s=origin&&state.find(x=>x.id===origin);if(s&&s.p[anim.axis]===anim.layer){let d='',pen=false;for(let i=0;i<=28;i++){const t=anim.angle*i/28,n=C.rotate(s.n,anim.axis,t),p=C.rotate(s.p.map((v,j)=>v+s.n[j]*.57),anim.axis,t);if(tr||n.reduce((sum,x,j)=>sum+x*cam[j],0)>.04){const[x,y]=project(p);d+=(pen?' L':' M')+x+' '+y;pen=true;}else pen=false;}target.append(svg('path',{d,fill:'none',stroke:colors[tracked.indexOf(origin)],'stroke-width':2.7,'stroke-linecap':'round'}));}}
+    target.append(labels);
   }
   function drawConnections(){
     const target=$('ca-connections'),w=Math.max(280,root.clientWidth||736),h=95;target.setAttribute('viewBox',`0 0 ${w} ${h}`);target.style.height=h+'px';target.replaceChildren();
@@ -332,7 +335,7 @@ window.CORNER_ATLAS_COMPACT={"version":1,"method":"U/D working-layer teaching ro
   }
   function render(){
     const state=frames[step];drawCube($('ca-front'),state);drawCube($('ca-back'),state,true);drawConnections();
-    $('ca-case-title').textContent=pair+' · '+familyInfo(record.family).label;$('ca-mode-title').textContent=mode==='full'?(startMode==='solve'?'Solve the example scramble':'Demonstrate the cycle from solved'):modeTitles[mode];$('ca-start-mode').value=startMode;$('ca-xray').setAttribute('aria-pressed',String(xray));$('ca-xray').textContent=xray?'Show solid cube':'See 1, 2, 3 through cube';$('ca-scramble').textContent=pretty(C.inverse(route.expanded));$('ca-start-note').textContent=startMode==='solve'?(mode==='insert'||mode==='interchange'?'Independent ingredient trial: the scramble and setup are already applied. Choose Solve the case to restart the full solve.':'The example scramble is already applied. Play the full algorithm to solve it.'):'Solved-cube demonstration: the algorithm shows its cycle, leaving these three corners displaced.';$('ca-diagram-label').textContent=mode==='targets'?'Intended sticker cycle':'Plan after setup · two isolated routes into one shared slot';$('ca-count').textContent=currentCases().length+' cases in this view';$('ca-speed').value=String(speed);
+    $('ca-case-title').textContent=pair+' · '+familyInfo(record.family).label;$('ca-mode-title').textContent=mode==='full'?(startMode==='solve'?'Solve the example scramble':'Demonstrate the cycle from solved'):modeTitles[mode];$('ca-start-mode').value=startMode;$('ca-tracking-mode').value=trackingMode;$('ca-scramble').textContent=pretty(C.inverse(route.expanded));$('ca-start-note').textContent=startMode==='solve'?(mode==='insert'||mode==='interchange'?'Independent ingredient trial: the scramble and setup are already applied. Choose Solve the case to restart the full solve.':'The example scramble is already applied. Play the full algorithm to solve it.'):'Solved-cube demonstration: the algorithm shows its cycle, leaving these three corners displaced.';$('ca-diagram-label').textContent=mode==='targets'?'Intended sticker cycle':'Plan after setup · two isolated routes into one shared slot';$('ca-count').textContent=currentCases().length+' cases in this view';$('ca-speed').value=String(speed);
     for(const b of root.querySelectorAll('[data-ca-mode]'))b.setAttribute('aria-pressed',String(b.dataset.caMode===mode));
     $('ca-addresses').replaceChildren();tracked.forEach((id,i)=>{const s=state.find(s=>s.id===id),line=node('span',undefined,'ca-address'),number=node('span',String(i+1),'ca-marker');number.style.setProperty('--ca-color',colors[i]);const moving=busy&&s.p[anim.axis]===anim.layer;line.append(number,node('span',moving?'turning…':C.address(s.p,s.n)+' · home '+id));$('ca-addresses').append(line);});
     $('ca-legend').textContent=(startMode==='solve'?'1 = piece initially in the buffer · 2 = piece initially at target 1 · 3 = piece initially at target 2. ':'1 = home buffer sticker · 2 and 3 = home target stickers. ')+(xray?'Dashed badges marked BACK are behind the visible shell. ':'Numbers stay on the same pieces as they move. ');$('ca-caption').textContent=explanation();$('ca-play').textContent=playing?'Pause':step===moves.length&&moves.length?'Replay':'Play';$('ca-play').disabled=!moves.length||(busy&&!playing);$('ca-previous').disabled=busy||playing||step===0;$('ca-next').disabled=busy||playing||step===moves.length;$('ca-phase').disabled=busy||playing||step===moves.length;
@@ -342,7 +345,8 @@ window.CORNER_ATLAS_COMPACT={"version":1,"method":"U/D working-layer teaching ro
   }
   function choose(b,p,f=family,scroll=false){if(!has(b,p))return false;stop();buffer=b;pair=p;family=f==='all'||D.families[b].some(x=>x.id===f)?f:'all';if(family!=='all'&&D.buffers[b].cases[p].family!==family)family='all';mode='full';page=Math.floor(Math.max(0,currentCases().findIndex(c=>c.route.pair===p))/12);build();options();render();renderGallery();save();if(scroll)root.scrollIntoView({behavior:'smooth',block:'start'});return true;}
   function setStartMode(value){if(!['solve','effect'].includes(value))return;stop();startMode=value;mode='full';build();render();renderGallery();save();}
-  function setXray(value){xray=!!value;render();save();}
+  function setTrackingMode(value){trackingMode=['normal','labels','transparent'].includes(value)?value:'normal';xray=trackingMode!=='normal';transparent=trackingMode==='transparent';render();save();}
+  function setXray(value){setTrackingMode(value?'transparent':'normal');}
   function setMode(m){if(!Object.hasOwn(modeTitles,m))return;stop();mode=m;build();render();save();}
   async function advance(delta,token=epoch){if(busy||step+delta<0||step+delta>moves.length)return;const m=delta>0?moves[step]:C.inverseMove(moves[step-1]),a=C.info(m),duration=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?0:720/speed;busy=true;anim={...a,move:m,index:delta>0?step:step-1,angle:0};render();await new Promise(resolve=>{let start;function tick(now){if(token!==epoch){resolve();return;}if(start===undefined)start=now;const f=duration?Math.min(1,(now-start)/duration):1;anim.angle=a.angle*(.5-Math.cos(f*Math.PI)/2);drawCube($('ca-front'),frames[step]);drawCube($('ca-back'),frames[step],true);if(f<1)requestAnimationFrame(tick);else resolve();}requestAnimationFrame(tick);});if(token!==epoch)return;step+=delta;busy=false;anim=null;render();save();}
   async function play(end=moves.length){if(playing){stop();render();save();return;}if(busy||!moves.length)return;if(step===moves.length)step=0;const token=++epoch;playing=true;render();while(playing&&token===epoch&&step<end){await advance(1,token);if(token!==epoch||!playing)break;if(step<end)await new Promise(resolve=>setTimeout(resolve,window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?0:360/speed));}if(token===epoch){playing=false;render();save();}}
@@ -353,16 +357,16 @@ window.CORNER_ATLAS_COMPACT={"version":1,"method":"U/D working-layer teaching ro
     for(const r of list.slice(page*12,page*12+12)){const initial=startMode==='solve'?C.run(C.inverse(r.route.expanded)):C.home;tracked=[buffer,...r.route.targets].map(slot=>initial.find(s=>C.address(s.p,s.n)===slot).id);origins=tracked.map(id=>C.home.find(s=>s.id===id).p);const card=node('article',undefined,'ca-case-card'),head=node('h3',r.route.pair+' · '+r.route.targets.join(' → ')),views=node('div',undefined,'ca-thumb-pair'),front=svg('svg',{'role':'img','aria-label':r.route.pair+' front view'}),back=svg('svg',{'role':'img','aria-label':r.route.pair+' back view'});views.append(front,back);card.append(head,views,node('p',familyInfo(r.family).label,'small'));const button=node('button','Explore '+r.route.pair,'button');button.type='button';button.addEventListener('click',()=>choose(buffer,r.route.pair,family,true));card.append(button);gallery.append(card);drawCube(front,initial,false,true);drawCube(back,initial,true,true);}
     tracked=oldTracked;origins=oldOrigins;document.getElementById('ca-gallery-count').textContent=(page*12+1)+'–'+Math.min((page+1)*12,list.length)+' of '+list.length+' cases';document.getElementById('ca-page-back').disabled=page===0;document.getElementById('ca-page-next').disabled=(page+1)*12>=list.length;
   }
-  $('ca-start-mode').addEventListener('change',e=>setStartMode(e.target.value));$('ca-xray').addEventListener('click',()=>setXray(!xray));
+  $('ca-start-mode').addEventListener('change',e=>setStartMode(e.target.value));$('ca-tracking-mode').addEventListener('change',e=>setTrackingMode(e.target.value));
   $('ca-buffer').addEventListener('change',e=>{const b=e.target.value,p=has(b,pair)?pair:Object.keys(D.buffers[b].cases)[0];choose(b,p,'all');});$('ca-family').addEventListener('change',e=>familySelect(e.target.value));$('ca-case').addEventListener('change',e=>choose(buffer,e.target.value));
   for(const[id,delta]of[['ca-prev-case',-1],['ca-next-case',1]])$(id).addEventListener('click',()=>{const list=currentCases(),i=list.findIndex(c=>c.route.pair===pair)+delta;if(list[i])choose(buffer,list[i].route.pair);});
   for(const b of root.querySelectorAll('[data-ca-mode]'))b.addEventListener('click',()=>setMode(b.dataset.caMode));$('ca-speed').addEventListener('change',e=>{const n=Number(e.target.value);if([.25,.5,1,2].includes(n)){speed=n;save();}});$('ca-play').addEventListener('click',()=>play());$('ca-previous').addEventListener('click',()=>advance(-1));$('ca-next').addEventListener('click',()=>advance(1));$('ca-phase').addEventListener('click',()=>{let end=0;for(const p of phases){end+=p.moves.length;if(end>step)break;}play(end);});
   for(const b of document.querySelectorAll('[data-atlas-family]'))b.addEventListener('click',()=>{if(buffer!=='UFR')choose('UFR','BP','all');familySelect(b.dataset.atlasFamily);root.scrollIntoView({behavior:'smooth'});});
   for(const[id,delta]of[['ca-page-back',-1],['ca-page-next',1]])document.getElementById(id)?.addEventListener('click',()=>{page+=delta;renderGallery();save();document.getElementById('case-gallery').scrollIntoView({behavior:'smooth'});});
   document.getElementById('ca-jump-form')?.addEventListener('submit',e=>{e.preventDefault();const p=document.getElementById('ca-jump').value.trim().toUpperCase();document.getElementById('ca-jump-error').textContent=choose(buffer,p,'all',true)?'':'Choose two stickers on different nonbuffer corners. Repeated/same-corner targets are not ordinary three-cycles.';});
-  function restore(snapshot){const s=snapshot?.privateContent||snapshot||{};stop();buffer=['UFR','UBL'].includes(s.buffer)?s.buffer:'UFR';pair=has(buffer,s.pair)?s.pair:has(buffer,'BP')?'BP':Object.keys(D.buffers[buffer].cases)[0];family=s.family==='all'||D.families[buffer].some(f=>f.id===s.family)?s.family:'all';if(family!=='all'&&D.buffers[buffer].cases[pair].family!==family)family='all';mode=Object.hasOwn(modeTitles,s.mode)?s.mode:'full';startMode=s.startMode==='effect'?'effect':'solve';xray=s.xray===true;speed=[.25,.5,1,2].includes(s.speed)?s.speed:.5;page=Number.isInteger(s.page)?s.page:0;build();step=Number.isInteger(s.step)?Math.max(0,Math.min(moves.length,s.step)):0;options();render();renderGallery();}
+  function restore(snapshot){const s=snapshot?.privateContent||snapshot||{};stop();buffer=['UFR','UBL'].includes(s.buffer)?s.buffer:'UFR';pair=has(buffer,s.pair)?s.pair:has(buffer,'BP')?'BP':Object.keys(D.buffers[buffer].cases)[0];family=s.family==='all'||D.families[buffer].some(f=>f.id===s.family)?s.family:'all';if(family!=='all'&&D.buffers[buffer].cases[pair].family!==family)family='all';mode=Object.hasOwn(modeTitles,s.mode)?s.mode:'full';startMode=s.startMode==='effect'?'effect':'solve';trackingMode=['normal','labels','transparent'].includes(s.trackingMode)?s.trackingMode:s.xray===true?'transparent':'normal';xray=trackingMode!=='normal';transparent=trackingMode==='transparent';speed=[.25,.5,1,2].includes(s.speed)?s.speed:.5;page=Number.isInteger(s.page)?s.page:0;build();step=Number.isInteger(s.step)?Math.max(0,Math.min(moves.length,s.step)):0;options();render();renderGallery();}
   let saved;try{saved=JSON.parse(localStorage.getItem('three-style-visual-atlas-v1'));}catch(e){}restore(window.openai?.widgetState||saved);window.addEventListener?.('openai:set_globals',e=>{if(e.detail?.globals&&Object.hasOwn(e.detail.globals,'widgetState')){const s=e.detail.globals.widgetState;if(s?.privateContent?.source!==source)restore(s);}});new ResizeObserver(()=>{drawCube($('ca-front'),frames[step]);drawCube($('ca-back'),frames[step],true);drawConnections();}).observe(root);
-  window.CornerAtlasDebug={choose,setMode,setStartMode,setXray,advance,play,restore,familySelect,getState:()=>({buffer,pair,family,mode,startMode,xray,step,busy,playing,moves:moves.slice(),tracked:tracked.slice(),frames,route,page}),renderGallery};
+  window.CornerAtlasDebug={choose,setMode,setStartMode,setXray,setTrackingMode,advance,play,restore,familySelect,getState:()=>({buffer,pair,family,mode,startMode,trackingMode,xray,step,busy,playing,moves:moves.slice(),tracked:tracked.slice(),frames,route,page}),renderGallery};
 })();
 
 </script>

@@ -63,7 +63,9 @@
       this.highlightSlots = new Set();
       this.options = {};
       this.navigation = 'orbit';
+      this.trackingMode = 'normal';
       this.xray = false;
+      this.transparent = false;
       this.cameras = CAMERAS.map(camera => ({ ...camera, panX: 0, panY: 0 }));
       this.svgs.forEach((svg, index) => {
         svg.setAttribute('viewBox', '0 0 320 320');
@@ -121,7 +123,8 @@
       this.draw();
     }
 
-    setXray(value) { this.xray = !!value; this.draw(); return this; }
+    setTrackingMode(value) { this.trackingMode = ['normal', 'labels', 'transparent'].includes(value) ? value : 'normal'; this.xray = this.trackingMode !== 'normal'; this.transparent = this.trackingMode === 'transparent'; this.draw(); return this; }
+    setXray(value) { return this.setTrackingMode(value ? 'transparent' : 'normal'); }
 
     setNavigation(mode) {
       this.navigation = mode === 'pan' ? 'pan' : 'orbit';
@@ -214,14 +217,14 @@
         svg.setAttribute('aria-label', title);
         const nodes = [element('title', {}, title), ...C.render3D.stage(element, 320, 320, { cx: 160 + camera.panX, cy: centerY + camera.panY, scale })];
         const labelPositions = [];
-        const context = element('g', { 'data-we-context': 'true', opacity: this.xray ? .15 : 1 }), focus = element('g', { 'data-we-focus': 'true' }), labels = element('g', { 'data-we-labels': 'true' });
+        const context = element('g', { 'data-we-context': 'true', opacity: this.transparent ? .15 : 1 }), focus = element('g', { 'data-we-focus': 'true' }), labels = element('g', { 'data-we-labels': 'true' });
         const points = corners => corners.map(p => p.slice(0, 2).join(',')).join(' ');
         for (const surface of surfaces) {
           if (!surface.backFacing) context.append(element('polygon', {
             points: points(surface.body),
             fill: C.render3D.bodyFill(surface.normal, eye, surface.kind),
             stroke: C.render3D.bodyFill(surface.normal, eye, surface.kind),
-            'stroke-width': 0.45, opacity: this.xray ? .28 : 1,
+            'stroke-width': 0.45, opacity: this.transparent ? .28 : 1,
             'stroke-linejoin': 'round'
           }));
           if (!surface.s) continue;
@@ -239,7 +242,7 @@
           group.append(...C.render3D.stickerNodes(element, surface,
             C.render3D.stickerFill(s.face, surface.normal, eye),
             { accent, working: surface.turning && this.options.showTurningLayer }));
-          if (this.xray && exact && surface.backFacing) group.append(element('path', { d: C.render3D.roundedPath(surface.sticker), fill: 'none', stroke: '#ffffff', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }));
+          if (this.transparent && exact && surface.backFacing) group.append(element('path', { d: C.render3D.roundedPath(surface.sticker), fill: 'none', stroke: '#ffffff', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }));
           if (this.highlightSlots.has(slot)) {
             const d = C.render3D.roundedPath(surface.sticker);
             group.append(element('path', { d, fill: 'none', stroke: '#101820', 'stroke-width': 5.2 }));
@@ -272,10 +275,10 @@
               'pointer-events': 'none'
             }, this.xray && exact ? String(tracked.indexOf(s.id) + 1) : label));
           }
-          (this.xray && exact ? focus : context).append(group);
+          if (!surface.backFacing || this.transparent) (this.transparent && exact ? focus : context).append(group);
         }
-        nodes.push(context, focus, labels);
-        for (const badge of badges.values()) {
+        nodes.push(context, focus);
+        for (const badge of this.xray ? [] : badges.values()) {
           const p = badge.point;
           if (p[0] < 10 || p[0] > 310 || p[1] < 10 || p[1] > 310) continue;
           if (!this.xray && surfaces.some(surface => {
@@ -303,7 +306,7 @@
           const anchor = corners.reduce((a, p) => p[1] < a[1] ? p : a, corners[0]);
           const facing = dot(fixedBuffer.n, eye) > 0.12;
           const inView = anchor[0] >= 4 && anchor[0] <= 316 && anchor[1] >= 50 && anchor[1] <= 316;
-          const visible = (facing || this.xray) && inView;
+          const visible = (facing || this.transparent) && inView;
           const callout = element('g', { 'data-buffer-slot': fixedBuffer.id, 'data-buffer-visible': visible ? 'true' : 'false' });
           if (visible) {
             for (const [stroke, width] of [['#FFFFFF', 4], ['#101820', 1.5]]) {
@@ -325,9 +328,10 @@
           callout.append(element('text', {
             x: boxX + 9, y: 35, fill: '#334155', 'font-size': 9.2,
             'font-family': 'ui-sans-serif,system-ui,sans-serif'
-          }, visible ? (this.xray && !facing ? 'Fixed slot · seen through the cube.' : 'Fixed slot; pieces move through it.') : facing ? 'Out of view · reset or pan the cube.' : 'Buffer hidden · rotate the cube.'));
+          }, visible ? (this.transparent && !facing ? 'Fixed slot · seen through the cube.' : 'Fixed slot; pieces move through it.') : facing ? 'Out of view · reset or pan the cube.' : 'Buffer hidden · rotate the cube.'));
           nodes.push(callout);
         }
+        nodes.push(labels);
         svg.replaceChildren(...nodes);
       });
     }

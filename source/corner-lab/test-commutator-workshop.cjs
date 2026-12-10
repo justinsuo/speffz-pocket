@@ -264,11 +264,52 @@ async function main() {
     assert.equal(JSON.stringify(D.getState().state), state, 'Workshop camera motion preserves all stickers');
     assert.equal(JSON.stringify(classic.state), classicState, 'Main-player camera motion preserves all stickers');
   });
-  await test('See-through workshop keeps all three numbered targets with explicit BACK tags', () => {
-    h.restore('DG');const before=JSON.stringify(D.getState().state);$('xray').dispatchEvent({type:'click'});assert.equal(D.view.xray,true);
+  await test('Three tracking choices distinguish solid hidden numbers from a transparent cube and persist', () => {
+    h.restore('DG');const before=JSON.stringify(D.getState().state),control=$('tracking-mode');
+    assert.deepEqual(control.options.map(o=>o.textContent),['Visible stickers','Show hidden numbers','Transparent cube']);
+    const choose=mode=>{control.value=mode;control.dispatchEvent({type:'change'});assert.equal(D.view.trackingMode,mode);};
+    choose('labels');assert.equal(D.view.xray,true);assert.equal(D.view.transparent,false);
     for(const preset of ['front','back']){D.view.camera(preset);const labels=$('cube').querySelectorAll('[data-dv-target-label]');assert.equal(labels.length,3);assert.deepEqual(labels.map(n=>n.textContent).sort(),['1','2','3']);}
     assert.ok($('cube').querySelectorAll('[data-xray-back-label]').some(n=>n.textContent==='BACK'));
-    assert.equal(JSON.stringify(D.getState().state),before);$('xray').dispatchEvent({type:'click'});assert.equal(D.view.xray,false);
+    assert.equal($('cube').querySelector('[data-dv-context]').getAttribute('opacity'),'1');
+    assert.equal($('cube').querySelector('[data-dv-focus]').children.length,0);
+    const second=harness({saved:JSON.parse(JSON.stringify(h.latest.privateContent))});
+    assert.equal(second.debug.view.trackingMode,'labels');assert.equal(second.$('tracking-mode').value,'labels');
+    choose('transparent');assert.equal(D.view.transparent,true);assert.equal($('cube').querySelector('[data-dv-context]').getAttribute('opacity'),'0.15');
+    assert.equal($('cube').querySelector('[data-dv-focus]').querySelectorAll('[data-dv-sticker]').length,3);
+    choose('normal');assert.equal(D.view.xray,false);assert.equal(D.view.transparent,false);
+    D.view.setXray(true);assert.equal(D.view.trackingMode,'transparent','legacy X-ray API remains transparent');
+    D.view.setXray(false);assert.equal(D.view.trackingMode,'normal');
+    assert.equal(JSON.stringify(D.getState().state),before);
+  });
+  await test('Solid hidden-number mode preserves opaque depth-ordered surfaces throughout camera angles and partial turns', () => {
+    const svg=$('cube'),view=D.view,tracked=['UFR','UBL','LDF'];
+    const opts={tracked,labels:['C','A','G'],buffer:'UFR',shared:'UBL',workingLayer:'U',showWorkingLayer:true};
+    const snapshot=()=>svg.querySelector('[data-dv-context]').querySelectorAll('[data-cube-sticker-surface]').map(n=>[n.getAttribute('d'),n.getAttribute('fill')]);
+    const bodies=()=>svg.querySelector('[data-dv-context]').querySelectorAll('[data-cube-body]').map(n=>[n.getAttribute('points'),n.getAttribute('fill')]);
+    let backLabels=0,frames=0;
+    for(const width of [320,600])for(const [yaw,pitch] of [[.57,.48],[Math.PI+.57,-.48],[0,0],[1.45,1.2]])for(const move of ['R','U','L','D','F','B']){
+      svg.clientWidth=width;view.cam={yaw,pitch,panX:0,panY:0};
+      const info=C.info(move),anim={...info,angle:info.angle*.47};
+      view.setTrackingMode('normal').set(C.home,opts,anim);
+      const normalStickers=snapshot(),normalBodies=bodies();
+      const normalSlots=svg.querySelectorAll('[data-dv-fixed-slot]').map(n=>n.getAttribute('data-dv-slot-visible'));
+      view.setTrackingMode('labels');
+      assert.deepEqual(snapshot(),normalStickers,'all painted sticker surfaces retain their original order and color');
+      assert.deepEqual(bodies(),normalBodies,'opaque physical cubies retain their original geometry');
+      assert.deepEqual(svg.querySelectorAll('[data-dv-fixed-slot]').map(n=>n.getAttribute('data-dv-slot-visible')),normalSlots,'hidden fixed-slot outlines do not leak through the shell');
+      assert.equal(svg.querySelector('[data-dv-context]').getAttribute('opacity'),'1');
+      assert(svg.querySelectorAll('[data-cube-body]').every(n=>n.getAttribute('opacity')==='1'));
+      assert.equal(svg.querySelector('[data-dv-focus]').children.length,0,'no tracked sticker face overlays the foreground cube');
+      assert.equal(svg.querySelectorAll('[data-dv-rear="true"]').length,0,'rear sticker paint is omitted');
+      const labels=svg.querySelector('[data-dv-labels]');
+      assert.equal(labels.querySelectorAll('[data-cube-sticker-surface]').length,0,'overlay contains only label furniture');
+      assert.deepEqual(labels.querySelectorAll('[data-dv-target-label]').map(n=>n.textContent).sort(),['1','2','3']);
+      assert(labels.querySelectorAll('[data-dv-target-label]').every(n=>Number.isFinite(Number(n.getAttribute('x')))&&Number.isFinite(Number(n.getAttribute('y')))));
+      backLabels+=labels.querySelectorAll('[data-xray-back-label]').length;frames++;
+    }
+    assert.equal(frames,48);assert(backLabels>0,'camera and turn coverage includes hidden targets');
+    svg.clientWidth=600;view.setTrackingMode('normal').camera('front');h.restore('DG');
   });
   console.log(JSON.stringify({ passed: reports.length, tests: reports }, null, 2));
 }
