@@ -23986,6 +23986,11 @@
     ],
     "SK": [
       {
+        "word": "South Korea",
+        "kind": "initials",
+        "cue": "South + Korea → S K · picture the South Korean flag"
+      },
+      {
         "word": "skunk",
         "kind": "letters",
         "cue": "S…K in order"
@@ -50131,6 +50136,12 @@
       "columns": 1,
       "rows": 1,
       "index": 0
+    },
+    "south korea": {
+      "src": "memo-assets/corner-sk-south-korea.webp",
+      "columns": 1,
+      "rows": 1,
+      "index": 0
     }
   },
   "seeds": {
@@ -50169,7 +50180,8 @@
       "WL": "wool",
       "WG": "wagon",
       "DV": "D.Va",
-      "UA": "United Airlines"
+      "UA": "United Airlines",
+      "SK": "South Korea"
     }
   }
 }

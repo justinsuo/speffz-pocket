@@ -1,8 +1,8 @@
 {
   "format": "cube-pocket-offline",
   "version": 1,
-  "revision": "62596e7e52fe6be0bd29",
-  "bytes": 76416702,
+  "revision": "27efb00220db81439eec",
+  "bytes": 76433518,
   "resources": [
     {
       "path": "app.js",
@@ -168,6 +168,11 @@
       "path": "assets/corner-si-silver.webp",
       "size": 140304,
       "sha256": "c9421ef57a4d59fb8ea9f23058a9799610cb3563292a7e414d7efa88ad050c17"
+    },
+    {
+      "path": "assets/corner-sk-south-korea.webp",
+      "size": 15140,
+      "sha256": "68ab2e144abbd355558b3011a08884580deeba6305378dc73fd3eab8da68e835"
     },
     {
       "path": "assets/corner-sm-rihanna-sm.webp",
@@ -927,7 +932,7 @@
     {
       "path": "challenge.html",
       "size": 5073,
-      "sha256": "52943ca57fc14554715c1137fee81448c66ab4c7679f76996be8ba7c612974c7"
+      "sha256": "df4a9ae6c0a3a86f18f2dc790915eea10b20bb27a05bef7dda4ead98fc2713ad"
     },
     {
       "path": "challenges.css",
@@ -942,7 +947,7 @@
     {
       "path": "commutator-examples.html",
       "size": 6443,
-      "sha256": "3d72ddae8c47d4988f8ba45edc1cc844a26b2e2aba220de8544c22513a9f94a9"
+      "sha256": "5ebddec0ebdf65434cfa48d7fbc3947f2300b8a6896e507f278621a3cfce1227"
     },
     {
       "path": "curriculum.js",
@@ -951,8 +956,8 @@
     },
     {
       "path": "data.js",
-      "size": 690930,
-      "sha256": "3a8168ece188df7537e53b7dd29b5fd4758902277030742527a0b9a1ede372a0"
+      "size": 691210,
+      "sha256": "bbe39364a7a54e488c810c48b36896928c395594a87912f9b1876909f4a60074"
     },
     {
       "path": "desktop-focus.js",
@@ -972,7 +977,7 @@
     {
       "path": "desktop.html",
       "size": 9832,
-      "sha256": "d3f514f42612b7685c28a8bcc7f3fb4311ff1098501011ad2e4e121be2e0f0e6"
+      "sha256": "afc4098df09c99e374b7e64fbef2a411fcea21554e96b33a78ada9df99ccdbb5"
     },
     {
       "path": "desktop.js",
@@ -987,12 +992,12 @@
     {
       "path": "guides/3style-corner-guide.html",
       "size": 179429,
-      "sha256": "11fa35398f598d6e0482ec6cbe515a33d1de5855354e454a93de1316061ce9d2"
+      "sha256": "742960cec832eb68fc3e41e9789877e64876fd50e69ee091e3fb5acaac8e68d3"
     },
     {
       "path": "guides/3style-visual-atlas.html",
       "size": 55425,
-      "sha256": "e916fea09ef5f156780b01875e5dac65e2207e502334e8960275d2e3eb9d8aa4"
+      "sha256": "585c92a5ec76f1a643f5607fbf4393607a107a938f07b1bfd1d72ee784772c8d"
     },
     {
       "path": "guides/corner-lab-assets/algorithm-options.css",
@@ -1136,13 +1141,13 @@
     },
     {
       "path": "guides/desktop/3style-corner-guide.html",
-      "size": 164806,
-      "sha256": "a0d4aef38f435f2f0002b9dad203d09f5e20407fbacfd60fe65cda5adbcbf3b6"
+      "size": 164834,
+      "sha256": "0ef7781b254cc639d14046c0fad6204daf620dd4d9d6e1902a2619ebe56e2046"
     },
     {
       "path": "guides/desktop/3style-visual-atlas.html",
-      "size": 54238,
-      "sha256": "500051a7bd2045042d62253f0b3df192a3532521b52a4055629451eac22277a7"
+      "size": 54266,
+      "sha256": "00468f2f4ecba0d4bdfc66682d580a32d174499af5d3d18933059712fe4de0fd"
     },
     {
       "path": "guides/desktop/corner-lab-assets/algorithm-options.css",
@@ -1276,13 +1281,13 @@
     },
     {
       "path": "guides/desktop/m2-edge-guide.html",
-      "size": 912419,
-      "sha256": "7bf3498b79bb8bc8e812ecc0bfd3df750f85599fdb6c7e17c97850583cdcf3af"
+      "size": 912735,
+      "sha256": "631ab9a827b9fb2175acb1c5b3feaf20598a42bb304e1960e439c8e4c0077ae6"
     },
     {
       "path": "guides/m2-edge-guide.html",
-      "size": 907293,
-      "sha256": "168aaef12fd23477ee101018b9fa4daab999113a7ee2fda2fc6069d5dd1ab4cc"
+      "size": 907578,
+      "sha256": "634d0f836b77c39326e891db601fa69d685269e35f663609749e0e7112233844"
     },
     {
       "path": "icon-192.png",
@@ -1302,7 +1307,7 @@
     {
       "path": "index.html",
       "size": 10283,
-      "sha256": "cd5edf9a9f881ed43f8580dd8b96d8451a1ce48c4fa9445fa961cfca7675a464"
+      "sha256": "dcfe92d003a03d644a26fe18a0649b4454d46988fe89be7f1d4a4e0e3ad982d4"
     },
     {
       "path": "learn.css",
@@ -1312,7 +1317,7 @@
     {
       "path": "learn.html",
       "size": 5791,
-      "sha256": "6a04e1b4f28c816c96afb62bf868a634f2eb881652bcf785ed47772828e32f47"
+      "sha256": "418584f8c63d64c9cdc8eeef5722529227be2e77f4df720dd126d5d6d4c4130e"
     },
     {
       "path": "learn.js",
@@ -1361,8 +1366,8 @@
     },
     {
       "path": "offline-documents.json",
-      "size": 2569998,
-      "sha256": "80460628c28c2b24a80ba48107062eeb1ec707a9db57414f740363a3e21924bd"
+      "size": 2570737,
+      "sha256": "2f0ce52531dc109937d94af62e9bb8efd3511ba2e05c4874e3b9f3ed27f7e998"
     },
     {
       "path": "offline.css",

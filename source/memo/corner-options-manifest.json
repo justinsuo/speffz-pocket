@@ -14178,6 +14178,11 @@
     ],
     "SK": [
       {
+        "word": "South Korea",
+        "kind": "initials",
+        "cue": "South + Korea → S K · picture the South Korean flag"
+      },
+      {
         "word": "skunk",
         "kind": "letters",
         "cue": "S…K in order"
@@ -40215,6 +40220,12 @@
       "columns": 1,
       "rows": 1,
       "index": 0
+    },
+    "south korea": {
+      "src": "memo-assets/corner-sk-south-korea.webp",
+      "columns": 1,
+      "rows": 1,
+      "index": 0
     }
   },
   "newImagesMethod": "Built-in image generation for illustrations; exact prompts alongside PNGs. Requested covers, icons, and selected portraits use existing source artwork, documented in adjacent .source.json files and credited in the guide.",
@@ -40395,13 +40406,19 @@
       "pair": "UA",
       "word": "United Airlines",
       "applyInBridge": true
+    },
+    {
+      "id": "sk-south-korea-2026-12-09",
+      "pair": "SK",
+      "word": "South Korea",
+      "applyInBridge": true
     }
   ],
   "awaitingArtwork": [],
   "coverage": {
     "nonDoublePairs": 552,
-    "totalPicturedChoices": 3550,
-    "uniqueImageFiles": 183,
+    "totalPicturedChoices": 3551,
+    "uniqueImageFiles": 184,
     "bufferCoverage": {
       "UBL": {
         "pairs": 420,
@@ -40412,7 +40429,7 @@
         "minimumPicturedOptions": 6
       }
     },
-    "requestedChoicesWithPictures": 35,
+    "requestedChoicesWithPictures": 36,
     "duplicateWords": 0,
     "duplicatePictureSlots": 0,
     "reorderedDuplicateSubjects": 0,

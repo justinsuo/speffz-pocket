@@ -6,13 +6,13 @@ A visual, offline-capable Rubik’s Cube blindfold-learning app: M2 edges, corne
 
 ## Desktop app
 
-[Open the desktop workspace](https://justinsuo.github.io/speffz-pocket/desktop.html) or [download Cube Studio for macOS](https://github.com/justinsuo/speffz-pocket/releases/tag/v1.0.5).
+[Open the desktop workspace](https://justinsuo.github.io/speffz-pocket/desktop.html) or [download Cube Studio for macOS](https://github.com/justinsuo/speffz-pocket/releases/tag/v1.0.6).
 
 Cube Studio is a native Mac app with an organized sidebar, focused lesson screens, quick search (Command-K), full A–X memo grids, flashcards, progress dashboard, and native backup import/export. All lessons, cube animations and images are bundled for offline use. Optional videos and external websites still need internet. Edge speech uses an installed device voice.
 
 The application supports Apple Silicon and Intel Macs with macOS 13 or later. The downloadable build has a local ad-hoc signature; it is not Apple notarized. Source and reproducible build instructions are in [source/cube-desktop/native/README.md](source/cube-desktop/native/README.md). From a clone on a Mac: `python3 source/cube-desktop/build.py --runtime .`.
 
-Browser progress and native-app progress are separate. Import a full Cube Pocket backup through **Progress & backups** to bring current choices across. Imported files are validated and previewed before merging. Newer local choices are protected. The 34 explicit memo choices already recorded in the project are included; the older GitHub snapshot is available through a separate preview/merge action. Nothing uploads automatically.
+Browser progress and native-app progress are separate. Import a full Cube Pocket backup through **Progress & backups** to bring current choices across. Imported files are validated and previewed before merging. Newer local choices are protected. The 35 explicit memo choices already recorded in the project are included; the older GitHub snapshot is available through a separate preview/merge action. Nothing uploads automatically.
 
 ## What is saved here
 
@@ -22,7 +22,7 @@ Browser progress and native-app progress are separate. Import a full Cube Pocket
 - The desktop `3style-corner-guide.html` interface, with memo-photo selection inside lessons and 15–30 ranked, selectable algorithms for every ordinary case in each supported corner buffer (15,702 verified routes across UFR and UBL). The recommendation appears first; shorter alternatives form a shortlist and every searched route remains available. Ranking uses executed face-turn count, then setup/teaching simplicity, with R/U/D turns favored in ties—not measured execution speed or a global optimum. Preferred algorithms save per pair and buffer, and existing favorites remain intact. Every example shows its saved memo photo or a clearly labeled pictured suggestion beside the animated cube; suggestions are saved only when chosen.
 - The 378 ordinary-case explorer for each supported corner buffer; teaching constructions and independent verification tools.
 - A 12-chapter course, 111 practice questions, review schedules and learning checkpoints.
-- Separate A–X edge-sound and corner-image vocabulary grids, custom choices, reselection, and 3,550 pictured corner options.
+- Separate A–X edge-sound and corner-image vocabulary grids, custom choices, reselection, and 3,551 pictured corner options.
 - Twelve earlier interactive labs in [the archive](archive/labs/index.html).
 - Development tests and builders, original corner-teaching source/templates, vocabulary data, and image-source credits.
 - Your exported progress snapshot at [`progress/latest.json`](progress/latest.json), with 32 chosen corner images and five saved lesson records in the initial capture. Its `exportedAt` field records how current each subsequent backup is.

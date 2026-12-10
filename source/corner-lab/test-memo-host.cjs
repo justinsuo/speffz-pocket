@@ -53,25 +53,31 @@ assert.equal(chosenBeforeNormal.vocab.corner.UK,'my rainy kingdom');
 h=harness(null);assert.equal(h.request('choose','FN',{word:'my football net'}).ok,true);assert.deepEqual(JSON.parse(h.map.get(key)).ui.appliedRequests,requestedChoices.filter(x=>x.pair==='FN').map(x=>x.id));
 const dvRequest=requestedChoices.find(item=>item.id==='dv-dva-2026-12-09');
 const uaRequest=requestedChoices.find(item=>item.id==='ua-united-airlines-2026-12-09');
-assert.equal(dvRequest.applyInBridge,true);assert.equal(uaRequest.applyInBridge,true);
-assert.deepEqual(requestedChoices.filter(item=>item.applyInBridge===true).map(item=>item.id),[dvRequest.id,uaRequest.id],'only explicit D.Va and United Airlines requests migrate automatically');
-const dvSaved=fresh();dvSaved.vocab.corner.DV='diver';dvSaved.pictures.corner.DV={word:'diver',data:image};dvSaved.pictures.corner.BP={word:'bagpipe',data:image};
+const skRequest=requestedChoices.find(item=>item.id==='sk-south-korea-2026-12-09');
+assert.equal(dvRequest.applyInBridge,true);assert.equal(uaRequest.applyInBridge,true);assert.equal(skRequest.applyInBridge,true);
+assert.deepEqual(requestedChoices.filter(item=>item.applyInBridge===true).map(item=>item.id),[dvRequest.id,uaRequest.id,skRequest.id],'only explicit D.Va, United Airlines and South Korea requests migrate automatically');
+const dvSaved=fresh();dvSaved.vocab.corner.DV='diver';dvSaved.pictures.corner.DV={word:'diver',data:image};dvSaved.vocab.corner.SK='skunk';dvSaved.pictures.corner.SK={word:'skunk',data:image};dvSaved.pictures.corner.BP={word:'bagpipe',data:image};
 h=harness(dvSaved,'#memo-bridge',{requestedChoices});
 let dvAfter=JSON.parse(h.map.get(key));assert.equal(h.writeCount(),1);assert.equal(dvAfter.vocab.corner.DV,'D.Va');assert.equal(dvAfter.pictures.corner.DV,undefined);
 assert.deepEqual(dvAfter.pictures.corner.BP,dvSaved.pictures.corner.BP);assert.deepEqual(dvAfter.vocab.edge,dvSaved.vocab.edge);assert.equal(dvAfter.vocab.corner.BQ,'my own barbecue');
-assert.deepEqual(dvAfter.ui,{...dvSaved.ui,appliedRequests:[...dvSaved.ui.appliedRequests,dvRequest.id,uaRequest.id]});assert.equal(h.request('read','DV').data.word,'D.Va');
+assert.deepEqual(dvAfter.ui,{...dvSaved.ui,appliedRequests:[...dvSaved.ui.appliedRequests,dvRequest.id,uaRequest.id,skRequest.id]});assert.equal(h.request('read','DV').data.word,'D.Va');
 assert.match(h.request('read','DV').data.photo.src,/corner-dv-dva\.png$/);
 assert.equal(h.request('read','UA').data.word,'United Airlines');
 assert(h.request('read','UA').data.options.some(option=>option.word==='United Airlines'&&option.photo),'United Airlines has a pictured UA option');
 assert.equal(h.request('read','UA').data.photo.src,new URL(photos['united airlines'].src,'file:///cube/m2-edge-guide.html').href);
+assert.equal(dvAfter.vocab.corner.SK,'South Korea');assert.equal(dvAfter.pictures.corner.SK,undefined);
+assert.equal(h.request('read','SK').data.word,'South Korea');
+assert(h.request('read','SK').data.options.some(option=>option.word==='South Korea'&&option.photo),'South Korea has a pictured SK option');
+assert.equal(h.request('read','SK').data.photo.src,new URL(photos['south korea'].src,'file:///cube/m2-edge-guide.html').href);
 // A normal save following installation uses the migrated baseline, retaining a
 // newer independent pair edit instead of restoring the pre-migration snapshot.
 const dvLocal=JSON.parse(h.map.get(key));dvLocal.vocab.edge.AB='changed sound';const dvRemote=JSON.parse(h.map.get(key));dvRemote.vocab.corner.BP='new remote bagpipe';delete dvRemote.pictures.corner.BP;h.map.set(key,JSON.stringify(dvRemote));
 h.win.DesktopCornerMemoHost.save(dvLocal);assert.equal(JSON.parse(h.map.get(key)).vocab.corner.BP,'new remote bagpipe');
 assert.equal(h.request('choose','DV',{word:'my diving helmet',image}).ok,true);
 assert.equal(h.request('choose','UA',{word:'my universe antenna',image}).ok,true);
-const reselected=JSON.parse(h.map.get(key));h=harness(reselected,'#memo-bridge',{requestedChoices});assert.equal(h.writeCount(),0);assert.equal(h.request('read','DV').data.word,'my diving helmet');assert.equal(h.request('read','DV').data.photo.src,image);assert.equal(h.request('read','UA').data.word,'my universe antenna');assert.equal(h.request('read','UA').data.photo.src,image);
+assert.equal(h.request('choose','SK',{word:'my silver kite',image}).ok,true);
+const reselected=JSON.parse(h.map.get(key));h=harness(reselected,'#memo-bridge',{requestedChoices});assert.equal(h.writeCount(),0);assert.equal(h.request('read','DV').data.word,'my diving helmet');assert.equal(h.request('read','DV').data.photo.src,image);assert.equal(h.request('read','UA').data.word,'my universe antenna');assert.equal(h.request('read','UA').data.photo.src,image);assert.equal(h.request('read','SK').data.word,'my silver kite');assert.equal(h.request('read','SK').data.photo.src,image);
 const matching=fresh();matching.vocab.corner.DV='D.Va';matching.pictures.corner.DV={word:'D.Va',data:image};h=harness(matching,'#memo-bridge',{requestedChoices});assert.equal(h.request('read','DV').data.photo.src,image);
 for(const [saved,options] of [[dvSaved,{fail:true}],['{broken',{}]]){h=harness(saved,'#memo-bridge',{...options,requestedChoices});assert.equal(h.writeCount(),0);assert.equal(h.map.get(key),typeof saved==='string'?saved:JSON.stringify(saved));}
 h=harness(dvSaved,'#memo-picker',{requestedChoices});assert.equal(h.writeCount(),0);assert.equal(JSON.parse(h.map.get(key)).vocab.corner.DV,'diver');
-console.log('PASS: authoritative desktop reads; stale-record preservation; unchanged UI/edge data; reserved and duplicate words; custom images and pending words; validation and quota failure; v1 read/migration; empty store; permitted parent checks; focus refresh; one-time D.Va / United Airlines bridge migrations and later rechoices.');
+console.log('PASS: authoritative desktop reads; stale-record preservation; unchanged UI/edge data; reserved and duplicate words; custom images and pending words; validation and quota failure; v1 read/migration; empty store; permitted parent checks; focus refresh; one-time D.Va / United Airlines / South Korea bridge migrations and later rechoices.');
