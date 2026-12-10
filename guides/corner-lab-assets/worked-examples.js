@@ -149,5 +149,6 @@
  loadExample(examples.some(e=>e.id===restored?.example)?restored.example:example.id);
  if(restored&&examples.some(e=>e.id===restored.example)){view.setTrackingMode(restored.trackingMode||(restored.xray===true?'transparent':'normal'));stage=Number.isInteger(restored.stage)?Math.max(0,Math.min(finalStage(),restored.stage)):0;speed=[.25,.5,1,2].includes(restored.speed)?restored.speed:.5;trial=solution()&&['insertion','interchange'].includes(restored.trial)?restored.trial:null;build();step=Number.isInteger(restored.step)?Math.max(0,Math.min(limit(),restored.step)):0;render();save();}
  new ResizeObserver(()=>view.draw()).observe(root);
- window.CornerWorkedExamplesDebug={loadExample,goStage,advance,play,explore,view,getState:()=>({example:example.id,stage,step,moves:moves.slice(),state:currentState(),busy,playing,trial,trace:example.trace,memo:example.memo}),render};
+ const freePlay=C.mountFreePlay?.({anchor:$('we-front'),getState:currentState,getTracked:()=>options().xrayTracked,pause:()=>{stop();render();},speed:()=>speed,title:'Play with this scramble'});
+ window.CornerWorkedExamplesDebug={freePlay,loadExample,goStage,advance,play,explore,view,getState:()=>({example:example.id,stage,step,moves:moves.slice(),state:currentState(),busy,playing,trial,trace:example.trace,memo:example.memo}),render};
 })();

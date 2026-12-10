@@ -35,3 +35,7 @@ Each ordinary pair now offers its complete searched set of verified insertion/in
 ## Cube appearance choices — December 9, 2026
 
 Cube style selectors offer classic black plastic with stickers, bright molded stickerless colors, white plastic with stickers, and pastel stickerless colors. Molded styles color the cubie bodies and split bevels along physical face boundaries. The shared preference updates main cases, discovery lessons, worked examples, atlas, M2 viewers and corner-finish helpers without resetting the solve or camera. Both opaque hidden-number tracking and transparency remain available. The appearance preference survives reloads and validated backups without affecting learning counts, memo choices or preferred algorithms.
+
+## Free cube play
+
+The **Play with cube** button opens an independent cube from the current completed lesson move. Explore face turns, test a sequence, undo or redo moves, reset to the captured position, or start solved. M2 players also include M-slice turns. Playback pauses before the snapshot is taken; returning cancels any free-play animation and leaves the lesson, its camera, memo image, selected algorithm and progress intact. The free-play cube shares appearance settings and supports opaque hidden-number and transparent tracking. It works offline.

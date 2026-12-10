@@ -140,6 +140,7 @@
   $('sal-play').addEventListener('click',play);$('sal-back').addEventListener('click',()=>advance(-1));$('sal-next').addEventListener('click',()=>advance(1));
   function restore(snapshot){const s=snapshot?.privateContent;stop();lesson=s&&Object.hasOwn(lessons,s.lesson)?s.lesson:'right';speed=s&&[.25,.5,1,2].includes(s.speed)?s.speed:.5;build();step=s&&Number.isInteger(s.step)?Math.max(0,Math.min(moves.length,s.step)):0;update();}
   restore(window.openai?.widgetState);window.addEventListener('openai:set_globals',e=>{if(e.detail?.globals&&Object.hasOwn(e.detail.globals,'widgetState')){const state=e.detail.globals.widgetState;if(state?.privateContent?.source!==stateSource)restore(state);}});new ResizeObserver(draw).observe(root);
+  window.CubeLab.mountFreePlay?.({anchor:$('sal-cube'),getState:()=>frames[step],getTracked:()=>tracked,pause:()=>{stop();update();},speed:()=>speed,title:'Sticker motion example'});
   window.StickerAnimationDebug={select,advance,play,restore,getState:()=>({lesson,step,speed,busy,playing,moves:moves.slice(),addresses:tracked.map(id=>{const s=frames[step].find(x=>x.id===id);return address(s.p,s.n);}),frames,tracked:tracked.slice()}),draw};
 })();
 </script>

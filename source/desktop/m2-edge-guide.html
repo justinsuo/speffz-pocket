@@ -256,6 +256,7 @@
   $('#m2-start').addEventListener('click',()=>{playing=false;step=0;render();save();});
   $('#m2-play').addEventListener('click',play);
   window.CubeLab.appearance?.bindSelect($('#m2-cube-style'));
+  window.CubeLab.mountFreePlay?.({anchor:$('#m2-cube'),getState:()=>frames[step],getTracked:()=>tracked,pause:()=>{epoch++;playRun++;playing=false;busy=false;rotAnim=null;render();},speed:()=>playbackSpeed,title:'M2 setup example',sliceMoves:true});
   window.CubeLab.appearance?.subscribe(()=>{if(frames[step])drawCube(frames[step]);});
   $('#m2-speed').addEventListener('change',e=>{const speed=Number(e.target.value);if([0.25,0.5,0.75,1,1.5,2].includes(speed)){playbackSpeed=speed;save();}});
   $('#m2-case').addEventListener('change',e=>{playing=false;selection=e.target.value;step=0;build();render();save();});
@@ -594,6 +595,7 @@
   $('#cx-start').addEventListener('click',()=>{playing=false;step=0;render();save();});
   $('#cx-play').addEventListener('click',play);
   window.CubeLab.appearance?.bindSelect($('#cx-cube-style'));
+  window.CubeLab.mountFreePlay?.({anchor:$('#cx-cube'),getState:()=>frames[step],getTracked:()=>tracked,pause:()=>{epoch++;playRun++;playing=false;busy=false;runningChunk=false;rotAnim=null;render();},speed:()=>playbackSpeed,title:'M2 exception example',sliceMoves:true});
   window.CubeLab.appearance?.subscribe(()=>{if(frames[step])drawCube(frames[step]);});
   $('#cx-speed').addEventListener('change',e=>{const speed=Number(e.target.value);if([0.25,0.5,0.75,1,1.5,2].includes(speed)){playbackSpeed=speed;save();}});
   $('#cx-chunk').addEventListener('click',async()=>{
@@ -837,6 +839,7 @@
   $('#pa-start').addEventListener('click',()=>{playing=false;step=0;render();save();});
   $('#pa-play').addEventListener('click',play);
   window.CubeLab.appearance?.bindSelect($('#pa-cube-style'));
+  window.CubeLab.mountFreePlay?.({anchor:$('#pa-cube'),getState:()=>frames[step],getTracked:()=>tracked,pause:()=>{epoch++;playRun++;playing=false;busy=false;runningChunk=false;rotAnim=null;render();},speed:()=>playbackSpeed,title:'M2 parity example',sliceMoves:true});
   window.CubeLab.appearance?.subscribe(()=>{if(frames[step])drawCube(frames[step]);});
   $('#pa-speed').addEventListener('change',e=>{const speed=Number(e.target.value);if([0.25,0.5,0.75,1,1.5,2].includes(speed)){playbackSpeed=speed;save();}});
   $('#pa-chunk').addEventListener('click',async()=>{

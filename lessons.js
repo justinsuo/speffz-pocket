@@ -180,5 +180,6 @@ if(saved){
  completed=Array.isArray(saved.completed)?saved.completed.filter(p=>D.lessons.some(l=>l.pair===p)):[];speed=[.25,.5,1,2].includes(saved.speed)?saved.speed:.5;
  selectLesson(saved.pair,false);selectStage(stages().findIndex(s=>s.id===saved.stage),false);step=Number.isInteger(saved.step)?Math.max(0,Math.min(moves.length,saved.step)):0;traceIndex=Number.isInteger(saved.traceIndex)?Math.max(0,Math.min(traceSteps().length-1,saved.traceIndex)):0;render();
 }else selectStage(0,false);
-window.DiscoveryLessonsDebug={C,view,jumpInsertion,selectLesson,selectStage,attempt,play,move,expansion,insertionCheck,fullCheck,stages,getState:()=>({pair:lesson.pair,stage:stage().id,step,moves:[...moves],state:frames[step],busy,playing,traceIndex,verdict,visualModel,visual:{showLayer,showTrail,showMoves,pauseBlocks,xray:view.xray,trackingMode:view.trackingMode},completed:[...completed]})};
+const freePlay=C.mountFreePlay?.({anchor:$('lesson-cube'),getState:()=>frames[step],getTracked:ids,pause:()=>{stop();render();},speed:()=>speed,title:'Play with this lesson'});
+window.DiscoveryLessonsDebug={freePlay,C,view,jumpInsertion,selectLesson,selectStage,attempt,play,move,expansion,insertionCheck,fullCheck,stages,getState:()=>({pair:lesson.pair,stage:stage().id,step,moves:[...moves],state:frames[step],busy,playing,traceIndex,verdict,visualModel,visual:{showLayer,showTrail,showMoves,pauseBlocks,xray:view.xray,trackingMode:view.trackingMode},completed:[...completed]})};
 })();

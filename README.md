@@ -6,7 +6,7 @@ A visual, offline-capable Rubik’s Cube blindfold-learning app: M2 edges, corne
 
 ## Desktop app
 
-[Open the desktop workspace](https://justinsuo.github.io/speffz-pocket/desktop.html) or [download Cube Studio for macOS](https://github.com/justinsuo/speffz-pocket/releases/tag/v1.0.4).
+[Open the desktop workspace](https://justinsuo.github.io/speffz-pocket/desktop.html) or [download Cube Studio for macOS](https://github.com/justinsuo/speffz-pocket/releases/tag/v1.0.5).
 
 Cube Studio is a native Mac app with an organized sidebar, focused lesson screens, quick search (Command-K), full A–X memo grids, flashcards, progress dashboard, and native backup import/export. All lessons, cube animations and images are bundled for offline use. Optional videos and external websites still need internet. Edge speech uses an installed device voice.
 
@@ -104,3 +104,5 @@ Regenerate the offline manifest after changing runtime files so cached downloads
 The guides link their tutorial and reference sources next to the material they support. The local cube models check exact sticker effects, inverse solutions and restoration of unaffected pieces. The algorithms prioritize understandable teaching constructions; they are not an assertion of optimal speed algorithms.
 
 The archive preserves project artifacts and a factual [feature record](docs/FEATURES.md). It does not contain the full chat transcript, private hosting credentials or unrelated projects. Photo credits remain in [`source/memo/image-credits/`](source/memo/image-credits/); inclusion in this learning tool does not transfer ownership of third-party images.
+
+Choose **Play with cube** beside a lesson cube to try your own turns from the current position. The free-play view offers animated face turns, undo/redo, a move-sequence input, speed and appearance controls, and the tracked stickers. **Return to example** closes free play and returns to the same paused lesson step. Experiments do not change saved progress or algorithm choices.

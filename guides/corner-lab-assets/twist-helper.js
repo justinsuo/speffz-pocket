@@ -247,5 +247,6 @@
     if ([0.25, 0.5, 1, 2].includes(saved.speed)) speed = saved.speed;
   }
   fillSides(); prepare(saved && Number.isInteger(saved.step) ? saved.step : 0);
-  window.TwistHelperDebug = { getState: () => ({ corner, side, speed, step, current, frames, playing, busy }), move, play, jump };
+  const freePlay = C.mountFreePlay?.({anchor:svg,getState:()=>frames[step],getTracked:tracked,pause:()=>{stop();render();},speed:()=>speed,title:'Play with this corner twist'});
+  window.TwistHelperDebug = { freePlay, getState: () => ({ corner, side, speed, step, current, frames, playing, busy }), move, play, jump };
 })();

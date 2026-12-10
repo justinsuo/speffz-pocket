@@ -116,6 +116,8 @@
   "source/corner-lab/test-corner-memo.cjs",
   "source/corner-lab/test-cube-appearance.cjs",
   "source/corner-lab/test-cube-style-renderers.cjs",
+  "source/corner-lab/test-free-play-integration.cjs",
+  "source/corner-lab/test-free-play.cjs",
   "source/corner-lab/test-guide.cjs",
   "source/corner-lab/test-memo-host.cjs",
   "source/corner-lab/test-memo-scopes.cjs",

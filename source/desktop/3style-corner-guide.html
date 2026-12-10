@@ -208,6 +208,7 @@
   $('sal-play').addEventListener('click',play);$('sal-back').addEventListener('click',()=>advance(-1));$('sal-next').addEventListener('click',()=>advance(1));
   function restore(snapshot){const s=snapshot?.privateContent;stop();lesson=s&&Object.hasOwn(lessons,s.lesson)?s.lesson:'right';speed=s&&[.25,.5,1,2].includes(s.speed)?s.speed:.5;build();step=s&&Number.isInteger(s.step)?Math.max(0,Math.min(moves.length,s.step)):0;update();}
   restore(window.openai?.widgetState);window.addEventListener('openai:set_globals',e=>{if(e.detail?.globals&&Object.hasOwn(e.detail.globals,'widgetState')){const state=e.detail.globals.widgetState;if(state?.privateContent?.source!==stateSource)restore(state);}});new ResizeObserver(draw).observe(root);
+  window.CubeLab.mountFreePlay?.({anchor:$('sal-cube'),getState:()=>frames[step],getTracked:()=>tracked,pause:()=>{stop();update();},speed:()=>speed,title:'Sticker motion example'});
   window.StickerAnimationDebug={select,advance,play,restore,getState:()=>({lesson,step,speed,busy,playing,moves:moves.slice(),addresses:tracked.map(id=>{const s=frames[step].find(x=>x.id===id);return address(s.p,s.n);}),frames,tracked:tracked.slice()}),draw};
 })();
 </script>
@@ -661,7 +662,7 @@ if (!window.CubeLab) {
     group(s){return this.tracked.findIndex(id=>same(home.find(h=>h.id===id).p,s.home));}
     paint(s){const group=this.group(s),exact=this.tracked.indexOf(s.id);if(exact>=0)return hues[exact];if(group>=0)return 'color-mix(in srgb,'+hues[group]+' 23%,var(--paper))';if(!same(s.p,s.home)||!same(s.n,s.normal))return 'color-mix(in srgb,#c54580 30%,var(--paper))';return 'color-mix(in srgb,'+faceColors[s.face]+' 40%,var(--paper))';}
     drawCube(){
-      const svg=this.cube,w=480,h=380,scale=78,description=this.xray?(this.transparent?'Transparent cube. ':'Solid cube with hidden numbers. ')+'See 1, 2, 3 through the cube. Square badges with BACK labels mark stickers hidden on the other side. Drag to rotate.':'Drag to rotate the cube. Numbered stickers remain attached to their corner pieces.';
+      const svg=this.cube,w=480,h=380,scale=78,description=this.xray?(this.transparent?'Transparent cube. ':'Solid cube with hidden numbers. ')+'See 1, 2, 3 through the cube. Square badges with BACK labels mark stickers hidden on the other side. Drag to rotate.':'Drag to rotate the cube. Numbered stickers remain attached to their pieces.';
       svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.setAttribute('data-cube-style',appearance.get());svg.setAttribute('data-cube-xray',String(this.xray));svg.setAttribute('data-cube-tracking-mode',this.trackingMode);svg.setAttribute('aria-label',description);svg.replaceChildren(svgEl('title',{},description));
       const sy=Math.sin(this.yaw),cy=Math.cos(this.yaw),sp=Math.sin(this.pitch),cp=Math.cos(this.pitch),camera=[sy*cp,sp,cy*cp];
       const project=p=>[w/2+scale*(cy*p[0]-sy*p[2]),h/2+scale*(sp*(sy*p[0]+cy*p[2])-cp*p[1]),cp*(sy*p[0]+cy*p[2])+sp*p[1]];
@@ -699,7 +700,7 @@ if (!window.CubeLab) {
             const rear=this.xray&&hidden,badge=rear?{x:at[0]-14,y:at[1]-14,width:28,height:28,rx:2}: {cx:at[0],cy:at[1],r:14};
             labelParent.append(svgEl(rear?'rect':'circle',{...badge,fill:hues[index],stroke:'#fff','stroke-width':2.5,'stroke-dasharray':rear?'4 3':'none','data-cube-target':s.id,'data-cube-badge-shape':rear?'square':'circle'}));
           }
-          labelParent.append(svgEl('text',{x:at[0],y:at[1],'text-anchor':'middle','dominant-baseline':'central',fill:index>=0?'#fff':render3D.labelColor(s.face,surface.normal,camera),'font-size':index>=0?18:16,'font-weight':750,'pointer-events':'none','data-cube-label':s.id},index>=0?String(index+1):s.face));
+          labelParent.append(svgEl('text',{x:at[0],y:at[1],'text-anchor':'middle','dominant-baseline':'central',fill:index>=0?'#fff':render3D.labelColor(s.face,surface.normal,camera),'font-size':index>=0?18:16,'font-weight':750,'pointer-events':'none','data-cube-label':s.id},index>=0?String(index+1):address(s.p,s.n)[0]));
           if(this.xray&&index>=0&&hidden){labelParent.append(svgEl('rect',{x:at[0]-19,y:at[1]+16,width:38,height:16,rx:4,fill:'#111b2b',stroke:hues[index],'stroke-width':1.5}),svgEl('text',{x:at[0],y:at[1]+24.5,'text-anchor':'middle','dominant-baseline':'central',fill:'#fff','font-size':9,'font-weight':800,'letter-spacing':'.5','data-cube-back-label':s.id},'BACK'));}
         }
         if(this.transparent&&index>=0)focus.append(sticker);
@@ -709,7 +710,127 @@ if (!window.CubeLab) {
     }
     drawNet(){if(!this.net)return;const svg=this.net,cell=24,gap=9,face=72,layout={U:[1,0],L:[0,1],F:[1,1],R:[2,1],B:[3,1],D:[1,2]};svg.setAttribute('viewBox','0 0 327 261');svg.replaceChildren(svgEl('title',{},'All six faces unfolded. Numbers mark the same tracked stickers as the three-dimensional cube.'));for(const s of this.state){const f=Object.keys(normals).find(k=>same(normals[k],s.n)),p=s.p;let x,y;if(f==='U'){x=p[0]+1;y=p[2]+1;}else if(f==='D'){x=p[0]+1;y=1-p[2];}else if(f==='F'){x=p[0]+1;y=1-p[1];}else if(f==='B'){x=1-p[0];y=1-p[1];}else if(f==='R'){x=1-p[2];y=1-p[1];}else{x=p[2]+1;y=1-p[1];}const[gx,gy]=layout[f],sx=6+gx*(face+gap)+x*cell,sy=13+gy*(face+gap)+y*cell,ti=this.tracked.indexOf(s.id),center=p.filter(Boolean).length===1;svg.append(svgEl('rect',{x:sx,y:sy,width:cell-2,height:cell-2,rx:2,fill:this.paint(s),stroke:'var(--line)','stroke-width':.7}));if(this.otherDisplaced(s))svg.append(svgEl('circle',{cx:sx+4,cy:sy+4,r:2,fill:'#9c275d'}));if(ti>=0||center)svg.append(svgEl('text',{x:sx+11,y:sy+11,'text-anchor':'middle','dominant-baseline':'central',fill:ti>=0?'#fff':'var(--ink)','font-size':12,'font-weight':700},ti>=0?String(ti+1):f));}}
   }
-  global.CubeLab={normals,defs,home,same,address,rotate,info,apply,inverseMove,inverse,run,parse,moved,verify,frames,View,hues,render3D,appearance};
+  // Free play has its own view and state. The teaching controller only pauses;
+  // its current frame, algorithm, camera and saved progress are never replaced.
+  const freePlayMounts=new WeakMap();
+  let freePlayId=0;
+  function mountFreePlay(config={}){
+    const {anchor}=config;
+    if(!anchor)return null;
+    if(freePlayMounts.has(anchor))return freePlayMounts.get(anchor);
+    const doc=anchor.ownerDocument||document,make=(tag,text,cls)=>{const node=doc.createElement(tag);if(text!==undefined)node.textContent=text;if(cls)node.className=cls;return node;};
+    const clone=state=>state.map(s=>({...s,p:s.p.slice(),n:s.n.slice(),home:s.home.slice(),normal:s.normal.slice()}));
+    const read=value=>typeof value==='function'?value():value;
+    const pretty=list=>list.map(m=>m.replace("'",'′')).join(' ');
+    const faceNames={U:'Up',D:'Down',R:'Right',L:'Left',F:'Front',B:'Back',M:'Middle'};
+    const moveInfo=move=>move[0]==='M'?{axis:0,layer:0,angle:Math.PI/2*(move.endsWith('2')?2:move.endsWith("'")?-1:1)}:info(move);
+    const applyMove=(current,move)=>{if(move[0]!=='M')return apply(current,move);const a=moveInfo(move);return current.map(s=>s.p[a.axis]===a.layer?{...s,p:rotate(s.p,a.axis,a.angle).map(Math.round),n:rotate(s.n,a.axis,a.angle).map(Math.round)}:s);};
+    const parseMoves=value=>{if(!config.sliceMoves)return parse(value);const text=value.trim().replace(/[’′]/g,"'"),tokens=text?text.split(/\s+/):[];if(tokens.length>80||tokens.some(m=>!/^([UDRLFBM])('|2)?$/.test(m)))throw Error('Use at most 80 spaced turns: U D R L F B M, with ′ or 2. M turns the middle slice in the same direction as L.');return tokens;};
+    const launchBar=make('div',undefined,'cl-free-launch'),launcher=make('button','Play with cube','cl-free-launch-button');
+    launcher.type='button';launcher.setAttribute('aria-haspopup','dialog');
+    launchBar.append(launcher,make('span','Try your own turns, then return to this exact step.'));
+    if(typeof anchor.before==='function')anchor.before(launchBar);else anchor.parentNode?.insertBefore?.(launchBar,anchor);
+    let dialog,view,status,moveLog,locations,sequence,error,speedSelect,trackingSelect,styleSelect,contextNote,returnButton,undoButton,redoButton,playButton,turnButtons=[],resetButton,solvedButton;
+    let active=false,busy=false,epoch=0,state=null,start=null,tracked=[],history=[],future=[],cancelFrame=null;
+    const uid='cl-free-'+(++freePlayId);
+    const speedValue=()=>Math.max(.25,Math.min(4,Number(speedSelect?.value)||Number(read(config.speed))||1));
+    function installStyles(){
+      if(doc.getElementById?.('cl-free-play-style'))return;
+      const style=make('style');style.id='cl-free-play-style';style.textContent=`
+.cl-free-launch{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:10px 0 6px;font:inherit}.cl-free-launch span{font-size:.84rem;color:inherit;opacity:.8}.cl-free-launch-button{min-height:44px;padding:10px 16px;border:1px solid #647d9d;border-radius:12px;background:#294363;color:#f6f9ff;font:inherit;font-weight:700;cursor:pointer}.cl-free-launch-button:hover{background:#38577c}.cl-free-launch-button:focus-visible{outline:3px solid #73d4ee;outline-offset:3px}
+.cl-free-dialog{--ink:#eaf2ff;--paper:#142235;--line:#405772;box-sizing:border-box;width:min(1160px,calc(100vw - 28px));max-width:none;max-height:calc(100dvh - 28px);margin:auto;padding:0;border:1px solid #4a627e;border-radius:22px;background:#101d2e;color:#eaf2ff;box-shadow:0 30px 100px #0009;font:16px/1.5 system-ui,-apple-system,sans-serif;overflow:auto;color-scheme:dark}.cl-free-dialog:not([open]){display:none!important}.cl-free-dialog::backdrop{background:#050d1bc7;backdrop-filter:blur(5px)}.cl-free-dialog *{box-sizing:border-box}.cl-free-dialog button,.cl-free-dialog select,.cl-free-dialog input{font:inherit}.cl-free-dialog button{min-height:44px;cursor:pointer;border:1px solid #617a99;border-radius:10px;background:#243c59;color:#f5f8ff;padding:9px 13px;font-weight:650}.cl-free-dialog button:hover:not(:disabled){background:#355678}.cl-free-dialog button:disabled{opacity:.42;cursor:default}.cl-free-dialog :focus-visible{outline:3px solid #7be2ec;outline-offset:3px}.cl-free-dialog button.cl-free-return{background:#a4dce9;border-color:#a4dce9;color:#0b2533;white-space:nowrap}.cl-free-dialog button.cl-free-return:hover{background:#c6f0f6}.cl-free-dialog .cl-free-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;border-bottom:1px solid #354d69;position:sticky;top:0;background:#101d2ef5;z-index:2;backdrop-filter:blur(10px)}.cl-free-dialog .cl-free-kicker{margin:0;color:#98dbdb;font-size:12px;letter-spacing:.11em;font-weight:750;text-transform:uppercase}.cl-free-dialog h2{font-size:23px;line-height:1.2;margin:4px 0}.cl-free-dialog .cl-free-subtitle{color:#b6c7dc;margin:6px 0 0;font-size:13px}.cl-free-dialog .cl-free-body{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(290px,.85fr);gap:20px;padding:20px 22px}.cl-free-dialog .cl-free-visual{min-width:0}.cl-free-dialog .cl-free-cube{display:block;width:100%;height:auto;max-height:470px;aspect-ratio:480/380;touch-action:none;cursor:grab;background:radial-gradient(ellipse at 50% 40%,#233953,#142235 75%);border:1px solid #344e6c;border-radius:18px}.cl-free-dialog .cl-free-cube:active{cursor:grabbing}.cl-free-dialog .cl-free-net{display:block;width:min(100%,250px);margin:8px auto}.cl-free-dialog .cl-free-caption{font-size:13px;color:#bccce0;margin:10px 0}.cl-free-dialog .cl-free-locations{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.cl-free-dialog .cl-free-location{border:1px solid #506a8b;border-left:4px solid var(--track);border-radius:8px;padding:7px 10px;background:#1a3049;font-size:13px;flex:1;white-space:nowrap}.cl-free-dialog .cl-free-controls{min-width:0}.cl-free-dialog h3{font-size:15px;margin:0 0 10px}.cl-free-dialog .cl-free-turns{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.cl-free-dialog .cl-free-turns button{font-size:19px;min-height:46px;position:relative}.cl-free-dialog .cl-free-turns button small{display:block;font-size:10px;letter-spacing:.04em;font-weight:500;color:#c2d3e8}.cl-free-dialog .cl-free-turns button[data-turn-face='U']{border-left:4px solid #f5f5eb}.cl-free-dialog .cl-free-turns button[data-turn-face='D']{border-left:4px solid #ffd42a}.cl-free-dialog .cl-free-turns button[data-turn-face='R']{border-left:4px solid #eb4b42}.cl-free-dialog .cl-free-turns button[data-turn-face='L']{border-left:4px solid #ff922d}.cl-free-dialog .cl-free-turns button[data-turn-face='F']{border-left:4px solid #16b87a}.cl-free-dialog .cl-free-turns button[data-turn-face='B']{border-left:4px solid #337fe5}.cl-free-dialog .cl-free-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.cl-free-dialog .cl-free-toolbar button{flex:1}.cl-free-dialog .cl-free-settings{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.cl-free-dialog label{display:flex;flex-direction:column;gap:5px;color:#c5d5e7;font-size:12px}.cl-free-dialog select,.cl-free-dialog input{width:100%;min-height:44px;background:#14283f;color:#f4f8ff;border:1px solid #607b9b;border-radius:8px;padding:8px;font-size:13px}.cl-free-dialog .cl-free-settings label:last-child{grid-column:1/-1}.cl-free-dialog .cl-free-sequence{margin-top:16px;padding-top:14px;border-top:1px solid #354d69}.cl-free-dialog .cl-free-sequence-row{display:flex;gap:8px;margin-top:6px}.cl-free-dialog .cl-free-sequence-row input{min-width:0}.cl-free-dialog .cl-free-sequence-row button{white-space:nowrap}.cl-free-dialog .cl-free-error{color:#ffc6b5;font-size:13px;margin:6px 0;min-height:0}.cl-free-dialog .cl-free-status{padding:10px 12px;background:#213b51;border:1px solid #4a6b86;border-radius:10px;font-size:13px;color:#dcf2ff}.cl-free-dialog .cl-free-moves{display:block;white-space:normal;overflow-wrap:anywhere;font:13px/1.7 ui-monospace,monospace;color:#c6ddf1;margin-top:8px;max-height:100px;overflow:auto}.cl-free-dialog .cl-free-history{font-size:12px;color:#afc7df;margin-top:12px}.cl-free-dialog .cl-free-net-fold{border-top:1px solid #354d69;padding-top:8px;margin-top:14px}.cl-free-dialog summary{color:#c5d9ee;font-size:13px;cursor:pointer;min-height:44px;padding:10px 0}
+@media(max-width:720px){.cl-free-dialog{width:calc(100vw - 12px);max-height:calc(100dvh - 12px);border-radius:16px}.cl-free-dialog .cl-free-header{padding:12px;gap:8px}.cl-free-dialog h2{font-size:19px}.cl-free-dialog .cl-free-return{font-size:12px;padding:8px}.cl-free-dialog .cl-free-body{grid-template-columns:1fr;padding:12px;gap:16px}.cl-free-dialog .cl-free-cube{max-height:340px}.cl-free-dialog .cl-free-subtitle{font-size:12px}.cl-free-dialog .cl-free-turns{grid-template-columns:repeat(6,1fr)}.cl-free-dialog .cl-free-turns button{padding:6px;font-size:17px}.cl-free-dialog .cl-free-turns button small{font-size:9px}.cl-free-dialog .cl-free-location{padding:6px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.cl-free-dialog{scroll-behavior:auto}}
+`;
+      (doc.head||doc.body)?.append(style);
+    }
+    const button=(text,fn,cls)=>{const b=make('button',text,cls);b.type='button';b.addEventListener('click',fn);return b;};
+    const option=(value,text)=>{const o=make('option',text);o.value=value;return o;};
+    const field=(text,control)=>{const label=make('label',text);label.append(control);return label;};
+    function build(){
+      if(dialog)return;installStyles();
+      dialog=make('dialog',undefined,'cl-free-dialog');dialog.id=uid;dialog.setAttribute('aria-labelledby',uid+'-title');launcher.setAttribute('aria-controls',uid);
+      const header=make('header',undefined,'cl-free-header'),heading=make('div'),title=make('h2','Play with the cube');title.id=uid+'-title';
+      contextNote=make('p','Your example is paused. Return whenever you’re ready.','cl-free-subtitle');heading.append(make('p','Your cube sandbox','cl-free-kicker'),title,contextNote);
+      returnButton=button('Return to example',close,'cl-free-return');header.append(heading,returnButton);
+      const body=make('div',undefined,'cl-free-body'),visual=make('div',undefined,'cl-free-visual'),controls=make('div',undefined,'cl-free-controls');
+      const cube=doc.createElementNS(ns,'svg');cube.setAttribute('class','cl-free-cube');cube.setAttribute('role','img');
+      const net=doc.createElementNS(ns,'svg');net.setAttribute('class','cl-free-net');net.setAttribute('role','img');net.setAttribute('aria-label','All six faces of your free-play cube');
+      view=new View(cube,net);
+      locations=make('div',undefined,'cl-free-locations');locations.setAttribute('aria-label','Tracked sticker locations in free play');
+      const cameras=make('div',undefined,'cl-free-toolbar');cameras.append(button('Front / top',()=>view.camera(.57,.48)),button('Back / bottom',()=>view.camera(Math.PI+.57,-.48)));
+      const netFold=make('details',undefined,'cl-free-net-fold');netFold.append(make('summary','See all six faces'),net);
+      visual.append(cube,make('p','Drag the cube to look around. Use the face buttons to turn a layer.','cl-free-caption'),cameras,locations,netFold);
+      const turns=make('div',undefined,'cl-free-turns');turns.setAttribute('role','group');turns.setAttribute('aria-label','Turn a cube face');
+      for(const face of ['U','D','R','L','F','B',...(config.sliceMoves?['M']:[])])for(const suffix of ['',"'",'2']){
+        const move=face+suffix,b=button(pretty([move]),()=>play([move]));b.setAttribute('data-turn-face',face);b.setAttribute('data-free-move',move);b.setAttribute('aria-label',faceNames[face]+(face==='M'?' slice, same direction as L: ':' face: ')+(suffix==='2'?'half turn':suffix? 'counterclockwise quarter turn':'clockwise quarter turn')+' ('+pretty([move])+')');b.append(make('small',faceNames[face]));turns.append(b);turnButtons.push(b);
+      }
+      const toolbar=make('div',undefined,'cl-free-toolbar');undoButton=button('Undo',undo);redoButton=button('Redo',redo);toolbar.append(undoButton,redoButton);
+      const resets=make('div',undefined,'cl-free-toolbar');resetButton=button('Reset my moves',reset);solvedButton=button('Start solved',solved);resets.append(resetButton,solvedButton);
+      status=make('div',undefined,'cl-free-status');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+      const settings=make('div',undefined,'cl-free-settings');speedSelect=make('select');speedSelect.setAttribute('aria-label','Free-play speed');speedSelect.append(option('0.25','0.25× · very slow'),option('0.5','0.5× · slow'),option('1','1× · normal'),option('2','2× · fast'),option('4','4× · very fast'));speedSelect.value='1';
+      trackingSelect=make('select');trackingSelect.setAttribute('aria-label','Free-play sticker tracking');trackingSelect.append(option('normal','Visible stickers'),option('labels','Show hidden numbers'),option('transparent','Transparent cube'));trackingSelect.value='labels';trackingSelect.addEventListener('change',()=>view.setTrackingMode(trackingSelect.value));
+      styleSelect=make('select');styleSelect.setAttribute('aria-label','Free-play cube style');appearance.bindSelect(styleSelect);settings.append(field('Turn speed',speedSelect),field('Sticker tracking',trackingSelect),field('Cube style',styleSelect));
+      const seqArea=make('div',undefined,'cl-free-sequence'),seqLabel=make('label','Try a move sequence'),row=make('div',undefined,'cl-free-sequence-row');sequence=make('input');sequence.type='text';sequence.autocomplete='off';sequence.spellcheck=false;sequence.maxLength=320;sequence.placeholder='R U R′ U′';sequence.setAttribute('aria-label','Free-play move sequence');playButton=button('Play moves',()=>play(sequence.value));row.append(sequence,playButton);seqLabel.append(row);error=make('p','','cl-free-error');error.setAttribute('role','alert');seqArea.append(seqLabel,error);
+      sequence.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();play(sequence.value);}});
+      const logWrap=make('div','Your turns','cl-free-history');moveLog=make('code','','cl-free-moves');logWrap.append(moveLog);
+      controls.append(make('h3','Turn any face'),make('p','R = clockwise · R′ = counterclockwise · R2 = half turn. Direction is seen looking straight at that face; face names stay fixed when you rotate the view.'+(config.sliceMoves?' M turns the middle slice like L.':''),'cl-free-caption'),make('p','Keyboard: U D R L F B'+(config.sliceMoves?' M':'')+' · hold Shift for the inverse turn.','cl-free-caption'),turns,toolbar,resets,status,settings,seqArea,logWrap);
+      body.append(visual,controls);dialog.append(header,body);doc.body.append(dialog);
+      dialog.addEventListener('keydown',e=>{if(!active||e.metaKey||e.ctrlKey||e.altKey||e.target?.closest?.('input,select,textarea,[contenteditable="true"]'))return;const face=String(e.key||'').toUpperCase();if((config.sliceMoves?/^[UDRLFBM]$/:/^[UDRLFB]$/).test(face)){e.preventDefault();play([face+(e.shiftKey?"'":'')]);}});
+      dialog.addEventListener('cancel',e=>{e.preventDefault();close();});dialog.addEventListener('close',()=>{if(active)close();});dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect?.();if(r&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))close();});
+    }
+    function update(message){
+      if(!dialog||!state)return;
+      for(const b of turnButtons)b.disabled=busy;playButton.disabled=busy;sequence.disabled=busy;undoButton.disabled=busy||!history.length;redoButton.disabled=busy||!future.length;
+      // Reset and return stay available during a turn, so experimentation never traps the learner.
+      moveLog.textContent=history.length?pretty(history):'No turns yet.';
+      status.textContent=message||(busy?'Turning…':history.length?history.length+' turn'+(history.length===1?'':'s')+' tried. Your example is still saved at the same step.':'Ready. Try a face turn, or enter a sequence.');
+      locations.replaceChildren();tracked.forEach((id,i)=>{const sticker=state.find(s=>s.id===id);if(!sticker)return;const chip=make('div',(i+1)+' · '+id+' → '+address(sticker.p,sticker.n),'cl-free-location');chip.style.setProperty('--track',hues[i]);locations.append(chip);});
+    }
+    function draw(){if(view&&state)view.set(state,tracked,null,null);}
+    function cancel(){epoch++;busy=false;cancelFrame?.();cancelFrame=null;if(view)view.anim=null;}
+    function close(){if(!active)return;cancel();active=false;dialog?.close?.();dialog?.removeAttribute?.('open');launcher.focus?.({preventScroll:true});}
+    function open(){
+      if(active)return;
+      config.pause?.();
+      const example=read(config.getState);
+      if(!Array.isArray(example)||example.length!==54||example.some(s=>!s?.id||!Array.isArray(s.p)||!Array.isArray(s.n)||!Array.isArray(s.home)||!Array.isArray(s.normal)))return;
+      build();cancel();contextNote.textContent=(read(config.title)?read(config.title)+' · ':'')+'Your example is paused at this exact step.';start=clone(example);state=clone(start);tracked=[...new Set(read(config.getTracked)||[])].filter(id=>home.some(s=>s.id===id)).slice(0,3);history=[];future=[];error.textContent='';sequence.value='';
+      const speed=Number(read(config.speed))||1;speedSelect.value=String([.25,.5,1,2,4].reduce((a,b)=>Math.abs(b-speed)<Math.abs(a-speed)?b:a));
+      view.camera(.57,.48);view.setTrackingMode(tracked.length?'labels':'normal');trackingSelect.value=view.trackingMode;
+      active=true;draw();update();
+      if(typeof dialog.showModal==='function')dialog.showModal();else{dialog.setAttribute('open','');dialog.setAttribute('role','dialog');dialog.setAttribute('aria-modal','true');}
+      returnButton.focus?.({preventScroll:true});
+    }
+    async function animate(move,token){
+      const a=moveInfo(move),duration=global.matchMedia?.('(prefers-reduced-motion: reduce)').matches?0:520/speedValue();
+      await new Promise(resolve=>{
+        let started,settled=false,frame;
+        const done=()=>{if(settled)return;settled=true;cancelFrame=null;resolve();};
+        const schedule=typeof requestAnimationFrame==='function'?requestAnimationFrame:callback=>setTimeout(()=>callback(Date.now()),16);
+        cancelFrame=()=>{if(typeof cancelAnimationFrame==='function'&&frame!==undefined)cancelAnimationFrame(frame);done();};
+        const tick=time=>{if(!active||token!==epoch){done();return;}started??=time;const f=duration?Math.min(1,(time-started)/duration):1;view.anim={...a,angle:a.angle*(.5-Math.cos(f*Math.PI)/2)};view.drawCube();if(f<1)frame=schedule(tick);else done();};
+        frame=schedule(tick);
+      });
+      if(!active||token!==epoch)return false;
+      state=applyMove(state,move);view.anim=null;draw();return true;
+    }
+    async function play(value){
+      if(!active||busy)return false;
+      let list;try{list=parseMoves(Array.isArray(value)?value.join(' '):String(value||''));if(!list.length)throw Error('Enter a move sequence, such as R U R′ U′.');}catch(e){error.textContent=e.message;return false;}
+      error.textContent='';const token=++epoch;busy=true;future=[];
+      for(const move of list){update('Turning '+pretty([move])+' · '+(history.length+1)+' turns tried');if(!await animate(move,token))return false;history.push(move);}
+      if(token!==epoch||!active)return false;busy=false;update();return true;
+    }
+    async function undo(){if(!active||busy||!history.length)return false;error.textContent='';const token=++epoch,move=history.at(-1);busy=true;update('Undoing '+pretty([move]));if(!await animate(inverseMove(move),token))return false;history.pop();future.push(move);busy=false;update();return true;}
+    async function redo(){if(!active||busy||!future.length)return false;error.textContent='';const token=++epoch,move=future.at(-1);busy=true;update('Redoing '+pretty([move]));if(!await animate(move,token))return false;future.pop();history.push(move);busy=false;update();return true;}
+    function reset(){if(!active)return;cancel();state=clone(start);history=[];future=[];error.textContent='';draw();update('Back to the exact position where you opened free play.');}
+    function solved(){if(!active)return;cancel();state=clone(home);history=[];future=[];error.textContent='';draw();update('Solved practice cube. Reset my moves brings back your example position.');}
+    launcher.addEventListener('click',open);
+    const api=Object.freeze({open,close,play,undo,redo,reset,solved,launcher,getState:()=>({active,busy,state:state&&clone(state),start:start&&clone(start),tracked:tracked.slice(),history:history.slice(),future:future.slice()})});
+    freePlayMounts.set(anchor,api);installStyles();return api;
+  }
+  global.CubeLab={normals,defs,home,same,address,rotate,info,apply,inverseMove,inverse,run,parse,moved,verify,frames,View,hues,render3D,appearance,mountFreePlay};
 })(window);
 
 }
@@ -1151,7 +1272,8 @@ $('hint').addEventListener('click',()=>{const r=reference();hint=!r?'Match exact
 $('reveal').addEventListener('click',()=>{const r=reference();if(!r)return;draft={...draft,b:r.B[0],open:r.A[0],load:r.A[1],order:r.order,aText:pretty(r.A),bText:pretty(r.B),setup:pretty(r.setup)};resetTrial();hint='One working construction filled in. Other correct constructions are also accepted.';render();save();});
 function restore(snapshot){if(!snapshot||typeof snapshot!=='object')return;stop();view.setTrackingMode(snapshot.trackingMode);example=Object.hasOwn(cases,snapshot.example)||snapshot.example==='custom'?snapshot.example:'DG';first=targets.includes(snapshot.first)?snapshot.first:'D';second=targets.includes(snapshot.second)?snapshot.second:'G';fillTargets();mode=example==='custom'?'free':['guided','free'].includes(snapshot.mode)?snapshot.mode:'guided';stage=Number.isInteger(snapshot.stage)?Math.max(0,Math.min(4,snapshot.stage)):0;if(mode==='free'&&stage<3)stage=3;draft={...blank()};for(const f of ['b','open','load'])if(turnList.includes(snapshot.draft?.[f]))draft[f]=snapshot.draft[f];for(const f of ['aText','bText','setup'])if(typeof snapshot.draft?.[f]==='string')draft[f]=snapshot.draft[f].slice(0,200);draft.order=snapshot.draft?.order==='BA'?'BA':'AB';speed=[.25,.5,1,2].includes(snapshot.speed)?snapshot.speed:.5;try{prepare(['geometry','interchange','open','load','insertion','previewA','previewB','full','scramble','solve'].includes(snapshot.trial)?snapshot.trial:'geometry');step=Number.isInteger(snapshot.step)?Math.max(0,Math.min(moves.length,snapshot.step)):0;}catch(e){resetTrial();}render();}
 fillTargets();let saved=window.openai?.widgetState?.privateContent;if(!saved){try{saved=JSON.parse(localStorage.getItem(key));}catch(e){}}if(saved)restore(saved);else render();window.addEventListener('openai:set_globals',e=>{const s=e.detail?.globals?.widgetState?.privateContent;if(s&&s.source!==source)restore(s);});
-window.CommutatorWorkshopDebug={chooseCase,chooseStage,tryKind,play,move,restore,blocks,fullMoves,checkFull,makeTrial,view,getState:()=>({example,mode,stage,pair:currentPair(),draft:{...draft},trial,step,state:state(),moves:moves.slice(),busy,playing,result}),C};
+const freePlay=C.mountFreePlay?.({anchor:$('cube'),getState:state,getTracked:tracked,pause:()=>{stop();render();},speed:()=>speed,title:'Play with your construction'});
+window.CommutatorWorkshopDebug={freePlay,chooseCase,chooseStage,tryKind,play,move,restore,blocks,fullMoves,checkFull,makeTrial,view,getState:()=>({example,mode,stage,pair:currentPair(),draft:{...draft},trial,step,state:state(),moves:moves.slice(),busy,playing,result}),C};
 })();
 
 </script>
