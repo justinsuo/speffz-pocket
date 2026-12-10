@@ -2,12 +2,12 @@
   "edgePairs": 576,
   "cornerPairs": 576,
   "edgeOptions": 1731,
-  "cornerOptions": 3549,
-  "photos": 3567,
-  "imageSources": 182,
-  "savedCornerSelections": 33,
-  "sourceImageBytes": 417261778,
-  "publishedImageBytes": 30839942,
+  "cornerOptions": 3550,
+  "photos": 3568,
+  "imageSources": 183,
+  "savedCornerSelections": 34,
+  "sourceImageBytes": 424771797,
+  "publishedImageBytes": 30897750,
   "guideRuntimeFiles": [
     "corner-lab-assets/atlas-app.js",
     "corner-lab-assets/atlas-compact.js",
@@ -33,7 +33,7 @@
     "3style-corner-guide.html",
     "3style-visual-atlas.html"
   ],
-  "sourceChoiceRequests": 33,
+  "sourceChoiceRequests": 35,
   "missingPictureOptions": [],
   "migration": {
     "browserStorageKey": "m2-guide-memo-v2",

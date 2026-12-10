@@ -8,6 +8,7 @@ from pathlib import Path
 import json
 import re
 import subprocess
+
 import argparse
 import os
 
@@ -70,6 +71,9 @@ const jobs = JSON.parse(fs.readFileSync(0, 'utf8'));
         'corner': banks['memo-corner-data'],
         'photos': {word: dict(photo, src=mapping[photo['src']]) for word, photo in photos.items()},
         'seeds': {'edge': {}, 'corner': seeds},
+        # Only explicit new requests may replace an existing saved selection.
+        'requestedChoices': [{key: entry[key] for key in ('id', 'pair', 'word')}
+                             for entry in requested if entry.get('applyInBridge') is True],
     }
     (HERE / 'data.js').write_text('window.CUBE_DATA=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
 

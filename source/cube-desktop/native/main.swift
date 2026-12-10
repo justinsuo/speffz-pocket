@@ -2,7 +2,7 @@ import AppKit
 import WebKit
 import UniformTypeIdentifiers
 
-let applicationVersion = "1.0.1"
+let applicationVersion = "1.0.2"
 // The app bundles its whole library, so cached resource copies and service
 // workers must never override the version in the app bundle. Keep this explicit:
 // local/session storage, IndexedDB, cookies and user progress are not cache data.

@@ -15379,6 +15379,11 @@
     ],
     "UA": [
       {
+        "word": "United Airlines",
+        "kind": "initials",
+        "cue": "United + Airlines → U A · picture the United airplane"
+      },
+      {
         "word": "ukulele player",
         "kind": "letters",
         "cue": "U…A in order"
@@ -40204,6 +40209,12 @@
       "columns": 1,
       "rows": 1,
       "index": 0
+    },
+    "united airlines": {
+      "src": "memo-assets/corner-ua-united-airlines.jpg",
+      "columns": 1,
+      "rows": 1,
+      "index": 0
     }
   },
   "newImagesMethod": "Built-in image generation for illustrations; exact prompts alongside PNGs. Requested covers, icons, and selected portraits use existing source artwork, documented in adjacent .source.json files and credited in the guide.",
@@ -40378,13 +40389,19 @@
       "pair": "DV",
       "word": "D.Va",
       "applyInBridge": true
+    },
+    {
+      "id": "ua-united-airlines-2026-12-09",
+      "pair": "UA",
+      "word": "United Airlines",
+      "applyInBridge": true
     }
   ],
   "awaitingArtwork": [],
   "coverage": {
     "nonDoublePairs": 552,
-    "totalPicturedChoices": 3549,
-    "uniqueImageFiles": 182,
+    "totalPicturedChoices": 3550,
+    "uniqueImageFiles": 183,
     "bufferCoverage": {
       "UBL": {
         "pairs": 420,
@@ -40395,7 +40412,7 @@
         "minimumPicturedOptions": 6
       }
     },
-    "requestedChoicesWithPictures": 34,
+    "requestedChoicesWithPictures": 35,
     "duplicateWords": 0,
     "duplicatePictureSlots": 0,
     "reorderedDuplicateSubjects": 0,

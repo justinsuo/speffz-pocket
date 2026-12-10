@@ -25187,6 +25187,11 @@
     ],
     "UA": [
       {
+        "word": "United Airlines",
+        "kind": "initials",
+        "cue": "United + Airlines → U A · picture the United airplane"
+      },
+      {
         "word": "ukulele player",
         "kind": "letters",
         "cue": "U…A in order"
@@ -50120,6 +50125,12 @@
       "columns": 1,
       "rows": 1,
       "index": 0
+    },
+    "united airlines": {
+      "src": "memo-assets/corner-ua-united-airlines.jpg",
+      "columns": 1,
+      "rows": 1,
+      "index": 0
     }
   },
   "seeds": {
@@ -50157,7 +50168,8 @@
       "SJ": "San Jose",
       "WL": "wool",
       "WG": "wagon",
-      "DV": "D.Va"
+      "DV": "D.Va",
+      "UA": "United Airlines"
     }
   }
 }

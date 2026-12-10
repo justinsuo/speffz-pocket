@@ -1,8 +1,8 @@
 {
   "format": "cube-pocket-offline",
   "version": 1,
-  "revision": "963fe3a973d0f2cfdc92",
-  "bytes": 48501668,
+  "revision": "0b51b92a23d0bb6d81d5",
+  "bytes": 48561402,
   "resources": [
     {
       "path": "app.js",
@@ -193,6 +193,11 @@
       "path": "assets/corner-tx-texas.webp",
       "size": 66124,
       "sha256": "15c943de2d342d570ff3f39dca084211e12f968fd59086b8af383a8a454525f8"
+    },
+    {
+      "path": "assets/corner-ua-united-airlines.webp",
+      "size": 57808,
+      "sha256": "acfbb6dd54e7538db5b450cabdc6dd84e99501dc7b2b4aff07df51e38a2960d9"
     },
     {
       "path": "assets/illustrated-bank/atlas-001.webp",
@@ -922,7 +927,7 @@
     {
       "path": "challenge.html",
       "size": 5073,
-      "sha256": "d5b00373e98baa9f60d8296d323fd21a4051339fe93de2f64f6507f793590d10"
+      "sha256": "487070f7581353546fa017812fe24fec038c77a2d1eaa2c85b6e1734b9bdfccf"
     },
     {
       "path": "challenges.css",
@@ -937,7 +942,7 @@
     {
       "path": "commutator-examples.html",
       "size": 6361,
-      "sha256": "e3a22dc1804da76bb4ae320c97b6f255d8227de3b5a43a7a20ae0929f78c4640"
+      "sha256": "cb940c25333ce190322e968f61e9a7339974b746afe94c6179fe41efd36daea2"
     },
     {
       "path": "curriculum.js",
@@ -946,8 +951,8 @@
     },
     {
       "path": "data.js",
-      "size": 690624,
-      "sha256": "3853f49bd1037edceed43968b762a2f367d97a1a09dd7b0bd35be0564a40037a"
+      "size": 690930,
+      "sha256": "3a8168ece188df7537e53b7dd29b5fd4758902277030742527a0b9a1ede372a0"
     },
     {
       "path": "desktop-focus.js",
@@ -967,7 +972,7 @@
     {
       "path": "desktop.html",
       "size": 9829,
-      "sha256": "2c982ac8e757659c45f0744e8ae191370ffe7ca6bc56774b22a1d9a6fc389751"
+      "sha256": "3f57b20f7c7c5b1843b6fc91f0e79a522699377d79004c76acda174fa35b03d4"
     },
     {
       "path": "desktop.js",
@@ -982,12 +987,12 @@
     {
       "path": "guides/3style-corner-guide.html",
       "size": 150691,
-      "sha256": "d4316c38a50ccf59c81f6e190a39890ed75d7b3e5d5d979150feb06a38a73874"
+      "sha256": "92a0c25f3b8075a865c89d75cef91faa75ffa69f8e7990cfab7f4af81f8e1242"
     },
     {
       "path": "guides/3style-visual-atlas.html",
       "size": 55301,
-      "sha256": "d525aa42a9d27ccc10359f68b87ec083c05ba5aa1368c1c1730947f5d3da213b"
+      "sha256": "a48e2e94a41c7a679a981b74292302e7d90d324554ea431d9e21e8767d5bdee0"
     },
     {
       "path": "guides/corner-lab-assets/alternatives-data.js",
@@ -1121,13 +1126,13 @@
     },
     {
       "path": "guides/desktop/3style-corner-guide.html",
-      "size": 136285,
-      "sha256": "186ed210a5911f8135bd13a8da1447c675574685b27a448b76ca362ca97395ca"
+      "size": 136317,
+      "sha256": "d75f9ac90ccd9271c38865f25d927a55d51924713cc8442b73aec80f3dce5f00"
     },
     {
       "path": "guides/desktop/3style-visual-atlas.html",
-      "size": 54082,
-      "sha256": "f12cd1695585d7eebe82e7b36002c970a325c0b8d9617ca99458507fe47d3efd"
+      "size": 54114,
+      "sha256": "5070c25ab4e60b68595994134b069208f5c1fd47100188682065ac3183735baa"
     },
     {
       "path": "guides/desktop/corner-lab-assets/algorithm-options.css",
@@ -1261,13 +1266,13 @@
     },
     {
       "path": "guides/desktop/m2-edge-guide.html",
-      "size": 910291,
-      "sha256": "faebc031868df6ef23f02efcd26e37fbc1d7ff7124e293bf99c3a973809589ba"
+      "size": 910633,
+      "sha256": "70f2a17c0cb78828a87a5447df03aa82e757274f41692c0cb0a351deb93ba3af"
     },
     {
       "path": "guides/m2-edge-guide.html",
-      "size": 905146,
-      "sha256": "7fdcfe1ced402db3529446796880dede691c79dfac1006020b0b98efdfa3ee60"
+      "size": 905507,
+      "sha256": "997557a38445e17563c02c8b47cf09ad579f1673b05a806584624a8697a97edd"
     },
     {
       "path": "icon-192.png",
@@ -1287,7 +1292,7 @@
     {
       "path": "index.html",
       "size": 10277,
-      "sha256": "db5b3426e00229d0d1b42d64aebb300395ec235dae988763609cbff56d17ddac"
+      "sha256": "558e48b78ea2b292c0efa596135b9e8f96cf29bf167ec557e508158b07d5c92f"
     },
     {
       "path": "learn.css",
@@ -1297,7 +1302,7 @@
     {
       "path": "learn.html",
       "size": 5791,
-      "sha256": "355da6ec73e3696c4a0b0115d7251a5ff0cc043d606425776d51e7f026b8d740"
+      "sha256": "bd481f7ff2e5161077c26a20250d876e03c10da34af320f584b19fde49d67301"
     },
     {
       "path": "learn.js",
@@ -1346,8 +1351,8 @@
     },
     {
       "path": "offline-documents.json",
-      "size": 2507414,
-      "sha256": "af48c6c31664b5d9fab2c01beeee68688bf307357664736f5a84166b10e8f3ab"
+      "size": 2508267,
+      "sha256": "71c01e0c3076f786cbf0159eb7314dc24f0a24a04f943ce635a4e24c84472a59"
     },
     {
       "path": "offline.css",
