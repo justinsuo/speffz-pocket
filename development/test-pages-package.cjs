@@ -148,9 +148,11 @@ function audit() {
     assert(/^[A-X]{2}$/.test(pair) && options.length, 'Invalid/empty corner pair: ' + pair);
     for (const option of options) { assert(data.photos[normalize(option.word)], 'Corner option has no picture: ' + pair + ' / ' + option.word); pictures++; }
   }
-  assert.equal(Object.keys(data.seeds.corner).length, 32, 'Conversation-selected corner choices changed unexpectedly');
+  assert.equal(Object.keys(data.seeds.corner).length, 33, 'Conversation-selected corner choices changed unexpectedly');
   assert(data.photos[normalize(data.seeds.corner.FN)].src.includes('lil-tjay-photo'), 'FN must retain the Lil Tjay photograph');
   assert.equal(data.seeds.corner.DI, 'dinosaur');
+  assert.equal(data.seeds.corner.DV, 'D.Va');
+  assert(data.photos['d.va'].src.endsWith('corner-dv-dva.webp'));
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.webmanifest'), 'utf8'));
   for (const icon of manifest.icons) checkLocal('manifest.webmanifest', icon.src, selected);
   for (const field of ['start_url', 'scope', 'id']) if (manifest[field]) {
@@ -165,7 +167,7 @@ function audit() {
   checkProgressRead(sync);
   const bytes = names.reduce((total, name) => total + fs.statSync(path.join(ROOT, name)).size, 0);
   const repositoryBytes = repository.names.reduce((total, name) => total + fs.statSync(path.join(repository.root, name)).size, 0);
-  return { files: names.length, repositoryFiles: repository.names.length, totalFiles: expected.length, references, checkedScripts: scripts, cornerOptionsWithPictures: pictures, seedChoices: 32, bytes, repositoryBytes, base: BASE };
+  return { files: names.length, repositoryFiles: repository.names.length, totalFiles: expected.length, references, checkedScripts: scripts, cornerOptionsWithPictures: pictures, seedChoices: Object.keys(data.seeds.corner).length, bytes, repositoryBytes, base: BASE };
 }
 module.exports = { publishFiles, repositoryFiles, checkProgressRead, audit };
 if (require.main === module) {

@@ -264,6 +264,12 @@ async function main() {
     assert.equal(JSON.stringify(D.getState().state), state, 'Workshop camera motion preserves all stickers');
     assert.equal(JSON.stringify(classic.state), classicState, 'Main-player camera motion preserves all stickers');
   });
+  await test('See-through workshop keeps all three numbered targets with explicit BACK tags', () => {
+    h.restore('DG');const before=JSON.stringify(D.getState().state);$('xray').dispatchEvent({type:'click'});assert.equal(D.view.xray,true);
+    for(const preset of ['front','back']){D.view.camera(preset);const labels=$('cube').querySelectorAll('[data-dv-target-label]');assert.equal(labels.length,3);assert.deepEqual(labels.map(n=>n.textContent).sort(),['1','2','3']);}
+    assert.ok($('cube').querySelectorAll('[data-xray-back-label]').some(n=>n.textContent==='BACK'));
+    assert.equal(JSON.stringify(D.getState().state),before);$('xray').dispatchEvent({type:'click'});assert.equal(D.view.xray,false);
+  });
   console.log(JSON.stringify({ passed: reports.length, tests: reports }, null, 2));
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

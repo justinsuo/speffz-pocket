@@ -16,7 +16,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parent
 WORKSPACE = ROOT.parent
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 
 
 def run(*args, **kwargs):
@@ -70,7 +70,7 @@ def main():
         "CFBundleName": "Cube Studio", "CFBundleDisplayName": "Cube Studio",
         "CFBundleIdentifier": "com.justinsuo.CubeStudio", "CFBundleExecutable": "CubeStudio",
         "CFBundlePackageType": "APPL", "CFBundleShortVersionString": VERSION,
-        "CFBundleVersion": "1", "CFBundleIconFile": "CubeStudio.icns",
+        "CFBundleVersion": VERSION, "CFBundleIconFile": "CubeStudio.icns",
         "LSMinimumSystemVersion": "13.0", "NSHighResolutionCapable": True,
         "NSSupportsAutomaticGraphicsSwitching": True,
         "NSHumanReadableCopyright": "Cube Studio — personal cube learning studio",

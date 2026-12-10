@@ -1,6 +1,8 @@
 /* Local-only geometric regression checks for opt-in teaching overlays. */
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm'), assert = require('node:assert/strict');
+const HERE = [__dirname, path.resolve(__dirname, '..'), path.resolve(__dirname, '../..')].find(dir => fs.existsSync(path.join(dir, 'lesson-cube.js')) && fs.existsSync(path.join(dir, 'commutator-examples.html')));
+if (!HERE) throw new Error('Cannot find Cube Pocket runtime beside this test or its development folder.');
 class Element {
   constructor(tag = 'svg', width = 600) { this.tagName = tag; this.attrs = {}; this.children = []; this.style = {}; this.clientWidth = width; this._text = ''; }
   setAttribute(name, value) { this.attrs[name] = String(value); }
@@ -13,7 +15,7 @@ class Element {
 }
 const context = { window: {}, document: { createElementNS: (_, tag) => new Element(tag) } };
 vm.createContext(context);
-for (const file of ['guides/corner-lab-assets/cube-visual.js', 'lesson-data.js', 'lesson-cube.js']) vm.runInContext(fs.readFileSync(path.join(require('node:path').resolve(__dirname,'..'), file), 'utf8'), context, { filename: file });
+for (const file of ['guides/corner-lab-assets/cube-visual.js', 'lesson-data.js', 'lesson-cube.js']) vm.runInContext(fs.readFileSync(path.join(HERE, file), 'utf8'), context, { filename: file });
 const C = context.window.CubeLab, D = context.window.CUBE_LESSONS, View = context.window.DiscoveryView;
 const near = (a, b, message) => { assert.equal(a.length, b.length); a.forEach((n, i) => assert(Math.abs(n - b[i]) < 1e-8, message)); };
 const at = (state, slot) => state.find(s => C.address(s.p, s.n) === slot);
@@ -95,10 +97,29 @@ for (const width of [320, 600, 960]) {
     for (const n of nodes) for (const attr of ['d', 'points', 'x', 'y', 'cx', 'cy']) if (n.attrs[attr]) assert(!/NaN|Infinity/.test(n.attrs[attr]), 'finite SVG geometry at every viewport/camera');
     assert(svg.textContent.includes(`INTERCHANGE LAYER ${face}`));
     assert(svg.textContent.includes('dashed = hidden'));
+    const originalState = view.state;
+    view.setXray(true);
+    const transparent = all(svg), labels = transparent.filter(n => n.attrs['data-dv-target-label']);
+    assert.equal(labels.length, 3, 'all three target stickers remain labeled through every camera');
+    for (const [i, id] of defaults.tracked.entries()) {
+      assert.equal(labels.find(n => n.attrs['data-dv-target-label'] === id)?.textContent, String(i + 1), 'number follows a stable physical sticker');
+      assert.equal(view.visible(id), true);
+    }
+    if (camera === 'back') assert(transparent.some(n => n.attrs['data-xray-back-label']), 'hidden stickers have an explicit BACK tag');
+    assert.equal(transparent.find(n => n.attrs['data-dv-context']).attrs.opacity, '0.15');
+    assert.equal(view.state, originalState, 'camera mode does not mutate the cube');
+    assert(transparent.some(n => n.attrs['data-dv-trail']), 'Xray retains actual motion trails');
+    assert(transparent.some(n => n.attrs['data-dv-layer']), 'Xray retains complete layer bands');
+    view.setXray(false);
     const overlayIndex = svg.children.findIndex(n => n.attrs['clip-path']);
     for (let i = 0; i < svg.children.length; i++) if (svg.children[i].attrs['data-dv-label']) assert(i > overlayIndex, 'letter bubbles protect labels from crossing trails');
   }
   view.set(C.home, options, { ...C.info("R'"), angle: Math.PI / 4 });
   assert(all(svg).some(n => n.attrs['data-dv-trail']), 'overlay survives in-progress turns');
+  view.setXray(true);
+  assert.equal(all(svg).filter(n => n.attrs['data-dv-target-label']).length, 3, 'Xray labels persist during an in-progress turn');
+  assert(all(svg).some(n => n.attrs['data-dv-trail']), 'Xray preserves in-progress motion trails');
 }
 console.log('PASS opt-in compatibility; 320/600/960 widths; front/back/U/D cameras; complete layer bands; actual routes; label stacking; cache invalidation; animation geometry');
+
+console.log('PASS see-through physical identities, all numbered targets and BACK tags at every camera, preserved layer bands / trails, and mid-turn labels');

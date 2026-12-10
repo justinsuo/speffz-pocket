@@ -55,6 +55,7 @@
       this.state = C.home;
       this.options = {};
       this.anim = null;
+      this.xray = false;
       this.cam = { ...PRESETS.front };
       this.visibleLabels = new Set();
       this.width = 0;
@@ -118,6 +119,8 @@
       return this;
     }
 
+    setXray(value) { this.xray = !!value; this.draw(); return this; }
+
     camera(preset = 'front') {
       this.cam = { ...(PRESETS[preset] || PRESETS.front) };
       this.draw();
@@ -164,7 +167,7 @@
       const physicalGroups = new Map();
       tracked.forEach((id, i) => { const home = HOME.get(id); if (home) physicalGroups.set(home.p.join(','), i); });
       const workingY = options.showWorkingLayer && /^[UD]$/.test(options.workingLayer) ? (options.workingLayer === 'U' ? 1 : -1) : null;
-      const surfaces = C.render3D.surfaces(this.state, this.anim, project, eye).map(surface => {
+      const surfaces = C.render3D.surfaces(this.state, this.anim, project, eye, { xray: this.xray }).map(surface => {
         const position = surface.turning ? C.rotate(surface.position, this.anim.axis, this.anim.angle) : surface.position;
         return { ...surface,
           working: workingY !== null && surface.position[1] === workingY,
@@ -178,34 +181,45 @@
       const description = 'Interactive discovery cube. Drag to orbit; Shift-drag to pan. Colored letters stay on their original stickers. Buffer and shared-slot outlines mark fixed positions.';
       svg.setAttribute('aria-label', description);
       const nodes = [el('title', {}, description), ...C.render3D.stage(el, w, h, { cx: w / 2 + this.cam.panX, cy: h / 2 + 15 + this.cam.panY, scale })];
+      const context = el('g', { 'data-dv-context': 'true', opacity: this.xray ? .15 : 1 }), focus = el('g', { 'data-dv-focus': 'true' }), labels = el('g', { 'data-dv-labels': 'true' });
       const protectedLabels = [];
       this.visibleLabels = new Set();
       for (const surface of surfaces) {
-        nodes.push(el('polygon', { points: points(surface.body), fill: C.render3D.bodyFill(surface.normal, eye, surface.kind), 'stroke-linejoin': 'round', 'data-cube-body': surface.kind }));
+        if (!surface.backFacing) context.append(el('polygon', { points: points(surface.body), fill: C.render3D.bodyFill(surface.normal, eye, surface.kind), 'stroke-linejoin': 'round', 'data-cube-body': surface.kind, opacity: this.xray ? .28 : 1 }));
         const s = surface.s;
         if (!s) continue;
         const index = tracked.indexOf(s.id), home = HOME.get(s.id);
+        if (this.xray && surface.backFacing && index < 0) continue;
         const piece = home ? physicalGroups.get(home.p.join(',')) : undefined;
         const fill = C.render3D.stickerFill(s.face, surface.normal, eye);
         const accent = index >= 0 ? SERIES[index] : piece !== undefined ? SERIES[piece] : null;
-        const group = el('g', { 'data-dv-sticker': s.id, 'data-dv-slot': surface.slot, 'data-dv-tracked': index, 'data-dv-working': surface.working ? 'true' : 'false' });
+        const group = el('g', { 'data-dv-sticker': s.id, 'data-dv-slot': surface.slot, 'data-dv-tracked': index, 'data-dv-working': surface.working ? 'true' : 'false', 'data-dv-rear': String(surface.backFacing) });
         group.append(...C.render3D.stickerNodes(el, surface, fill, { accent, working: surface.working }));
         const minEdge = Math.min(...surface.sticker.map((p, i, list) => Math.hypot(p[0] - list[(i + 1) % 4][0], p[1] - list[(i + 1) % 4][1])));
         const area = Math.abs(surface.sticker.reduce((sum, p, i, list) => { const q = list[(i + 1) % 4]; return sum + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
         const center = surface.center, radius = fontSize * 0.72;
         const inView = center[0] >= radius && center[0] <= w - radius && center[1] >= 43 + radius && center[1] <= h - radius;
-        const canLabel = surface.visibility > 0.17 && minEdge > fontSize * 1.1 && area > fontSize * fontSize * 2.1 && inView && !occluded(center);
+        const hidden = surface.backFacing || occluded(center);
+        const canLabel = this.xray && index >= 0 || surface.visibility > 0.17 && minEdge > fontSize * 1.1 && area > fontSize * fontSize * 2.1 && inView && !hidden;
+        if (this.xray && index >= 0 && hidden) group.append(el('path', { d: C.render3D.roundedPath(surface.sticker), fill: 'none', stroke: '#ffffff', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }));
         if (index >= 0 && canLabel) {
-          group.append(el('circle', { cx: center[0], cy: center[1], r: radius + 1, fill: SERIES[index], stroke: '#ffffff', 'stroke-width': 1.6 }));
-          group.append(el('text', { x: center[0], y: center[1], fill: '#ffffff', 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': fontSize, 'font-weight': 750, 'font-family': 'ui-sans-serif,system-ui,sans-serif', 'pointer-events': 'none' }, (options.labels || [])[index] || LETTERS[s.id] || s.id));
+          const labelTarget = this.xray ? labels : group, at = center.slice();
+          if (this.xray) {
+            for (let i = 0; i < 10 && protectedLabels.some(label => Math.hypot(at[0] - label.point[0], at[1] - label.point[1]) < radius * 2 + 10); i++) { at[0] = center[0] + (i % 2 ? 1 : -1) * (radius * 2 + 12); at[1] = center[1] + (Math.floor(i / 2) + 1) * 15; }
+            if (at[0] !== center[0] || at[1] !== center[1]) labelTarget.append(el('path', { d: `M ${center[0]} ${center[1]} L ${at[0]} ${at[1]}`, fill: 'none', stroke: SERIES[index], 'stroke-width': 1.6 }));
+          }
+          labelTarget.append(el('circle', { cx: at[0], cy: at[1], r: radius + 1, fill: SERIES[index], stroke: '#ffffff', 'stroke-width': 1.6, 'stroke-dasharray': this.xray && hidden ? '3 2' : '', 'data-xray-back': String(this.xray && hidden) }));
+          labelTarget.append(el('text', { x: at[0], y: at[1], fill: '#ffffff', 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': fontSize, 'font-weight': 750, 'font-family': 'ui-sans-serif,system-ui,sans-serif', 'pointer-events': 'none', 'data-dv-target-label': s.id }, this.xray ? String(index + 1) : (options.labels || [])[index] || LETTERS[s.id] || s.id));
+          if (this.xray && hidden) labelTarget.append(el('rect', { x: at[0] - 18, y: at[1] + radius + 3, width: 36, height: 14, rx: 3, fill: '#172333' }), el('text', { x: at[0], y: at[1] + radius + 10, fill: '#ffe0a3', 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 8.5, 'font-weight': 750, 'data-xray-back-label': s.id }, 'BACK'));
           this.visibleLabels.add(s.id);
-          protectedLabels.push({ point: center, radius: radius + 3 });
+          protectedLabels.push({ point: at, radius: radius + 3 });
         } else if (index < 0 && s.p.filter(Boolean).length === 1 && canLabel) {
           group.append(el('text', { x: center[0], y: center[1], fill: /^[UD]$/.test(s.face) ? '#172330' : '#ffffff', 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': Math.max(11, fontSize - 1), 'font-weight': 500, 'font-family': 'ui-sans-serif,system-ui,sans-serif', 'pointer-events': 'none' }, s.face));
           protectedLabels.push({ point: center, radius: fontSize * 0.65 });
         }
-        nodes.push(group);
+        (this.xray && index >= 0 ? focus : context).append(group);
       }
+      nodes.push(context, focus, labels);
       const slots = new Map();
       for (const [role, address] of [['buffer', options.buffer], ['shared', options.shared], ['destination', options.destination]]) {
         if (!HOME.has(address)) continue;
@@ -223,7 +237,7 @@
         });
         const anchor = quad.reduce((best, p) => p[1] < best[1] ? p : best, quad[0]);
         const center = project(home.p.map((v, i) => v + home.n[i] * 0.515));
-        const visible = dot(home.n, eye) > 0.12 && anchor[0] > 3 && anchor[0] < w - 3 && anchor[1] > 43 && anchor[1] < h - 3 && !occluded(center);
+        const visible = (this.xray || dot(home.n, eye) > 0.12) && anchor[0] > 3 && anchor[0] < w - 3 && anchor[1] > 43 && anchor[1] < h - 3 && (this.xray || !occluded(center));
         const color = roles.includes('shared') ? SERIES[1] : roles.includes('destination') ? SERIES[2] : FG;
         const dash = roles.includes('shared') ? '' : roles.includes('destination') ? '2 3' : '5 3';
         const words = roles.map(role => ({ buffer: 'BUFFER', shared: 'SHARED', destination: 'DEST' })[role]).join(' + ');

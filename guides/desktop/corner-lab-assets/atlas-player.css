@@ -16,3 +16,5 @@
 #corner-atlas .ca-token.ca-current{background:var(--primary);color:var(--primary-foreground)}
 #corner-atlas #ca-caption{min-height:calc(var(--font-size-base)*3)}
 @media(max-width:600px){#corner-atlas .ca-selectors{grid-template-columns:minmax(0,1fr)}#corner-atlas .ca-scene{grid-template-columns:minmax(0,1fr)}}
+
+#corner-atlas .ca-view-options{margin:16px 0;align-items:end}#corner-atlas .ca-view-options .form-label{flex:1 1 260px}#corner-atlas .ca-scramble{padding:14px 18px;margin:14px 0;background:var(--muted);border:1px solid var(--border);border-radius:12px}#corner-atlas .ca-scramble strong{font-size:14px;font-weight:600;line-height:1.5}#corner-atlas .ca-scramble details{margin-top:8px}#corner-atlas .ca-scramble code{display:block;padding:12px 0;font-size:14px;line-height:1.8;overflow-wrap:anywhere}#corner-atlas #ca-xray[aria-pressed=true]{background:var(--foreground);color:var(--background)}

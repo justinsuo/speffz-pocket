@@ -2,12 +2,12 @@
 const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
-const source = fs.readFileSync(require('node:path').resolve(__dirname,'..') + '/state.js', 'utf8');
+const source = fs.readFileSync(__dirname + '/../state.js', 'utf8');
 const seeds = { corner: { DI: 'dinosaur', UK: 'United Kingdom' }, edge: {} };
 function host(existing = {}, options = {}) {
   const memory = { ...existing }, events = [], handlers = {};
   const window = {
-    CUBE_DATA: { seeds, photos: { dinosaur: { src: 'dinosaur.webp', columns: 1, rows: 1, index: 0 } } },
+    CUBE_DATA: { seeds, requestedChoices: options.requestedChoices || [], photos: { dinosaur: { src: 'dinosaur.webp', columns: 1, rows: 1, index: 0 } } },
     localStorage: {
       getItem(k) { if (options.readFail) throw Error('denied'); return memory[k] ?? null; },
       setItem(k, v) { if (options.writeFail) throw Error('full'); memory[k] = v; }
@@ -157,5 +157,66 @@ test('Backup import preserves other guides and replaces the matching lesson with
   const fresh = host();
   fresh.store.importObject(plain(phone.store.exportObject()));
   assert.deepEqual(plain(fresh.store.get().ui.legacy), plain(phone.store.get().ui.legacy));
+});
+const dvRequest = { id: 'dv-dva-2026-12-09', pair: 'DV', word: 'D.Va' };
+const dvReceipt = 'requested-choice:' + dvRequest.id;
+test('Requested D.Va migration changes only DV and stamps the choice and receipt together', () => {
+  const before = host();
+  before.store.choose('corner', 'DV', 'diver', { word: 'diver', data: 'data:image/png;base64,YQ==' });
+  before.store.setReview('corner', 'DV', 'easy');
+  before.store.choose('corner', 'AB', 'airbag', { word: 'airbag', data: 'data:image/png;base64,Yg==' });
+  before.store.setReview('corner', 'AB', 'good');
+  before.store.update(s => { s.ui.appliedRequests = ['unrelated-request']; s.ui.legacy = { lesson: { pair: 'AB', step: 3 } }; });
+  const old = plain(before.store.get());
+  const h = host(before.memory, { requestedChoices: [dvRequest] }), next = plain(h.store.get());
+  assert.equal(next.vocab.corner.DV, 'D.Va');
+  assert.equal(next.pictures.corner.DV, undefined);
+  assert.equal(next.reviews['corner:DV'], undefined);
+  assert.equal(next.ui[dvReceipt], true);
+  assert.equal(next.stamps.ui[dvReceipt], next.stamps.choices['corner:DV']);
+  assert.equal(next.tombstones.reviews['corner:DV'], next.stamps.choices['corner:DV']);
+  assert.deepEqual(next.pictures.corner.AB, old.pictures.corner.AB);
+  assert.deepEqual(next.reviews['corner:AB'], old.reviews['corner:AB']);
+  assert.equal(next.stamps.choices['corner:AB'], old.stamps.choices['corner:AB']);
+  assert.deepEqual(next.ui.appliedRequests, old.ui.appliedRequests);
+  assert.deepEqual(next.ui.legacy, old.ui.legacy);
+  assert.equal(h.events.length, 1, 'one atomic change notification');
+});
+test('Matching D.Va upload and reviews survive migration; later rechoices survive reload, backup and merge', () => {
+  const before = host();
+  before.store.choose('corner', 'DV', 'D.Va', { word: 'D.Va', data: 'data:image/png;base64,YQ==' });
+  before.store.setReview('corner', 'DV', 'easy');
+  const old = plain(before.store.get());
+  const h = host(before.memory, { requestedChoices: [dvRequest] });
+  assert.deepEqual(plain(h.store.get().pictures), old.pictures);
+  assert.deepEqual(plain(h.store.get().reviews), old.reviews);
+  assert.equal(h.store.get().stamps.choices['corner:DV'], old.stamps.choices['corner:DV']);
+  h.store.choose('corner', 'DV', 'my diving helmet', { word: 'my diving helmet', data: 'data:image/png;base64,Yg==' });
+  h.store.setReview('corner', 'DV', 'good');
+  const reloaded = host(h.memory, { requestedChoices: [dvRequest] });
+  assert.equal(reloaded.store.getWord('corner', 'DV'), 'my diving helmet');
+  assert.equal(reloaded.store.image('my diving helmet', 'DV').data, 'data:image/png;base64,Yg==');
+  assert.equal(reloaded.store.get().reviews['corner:DV'].reps, 1);
+  for (const method of ['importObject', 'mergeRemote']) {
+    const other = host(); other.store[method](h.store.exportObject());
+    const restored = host(other.memory, { requestedChoices: [dvRequest] });
+    assert.equal(restored.store.getWord('corner', 'DV'), 'my diving helmet');
+    assert.equal(restored.store.get().ui[dvReceipt], true);
+    assert(restored.store.get().stamps.ui[dvReceipt] > 0);
+  }
+});
+test('Requested migration never overwrites corrupt storage or marks invalid/conflicting requests applied', () => {
+  for (const options of [{}, { readFail: true }]) {
+    const raw = '{broken';
+    const h = host({ 'cube-pocket-v3': raw }, { ...options, requestedChoices: [dvRequest] });
+    assert.equal(h.memory['cube-pocket-v3'], raw);
+    assert.equal(h.store.get().ui[dvReceipt], undefined);
+    assert.equal(h.store.status().saved, false);
+  }
+  const before = host(); before.store.choose('corner', 'AB', 'D.Va');
+  const h = host(before.memory, { requestedChoices: [null, { ...dvRequest, pair: 'ZZ' }, { ...dvRequest, word: '' }, dvRequest] });
+  assert.equal(h.store.getWord('corner', 'AB'), 'D.Va');
+  assert.equal(h.store.getWord('corner', 'DV'), '');
+  assert.equal(h.store.get().ui[dvReceipt], undefined);
 });
 console.log(`All ${count} state tests passed.`);

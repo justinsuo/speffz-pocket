@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-12",
+  "date": "2026-12-09",
   "description": "Corner picture ownership: each illustrated choice belongs to exactly one pair. Every non-double A–X pair has at least six pictured options; all alternatives remain available after saving. Personal choices can also be saved pending a picture.",
   "choices": {
     "AA": [
@@ -3034,6 +3034,11 @@
       }
     ],
     "DV": [
+      {
+        "word": "D.Va",
+        "kind": "character",
+        "cue": "D + V · D.Va, the Overwatch pilot"
+      },
       {
         "word": "diver",
         "kind": "letters",
@@ -40193,6 +40198,12 @@
       "columns": 5,
       "rows": 5,
       "index": 21
+    },
+    "d.va": {
+      "src": "memo-assets/corner-dv-dva.png",
+      "columns": 1,
+      "rows": 1,
+      "index": 0
     }
   },
   "newImagesMethod": "Built-in image generation for illustrations; exact prompts alongside PNGs. Requested covers, icons, and selected portraits use existing source artwork, documented in adjacent .source.json files and credited in the guide.",
@@ -40361,13 +40372,19 @@
       "id": "wg-g-wagon-2026-11-16",
       "pair": "WG",
       "word": "wagon"
+    },
+    {
+      "id": "dv-dva-2026-12-09",
+      "pair": "DV",
+      "word": "D.Va",
+      "applyInBridge": true
     }
   ],
   "awaitingArtwork": [],
   "coverage": {
     "nonDoublePairs": 552,
-    "totalPicturedChoices": 3446,
-    "uniqueImageFiles": 175,
+    "totalPicturedChoices": 3549,
+    "uniqueImageFiles": 182,
     "bufferCoverage": {
       "UBL": {
         "pairs": 420,
@@ -40378,7 +40395,7 @@
         "minimumPicturedOptions": 6
       }
     },
-    "requestedChoicesWithPictures": 27,
+    "requestedChoicesWithPictures": 34,
     "duplicateWords": 0,
     "duplicatePictureSlots": 0,
     "reorderedDuplicateSubjects": 0,

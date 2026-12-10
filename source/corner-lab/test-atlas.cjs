@@ -11,7 +11,7 @@ function mount(width=736,{standalone=false,reduced=true,echo=false,saved=null}={
  const events={},store=new Map(),snapshots=[];let time=0;
  const window={matchMedia:()=>({matches:reduced}),addEventListener:(key,fn)=>events[key]=fn,openai:{widgetState:saved,setWidgetState:s=>{snapshots.push(s);if(echo)setImmediate(()=>events['openai:set_globals']?.({detail:{globals:{widgetState:s}}}));return Promise.resolve();}}};
  const ctx={window,document,console,localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v)},requestAnimationFrame:fn=>setImmediate(()=>{time+=150;fn(time);}),setTimeout:fn=>setImmediate(fn),ResizeObserver:class{constructor(fn){this.fn=fn;}observe(){this.fn();}}};
- vm.createContext(ctx);for(const script of document.querySelectorAll('script')){const src=script.getAttribute('src');vm.runInContext(src?fs.readFileSync(path.join(HERE,src.replace(/^corner-lab-assets\//,'')),'utf8'):script.textContent,ctx,{filename:src||'inline'});}
+ vm.createContext(ctx);for(const script of document.querySelectorAll('script')){const src=script.getAttribute('src');vm.runInContext(src?fs.readFileSync(path.join(ROOT,src),'utf8'):script.textContent,ctx,{filename:src||'inline'});}
  const el=id=>document.getElementById(id),fire=(id,type='click')=>{const e=typeof id==='string'?el(id):id;e.dispatchEvent(new dom.window.Event(type,{bubbles:true,cancelable:true}));};
  return{window,document,ctx,el,fire,events,snapshots,debug:window.CornerAtlasDebug,flush:async()=>{for(let i=0;i<160;i++)await new Promise(setImmediate);}};
 }
@@ -20,6 +20,7 @@ function mount(width=736,{standalone=false,reduced=true,echo=false,saved=null}={
  let count=0;
  for(const[b,data]of Object.entries(D.buffers))for(const[p,c]of Object.entries(data.cases)){
    assert(C.verify(c.route.expanded,[b,...c.route.targets]).ok,b+p+' exact cycle');
+   const scrambled=C.run(C.inverse(c.route.expanded));assert(C.moved(scrambled).length>0,b+p+' inverse scramble is unsolved');assert.equal(C.moved(C.run(c.route.expanded,scrambled)).length,0,b+p+' full algorithm solves exact inverse scramble');
    assert(['U','D'].includes(c.route.interchangeFace));assert(c.route.setup.length<=3);
    const setup=C.run(c.route.setup),A=C.run(c.route.A,setup),B=C.run(c.route.B,setup);
    const idx=c.route.setupTargets.indexOf(c.route.insertionFrom),id=[b,...c.route.targets][idx];
@@ -27,8 +28,15 @@ function mount(width=736,{standalone=false,reduced=true,echo=false,saved=null}={
    const idxB=c.route.setupTargets.indexOf(c.route.interchangeFrom),idB=[b,...c.route.targets][idxB],q=B.find(s=>s.id===idB);assert.equal(C.address(q.p,q.n),c.route.insertionTo);count++;
  }
  assert.equal(count,756);assert.equal(t.snapshots.length,0,'No state save on initial restore');
+ const initial=t.debug.getState();assert.equal(initial.startMode,'solve');assert.equal(initial.mode,'full');assert(C.moved(initial.frames[0]).length>0,'Initial example is already scrambled');
+ initial.tracked.forEach((id,i)=>{const sticker=initial.frames[0].find(s=>s.id===id);assert.equal(C.address(sticker.p,sticker.n),[initial.buffer,...initial.route.targets][i],'Numbers follow actual initial slot occupants');});
+ t.debug.setXray(true);for(const id of ['ca-front','ca-back'])assert.equal(t.el(id).querySelectorAll('[data-ca-target-label]').length,3,'All numbered stickers visible through either view');assert(t.document.querySelectorAll('[data-xray-back-label]').length>0,'Rear labels explicitly say BACK');
+ await t.debug.play();assert.equal(C.moved(t.debug.getState().frames.at(-1)).length,0,'Playback solves all stickers');assert.match(t.el('ca-caption').textContent,/Solved/);
+ t.debug.choose('UFR','PS','all');t.debug.setMode('insert');const trial=t.debug.getState(),prepared=C.run(trial.route.setup,C.run(C.inverse(trial.route.expanded)));assert.equal(JSON.stringify(trial.frames[0]),JSON.stringify(prepared),'Insertion trial begins at prepared scramble');
+ t.debug.setStartMode('effect');assert.equal(C.moved(t.debug.getState().frames[0]).length,0,'Explicit demonstration mode starts solved');
+
  for(const width of [320,736]){
-  const ui=mount(width,{echo:true}),d=ui.debug;
+  const ui=mount(width,{echo:true}),d=ui.debug;d.setStartMode('effect');
   for(const b of ['UFR','UBL']){
    d.choose(b,Object.keys(D.buffers[b].cases)[0],'all');assert.equal(ui.el('ca-case').options.length,378);
    assert.equal(ui.el('ca-family').options.length,D.families[b].length+1);
@@ -44,10 +52,10 @@ function mount(width=736,{standalone=false,reduced=true,echo=false,saved=null}={
   }
   d.choose('UFR','BP','all');d.setMode('full');await d.advance(1);await d.advance(-1);assert.equal(d.getState().step,0);
   const saved=ui.snapshots.length;ui.events['openai:set_globals']({detail:{globals:{widgetState:{privateContent:{buffer:'UFR',pair:'PB',mode:'interchange',step:1,speed:1,family:'all'}}}}});assert.equal(ui.snapshots.length,saved);assert.equal(d.getState().pair,'PB');assert.equal(d.getState().step,1);
-  d.choose('UFR','PS','all');d.setMode('setup');await d.play();for(const id of ['ca-front','ca-back','ca-connections'])fs.writeFileSync(path.join(require('os').tmpdir(),'atlas-'+id+'-'+width+'.svg'),ui.el(id).outerHTML);
+  d.choose('UFR','PS','all');d.setMode('setup');await d.play();for(const id of ['ca-front','ca-back','ca-connections'])fs.writeFileSync(path.join(require('os').tmpdir(),'atlas-')+id+'-'+width+'.svg',ui.el(id).outerHTML);
  }
  const moving=mount(320,{reduced:false});moving.debug.setMode('full');const run=moving.debug.play();moving.debug.choose('UFR','PB','all');await run;assert.equal(moving.debug.getState().pair,'PB');assert.equal(moving.debug.getState().step,0);moving.debug.setMode('full');const run2=moving.debug.play();moving.debug.play();await run2;assert.equal(moving.debug.getState().step,0);
- const page=mount(736,{standalone:true});assert.equal(page.el('ca-gallery').children.length,12);page.fire('ca-page-next');assert.equal(page.debug.getState().page,1);page.fire(page.el('ca-gallery').querySelector('button'));assert.equal(page.debug.getState().mode,'targets');
+ const page=mount(736,{standalone:true});assert.equal(page.el('ca-gallery').children.length,12);page.fire('ca-page-next');assert.equal(page.debug.getState().page,1);page.fire(page.el('ca-gallery').querySelector('button'));assert.equal(page.debug.getState().mode,'full');assert.equal(page.debug.getState().startMode,'solve');
  page.el('ca-jump').value='BN';page.fire('ca-jump-form','submit');assert.match(page.el('ca-jump-error').textContent,/different nonbuffer/);page.el('ca-jump').value='WL';page.fire('ca-jump-form','submit');assert.equal(page.debug.getState().pair,'WL');
  const seen=new Set();page.debug.choose('UFR','AB','all');for(let n=0;n<32;n++){for(const e of page.el('ca-gallery').querySelectorAll('button'))seen.add(e.textContent.replace('Explore ',''));if(!page.el('ca-page-next').disabled)page.fire('ca-page-next');}assert.equal(seen.size,378,'Every case appears in gallery');
  console.log('PASS: 756 exact cycles + isolated routes; all families/buffers; 320/736 geometry; preview isolation; playback/echo/undo/cancel/restore; all378 gallery cases; jump validation.');

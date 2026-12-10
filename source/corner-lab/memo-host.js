@@ -132,6 +132,31 @@
         lastRaw=record.raw;baseline=clone(record.snapshot);config.onChange?.(record.snapshot,true);
       }catch(error){/* Never replace current choices with malformed external data. */}
     }
+    function applyRequestedChoices(){
+      if(!active)return;
+      try{
+        const record=latest();
+        if(!record.storageOK)return;
+        const next=clone(record.snapshot),applied=Array.isArray(next.ui.appliedRequests)?next.ui.appliedRequests:[];
+        let changed=false;
+        for(const item of config.requestedChoices||[]){
+          // Older defaults stay passive in this iframe. Only explicitly flagged
+          // new requests may edit the original desktop memo automatically.
+          if(!item||item.applyInBridge!==true||typeof item.id!=='string'||!item.id||applied.includes(item.id))continue;
+          if(typeof item.pair!=='string'||!Object.hasOwn(config.bank,item.pair)||typeof item.word!=='string')continue;
+          const word=item.word.trim();
+          if(!word||word.length>100||/[\u0000-\u001f]/.test(word)||config.conflict(item.pair,word,next.vocab.corner))continue;
+          if(next.vocab.corner[item.pair]!==word){next.vocab.corner[item.pair]=word;delete next.pictures.corner[item.pair];}
+          applied.push(item.id);changed=true;
+        }
+        if(!changed)return;
+        next.ui.appliedRequests=applied;
+        const checked=config.decode(next);next.vocab=checked.vocab;next.pictures=checked.pictures;
+        const serialized=JSON.stringify(next);global.localStorage.setItem(key,serialized);
+        lastRaw=serialized;memory=clone(next);baseline=clone(next);config.onChange?.(next,false);
+      }catch(error){/* Failed reads or writes leave the existing saved memo untouched. */}
+    }
+    applyRequestedChoices();
     noteWrite=()=>{try{lastRaw=global.localStorage.getItem(key);}catch(error){}};
     noteWrite();
     global.addEventListener('storage',event=>{if(event.key===key||event.key===legacyKey||event.key===null)sync();});

@@ -2,7 +2,16 @@ import AppKit
 import WebKit
 import UniformTypeIdentifiers
 
-let applicationVersion = "1.0.0"
+let applicationVersion = "1.0.1"
+// The app bundles its whole library, so cached resource copies and service
+// workers must never override the version in the app bundle. Keep this explicit:
+// local/session storage, IndexedDB, cookies and user progress are not cache data.
+let bundledResourceCacheTypes: Set<String> = [
+    WKWebsiteDataTypeDiskCache,
+    WKWebsiteDataTypeMemoryCache,
+    WKWebsiteDataTypeFetchCache,
+    WKWebsiteDataTypeServiceWorkerRegistrations
+]
 
 /// The application owns the native file panels. Embedded lessons are ordinary
 /// web documents and cannot invoke these privileged handlers directly.
@@ -43,7 +52,13 @@ final class StudioDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegat
         if !window.setFrameUsingName("CubeStudio.Main") { window.center() }
         window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
-        web.load(URLRequest(url: home, cachePolicy: .reloadIgnoringLocalCacheData))
+        // WKWebsiteDataStore.default() belongs to this app, not Safari/Chrome.
+        // Complete cache removal before the first request, so an older service
+        // worker cannot intercept the new shell while cleanup is still running.
+        configuration.websiteDataStore.removeData(ofTypes: bundledResourceCacheTypes, modifiedSince: .distantPast) { [weak self] in
+            guard let self else { return }
+            self.web.load(URLRequest(url: self.home, cachePolicy: .reloadIgnoringLocalCacheData))
+        }
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
@@ -211,6 +226,8 @@ final class StudioDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegat
 }
 
 func runSelfTests() throws {
+    precondition(bundledResourceCacheTypes.count == 4)
+    precondition(bundledResourceCacheTypes.isDisjoint(with: [WKWebsiteDataTypeLocalStorage, WKWebsiteDataTypeSessionStorage, WKWebsiteDataTypeIndexedDBDatabases, WKWebsiteDataTypeCookies]), "Resource cleanup must preserve progress storage.")
     let manager = FileManager.default
     let directory = manager.temporaryDirectory.appendingPathComponent("CubeStudioTest-" + UUID().uuidString)
     try manager.createDirectory(at: directory.appendingPathComponent("assets"), withIntermediateDirectories: true)
@@ -224,7 +241,7 @@ func runSelfTests() throws {
     for path in ["/../desktop.html", "/%2e%2e/desktop.html", "/assets/../desktop.html", "/assets/link.json", "/missing", "//desktop.html", "/%00", "/%5cdesktop.html", "https://example.com/a", "/.git/config", "/assets/./case.json"] { precondition(server.file(for: path) == nil, "Unsafe path: " + path) }
     precondition(LocalLibrary.mime(directory.appendingPathComponent("x.js")).contains("javascript"))
     precondition(LocalLibrary.mime(directory.appendingPathComponent("x.webp")) == "image/webp")
-    print("PASS native library: safe traversal, query paths, symlink denial, MIME types (15 checks).")
+    print("PASS native library: safe traversal, query paths, symlink denial, MIME types and progress-preserving cache types (17 checks).")
 }
 
 if CommandLine.arguments.contains("--self-test") {

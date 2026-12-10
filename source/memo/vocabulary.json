@@ -12843,6 +12843,11 @@
     ],
     "DV": [
       {
+        "word": "D.Va",
+        "kind": "character",
+        "cue": "D + V · D.Va, the Overwatch pilot"
+      },
+      {
         "word": "diver",
         "kind": "letters",
         "cue": "D…V"
@@ -50109,6 +50114,12 @@
       "columns": 5,
       "rows": 5,
       "index": 22
+    },
+    "d.va": {
+      "src": "assets/corner-dv-dva.webp",
+      "columns": 1,
+      "rows": 1,
+      "index": 0
     }
   },
   "seeds": {
@@ -50145,7 +50156,8 @@
       "UK": "United Kingdom",
       "SJ": "San Jose",
       "WL": "wool",
-      "WG": "wagon"
+      "WG": "wagon",
+      "DV": "D.Va"
     }
   }
 }

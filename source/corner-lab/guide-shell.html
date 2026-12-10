@@ -32,6 +32,7 @@
   <div id="player" class="player" aria-label="Interactive commutator player">
     <div class="player-heading"><div><span class="kicker" id="player-kind">Ordinary corner cycle</span><h3 id="player-title">BP · UFR buffer</h3></div><button class="button" id="return-case" type="button" hidden>Return to selected case</button></div>
     <div class="cycle-route" id="cycle-route" aria-label="Intended sticker cycle"></div>
+    <p id="cycle-route-note" class="small">These are the buffer and target slots in memo order. Numbers stay attached to the physical stickers whose homes are those slots.</p>
     <div id="algorithm-panel" class="algorithm-panel">
       <h4 id="algorithm-title">Choose a construction</h4>
       <p>Different moves, same two targets. Compare the working layer and insertion path, then keep the route that makes the most sense to you.</p>
@@ -43,25 +44,35 @@
     </div>
 
     <div class="controls player-options">
-      <label>Starting state<select id="start-mode"><option value="effect">Solved → show the algorithm’s effect</option><option value="solve">Example scramble → solve it</option></select></label>
+      <label>Starting state<select id="start-mode"><option value="effect">From solved · inspect the cycle</option><option value="solve" selected>From scramble · solve this pair</option></select></label>
       <label>Playback speed<select id="speed"><option value="0.25">0.25× · very slow</option><option value="0.5" selected>0.5× · slow</option><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="3">3×</option></select></label>
       <label class="check"><input id="layer-highlight" type="checkbox">Outline the interchange layer</label>
+      <label class="check"><input id="xray-view" type="checkbox">See 1, 2, 3 through cube</label>
+    </div>
+    <div id="case-scramble" class="case-scramble" aria-labelledby="scramble-title">
+      <div class="scramble-heading"><div><span class="kicker">Your exact practice case</span><h4 id="scramble-title">Scramble → trace BP → solve BP</h4></div><span id="scramble-mode-note" class="small" role="status"></span></div>
+      <p class="small" id="scramble-intro">The cube starts in the scrambled state that this commutator solves. Only its three corner pieces are misplaced.</p>
+      <div class="scramble-preparation"><div><span class="kicker">Apply to a solved real cube · white Up, green Front</span><code id="practice-scramble"></code></div><div class="scramble-actions"><button class="button" id="scramble-load" type="button">Load this scramble</button><button class="button primary" id="scramble-solve" type="button">Play scramble → solved</button></div></div>
+      <div id="scramble-piece-map" class="scramble-piece-map" aria-label="Where each numbered sticker starts and where it belongs"></div>
+      <p id="scramble-trace" class="scramble-trace"></p>
+      <p class="small">This is a focused practice scramble: the inverse of the complete selected algorithm, including its setup. Alternative algorithms for the same pair create the same starting state. The numbered stickers keep their identities throughout the solve.</p>
     </div>
     <div class="scene">
-      <div class="cube-area"><svg id="cube" role="img" aria-label="Animated cube. Drag to change the viewpoint."></svg><div class="camera-controls"><span>Drag to look around · or</span><button class="button quiet" id="view-front" type="button">Front / top</button><button class="button quiet" id="view-back" type="button">Back / bottom</button></div></div>
+      <div class="cube-area"><div id="phase-now" class="phase-now" aria-live="polite"></div><svg id="cube" role="img" aria-label="Animated cube. Drag to change the viewpoint."></svg><p class="small xray-key">With see-through tracking on, <strong>BACK + a dashed badge</strong> means the numbered sticker is behind the cube.</p><div class="camera-controls"><span>Drag to look around · or</span><button class="button quiet" id="view-front" type="button">Front / top</button><button class="button quiet" id="view-back" type="button">Back / bottom</button></div></div>
       <div class="net-area"><div id="cm-player-card" hidden></div><span class="kicker">See the hidden faces too</span><svg id="net" role="img" aria-label="Unfolded cube showing all six faces"></svg><p class="small">Numbers follow <strong>exact stickers</strong>. The other two stickers of each tracked corner move with it. Pink dots mark other pieces that are temporarily displaced; the unfolded net also shades them pink.</p></div>
     </div>
     <div id="locations" class="locations" aria-label="Current tracked sticker locations"></div>
     <div class="play-controls"><button class="button" id="reset" type="button">Start</button><button class="button" id="previous" type="button">← Move</button><button class="button primary" id="play" type="button">Play</button><button class="button" id="next" type="button">Move →</button><button class="button" id="phase" type="button">Next phase →</button><button class="button" id="finish" type="button">End state</button></div>
     <div class="timeline"><label for="scrubber">Move <strong id="move-position">0 / 8</strong></label><input id="scrubber" type="range" min="0" max="8" value="0" aria-label="Move position"></div>
     <p id="player-status" class="status" aria-live="polite"></p>
+    <p id="phase-structure-note" class="phase-structure-note"></p>
     <div id="phase-strip" class="phase-strip" aria-label="Algorithm phase blocks"></div>
     <p id="phase-explanation" class="phase-explanation"></p>
     <details id="move-details"><summary>Notation, expanded moves, and the example scramble</summary><div class="details-body"><p><strong>Construction:</strong> <code id="construction"></code></p><p><strong>Teaching expansion:</strong> <code id="expanded-moves"></code></p><p><strong>After adjacent turns combine:</strong> <code id="short-moves"></code></p><p><strong>Inverse scramble:</strong> <code id="inverse-scramble"></code></p><p class="small">Apply that scramble to a solved cube, then execute the displayed solution. Prime means inverse; for a sequence, reverse the order too. For example, <code>(R′ D′ R)′ = R′ D R</code>.</p></div></details>
   </div>
   <div class="note"><strong>Why doesn’t it all undo?</strong><p>If A were followed immediately by A′, it would. But B puts a different corner into the working slot first. Undoing A carries that new occupant back. Undoing B finishes restoring the surrounding pieces, leaving the intended three-cycle.</p></div>
   <div class="controls lesson-shortcuts"><span class="kicker">Next small steps</span><button class="button" data-lesson="reverse" type="button">Reverse BP → PB</button><button class="button" data-lesson="tutorial-u2" type="button">Same insertion, U2 interchange</button><button class="button" data-lesson="setup" type="button">Add an F setup</button><button class="button" data-lesson="tutorial-d" type="button">Use a D-layer interchange</button></div>
-  <p class="small">The route above describes what the algorithm does to stickers starting in their home positions. In “Example scramble” mode, the inverse scramble has already misplaced them; the same algorithm brings them home.</p>
+  <p class="small">Each pair opens as a scramble to solve. Use “From solved · inspect the cycle” when you want to see the algorithm’s permutation by itself; use “From scramble” to watch the same moves return every piece home.</p>
 </section>
 
 <!-- COMMUTATOR_WORKSHOP -->
@@ -91,7 +102,7 @@
 <section id="casebook">
   <p class="note"><a class="button primary" href="3style-visual-atlas.html">Open the visual atlas: 378 case pictures + guided animations →</a></p>
   <div class="section-heading"><span class="section-kicker">04 · A complete ordinary-case explorer</span><h2>Choose any two target stickers.</h2></div>
-  <p class="section-intro">Every valid cell opens a playable construction and a fresh discovery exercise. These are <strong>understandable teaching solutions</strong>, not a claim that each is the fastest finger-trick algorithm. Start with a few; the whole grid is a reference.</p>
+  <p class="section-intro">Every valid cell opens its exact practice scramble, a playable solution, and a fresh discovery exercise. These are <strong>understandable teaching solutions</strong>, not a claim that each is the fastest finger-trick algorithm. Start with a few; the whole grid is a reference.</p>
   <div class="controls case-controls"><label>Corner buffer<select id="buffer"><option value="UFR">UFR · C/J/M · this tutorial’s starting hold</option><option value="UBL">UBL · A/E/R · keep your OP buffer</option></select></label><label>First target<select id="target-one"></select></label><label>Second target<select id="target-two"></select></label></div>
   <div class="controls"><form id="pair-form" class="inline-form"><label>Jump to a memo pair<input id="pair-input" maxlength="2" value="BP" aria-label="Two-letter memo pair" autocomplete="off" spellcheck="false"></label><button class="button" type="submit">Open pair</button></form><button class="button" id="inverse-pair" type="button">Reverse target order</button><label>Show constructions<select id="case-filter"><option value="all">All 378 cases</option><option value="direct">Direct · no setup</option><option value="setup">With setup · no cancellation</option><option value="cancellation">With setup · turns combine</option></select></label></div>
   <div id="cm-target-card" hidden></div>
@@ -106,9 +117,9 @@
   <div class="section-heading"><span class="section-kicker">05 · Recognize the structure before the name</span><h2>The tools, then the pattern families.</h2></div>
   <div class="three-col"><article><h3>Pure eight-movers</h3><p>A three-move insertion and a one-move interchange, followed by their inverses. The working layer might be U, D, or a side face. Changing the layer does not change the basic logic.</p></article><article><h3>Setups / conjugates</h3><p><code>S [A, B] S′</code> transports a familiar construction to a new case. The setup can move the buffer temporarily; undoing it restores the frame.</p></article><article><h3>Reversal &amp; cancellation</h3><p><code>[A, B]⁻¹ = [B, A]</code> reverses the cycle. Adjacent turns can combine: <code>R′ R′ = R2</code>, or <code>R R′</code> cancels.</p></article></div>
   <h3 class="subheading">Eight historical Beyer–Hardwick pattern names</h3>
-  <p>These names describe patterns used in the creators’ corner table. They are useful advanced vocabulary, not eight mandatory stages or a universal classification of every modern 3-Style algorithm. Each button plays an actual published example.</p>
+  <p>These names describe patterns used in the creators’ corner table. They are useful advanced vocabulary, not eight mandatory stages or a universal classification of every modern 3-Style algorithm. Open an example to see its practice scramble, its numbered pieces, and clearly labeled move blocks. Step through Setup → the core blocks → Undo setup when that construction has a setup.</p>
   <div id="family-cards" class="family-cards"></div>
-  <p class="small">These historical examples use the UBR sticker as their reference corner. The player explicitly labels that reference; your selected UFR or UBL case remains available via “Return to selected case.” Some advanced examples are shown as complete published sequences because forcing them into a simple insertion/interchange explanation would be misleading.</p>
+  <p class="small">These historical examples use the UBR sticker as their reference corner. The player explicitly labels that reference; your selected UFR or UBL case remains available via “Return to selected case.” Every example labels its actual blocks. A9 and Columns keep cancellation boundaries visible; Per Special uses a five-move insertion. Cyclic Shift shows its two local setup / half-turn / undo-setup sequences.</p>
 </section>
 
 <section id="practice">

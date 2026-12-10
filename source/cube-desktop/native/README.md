@@ -47,6 +47,14 @@ web shell and offline module use that flag to skip service-worker caching in
 the bundled app. Bundled resources are already available offline and are
 served without a stale HTTP cache.
 
+Before the first document request on each launch, the native host removes only
+WebKit's disk cache, memory cache, Fetch cache, and service-worker registrations
+from this application's website data store. It waits for that operation to
+finish before loading the shell. This prevents a worker left by an older build
+from serving an older interface after an update. Local storage, session storage,
+IndexedDB, cookies, memo selections, uploaded pictures, and learning progress
+are not included in that removal; Safari and Chrome data stores are untouched.
+
 ## Native interface
 
 Only the main frame at the exact local `desktop.html` address may invoke the

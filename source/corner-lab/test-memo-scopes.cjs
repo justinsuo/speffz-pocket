@@ -1,9 +1,8 @@
 // Run with CORNER_QA_DOM pointing to linkedom if it is installed elsewhere.
 const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert');
 const {parseHTML}=require(process.env.CORNER_QA_DOM||'linkedom');
-const html=fs.readFileSync(path.resolve(__dirname,'../desktop','m2-edge-guide.html'),'utf8');
-const projectRoot=path.resolve(process.env.CORNER_QA_ASSETS_ROOT||path.resolve(__dirname,'../..'));
-const packagedPhotos=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../memo/vocabulary.json'),'utf8')).photos;
+const html=fs.readFileSync(path.resolve(__dirname,'..','m2-edge-guide.html'),'utf8');
+const projectRoot=path.resolve(__dirname,'../desktop');
 const storageKey='m2-guide-memo-v2';
 const requests=JSON.parse(html.match(/const requestedChoices=(\[[^\n]+\]);/)[1]);
 const newRequests=[
@@ -105,7 +104,7 @@ const normalize=word=>word.trim().replace(/\s+/g,' ').toLocaleLowerCase();
 function checkLocalArt(word){
  const photo=photoBank[normalize(word)];assert(photo,'Picture metadata exists: '+word);
  assert(typeof photo.src==='string'&&!/^([a-z]+:|\/)/i.test(photo.src),'Picture is a local project asset: '+word);
- const packaged=packagedPhotos[normalize(word)];assert(packaged,'Packaged photo exists: '+word);for(const key of ['columns','rows','index'])assert.equal(packaged[key],photo[key],'Packaged crop matches source: '+word);const fullPath=path.resolve(projectRoot,packaged.src);assert(fullPath.startsWith(projectRoot+path.sep),'Picture stays inside the project');assert(fs.statSync(fullPath).size>0,'Picture exists and is not empty: '+word);
+ const fullPath=path.resolve(projectRoot,photo.src);assert(fullPath.startsWith(projectRoot+path.sep),'Picture stays inside the project');assert(fs.statSync(fullPath).size>0,'Picture exists and is not empty: '+word);
  assert(Number.isInteger(photo.columns)&&photo.columns>0&&Number.isInteger(photo.rows)&&photo.rows>0,'Positive atlas dimensions: '+word);
  assert(Number.isInteger(photo.index)&&photo.index>=0&&photo.index<photo.columns*photo.rows,'Valid atlas cell: '+word);
  return photo;

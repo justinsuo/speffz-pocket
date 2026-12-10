@@ -8,6 +8,11 @@
  const addressLabel=id=>(letters[id]||id)+' / '+id;
  const phaseNames={setup:'Setup',insertion:'Insert A',interchange:'Interchange B','undo-insertion':'Undo A','undo-interchange':'Undo B','undo-setup':'Undo setup'};
  let example=examples[0],stage=0,step=0,speed=.5,states=[],frames=[],moves=[],phases=[],busy=false,playing=false,anim=null,epoch=0,trial=null;
+ const comparisonPanel=node('div',undefined,'we-algorithm-comparison'),comparisonButton=node('button','Compare other algorithms','button quiet');
+ comparisonPanel.id='we-algorithm-comparison';comparisonPanel.hidden=true;comparisonButton.id='we-compare-algorithms';comparisonButton.type='button';
+ comparisonPanel.append(comparisonButton,node('p','Opens the case explorer to compare algorithms. This walkthrough keeps its teaching route.','small'));
+ const comparisonAnchor=$('we-memo-images')||$('we-memo');if(comparisonAnchor?.after)comparisonAnchor.after(comparisonPanel);else root.append(comparisonPanel);
+ comparisonButton.addEventListener('click',()=>{const active=solution();if(!active)return;stop();render();save();window.dispatchEvent(new CustomEvent('corner:compare-algorithms',{detail:{buffer:'UFR',pair:active.pair}}));});
  function stop(){epoch++;busy=false;playing=false;anim=null;}
  function stageCount(){return example.solutions.length+3;}
  function finalStage(){return stageCount()-1;}
@@ -25,10 +30,10 @@
    $('we-moves').replaceChildren();let at=0;for(const p of phases){const box=node('div',undefined,'we-block'),row=node('div',undefined,'we-token-row');box.append(node('span',phaseNames[p.role]||'Scramble','small'),row);for(const m of p.moves){const t=node('code',pretty([m]),'we-token');t.dataset.move=String(at++);row.append(t);}$('we-moves').append(box);}
    rules();
  }
- function save(){try{localStorage.setItem('three-style-worked-examples-v1',JSON.stringify({example:example.id,stage,step,speed,trial}));}catch(e){}}
+ function save(){try{localStorage.setItem('three-style-worked-examples-v1',JSON.stringify({example:example.id,stage,step,speed,trial,xray:view.xray}));}catch(e){}}
  function slots(){if(stage===1)return[example.trace[step].slot];const s=solution();if(s)return trial?s.setupTargets:[example.buffer,...s.targets];return[];}
  function currentState(){return stage===1?frames[0]:frames[step];}
- function options(){return{buffer:example.buffer,activeStickerIdentities:solution()?.activeStickerIdentities||[],showTurningLayer:true};}
+ function options(){return{buffer:example.buffer,activeStickerIdentities:solution()?.activeStickerIdentities||[],xrayTracked:[...new Set([example.buffer,...slots()].map(slot=>currentState().find(s=>C.address(s.p,s.n)===slot)?.id).filter(Boolean))],showTurningLayer:true};}
  function typeLabel(s){return s.setup.length?'Setup + insertion/interchange commutator':'Direct insertion/interchange commutator';}
  function orderLabel(s){return s.order==='AB'?'Insertion first':'Interchange first';}
  function caption(){
@@ -95,10 +100,27 @@
      $('we-rules').append(li);
    }
  }
+ const memoImageCards=new Map();
+ let memoImageLayout='';
+ function renderMemoImages(revealed){
+   const container=$('we-memo-images'),ui=window.CornerMemoUI;if(!container||!ui)return;
+   const active=solution(),shown=stage===0?[]:stage===1?example.memo.map((pair,index)=>({pair,index})).filter(({index})=>index*2+1<revealed):active?[{pair:active.pair,index:stage-2}]:example.memo.map((pair,index)=>({pair,index}));
+   const keys=shown.map(({pair,index})=>example.id+':'+index+':'+pair),layout=keys.join('|');
+   for(const [key,card] of memoImageCards)if(!keys.includes(key)){ui.clear(card);memoImageCards.delete(key);}
+   if(!shown.length){ui.clear(container,stage===0?'Trace the scramble to reveal your memo images.':'Read both letters to reveal this pair’s memo image.');memoImageLayout='';return;}
+   container.hidden=false;container.className='cm-example-images';
+   const cards=shown.map(({pair,index},i)=>{
+     let card=memoImageCards.get(keys[i]);if(!card){card=node('div',undefined,'we-memo-image');card.dataset.memoPair=pair;card.dataset.memoIndex=String(index);memoImageCards.set(keys[i],card);}
+     ui.show(card,pair,{context:`${stage===1?'Traced':active?'Solving':'Completed'} pair ${index+1} · first target → second target`,compact:true});return card;
+   });
+   if(layout!==memoImageLayout){container.replaceChildren(...cards);memoImageLayout=layout;}
+ }
  function render(){
+   $('we-xray')?.setAttribute('aria-pressed',String(view.xray));if($('we-xray'))$('we-xray').textContent=view.xray?'Show solid cube':'See 1, 2, 3 through cube';
+   const activeComparison=solution();comparisonPanel.hidden=!activeComparison;comparisonButton.textContent=activeComparison?'Compare other algorithms for '+activeComparison.pair:'Compare other algorithms';
    view.set(currentState(),null,slots(),options());$('we-example').value=example.id;$('we-speed').value=String(speed);$('we-stage-title').textContent=trial?'Explore '+solution().pair+' · '+trial+' alone':stageTitle();$('we-position').textContent=stage===1?'Read '+(step+1)+' / '+example.trace.length:stage===finalStage()?'All pieces home':'Move '+step+' / '+moves.length;
    $('we-stage-start').textContent=trial?'Independent trial: start from this pair’s position, after its setup. Return to full solve to restart the pair.':stage===0?'This stage starts solved.':stage===1?'Read the fully scrambled cube; no turns are made during memo.':stage===finalStage()?'This is the actual result after all algorithms.':'This stage starts after '+(stage===2?'the entire scramble':'solving '+example.memo[stage-3])+'.';
-   $('we-memo').replaceChildren();const revealed=stage===0?0:stage===1?Math.min(step+1,example.memoLetters.length):example.memoLetters.length;for(let i=0;i<example.memo.length;i++){let label='';for(let j=0;j<2;j++)label+=i*2+j<revealed?example.memo[i][j]:'·';const cell=node('span',label,i===stage-2?'we-active':'');$('we-memo').append(cell);}
+   $('we-memo').replaceChildren();const revealed=stage===0?0:stage===1?Math.min(step+1,example.memoLetters.length):example.memoLetters.length;for(let i=0;i<example.memo.length;i++){let label='';for(let j=0;j<2;j++)label+=i*2+j<revealed?example.memo[i][j]:'·';const cell=node('span',label,i===stage-2?'we-active':'');$('we-memo').append(cell);}renderMemoImages(revealed);
    context();$('we-caption').textContent=caption();$('we-back-step').disabled=busy||playing||(stage===0&&step===0)||(trial&&step===0);$('we-next-step').disabled=busy||playing||stage===finalStage();$('we-next-step').textContent=step===limit()?(trial?'Return to solve':'Continue →'):'Next step →';$('we-play').disabled=stage===1||stage===finalStage()||(busy&&!playing);$('we-play').textContent=playing?'Pause':step===limit()?'Replay this stage':'Play this stage';
    $('we-return-solve').disabled=!trial;for(const kind of ['insertion','interchange'])$('we-try-'+kind).setAttribute('aria-pressed',String(trial===kind));
    for(const b of $('we-stages').querySelectorAll('button'))b.setAttribute('aria-pressed',String(Number(b.dataset.stage)===stage));for(const t of root.querySelectorAll('.we-token')){const i=Number(t.dataset.move);t.classList.toggle('we-done',i<step);t.classList.toggle('we-current',busy?i===anim.index:i===step-1);}
@@ -119,11 +141,12 @@
  $('we-example').addEventListener('change',e=>loadExample(e.target.value));$('we-speed').addEventListener('change',e=>{speed=Number(e.target.value);save();});$('we-play').addEventListener('click',play);
  $('we-next-step').addEventListener('click',()=>{if(step===limit()){if(trial)explore(null);else goStage(stage+1);}else advance(1);});$('we-back-step').addEventListener('click',()=>{if(step>0)advance(-1);else if(!trial){goStage(stage-1);step=limit();render();save();}});
  $('we-try-insertion').addEventListener('click',()=>explore('insertion'));$('we-try-interchange').addEventListener('click',()=>explore('interchange'));$('we-return-solve').addEventListener('click',()=>explore(null));
+ $('we-xray')?.addEventListener('click',()=>{view.setXray(!view.xray);render();save();});
  $('we-navigation').addEventListener('change',e=>view.setNavigation(e.target.value));$('we-camera-reset').addEventListener('click',()=>view.resetView());
  for(const [direction,dx,dy] of [['left',-1,0],['right',1,0],['up',0,1],['down',0,-1]])$('we-camera-'+direction).addEventListener('click',()=>{const target=Number($('we-camera-target').value);if($('we-navigation').value==='pan')view.pan(dx*16,-dy*16,target);else view.orbit(-dx*.2,-dy*.16,target);});
  let restored;try{restored=JSON.parse(localStorage.getItem('three-style-worked-examples-v1'));}catch(e){}
  loadExample(examples.some(e=>e.id===restored?.example)?restored.example:example.id);
- if(restored&&examples.some(e=>e.id===restored.example)){stage=Number.isInteger(restored.stage)?Math.max(0,Math.min(finalStage(),restored.stage)):0;speed=[.25,.5,1,2].includes(restored.speed)?restored.speed:.5;trial=solution()&&['insertion','interchange'].includes(restored.trial)?restored.trial:null;build();step=Number.isInteger(restored.step)?Math.max(0,Math.min(limit(),restored.step)):0;render();save();}
+ if(restored&&examples.some(e=>e.id===restored.example)){view.setXray(restored.xray===true);stage=Number.isInteger(restored.stage)?Math.max(0,Math.min(finalStage(),restored.stage)):0;speed=[.25,.5,1,2].includes(restored.speed)?restored.speed:.5;trial=solution()&&['insertion','interchange'].includes(restored.trial)?restored.trial:null;build();step=Number.isInteger(restored.step)?Math.max(0,Math.min(limit(),restored.step)):0;render();save();}
  new ResizeObserver(()=>view.draw()).observe(root);
  window.CornerWorkedExamplesDebug={loadExample,goStage,advance,play,explore,view,getState:()=>({example:example.id,stage,step,moves:moves.slice(),state:currentState(),busy,playing,trial,trace:example.trace,memo:example.memo}),render};
 })();

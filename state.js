@@ -261,6 +261,22 @@
     }
   };
   global.CubeStore = Object.freeze(api);
+  // A requested choice is a one-time edit, separate from defaults. Stamp its
+  // receipt independently so backups and cross-tab merges preserve later picks.
+  if (!corrupt && Array.isArray(data.requestedChoices)) for (const item of data.requestedChoices) {
+    if (!object(item) || typeof item.id !== 'string' || !/^[A-Za-z0-9._:-]{1,160}$/.test(item.id) || !pairOK(item.pair)) continue;
+    const receipt = 'requested-choice:' + item.id;
+    if (state.ui[receipt] === true) continue;
+    let word;
+    try { word = validWord(item.word); } catch (_) { continue; }
+    if (Object.entries(state.vocab.corner).some(([pair, value]) => pair !== item.pair && normalize(value) === normalize(word))) continue;
+    update(next => {
+      const changed = next.vocab.corner[item.pair] !== word;
+      next.vocab.corner[item.pair] = word;
+      if (changed) { delete next.pictures.corner[item.pair]; delete next.reviews['corner:' + item.pair]; }
+      next.ui[receipt] = true;
+    });
+  }
   if (!corrupt) write();
   global.addEventListener?.('storage', event => {
     if (event.key !== KEY || !event.newValue) return;

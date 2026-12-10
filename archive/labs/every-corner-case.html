@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Every ordinary corner case · archive</title><style>:root{color-scheme:light dark;--background:light-dark(#f6f9f9,#13272d);--foreground:light-dark(#142d33,#edf7f7);--border:light-dark(#d6e2e3,#3c555d);--muted-foreground:light-dark(#52686d,#b4c7cb);--primary:light-dark(#17695e,#b4e7d8);--primary-foreground:var(--background);--font-size-base:16px;--viz-series-1:light-dark(#217e9b,#7dcde3);--viz-series-2:light-dark(#ae7131,#e7b779);--viz-series-3:light-dark(#8661ad,#c7a4e8);--viz-series-4:light-dark(#66864a,#b7d58d);--paper:var(--background);--ink:var(--foreground);--line:var(--border);--muted:var(--muted-foreground);font:16px/1.5 system-ui}body{margin:0;padding:20px;background:var(--background);color:var(--foreground)}.archive-nav{max-width:900px;margin:0 auto 18px;font:14px/1.5 system-ui}.archive-nav a{color:var(--primary)}</style></head><body><nav class="archive-nav"><a href="index.html">← Archived labs</a> · <a href="../../commutator-examples.html">Current teacher with saved progress</a></nav><div id="corner-atlas" data-compact="true">
+<div id="corner-atlas" data-compact="true">
   <h2>Every pair, explained visually</h2>
   <div class="ca-selectors">
     <label class="form-label">Buffer<select id="ca-buffer" class="form-select"><option value="UFR">UFR · J Perm’s tutorial</option><option value="UBL">UBL · alternate buffer</option></select></label>
@@ -6,12 +6,17 @@
     <label class="form-label">Case<select id="ca-case" class="form-select"></select></label>
   </div>
   <div class="viz-row"><button class="btn" id="ca-prev-case" type="button">← Case</button><strong id="ca-case-title"></strong><button class="btn" id="ca-next-case" type="button">Case →</button><span id="ca-count" class="text-small text-muted"></span></div>
+  <div class="viz-controls ca-view-options">
+    <label class="form-label">Starting position<select id="ca-start-mode" class="form-select"><option value="solve">Example scramble → solve it</option><option value="effect">Solved cube → demonstrate the cycle</option></select></label>
+    <button class="btn" id="ca-xray" type="button" aria-pressed="false">See 1, 2, 3 through cube</button>
+  </div>
+  <div class="ca-scramble"><strong id="ca-start-note">The example scramble is already applied. Play the algorithm to solve it.</strong><details><summary>Scramble for your own cube</summary><code id="ca-scramble"></code><p class="text-small">Apply these moves to a solved cube, white Up and green Front. This is the exact inverse of the selected algorithm.</p></details></div>
   <div class="ca-modes" aria-label="Explore the selected case">
     <button class="btn" data-ca-mode="targets" type="button" aria-pressed="true">1 · Spot targets</button>
     <button class="btn" data-ca-mode="setup" type="button" aria-pressed="false">2 · Make the shape</button>
     <button class="btn" data-ca-mode="insert" type="button" aria-pressed="false">3 · Inspect insertion</button>
     <button class="btn" data-ca-mode="interchange" type="button" aria-pressed="false">4 · Inspect interchange</button>
-    <button class="btn" data-ca-mode="full" type="button" aria-pressed="false">5 · Full cycle</button>
+    <button class="btn" data-ca-mode="full" type="button" aria-pressed="false">5 · Solve the case</button>
   </div>
   <div class="ca-main-title"><strong id="ca-mode-title"></strong><span id="ca-view-label" class="text-small text-muted">One cube · two opposite views</span></div>
   <div class="ca-scene"><svg id="ca-front" role="img" aria-label="Front, Right, and Up views of the cube"></svg><svg id="ca-back" role="img" aria-label="Back, Left, and Down views of the same cube"></svg></div>
@@ -24,7 +29,7 @@
   </div>
   <div id="ca-moves" class="ca-moves" aria-label="Algorithm blocks"></div>
   <div id="ca-caption" aria-live="polite"></div>
-  <div id="ca-legend" class="text-small text-muted">1 = buffer sticker · 2 = first target · 3 = second target · dots = other displaced pieces</div>
+  <div id="ca-legend" class="text-small text-muted">Numbers follow the three pieces. The dashed buffer marker stays at its fixed slot. See-through mode reveals tracked stickers on the far side.</div>
 </div>
 
 <style>
@@ -46,6 +51,8 @@
 #corner-atlas .ca-token.ca-current{background:var(--primary);color:var(--primary-foreground)}
 #corner-atlas #ca-caption{min-height:calc(var(--font-size-base)*3)}
 @media(max-width:600px){#corner-atlas .ca-selectors{grid-template-columns:minmax(0,1fr)}#corner-atlas .ca-scene{grid-template-columns:minmax(0,1fr)}}
+
+#corner-atlas .ca-view-options{margin:16px 0;align-items:end}#corner-atlas .ca-view-options .form-label{flex:1 1 260px}#corner-atlas .ca-scramble{padding:14px 18px;margin:14px 0;background:var(--muted);border:1px solid var(--border);border-radius:12px}#corner-atlas .ca-scramble strong{font-size:14px;font-weight:600;line-height:1.5}#corner-atlas .ca-scramble details{margin-top:8px}#corner-atlas .ca-scramble code{display:block;padding:12px 0;font-size:14px;line-height:1.8;overflow-wrap:anywhere}#corner-atlas #ca-xray[aria-pressed=true]{background:var(--foreground);color:var(--background)}
 
 </style>
 <script>
@@ -93,17 +100,20 @@
       const signs=[x,y,z],vertices=[0,1,2].map(axis=>signs.map((s,i)=>s*(i===axis?half:flat)));
       mesh.push({normal:unit(signs),vertices,kind:'bevel'});
     }
-    function surfaces(state,anim,project,eye){
+    function surfaces(state,anim,project,eye,{xray=false}={}){
       const stickers=new Map(state.map(s=>[s.p.join(',')+'/'+s.n.join(','),s])),out=[];
       for(const position of cubies){
         const turning=!!(anim&&position[anim.axis]===anim.layer),transform=v=>turning?rotate(v,anim.axis,anim.angle):v;
         for(const part of mesh){
-          const normal=transform(part.normal),visibility=dot(normal,eye);if(visibility<=.018)continue;
-          const body=part.vertices.map(v=>project(transform(v.map((x,i)=>x+position[i]))));
+          const normal=transform(part.normal),visibility=dot(normal,eye),backFacing=visibility<=.018;
           const s=part.kind==='face'?stickers.get(position.join(',')+'/'+part.normal.join(',')):null;
+          // X-ray adds the physical rear stickers, not mirrored front-face proxies.
+          // Back-facing plastic stays culled so the translucent shell stays readable.
+          if(backFacing&&!(xray&&s))continue;
+          const body=part.vertices.map(v=>project(transform(v.map((x,i)=>x+position[i]))));
           const sticker=s?[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>{const p=position.map((x,i)=>x+part.normal[i]*.493);p[part.axes[0]]+=u*.405;p[part.axes[1]]+=v*.405;return project(transform(p));}):null;
           const center=s?project(transform(position.map((x,i)=>x+part.normal[i]*.496))):[0,1,2].map(i=>body.reduce((sum,p)=>sum+p[i],0)/body.length);
-          out.push({s:s||null,body,sticker,center,normal,visibility,turning,position,kind:part.kind});
+          out.push({s:s||null,body,sticker,center,normal,visibility,backFacing,turning,position,kind:part.kind});
         }
       }
       return out.sort((a,b)=>a.center[2]-b.center[2]);
@@ -136,32 +146,55 @@
     return{surfaces,bodyFill,stickerFill,roundedPath,stage,stickerNodes};
   })();
   class View{
-    constructor(cube,net){this.cube=cube;this.net=net;this.yaw=.57;this.pitch=.48;this.state=home;this.tracked=[];this.layer=null;this.anim=null;this.drag=null;cube.addEventListener('pointerdown',e=>{this.drag={x:e.clientX,y:e.clientY,yaw:this.yaw,pitch:this.pitch};cube.setPointerCapture?.(e.pointerId);});cube.addEventListener('pointermove',e=>{if(!this.drag)return;this.yaw=this.drag.yaw-(e.clientX-this.drag.x)*.012;this.pitch=Math.max(-1.2,Math.min(1.2,this.drag.pitch+(e.clientY-this.drag.y)*.01));this.drawCube();});cube.addEventListener('pointerup',()=>this.drag=null);cube.addEventListener('pointercancel',()=>this.drag=null);}
+    constructor(cube,net){this.cube=cube;this.net=net;this.yaw=.57;this.pitch=.48;this.state=home;this.tracked=[];this.layer=null;this.anim=null;this.xray=false;this.drag=null;cube.addEventListener('pointerdown',e=>{this.drag={x:e.clientX,y:e.clientY,yaw:this.yaw,pitch:this.pitch};cube.setPointerCapture?.(e.pointerId);});cube.addEventListener('pointermove',e=>{if(!this.drag)return;this.yaw=this.drag.yaw-(e.clientX-this.drag.x)*.012;this.pitch=Math.max(-1.2,Math.min(1.2,this.drag.pitch+(e.clientY-this.drag.y)*.01));this.drawCube();});cube.addEventListener('pointerup',()=>this.drag=null);cube.addEventListener('pointercancel',()=>this.drag=null);}
     set(state,tracked,anim=null,layer=null){this.state=state;this.tracked=tracked;this.anim=anim;this.layer=layer;this.drawCube();if(!anim)this.drawNet();}
     camera(yaw,pitch){this.yaw=yaw;this.pitch=pitch;this.drawCube();}
+    setXray(enabled){this.xray=!!enabled;this.drawCube();return this;}
     otherDisplaced(s){return this.group(s)<0&&(!same(s.p,s.home)||!same(s.n,s.normal));}
     group(s){return this.tracked.findIndex(id=>same(home.find(h=>h.id===id).p,s.home));}
     paint(s){const group=this.group(s),exact=this.tracked.indexOf(s.id);if(exact>=0)return hues[exact];if(group>=0)return 'color-mix(in srgb,'+hues[group]+' 23%,var(--paper))';if(!same(s.p,s.home)||!same(s.n,s.normal))return 'color-mix(in srgb,#c54580 30%,var(--paper))';return 'color-mix(in srgb,'+faceColors[s.face]+' 40%,var(--paper))';}
     drawCube(){
-      const svg=this.cube,w=480,h=380,scale=78;svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.replaceChildren(svgEl('title',{},'Drag to rotate the cube. Numbered stickers remain attached to their corner pieces.'));
+      const svg=this.cube,w=480,h=380,scale=78,description=this.xray?'See 1, 2, 3 through the cube. BACK labels and dashed badges mark stickers hidden on the other side. Drag to rotate.':'Drag to rotate the cube. Numbered stickers remain attached to their corner pieces.';
+      svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.setAttribute('data-cube-xray',String(this.xray));svg.setAttribute('aria-label',description);svg.replaceChildren(svgEl('title',{},description));
       const sy=Math.sin(this.yaw),cy=Math.cos(this.yaw),sp=Math.sin(this.pitch),cp=Math.cos(this.pitch),camera=[sy*cp,sp,cy*cp];
       const project=p=>[w/2+scale*(cy*p[0]-sy*p[2]),h/2+scale*(sp*(sy*p[0]+cy*p[2])-cp*p[1]),cp*(sy*p[0]+cy*p[2])+sp*p[1]];
-      svg.append(...render3D.stage(svgEl,w,h,{cx:w/2,cy:h/2,scale}));
-      for(const surface of render3D.surfaces(this.state,this.anim,project,camera)){
+      const context=svgEl('g',{'data-cube-layer':'context'}),focus=svgEl('g',{'data-cube-layer':'focus'}),labels=svgEl('g',{'data-cube-layer':'labels'}),badgePositions=[];
+      context.append(...render3D.stage(svgEl,w,h,{cx:w/2,cy:h/2,scale}));
+      if(this.xray)context.setAttribute('opacity','.15');
+      const surfaces=render3D.surfaces(this.state,this.anim,project,camera,{xray:this.xray});
+      const depthAt=(p,q)=>{for(let i=1;i+1<q.length;i++){const[a,b,c]=[q[0],q[i],q[i+1]],d=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]);if(Math.abs(d)<1e-8)continue;const u=((b[1]-c[1])*(p[0]-c[0])+(c[0]-b[0])*(p[1]-c[1]))/d,v=((c[1]-a[1])*(p[0]-c[0])+(a[0]-c[0])*(p[1]-c[1]))/d;if(u>=0&&v>=0&&u+v<=1)return u*a[2]+v*b[2]+(1-u-v)*c[2];}return null;};
+      for(const surface of surfaces){
         const bodyColor=render3D.bodyFill(surface.normal,camera,surface.kind);
-        svg.append(svgEl('polygon',{points:surface.body.map(p=>p.slice(0,2).join(',')).join(' '),fill:bodyColor,stroke:bodyColor,'stroke-width':.35,'stroke-linejoin':'round'}));
+        if(!surface.backFacing)context.append(svgEl('polygon',{points:surface.body.map(p=>p.slice(0,2).join(',')).join(' '),fill:bodyColor,stroke:bodyColor,'stroke-width':.35,'stroke-linejoin':'round','opacity':this.xray?.28:1}));
         const s=surface.s;if(!s)continue;
         const group=this.group(s),index=this.tracked.indexOf(s.id),lit=this.layer&&surface.position[this.layer.axis]===this.layer.layer;
-        const sticker=svgEl('g',{'data-cube-sticker':s.id});
+        const hidden=surface.backFacing||(this.xray&&index>=0&&surfaces.some(other=>other!==surface&&!other.backFacing&&(depthAt(surface.center,other.body)??-Infinity)>surface.center[2]+.02));
+        // Keep the exact memo stickers prominent; their companion stickers stay
+        // faint so three opaque corner pieces cannot obscure each other again.
+        if(this.xray&&surface.backFacing&&index<0)continue;
+        const sticker=svgEl('g',{'data-cube-sticker':s.id,'data-cube-rear':String(hidden),'data-cube-tracked':String(index>=0)});
         sticker.append(...render3D.stickerNodes(svgEl,surface,render3D.stickerFill(s.face,surface.normal,camera),{accent:group>=0?hues[group]:null,working:lit}));
+        if(this.xray&&index>=0&&hidden)sticker.append(svgEl('path',{d:render3D.roundedPath(surface.sticker),fill:'none',stroke:'#fff','stroke-width':1.6,'stroke-dasharray':'4 3','pointer-events':'none'}));
         const corners=surface.sticker,center=surface.center,area=Math.abs(corners.reduce((t,p,i)=>{const q=corners[(i+1)%4];return t+p[0]*q[1]-q[0]*p[1]},0))/2;
         if(area>120&&this.otherDisplaced(s))sticker.append(svgEl('circle',{cx:center[0]+Math.sqrt(area)*.22,cy:center[1]+Math.sqrt(area)*.22,r:3,fill:'#d94188',stroke:'#fff','stroke-width':1}));
-        if(area>180&&(index>=0||s.p.filter(Boolean).length===1)){
-          if(index>=0)sticker.append(svgEl('circle',{cx:center[0],cy:center[1],r:13,fill:hues[index],stroke:'#fff','stroke-width':2}));
-          sticker.append(svgEl('text',{x:center[0],y:center[1],'text-anchor':'middle','dominant-baseline':'central',fill:index>=0?'#fff':(['U','D','L'].includes(s.face)?'#142333':'#fff'),'font-size':index>=0?18:16,'font-weight':750,'pointer-events':'none'},index>=0?String(index+1):s.face));
+        if((this.xray&&index>=0)||(area>180&&(index>=0||s.p.filter(Boolean).length===1))){
+          const labelParent=this.xray&&index>=0?labels:sticker;
+          let at=center;
+          if(this.xray&&index>=0){
+            at=center.slice();
+            // At a straight-on camera two targets can project onto one spot.
+            // Keep the badges apart and connect each one to its true location.
+            for(let attempt=0;attempt<12&&badgePositions.some(p=>Math.hypot(at[0]-p[0],at[1]-p[1])<31);attempt++)at=[center[0]+(attempt%2?-1:1)*31*(1+Math.floor(attempt/4)),center[1]+(attempt%4<2?-1:1)*22,center[2]];
+            badgePositions.push(at);
+            if(at!==center&&(at[0]!==center[0]||at[1]!==center[1]))labelParent.append(svgEl('path',{d:`M ${center[0]} ${center[1]} L ${at[0]} ${at[1]}`,stroke:hues[index],'stroke-width':2,fill:'none','pointer-events':'none'}));
+          }
+          if(index>=0)labelParent.append(svgEl('circle',{cx:at[0],cy:at[1],r:14,fill:hues[index],stroke:'#fff','stroke-width':2.5,'stroke-dasharray':this.xray&&hidden?'4 3':'none','data-cube-target':s.id}));
+          labelParent.append(svgEl('text',{x:at[0],y:at[1],'text-anchor':'middle','dominant-baseline':'central',fill:index>=0?'#fff':(['U','D','L'].includes(s.face)?'#142333':'#fff'),'font-size':index>=0?18:16,'font-weight':750,'pointer-events':'none','data-cube-label':s.id},index>=0?String(index+1):s.face));
+          if(this.xray&&index>=0&&hidden){labelParent.append(svgEl('rect',{x:at[0]-19,y:at[1]+16,width:38,height:16,rx:4,fill:'#111b2b',stroke:hues[index],'stroke-width':1.5}),svgEl('text',{x:at[0],y:at[1]+24.5,'text-anchor':'middle','dominant-baseline':'central',fill:'#fff','font-size':9,'font-weight':800,'letter-spacing':'.5','data-cube-back-label':s.id},'BACK'));}
         }
-        svg.append(sticker);
+        (this.xray&&index>=0?focus:context).append(sticker);
       }
+      svg.append(context,focus,labels);
     }
     drawNet(){if(!this.net)return;const svg=this.net,cell=24,gap=9,face=72,layout={U:[1,0],L:[0,1],F:[1,1],R:[2,1],B:[3,1],D:[1,2]};svg.setAttribute('viewBox','0 0 327 261');svg.replaceChildren(svgEl('title',{},'All six faces unfolded. Numbers mark the same tracked stickers as the three-dimensional cube.'));for(const s of this.state){const f=Object.keys(normals).find(k=>same(normals[k],s.n)),p=s.p;let x,y;if(f==='U'){x=p[0]+1;y=p[2]+1;}else if(f==='D'){x=p[0]+1;y=1-p[2];}else if(f==='F'){x=p[0]+1;y=1-p[1];}else if(f==='B'){x=1-p[0];y=1-p[1];}else if(f==='R'){x=1-p[2];y=1-p[1];}else{x=p[2]+1;y=1-p[1];}const[gx,gy]=layout[f],sx=6+gx*(face+gap)+x*cell,sy=13+gy*(face+gap)+y*cell,ti=this.tracked.indexOf(s.id),center=p.filter(Boolean).length===1;svg.append(svgEl('rect',{x:sx,y:sy,width:cell-2,height:cell-2,rx:2,fill:this.paint(s),stroke:'var(--line)','stroke-width':.7}));if(this.otherDisplaced(s))svg.append(svgEl('circle',{cx:sx+4,cy:sy+4,r:2,fill:'#9c275d'}));if(ti>=0||center)svg.append(svgEl('text',{x:sx+11,y:sy+11,'text-anchor':'middle','dominant-baseline':'central',fill:ti>=0?'#fff':'var(--ink)','font-size':12,'font-weight':700},ti>=0?String(ti+1):f));}}
   }
@@ -202,21 +235,23 @@ window.CORNER_ATLAS_COMPACT={"version":1,"method":"U/D working-layer teaching ro
   const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
   const svg=(tag,attrs,text)=>{const e=document.createElementNS(ns,tag);for(const[k,v]of Object.entries(attrs||{}))e.setAttribute(k,String(v));if(text!==undefined)e.textContent=text;return e;};
   const has=(b,p)=>!!D.buffers[b]&&Object.hasOwn(D.buffers[b].cases,p),roleLabels={setup:'Setup',insertion:'Insert A',interchange:'Interchange B','undo-insertion':'Undo A','undo-interchange':'Undo B','undo-setup':'Undo setup'};
-  const modeTitles={targets:'See the intended three-sticker cycle',setup:'Set up a U- or D-layer interchange',insert:'Insertion alone · begins after the setup',interchange:'Interchange alone · begins after the setup',full:'The complete construction · starts solved'};
-  let buffer='UFR',pair='BP',family='all',mode='targets',step=0,speed=.5,frames=[],moves=[],phases=[],record,route,tracked=[],origins=[],anim=null,busy=false,playing=false,epoch=0,page=0;
+  const modeTitles={targets:'See the intended three-sticker cycle',setup:'Set up a U- or D-layer interchange',insert:'Insertion alone · begins after the setup',interchange:'Interchange alone · begins after the setup',full:'Solve the example scramble'};
+  let buffer='UFR',pair='BP',family='all',mode='full',startMode='solve',xray=false,step=0,speed=.5,frames=[],moves=[],phases=[],record,route,tracked=[],origins=[],anim=null,busy=false,playing=false,epoch=0,page=0;
   const source=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);let revision=0;
   function currentCases(){return Object.values(D.buffers[buffer].cases).filter(c=>family==='all'||c.family===family).sort((a,b)=>a.route.pair.localeCompare(b.route.pair));}
   function familyInfo(id){return D.families[buffer].find(f=>f.id===id);}
   function stop(){epoch++;busy=false;playing=false;anim=null;}
-  function save(){const privateContent={buffer,pair,family,mode,step,speed,page,source,revision:++revision};try{localStorage.setItem('three-style-visual-atlas-v1',JSON.stringify(privateContent));}catch(e){}window.openai?.setWidgetState?.({modelContent:{buffer,pair,family:familyInfo(record.family)?.label,view:mode,move:step},privateContent}).catch(()=>{});}
+  function save(){const privateContent={buffer,pair,family,mode,startMode,xray,step,speed,page,source,revision:++revision};try{localStorage.setItem('three-style-visual-atlas-v1',JSON.stringify(privateContent));}catch(e){}window.openai?.setWidgetState?.({modelContent:{buffer,pair,family:familyInfo(record.family)?.label,view:mode,move:step},privateContent}).catch(()=>{});}
   function options(){
     $('ca-buffer').value=buffer;$('ca-family').replaceChildren();const all=node('option','All 378 ordinary cases');all.value='all';$('ca-family').append(all);
     for(const f of D.families[buffer]){const o=node('option',f.label+' · '+f.count);o.value=f.id;$('ca-family').append(o);}$('ca-family').value=family;
     $('ca-case').replaceChildren();for(const c of currentCases()){const o=node('option',c.route.pair+' · '+c.route.targets.join(' → '));o.value=c.route.pair;$('ca-case').append(o);}$('ca-case').value=pair;
   }
   function build(){
-    record=D.buffers[buffer].cases[pair];route=record.route;tracked=[buffer,...route.targets];origins=tracked.map(id=>C.home.find(s=>s.id===id).p);
-    const setupState=C.run(route.setup);let start=C.home;
+    record=D.buffers[buffer].cases[pair];route=record.route;
+    const initial=startMode==='solve'?C.run(C.inverse(route.expanded)):C.home;
+    tracked=[buffer,...route.targets].map(slot=>initial.find(s=>C.address(s.p,s.n)===slot).id);origins=tracked.map(id=>C.home.find(s=>s.id===id).p);
+    const setupState=C.run(route.setup,initial);let start=initial;
     if(mode==='targets')phases=[];else if(mode==='setup')phases=route.setup.length?[{role:'setup',moves:route.setup}]:[];
     else if(mode==='insert'){start=setupState;phases=[{role:'insertion',moves:route.A}];}
     else if(mode==='interchange'){start=setupState;phases=[{role:'interchange',moves:route.B}];}
@@ -228,35 +263,53 @@ window.CORNER_ATLAS_COMPACT={"version":1,"method":"U/D working-layer teaching ro
   function group(s){return origins.findIndex(p=>C.same(p,s.home));}
   function otherMoved(s){return group(s)<0&&(!C.same(s.p,s.home)||!C.same(s.n,s.normal));}
   function slotVisible(){return mode==='insert'||mode==='interchange'||(mode==='setup'&&step===moves.length);}
+  function hiddenAt(point,surfaces){return surfaces.some(surface=>{const q=surface.body;for(let i=1;i+1<q.length;i++){const[a,b,c]=[q[0],q[i],q[i+1]],d=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]);if(Math.abs(d)<1e-8)continue;const u=((b[1]-c[1])*(point[0]-c[0])+(c[0]-b[0])*(point[1]-c[1]))/d,v=((c[1]-a[1])*(point[0]-c[0])+(a[0]-c[0])*(point[1]-c[1]))/d;if(u>=0&&v>=0&&u+v<=1&&u*a[2]+v*b[2]+(1-u-v)*c[2]>point[2]+.016)return true;}return false;});}
   function drawCube(target,state,back=false,compact=false){
     const w=Math.max(140,target.clientWidth||(compact?170:Math.max(280,(root.clientWidth||736)/2-10))),h=compact?145:Math.min(345,w*.9+30),scale=Math.min((w-24)/5.5,(h-38)/5.5),yaw=back?Math.PI+.62:.62,pitch=back?-.50:.50;
     const sy=Math.sin(yaw),cy=Math.cos(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch),cam=[sy*cp,sp,cy*cp],project=p=>[w/2+scale*(cy*p[0]-sy*p[2]),h/2+8+scale*(sp*(sy*p[0]+cy*p[2])-cp*p[1]),cp*(sy*p[0]+cy*p[2])+sp*p[1]];
     target.setAttribute('viewBox',`0 0 ${w} ${h}`);target.style.height=h+'px';target.replaceChildren(svg('title',{},back?'Same cube: Back, Left, Down':'Cube: Front, Right, Up'),...C.render3D.stage(svg,w,h,{cx:w/2,cy:h/2+8,scale}));
     const text=(x,y,label,extra={})=>target.append(svg('text',{x,y,'text-anchor':'middle','dominant-baseline':'central',...extra},label));
     text(w/2,12,back?'Back · Left · Down':'Front · Right · Up',{'class':'text-small'});
-    const shapes=C.render3D.surfaces(state,compact?null:anim,project,cam);
+    const xr=xray&&!compact,context=svg('g',{'data-ca-context':'true',opacity:xr?.15:1}),focus=svg('g',{'data-ca-focus':'true'}),labels=svg('g',{'data-ca-labels':'true'}),badgePositions=[];
+    const shapes=C.render3D.surfaces(state,compact?null:anim,project,cam,{xray:xr});
     for(const surface of shapes){
-      target.append(svg('polygon',{points:surface.body.map(p=>p.slice(0,2).join(',')).join(' '),fill:C.render3D.bodyFill(surface.normal,cam,surface.kind),stroke:C.render3D.bodyFill(surface.normal,cam,surface.kind),'stroke-width':.35,'stroke-linejoin':'round'}));
+      if(!surface.backFacing)context.append(svg('polygon',{points:surface.body.map(p=>p.slice(0,2).join(',')).join(' '),fill:C.render3D.bodyFill(surface.normal,cam,surface.kind),stroke:C.render3D.bodyFill(surface.normal,cam,surface.kind),'stroke-width':.35,'stroke-linejoin':'round',opacity:xr?.28:1}));
       const s=surface.s;if(!s)continue;
       const {sticker:quad,center}=surface,exact=tracked.indexOf(s.id),physical=group(s),centerSticker=s.home.filter(Boolean).length===1;
+      if(xr&&surface.backFacing&&exact<0)continue;
       const area=Math.abs(quad.reduce((sum,p,i)=>{const q=quad[(i+1)%4];return sum+p[0]*q[1]-q[0]*p[1];},0))/2;
       const shared=!compact&&slotVisible()&&!surface.turning&&C.address(s.p,s.n)===route.insertionTo;
-      target.append(...C.render3D.stickerNodes(svg,surface,C.render3D.stickerFill(s.face,surface.normal,cam),{accent:exact>=0?colors[exact]:physical>=0?colors[physical]:undefined,working:shared||(!compact&&surface.turning)}));
-      if(shared)target.append(svg('path',{d:C.render3D.roundedPath(quad),fill:'none',stroke:'var(--foreground)','stroke-width':2.6,'stroke-dasharray':'3 2'}));
-      if(!compact&&otherMoved(s)&&area>80)target.append(svg('circle',{cx:center[0]+Math.sqrt(area)*.2,cy:center[1]+Math.sqrt(area)*.2,r:2.4,fill:'#e65491',stroke:'#ffffff','stroke-width':.8}));
-      if(exact>=0&&area>(compact?12:65)){
-        const r=compact?7:10;
-        target.append(svg('circle',{cx:center[0],cy:center[1],r,fill:'#101d2b',stroke:colors[exact],'stroke-width':2}));
-        text(center[0],center[1],String(exact+1),{fill:'#ffffff','font-size':compact?10:13,'font-weight':750});
-      }else if(centerSticker&&area>65&&!compact)text(center[0],center[1],s.face,{fill:['U','D','L'].includes(s.face)?'#142333':'#ffffff','font-weight':700});
+      const tile=svg('g',{'data-ca-sticker':s.id,'data-ca-tracked':exact,'data-ca-rear':String(surface.backFacing)});
+      tile.append(...C.render3D.stickerNodes(svg,surface,C.render3D.stickerFill(s.face,surface.normal,cam),{accent:exact>=0?colors[exact]:physical>=0?colors[physical]:undefined,working:shared||(!compact&&surface.turning)}));
+      if(shared)tile.append(svg('path',{d:C.render3D.roundedPath(quad),fill:'none',stroke:'var(--foreground)','stroke-width':2.6,'stroke-dasharray':'3 2'}));
+      if(xr&&exact>=0&&surface.backFacing)tile.append(svg('path',{d:C.render3D.roundedPath(quad),fill:'none',stroke:'#ffffff','stroke-width':1.6,'stroke-dasharray':'4 3'}));
+      if(!compact&&otherMoved(s)&&area>80)tile.append(svg('circle',{cx:center[0]+Math.sqrt(area)*.2,cy:center[1]+Math.sqrt(area)*.2,r:2.4,fill:'#e65491',stroke:'#ffffff','stroke-width':.8}));
+      const destination=xr&&exact>=0?focus:context;destination.append(tile);
+      if(exact>=0&&(xr||area>(compact?12:65))){
+        const r=compact?7:10,at=center.slice();
+        for(let i=0;i<9&&badgePositions.some(p=>Math.hypot(at[0]-p[0],at[1]-p[1])<24);i++){at[0]=center[0]+(i%2?1:-1)*25;at[1]=center[1]+(Math.floor(i/2)+1)*13;}
+        badgePositions.push(at);
+        const labelTarget=xr?labels:tile,hidden=xr&&(surface.backFacing||hiddenAt(center,shapes));
+        if(at[0]!==center[0]||at[1]!==center[1])labelTarget.append(svg('path',{d:`M ${center[0]} ${center[1]} L ${at[0]} ${at[1]}`,fill:'none',stroke:colors[exact],'stroke-width':1.5}));
+        labelTarget.append(svg('circle',{cx:at[0],cy:at[1],r,fill:'#101d2b',stroke:colors[exact],'stroke-width':2,'stroke-dasharray':hidden?'3 2':'','data-xray-back':String(hidden)}),svg('text',{x:at[0],y:at[1],'text-anchor':'middle','dominant-baseline':'central',fill:'#ffffff','font-size':compact?10:13,'font-weight':750,'data-ca-target-label':s.id},String(exact+1)));
+        if(hidden)labelTarget.append(svg('rect',{x:at[0]-17,y:at[1]+12,width:34,height:13,rx:3,fill:'#172333'}),svg('text',{x:at[0],y:at[1]+19,'text-anchor':'middle','dominant-baseline':'central',fill:'#ffe0a3','font-size':8,'font-weight':750,'data-xray-back-label':s.id},'BACK'));
+      }else if(centerSticker&&area>65&&!compact)tile.append(svg('text',{x:center[0],y:center[1],'text-anchor':'middle','dominant-baseline':'central',fill:['U','D','L'].includes(s.face)?'#142333':'#ffffff','font-weight':700},s.face));
     }
-    if(!compact&&anim){const focus=mode==='insert'?route.insertionFrom:mode==='interchange'?route.interchangeFrom:null,origin=focus&&tracked.find((id,i)=>route.setupTargets[i]===focus),s=origin&&state.find(x=>x.id===origin);if(s&&s.p[anim.axis]===anim.layer){let d='',pen=false;for(let i=0;i<=28;i++){const t=anim.angle*i/28,n=C.rotate(s.n,anim.axis,t),p=C.rotate(s.p.map((v,j)=>v+s.n[j]*.57),anim.axis,t);if(n.reduce((sum,x,j)=>sum+x*cam[j],0)>.04){const[x,y]=project(p);d+=(pen?' L':' M')+x+' '+y;pen=true;}else pen=false;}target.append(svg('path',{d,fill:'none',stroke:colors[tracked.indexOf(origin)],'stroke-width':2.7,'stroke-linecap':'round'}));}}
+    target.append(context,focus,labels);
+    if(!compact){
+      const home=C.home.find(s=>s.id===buffer),axes=[0,1,2].filter(i=>!home.n[i]),q=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>{const p=home.p.map((x,i)=>x+home.n[i]*.515);p[axes[0]]+=u*.442;p[axes[1]]+=v*.442;return project(p);}),facing=home.n.reduce((sum,n,i)=>sum+n*cam[i],0)>.12;
+      const mark=svg('g',{'data-ca-buffer-slot':buffer});
+      if(facing||xr){const d=C.render3D.roundedPath(q);mark.append(svg('path',{d,fill:'none',stroke:'#ffffff','stroke-width':4.5,'stroke-dasharray':'4 3'}),svg('path',{d,fill:'none',stroke:'#152333','stroke-width':1.8,'stroke-dasharray':'4 3'}));}
+      const letter=Object.keys(S).find(k=>S[k].label===buffer),label='BUFFER '+letter+' · '+buffer+(facing?'':xr?' · through cube':' · far side');
+      mark.append(svg('text',{x:w/2,y:h-10,'text-anchor':'middle','font-size':11,'font-weight':650,fill:'var(--foreground)'},label));target.append(mark);
+    }
+    if(!compact&&anim){const focus=mode==='insert'?route.insertionFrom:mode==='interchange'?route.interchangeFrom:null,origin=focus&&tracked.find((id,i)=>route.setupTargets[i]===focus),s=origin&&state.find(x=>x.id===origin);if(s&&s.p[anim.axis]===anim.layer){let d='',pen=false;for(let i=0;i<=28;i++){const t=anim.angle*i/28,n=C.rotate(s.n,anim.axis,t),p=C.rotate(s.p.map((v,j)=>v+s.n[j]*.57),anim.axis,t);if(xr||n.reduce((sum,x,j)=>sum+x*cam[j],0)>.04){const[x,y]=project(p);d+=(pen?' L':' M')+x+' '+y;pen=true;}else pen=false;}target.append(svg('path',{d,fill:'none',stroke:colors[tracked.indexOf(origin)],'stroke-width':2.7,'stroke-linecap':'round'}));}}
   }
   function drawConnections(){
     const target=$('ca-connections'),w=Math.max(280,root.clientWidth||736),h=95;target.setAttribute('viewBox',`0 0 ${w} ${h}`);target.style.height=h+'px';target.replaceChildren();
     const text=(x,y,label,cls)=>target.append(svg('text',{x,y,'text-anchor':'middle','dominant-baseline':'central',...(cls?{class:cls}:{})},label));
     if(mode==='targets'){
-      const labels=tracked,xs=[w*.15,w*.5,w*.85];labels.forEach((label,i)=>{target.append(svg('circle',{cx:xs[i],cy:34,r:16,fill:'color-mix(in srgb,'+colors[i]+' 35%,var(--background))'}));text(xs[i],34,String(i+1));text(xs[i],64,label);});
+      const labels=[buffer,...route.targets],xs=[w*.15,w*.5,w*.85];labels.forEach((label,i)=>{target.append(svg('circle',{cx:xs[i],cy:34,r:16,fill:'color-mix(in srgb,'+colors[i]+' 35%,var(--background))'}));text(xs[i],34,String(i+1));text(xs[i],64,label);});
       for(let i=0;i<2;i++){target.append(svg('line',{x1:xs[i]+22,y1:34,x2:xs[i+1]-25,y2:34,stroke:'var(--foreground)','stroke-width':1.5}));text(xs[i+1]-23,34,'›');}text(w/2,88,'1 → 2 → 3 → 1 · exact sticker destinations','text-small');return;
     }
     const xs=[w*.16,w*.5,w*.84],labels=[route.insertionFrom,route.insertionTo,route.interchangeFrom],roles=['Outside','Shared slot','Other'];
@@ -264,10 +317,13 @@ window.CORNER_ATLAS_COMPACT={"version":1,"method":"U/D working-layer teaching ro
     target.append(svg('line',{x1:xs[0]+22,y1:51,x2:xs[1]-23,y2:51,stroke:'var(--foreground)','stroke-width':1.5}),svg('line',{x1:xs[2]-22,y1:51,x2:xs[1]+23,y2:51,stroke:'var(--foreground)','stroke-width':1.5}));text(xs[1]-22,51,'›');text(xs[1]+22,51,'‹');text((xs[0]+xs[1])/2,22,'A · insert','text-small');text((xs[1]+xs[2])/2,22,'B · '+pretty(route.B),'text-small');
   }
   function explanation(){
+    if(startMode==='solve'&&mode==='full'&&!busy){if(step===0)return 'The inverse scramble is already applied. Follow the numbered pieces through the full commutator; each returns to its home. The buffer outline marks a fixed slot.';if(step===moves.length)return C.moved(frames[step]).length===0?'Solved: every corner and edge is home. Replay or choose another pair.':'The sequence is complete; inspect the remaining pieces.';}
     if(root.dataset.compact==='true'&&!busy){if(mode==='targets')return 'Goal: '+tracked.join(' → ')+' → '+tracked[0];if(mode==='setup')return route.setup.length?'Setup: '+pretty(route.setup)+' · '+step+'/'+moves.length+' moves':'Already prepared · no setup';if(mode==='insert')return 'A: '+route.insertionFrom+' → '+route.insertionTo+(step===moves.length?' · other layer pieces back to prepared positions':' · isolated preview');if(mode==='interchange')return 'B: '+route.interchangeFrom+' → '+route.insertionTo+' · the whole '+route.interchangeFace+' layer turns';return step===moves.length?'Exact three-cycle complete · all other pieces restored':(route.order==='AB'?'A first: desired '+route.insertionFrom:'B first: desired '+route.interchangeFrom)+' → '+route.insertionTo+' · move '+step+'/'+moves.length;}
     if(busy){const m=anim.move;return pretty([m])+' · '+names[m[0]]+' '+(m.endsWith('2')?'180°':m.endsWith("'")?'counterclockwise':'clockwise')+' viewed straight at that face. Follow the numbered stickers.';}
-    if(mode==='targets')return familyInfo(record.family).label+'. The two views show the same cube. Start with “Make the shape.”';
+    if(mode==='targets')return familyInfo(record.family).label+'. '+(startMode==='solve'?'The cube shows this pair’s scramble. Numbers follow the pieces initially in the buffer and target slots.':'The cube starts solved. Numbers identify the three home stickers.')+' Both views show the same cube.';
     if(mode==='setup')return !route.setup.length?'This case already has a '+route.interchangeFace+' interchange. No setup is needed.':step===moves.length?'Shape ready: '+route.insertionFrom+' is outside the '+route.interchangeFace+' layer. Both routes will meet at '+route.insertionTo+'.':'Setup '+pretty(route.setup)+'. Track all three stickers; the buffer may move too.';
+    if(mode==='insert'&&startMode==='solve')return 'Independent insertion trial from the prepared scramble. '+pretty(route.A)+' carries the contents of '+route.insertionFrom+' to '+route.insertionTo+'. This alone does not solve the case.';
+    if(mode==='interchange'&&startMode==='solve')return 'Independent interchange trial from the prepared scramble. '+pretty(route.B)+' carries the contents of '+route.interchangeFrom+' to '+route.insertionTo+'. This alone does not solve the case.';
     if(mode==='insert')return step===moves.length?'Insertion complete: '+route.insertionFrom+' → '+route.insertionTo+'. The other pieces of the '+route.interchangeFace+' layer are back at their prepared positions.':'Preview A alone: '+pretty(route.A)+' brings '+route.insertionFrom+' into '+route.insertionTo+'. This preview restarts from the prepared shape.';
     if(mode==='interchange')return step===moves.length?pretty(route.B)+' brings '+route.interchangeFrom+' into '+route.insertionTo+'. The whole '+route.interchangeFace+' layer moves.':'Preview B alone: '+route.interchangeFrom+' → '+route.insertionTo+'. It starts from the same prepared shape as the insertion preview.';
     if(step===0)return (route.setup.length?'First do the setup. Then ':'')+(route.order==='AB'?'insert first':'interchange first')+': the desired cycle sends '+(route.order==='AB'?route.insertionFrom:route.interchangeFrom)+' → '+route.insertionTo+'.';
@@ -276,15 +332,17 @@ window.CORNER_ATLAS_COMPACT={"version":1,"method":"U/D working-layer teaching ro
   }
   function render(){
     const state=frames[step];drawCube($('ca-front'),state);drawCube($('ca-back'),state,true);drawConnections();
-    $('ca-case-title').textContent=pair+' · '+familyInfo(record.family).label;$('ca-mode-title').textContent=modeTitles[mode];$('ca-diagram-label').textContent=mode==='targets'?'Intended sticker cycle':'Plan after setup · two isolated routes into one shared slot';$('ca-count').textContent=currentCases().length+' cases in this view';$('ca-speed').value=String(speed);
+    $('ca-case-title').textContent=pair+' · '+familyInfo(record.family).label;$('ca-mode-title').textContent=mode==='full'?(startMode==='solve'?'Solve the example scramble':'Demonstrate the cycle from solved'):modeTitles[mode];$('ca-start-mode').value=startMode;$('ca-xray').setAttribute('aria-pressed',String(xray));$('ca-xray').textContent=xray?'Show solid cube':'See 1, 2, 3 through cube';$('ca-scramble').textContent=pretty(C.inverse(route.expanded));$('ca-start-note').textContent=startMode==='solve'?(mode==='insert'||mode==='interchange'?'Independent ingredient trial: the scramble and setup are already applied. Choose Solve the case to restart the full solve.':'The example scramble is already applied. Play the full algorithm to solve it.'):'Solved-cube demonstration: the algorithm shows its cycle, leaving these three corners displaced.';$('ca-diagram-label').textContent=mode==='targets'?'Intended sticker cycle':'Plan after setup · two isolated routes into one shared slot';$('ca-count').textContent=currentCases().length+' cases in this view';$('ca-speed').value=String(speed);
     for(const b of root.querySelectorAll('[data-ca-mode]'))b.setAttribute('aria-pressed',String(b.dataset.caMode===mode));
-    $('ca-addresses').replaceChildren();tracked.forEach((id,i)=>{const s=state.find(s=>s.id===id),line=node('span',undefined,'ca-address'),number=node('span',String(i+1),'ca-marker');number.style.setProperty('--ca-color',colors[i]);const moving=busy&&s.p[anim.axis]===anim.layer;line.append(number,node('span',moving?'turning…':C.address(s.p,s.n)));$('ca-addresses').append(line);});
-    $('ca-caption').textContent=explanation();$('ca-play').textContent=playing?'Pause':step===moves.length&&moves.length?'Replay':'Play';$('ca-play').disabled=!moves.length||(busy&&!playing);$('ca-previous').disabled=busy||playing||step===0;$('ca-next').disabled=busy||playing||step===moves.length;$('ca-phase').disabled=busy||playing||step===moves.length;
+    $('ca-addresses').replaceChildren();tracked.forEach((id,i)=>{const s=state.find(s=>s.id===id),line=node('span',undefined,'ca-address'),number=node('span',String(i+1),'ca-marker');number.style.setProperty('--ca-color',colors[i]);const moving=busy&&s.p[anim.axis]===anim.layer;line.append(number,node('span',moving?'turning…':C.address(s.p,s.n)+' · home '+id));$('ca-addresses').append(line);});
+    $('ca-legend').textContent=(startMode==='solve'?'1 = piece initially in the buffer · 2 = piece initially at target 1 · 3 = piece initially at target 2. ':'1 = home buffer sticker · 2 and 3 = home target stickers. ')+(xray?'Dashed badges marked BACK are behind the visible shell. ':'Numbers stay on the same pieces as they move. ');$('ca-caption').textContent=explanation();$('ca-play').textContent=playing?'Pause':step===moves.length&&moves.length?'Replay':'Play';$('ca-play').disabled=!moves.length||(busy&&!playing);$('ca-previous').disabled=busy||playing||step===0;$('ca-next').disabled=busy||playing||step===moves.length;$('ca-phase').disabled=busy||playing||step===moves.length;
     for(const t of root.querySelectorAll('.ca-token')){const i=Number(t.dataset.move);t.classList.toggle('ca-done',i<step);t.classList.toggle('ca-current',busy?i===anim.index:i===step-1);}
     const list=currentCases(),at=list.findIndex(c=>c.route.pair===pair);$('ca-prev-case').disabled=at<=0;$('ca-next-case').disabled=at<0||at===list.length-1;
     $('ca-front').setAttribute('aria-label','Front/Right/Up view. '+tracked.map((id,i)=>{const s=state.find(s=>s.id===id);return 'Sticker '+(i+1)+' at '+C.address(s.p,s.n);}).join('. '));
   }
-  function choose(b,p,f=family,scroll=false){if(!has(b,p))return false;stop();buffer=b;pair=p;family=f==='all'||D.families[b].some(x=>x.id===f)?f:'all';if(family!=='all'&&D.buffers[b].cases[p].family!==family)family='all';mode='targets';page=Math.floor(Math.max(0,currentCases().findIndex(c=>c.route.pair===p))/12);build();options();render();renderGallery();save();if(scroll)root.scrollIntoView({behavior:'smooth',block:'start'});return true;}
+  function choose(b,p,f=family,scroll=false){if(!has(b,p))return false;stop();buffer=b;pair=p;family=f==='all'||D.families[b].some(x=>x.id===f)?f:'all';if(family!=='all'&&D.buffers[b].cases[p].family!==family)family='all';mode='full';page=Math.floor(Math.max(0,currentCases().findIndex(c=>c.route.pair===p))/12);build();options();render();renderGallery();save();if(scroll)root.scrollIntoView({behavior:'smooth',block:'start'});return true;}
+  function setStartMode(value){if(!['solve','effect'].includes(value))return;stop();startMode=value;mode='full';build();render();renderGallery();save();}
+  function setXray(value){xray=!!value;render();save();}
   function setMode(m){if(!Object.hasOwn(modeTitles,m))return;stop();mode=m;build();render();save();}
   async function advance(delta,token=epoch){if(busy||step+delta<0||step+delta>moves.length)return;const m=delta>0?moves[step]:C.inverseMove(moves[step-1]),a=C.info(m),duration=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?0:720/speed;busy=true;anim={...a,move:m,index:delta>0?step:step-1,angle:0};render();await new Promise(resolve=>{let start;function tick(now){if(token!==epoch){resolve();return;}if(start===undefined)start=now;const f=duration?Math.min(1,(now-start)/duration):1;anim.angle=a.angle*(.5-Math.cos(f*Math.PI)/2);drawCube($('ca-front'),frames[step]);drawCube($('ca-back'),frames[step],true);if(f<1)requestAnimationFrame(tick);else resolve();}requestAnimationFrame(tick);});if(token!==epoch)return;step+=delta;busy=false;anim=null;render();save();}
   async function play(end=moves.length){if(playing){stop();render();save();return;}if(busy||!moves.length)return;if(step===moves.length)step=0;const token=++epoch;playing=true;render();while(playing&&token===epoch&&step<end){await advance(1,token);if(token!==epoch||!playing)break;if(step<end)await new Promise(resolve=>setTimeout(resolve,window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?0:360/speed));}if(token===epoch){playing=false;render();save();}}
@@ -292,19 +350,19 @@ window.CORNER_ATLAS_COMPACT={"version":1,"method":"U/D working-layer teaching ro
   function renderGallery(){
     const gallery=document.getElementById('ca-gallery');if(!gallery)return;const list=currentCases();page=Math.max(0,Math.min(Math.ceil(list.length/12)-1,page));gallery.replaceChildren();
     const oldTracked=tracked,oldOrigins=origins;
-    for(const r of list.slice(page*12,page*12+12)){tracked=[buffer,...r.route.targets];origins=tracked.map(id=>C.home.find(s=>s.id===id).p);const card=node('article',undefined,'ca-case-card'),head=node('h3',r.route.pair+' · '+r.route.targets.join(' → ')),views=node('div',undefined,'ca-thumb-pair'),front=svg('svg',{'role':'img','aria-label':r.route.pair+' front view'}),back=svg('svg',{'role':'img','aria-label':r.route.pair+' back view'});views.append(front,back);card.append(head,views,node('p',familyInfo(r.family).label,'small'));const button=node('button','Explore '+r.route.pair,'button');button.type='button';button.addEventListener('click',()=>choose(buffer,r.route.pair,family,true));card.append(button);gallery.append(card);drawCube(front,C.home,false,true);drawCube(back,C.home,true,true);}
+    for(const r of list.slice(page*12,page*12+12)){const initial=startMode==='solve'?C.run(C.inverse(r.route.expanded)):C.home;tracked=[buffer,...r.route.targets].map(slot=>initial.find(s=>C.address(s.p,s.n)===slot).id);origins=tracked.map(id=>C.home.find(s=>s.id===id).p);const card=node('article',undefined,'ca-case-card'),head=node('h3',r.route.pair+' · '+r.route.targets.join(' → ')),views=node('div',undefined,'ca-thumb-pair'),front=svg('svg',{'role':'img','aria-label':r.route.pair+' front view'}),back=svg('svg',{'role':'img','aria-label':r.route.pair+' back view'});views.append(front,back);card.append(head,views,node('p',familyInfo(r.family).label,'small'));const button=node('button','Explore '+r.route.pair,'button');button.type='button';button.addEventListener('click',()=>choose(buffer,r.route.pair,family,true));card.append(button);gallery.append(card);drawCube(front,initial,false,true);drawCube(back,initial,true,true);}
     tracked=oldTracked;origins=oldOrigins;document.getElementById('ca-gallery-count').textContent=(page*12+1)+'–'+Math.min((page+1)*12,list.length)+' of '+list.length+' cases';document.getElementById('ca-page-back').disabled=page===0;document.getElementById('ca-page-next').disabled=(page+1)*12>=list.length;
   }
+  $('ca-start-mode').addEventListener('change',e=>setStartMode(e.target.value));$('ca-xray').addEventListener('click',()=>setXray(!xray));
   $('ca-buffer').addEventListener('change',e=>{const b=e.target.value,p=has(b,pair)?pair:Object.keys(D.buffers[b].cases)[0];choose(b,p,'all');});$('ca-family').addEventListener('change',e=>familySelect(e.target.value));$('ca-case').addEventListener('change',e=>choose(buffer,e.target.value));
   for(const[id,delta]of[['ca-prev-case',-1],['ca-next-case',1]])$(id).addEventListener('click',()=>{const list=currentCases(),i=list.findIndex(c=>c.route.pair===pair)+delta;if(list[i])choose(buffer,list[i].route.pair);});
   for(const b of root.querySelectorAll('[data-ca-mode]'))b.addEventListener('click',()=>setMode(b.dataset.caMode));$('ca-speed').addEventListener('change',e=>{const n=Number(e.target.value);if([.25,.5,1,2].includes(n)){speed=n;save();}});$('ca-play').addEventListener('click',()=>play());$('ca-previous').addEventListener('click',()=>advance(-1));$('ca-next').addEventListener('click',()=>advance(1));$('ca-phase').addEventListener('click',()=>{let end=0;for(const p of phases){end+=p.moves.length;if(end>step)break;}play(end);});
   for(const b of document.querySelectorAll('[data-atlas-family]'))b.addEventListener('click',()=>{if(buffer!=='UFR')choose('UFR','BP','all');familySelect(b.dataset.atlasFamily);root.scrollIntoView({behavior:'smooth'});});
   for(const[id,delta]of[['ca-page-back',-1],['ca-page-next',1]])document.getElementById(id)?.addEventListener('click',()=>{page+=delta;renderGallery();save();document.getElementById('case-gallery').scrollIntoView({behavior:'smooth'});});
   document.getElementById('ca-jump-form')?.addEventListener('submit',e=>{e.preventDefault();const p=document.getElementById('ca-jump').value.trim().toUpperCase();document.getElementById('ca-jump-error').textContent=choose(buffer,p,'all',true)?'':'Choose two stickers on different nonbuffer corners. Repeated/same-corner targets are not ordinary three-cycles.';});
-  function restore(snapshot){const s=snapshot?.privateContent||snapshot||{};stop();buffer=['UFR','UBL'].includes(s.buffer)?s.buffer:'UFR';pair=has(buffer,s.pair)?s.pair:has(buffer,'BP')?'BP':Object.keys(D.buffers[buffer].cases)[0];family=s.family==='all'||D.families[buffer].some(f=>f.id===s.family)?s.family:'all';if(family!=='all'&&D.buffers[buffer].cases[pair].family!==family)family='all';mode=Object.hasOwn(modeTitles,s.mode)?s.mode:'targets';speed=[.25,.5,1,2].includes(s.speed)?s.speed:.5;page=Number.isInteger(s.page)?s.page:0;build();step=Number.isInteger(s.step)?Math.max(0,Math.min(moves.length,s.step)):0;options();render();renderGallery();}
+  function restore(snapshot){const s=snapshot?.privateContent||snapshot||{};stop();buffer=['UFR','UBL'].includes(s.buffer)?s.buffer:'UFR';pair=has(buffer,s.pair)?s.pair:has(buffer,'BP')?'BP':Object.keys(D.buffers[buffer].cases)[0];family=s.family==='all'||D.families[buffer].some(f=>f.id===s.family)?s.family:'all';if(family!=='all'&&D.buffers[buffer].cases[pair].family!==family)family='all';mode=Object.hasOwn(modeTitles,s.mode)?s.mode:'full';startMode=s.startMode==='effect'?'effect':'solve';xray=s.xray===true;speed=[.25,.5,1,2].includes(s.speed)?s.speed:.5;page=Number.isInteger(s.page)?s.page:0;build();step=Number.isInteger(s.step)?Math.max(0,Math.min(moves.length,s.step)):0;options();render();renderGallery();}
   let saved;try{saved=JSON.parse(localStorage.getItem('three-style-visual-atlas-v1'));}catch(e){}restore(window.openai?.widgetState||saved);window.addEventListener?.('openai:set_globals',e=>{if(e.detail?.globals&&Object.hasOwn(e.detail.globals,'widgetState')){const s=e.detail.globals.widgetState;if(s?.privateContent?.source!==source)restore(s);}});new ResizeObserver(()=>{drawCube($('ca-front'),frames[step]);drawCube($('ca-back'),frames[step],true);drawConnections();}).observe(root);
-  window.CornerAtlasDebug={choose,setMode,advance,play,restore,familySelect,getState:()=>({buffer,pair,family,mode,step,busy,playing,moves:moves.slice(),tracked:tracked.slice(),frames,route,page}),renderGallery};
+  window.CornerAtlasDebug={choose,setMode,setStartMode,setXray,advance,play,restore,familySelect,getState:()=>({buffer,pair,family,mode,startMode,xray,step,busy,playing,moves:moves.slice(),tracked:tracked.slice(),frames,route,page}),renderGallery};
 })();
 
 </script>
-</body></html>

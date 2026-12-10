@@ -1,7 +1,7 @@
 /* Verify every selectable/example pair has a distinct, existing pictured suggestion. */
 'use strict';
 const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert/strict');
-const sourceRoot=fs.existsSync(path.join(__dirname,'../m2-edge-guide.html'))?path.resolve(__dirname,'..'):path.resolve(__dirname,'../desktop');
+const sourceRoot=fs.existsSync(path.join(__dirname,'../m2-edge-guide.html'))?path.resolve(__dirname,'../desktop'):path.resolve(__dirname,'../desktop');
 const m2=fs.readFileSync(path.join(sourceRoot,'m2-edge-guide.html'),'utf8');
 const bank=id=>JSON.parse(m2.match(new RegExp('<script[^>]+id="'+id+'"[^>]*>([\\s\\S]*?)<\\/script>'))[1]);
 const corner=bank('memo-corner-data'),photos=bank('memo-photo-data'),normalize=word=>word.trim().replace(/\s+/g,' ').toLocaleLowerCase();

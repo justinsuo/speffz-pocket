@@ -7,6 +7,33 @@
 
 .address-explorer{margin-top:36px;border:1px solid var(--line);border-radius:14px;padding:18px 22px;scroll-margin-top:24px}.address-explorer>summary{cursor:pointer;font-weight:600;color:var(--accent)}.address-explorer>section:first-of-type{margin-top:34px}.address-explorer>section:last-child{margin-bottom:16px}
 
+/* The selected pair starts in a real inverse scramble, with stable piece labels. */
+.case-scramble{padding:18px;margin:18px 0 24px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.case-scramble[hidden]{display:none}
+.scramble-heading{display:flex;gap:18px;align-items:start;justify-content:space-between;margin-bottom:10px}
+.scramble-heading h4{margin:5px 0 0;font-size:1.07rem;line-height:1.4}
+.scramble-heading>span{max-width:30ch;text-align:right}
+.scramble-preparation{display:flex;gap:18px;align-items:center;justify-content:space-between;padding:14px 0;margin:6px 0 0}
+.scramble-preparation>div:first-child{min-width:0;flex:1}
+.scramble-preparation code{display:block;margin-top:6px;font-size:1rem;line-height:1.75}
+.scramble-actions{display:flex;gap:8px;flex-wrap:wrap;flex:0 1 290px}
+.scramble-actions .button{flex:1;min-width:130px}
+.scramble-piece-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 14px}
+.scramble-piece{display:grid;grid-template-columns:28px minmax(0,1fr);gap:6px 9px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.scramble-piece .route-number{grid-row:1/4;align-self:start}
+.scramble-piece strong{font-size:.89rem;line-height:1.3}
+.scramble-piece small{font-size:.78rem;color:var(--muted);line-height:1.45}
+.scramble-piece .scramble-home{color:var(--ink)}
+.scramble-trace{font-size:.89rem;line-height:1.65;padding:10px 12px;margin:0 0 10px;border-left:3px solid var(--accent);background:var(--paper);border-radius:0 7px 7px 0}
+.phase-now{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 14px;margin:14px 0;padding:14px 16px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;background:var(--panel)}
+.phase-now>.kicker{grid-column:1}.phase-now>strong{grid-column:1;font-size:.96rem;line-height:1.4}.phase-now>code{grid-column:2;grid-row:1/3;font-size:1.4rem;font-weight:700}
+.family-structure{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}
+.family-phase{display:grid;gap:3px;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--panel)}
+.family-phase>strong{font-size:.71rem;line-height:1.35;color:var(--muted)}.family-phase>code{font-size:.82rem;line-height:1.4}
+.family-phase[data-role=setup],.family-phase[data-role=undo-setup]{border-left:3px solid var(--orange)}
+.xray-key{padding:4px 10px 10px;font-size:.78rem}
+@media(max-width:800px){.scramble-preparation{display:block}.scramble-actions{margin-top:12px}.scramble-heading{display:block}.scramble-heading>span{display:block;max-width:none;text-align:left;margin-top:6px}.scramble-piece-map{grid-template-columns:1fr}.scramble-piece{grid-template-columns:28px minmax(0,1fr) minmax(0,1fr)}.scramble-piece .route-number{grid-row:1/3}.scramble-piece strong{grid-column:2/-1}}
+
 /* Local host styles for the self-contained animated lesson fragment. */
 #sticker-animation-lessons{--background:var(--paper);--foreground:var(--ink);--border:var(--line);--muted:var(--panel);--muted-foreground:var(--ink);--viz-series-1:var(--blue);--viz-series-2:var(--orange);--viz-series-3:var(--purple);--viz-series-4:var(--error);--primary:var(--ink);--primary-foreground:var(--paper);--font-size-base:16px;margin-top:56px;scroll-margin-top:24px}
 #sticker-animation-lessons .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 14px;min-height:42px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--paper);font:inherit;font-size:.9rem;line-height:1.35;white-space:normal;cursor:pointer}
@@ -35,3 +62,5 @@
 #commutator-workshop .text-small{font-size:.88rem}
 #commutator-workshop .text-muted{color:var(--muted-foreground)}
 @media(max-width:600px){#commutator-workshop .viz-controls>.form-label{flex-basis:100%}#commutator-workshop .btn{font-size:.84rem;padding:8px 11px}}
+
+.phase-structure-note{font-size:.87rem;color:var(--muted);padding:10px 0;border-bottom:1px solid var(--line)}

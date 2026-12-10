@@ -6,12 +6,17 @@
     <label class="form-label">Case<select id="ca-case" class="form-select"></select></label>
   </div>
   <div class="viz-row"><button class="btn" id="ca-prev-case" type="button">← Case</button><strong id="ca-case-title"></strong><button class="btn" id="ca-next-case" type="button">Case →</button><span id="ca-count" class="text-small text-muted"></span></div>
+  <div class="viz-controls ca-view-options">
+    <label class="form-label">Starting position<select id="ca-start-mode" class="form-select"><option value="solve">Example scramble → solve it</option><option value="effect">Solved cube → demonstrate the cycle</option></select></label>
+    <button class="btn" id="ca-xray" type="button" aria-pressed="false">See 1, 2, 3 through cube</button>
+  </div>
+  <div class="ca-scramble"><strong id="ca-start-note">The example scramble is already applied. Play the algorithm to solve it.</strong><details><summary>Scramble for your own cube</summary><code id="ca-scramble"></code><p class="text-small">Apply these moves to a solved cube, white Up and green Front. This is the exact inverse of the selected algorithm.</p></details></div>
   <div class="ca-modes" aria-label="Explore the selected case">
     <button class="btn" data-ca-mode="targets" type="button" aria-pressed="true">1 · Spot targets</button>
     <button class="btn" data-ca-mode="setup" type="button" aria-pressed="false">2 · Make the shape</button>
     <button class="btn" data-ca-mode="insert" type="button" aria-pressed="false">3 · Inspect insertion</button>
     <button class="btn" data-ca-mode="interchange" type="button" aria-pressed="false">4 · Inspect interchange</button>
-    <button class="btn" data-ca-mode="full" type="button" aria-pressed="false">5 · Full cycle</button>
+    <button class="btn" data-ca-mode="full" type="button" aria-pressed="false">5 · Solve the case</button>
   </div>
   <div class="ca-main-title"><strong id="ca-mode-title"></strong><span id="ca-view-label" class="text-small text-muted">One cube · two opposite views</span></div>
   <div class="ca-scene"><svg id="ca-front" role="img" aria-label="Front, Right, and Up views of the cube"></svg><svg id="ca-back" role="img" aria-label="Back, Left, and Down views of the same cube"></svg></div>
@@ -24,5 +29,5 @@
   </div>
   <div id="ca-moves" class="ca-moves" aria-label="Algorithm blocks"></div>
   <div id="ca-caption" aria-live="polite"></div>
-  <div id="ca-legend" class="text-small text-muted">1 = buffer sticker · 2 = first target · 3 = second target · dots = other displaced pieces</div>
+  <div id="ca-legend" class="text-small text-muted">Numbers follow the three pieces. The dashed buffer marker stays at its fixed slot. See-through mode reveals tracked stickers on the far side.</div>
 </div>

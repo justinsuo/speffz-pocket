@@ -1,5 +1,5 @@
 const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
-const root=require('path').resolve(__dirname,'../desktop'),html=fs.readFileSync(root+'/m2-edge-guide.html','utf8'),script=fs.readFileSync(__dirname+'/memo-host.js','utf8');
+const root=require('path').resolve(__dirname,'..'),html=fs.readFileSync(root+'/m2-edge-guide.html','utf8'),script=fs.readFileSync(root+'/corner-lab-assets/memo-host.js','utf8');
 const embedded=id=>JSON.parse(html.match(new RegExp('<script(?=[^>]*id="'+id+'")[^>]*>([\\s\\S]*?)<\\/script>'))[1]);
 const bank=embedded('memo-pair-data'),corner=embedded('memo-corner-data'),photos=embedded('memo-photo-data');
 const requestedChoices=JSON.parse(html.match(/const requestedChoices=(\[[^\n]+\]);/)[1]);
@@ -10,13 +10,13 @@ const decoder=vm.runInNewContext(code+';decode',{bank,MAX_PICTURE_DATA:60000000,
 const conflict=(pair,word,source)=>{const owner=owners[normal(word)];return owner&&owner!==pair?'Reserved for '+owner:Object.entries(source).some(([p,w])=>p!==pair&&normal(w)===normal(word))?'Duplicate image':'';};
 const key='m2-guide-memo-v2',legacyKey='m2-guide-memo-v1';
 const fresh=()=>({version:2,vocab:{edge:{AB:'edge sound'},corner:{BQ:'my own barbecue',BP:'bagpipe'}},pictures:{edge:{},corner:{}},ui:{appliedRequests:['keep-this-id'],guidePairs:{edge:'AB',corner:'BQ'},lessonKey:'B:0',arbitrary:{keep:true}}});
-function harness(saved=fresh(),hash='#memo-bridge'){
- const map=new Map();if(saved)map.set(key,JSON.stringify(saved));const replies=[],events={},changes=[];let writes=0,fail=false;
+function harness(saved=fresh(),hash='#memo-bridge',options={}){
+ const map=new Map();if(saved)map.set(key,typeof saved==='string'?saved:JSON.stringify(saved));const replies=[],events={},changes=[];let writes=0,fail=options.fail||false;
  const parent={location:{href:'file:///cube/3style-corner-guide.html#build-your-commutator'},postMessage:data=>replies.push(data)};
  const win={parent,location:{hash,protocol:'file:',origin:'null'},localStorage:{getItem:k=>map.get(k)??null,setItem:(k,v)=>{if(fail)throw Error('Quota');writes++;map.set(k,v);}},addEventListener:(k,fn)=>(events[k]??=[]).push(fn)};
  const doc={baseURI:'file:///cube/m2-edge-guide.html#memo-bridge',referrer:'',documentElement:{classList:{add(){}}}};
  vm.runInNewContext(script,{window:win,document:doc,URL,console});
- win.DesktopCornerMemoHost.install({key,legacyKey,bank,decode:decoder,normalize:normal,photos,optionsFor:(pair,type)=>corner[pair],requestedChoices,conflict,onChange:(s,external)=>changes.push({s,external})});
+ win.DesktopCornerMemoHost.install({key,legacyKey,bank,decode:decoder,normalize:normal,photos,optionsFor:(pair,type)=>corner[pair],requestedChoices:options.requestedChoices||requestedChoices.map(item=>({...item,applyInBridge:false})),conflict,onChange:(s,external)=>changes.push({s,external})});
  let sequence=0;
  return {map,replies,events,win,parent,changes,writeCount:()=>writes,setFail:v=>fail=v,request:(action,pair,rest={},eventRest={})=>{
    const id=++sequence;for(const handler of events.message||[])handler({source:parent,origin:'null',data:{channel:'desktop-corner-memo-v1',id,action,pair,...rest},...eventRest});
@@ -51,4 +51,22 @@ assert.deepEqual(chosenBeforeNormal.ui.appliedRequests,requestedChoices.filter(x
 for(const item of requestedChoices){if(!chosenBeforeNormal.ui.appliedRequests.includes(item.id)){chosenBeforeNormal.vocab.corner[item.pair]=item.word;chosenBeforeNormal.ui.appliedRequests.push(item.id);}}
 assert.equal(chosenBeforeNormal.vocab.corner.UK,'my rainy kingdom');
 h=harness(null);assert.equal(h.request('choose','FN',{word:'my football net'}).ok,true);assert.deepEqual(JSON.parse(h.map.get(key)).ui.appliedRequests,requestedChoices.filter(x=>x.pair==='FN').map(x=>x.id));
-console.log('PASS: authoritative desktop reads; stale-record preservation; unchanged UI/edge data; reserved and duplicate words; custom images and pending words; validation and quota failure; v1 read/migration; empty store; permitted parent checks; focus refresh.');
+const dvRequest=requestedChoices.find(item=>item.id==='dv-dva-2026-12-09');
+assert.equal(dvRequest.applyInBridge,true,'only the new D.Va request opts into automatic bridge migration');
+assert.deepEqual(requestedChoices.filter(item=>item.applyInBridge===true).map(item=>item.id),[dvRequest.id]);
+const dvSaved=fresh();dvSaved.vocab.corner.DV='diver';dvSaved.pictures.corner.DV={word:'diver',data:image};dvSaved.pictures.corner.BP={word:'bagpipe',data:image};
+h=harness(dvSaved,'#memo-bridge',{requestedChoices});
+let dvAfter=JSON.parse(h.map.get(key));assert.equal(h.writeCount(),1);assert.equal(dvAfter.vocab.corner.DV,'D.Va');assert.equal(dvAfter.pictures.corner.DV,undefined);
+assert.deepEqual(dvAfter.pictures.corner.BP,dvSaved.pictures.corner.BP);assert.deepEqual(dvAfter.vocab.edge,dvSaved.vocab.edge);assert.equal(dvAfter.vocab.corner.BQ,'my own barbecue');
+assert.deepEqual(dvAfter.ui,{...dvSaved.ui,appliedRequests:[...dvSaved.ui.appliedRequests,dvRequest.id]});assert.equal(h.request('read','DV').data.word,'D.Va');
+assert.match(h.request('read','DV').data.photo.src,/corner-dv-dva\.png$/);
+// A normal save following installation uses the migrated baseline, retaining a
+// newer independent pair edit instead of restoring the pre-migration snapshot.
+const dvLocal=JSON.parse(h.map.get(key));dvLocal.vocab.edge.AB='changed sound';const dvRemote=JSON.parse(h.map.get(key));dvRemote.vocab.corner.BP='new remote bagpipe';delete dvRemote.pictures.corner.BP;h.map.set(key,JSON.stringify(dvRemote));
+h.win.DesktopCornerMemoHost.save(dvLocal);assert.equal(JSON.parse(h.map.get(key)).vocab.corner.BP,'new remote bagpipe');
+assert.equal(h.request('choose','DV',{word:'my diving helmet',image}).ok,true);
+const reselected=JSON.parse(h.map.get(key));h=harness(reselected,'#memo-bridge',{requestedChoices});assert.equal(h.writeCount(),0);assert.equal(h.request('read','DV').data.word,'my diving helmet');assert.equal(h.request('read','DV').data.photo.src,image);
+const matching=fresh();matching.vocab.corner.DV='D.Va';matching.pictures.corner.DV={word:'D.Va',data:image};h=harness(matching,'#memo-bridge',{requestedChoices});assert.equal(h.request('read','DV').data.photo.src,image);
+for(const [saved,options] of [[dvSaved,{fail:true}],['{broken',{}]]){h=harness(saved,'#memo-bridge',{...options,requestedChoices});assert.equal(h.writeCount(),0);assert.equal(h.map.get(key),typeof saved==='string'?saved:JSON.stringify(saved));}
+h=harness(dvSaved,'#memo-picker',{requestedChoices});assert.equal(h.writeCount(),0);assert.equal(JSON.parse(h.map.get(key)).vocab.corner.DV,'diver');
+console.log('PASS: authoritative desktop reads; stale-record preservation; unchanged UI/edge data; reserved and duplicate words; custom images and pending words; validation and quota failure; v1 read/migration; empty store; permitted parent checks; focus refresh; one-time D.Va bridge migration and later rechoices.');

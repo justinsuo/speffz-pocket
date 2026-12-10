@@ -5,7 +5,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const HERE = require('node:path').resolve(__dirname,'..');
+const HERE = [__dirname, path.resolve(__dirname, '..'), path.resolve(__dirname, '../..')].find(dir => fs.existsSync(path.join(dir, 'lesson-cube.js')) && fs.existsSync(path.join(dir, 'commutator-examples.html')));
+if (!HERE) throw new Error('Cannot find Cube Pocket runtime beside this test or its development folder.');
 
 class EventTarget {
   constructor() { this.events = {}; }
@@ -134,6 +135,23 @@ async function visualChecks(){
  assert.equal(D.getState().visual.pauseBlocks,true,'pauses between ideas are the default');
  assert.equal(h.$('pause-blocks').checked,true);
  assert.equal(D.getState().visual.showMoves,false,'notation starts folded away');
+ assert.equal(D.getState().visual.xray,false,'see-through mode is opt-in');
+ const initialState=D.getState().state;
+ h.$('see-through').dispatchEvent({type:'click'});
+ assert.equal(D.getState().visual.xray,true);
+ assert.equal(h.$('see-through').getAttribute('aria-pressed'),'true');
+ assert.equal(h.$('lesson-cube').querySelectorAll('[data-dv-target-label]').length,3);
+ h.$('camera-back').dispatchEvent({type:'click'});
+ assert.ok(h.$('lesson-cube').querySelector('[data-xray-back-label]'));
+ h.$('camera-front').dispatchEvent({type:'click'});
+ assert.match(h.$('tracked-stickers').textContent,/1 · C sticker/);
+ sameState(D.getState().state,initialState,'see-through mode leaves the exact cube state unchanged');
+ const transparentRestore=harness({saved:h.latest});
+ assert.equal(transparentRestore.debug.view.xray,true,'see-through preference restores from backup');
+ assert.equal(transparentRestore.$('see-through').getAttribute('aria-pressed'),'true');
+ assert.equal(transparentRestore.$('lesson-cube').querySelectorAll('[data-dv-target-label]').length,3);
+ h.$('see-through').dispatchEvent({type:'click'});
+ console.log('PASS visible see-through toggle, all three stable numbers, explicit BACK badges, and saved preference');
  for(const lesson of lessons){
   D.selectLesson(lesson.pair);
   h.$('watch-insertion').dispatchEvent({type:'click'});
@@ -236,7 +254,7 @@ async function visualChecks(){
  assert.equal(h.$('lesson-cube').querySelectorAll('[data-dv-layer]').length,0);
  assert.equal(h.$('lesson-cube').querySelectorAll('[data-dv-trail]').length,0);
  const restored=harness({saved:h.latest});
- assert.deepEqual(JSON.parse(JSON.stringify(restored.debug.getState().visual)),{showLayer:false,showTrail:false,showMoves:true,pauseBlocks:false});
+ assert.deepEqual(JSON.parse(JSON.stringify(restored.debug.getState().visual)),{showLayer:false,showTrail:false,showMoves:true,pauseBlocks:false,xray:false});
  assert.equal(restored.$('show-layer').checked,false);assert.equal(restored.$('show-trail').checked,false);assert.equal(restored.$('show-moves').checked,true);assert.equal(restored.$('pause-blocks').checked,false);
  sameState(restored.debug.getState().state,D.getState().state,'preferences restore without losing the exact chosen story frame');
  console.log('PASS layer / trail / notation / pause preferences and exact story checkpoint restore from the saved backup');

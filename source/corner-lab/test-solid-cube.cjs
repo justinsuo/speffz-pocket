@@ -1,6 +1,13 @@
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
-const window={};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'cube-visual.js'),'utf8'),{window});
+class Element {
+ constructor(tag){this.tagName=tag;this.attrs={};this.children=[];this.style={};this.textContent='';}
+ setAttribute(name,value){this.attrs[name]=String(value);}
+ append(...nodes){this.children.push(...nodes);}
+ replaceChildren(...nodes){this.children=nodes;}
+ addEventListener(){}
+}
+const document={createElementNS:(_,tag)=>new Element(tag)},window={};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'cube-visual.js'),'utf8'),{window,document});
 const C=window.CubeLab,R=C.render3D,original=JSON.stringify(C.home);
 const cameras=[[.6,.5],[3.7,-.5],[0,1.2],[0,-1.2]];
 let frames=0;
@@ -31,5 +38,46 @@ for(const [yaw,pitch] of cameras){
  assert(slice.some(s=>s.turning));assert(slice.some(s=>!s.turning));
  assert(slice.every(s=>s.body.flat().every(Number.isFinite)));
 }
+// Hidden stickers must be actual projected rear faces, including during turns.
+for(const [yaw,pitch] of cameras){
+ const sy=Math.sin(yaw),cy=Math.cos(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch),eye=[sy*cp,sp,cy*cp];
+ const project=p=>[cy*p[0]-sy*p[2],sp*(sy*p[0]+cy*p[2])-cp*p[1],cp*(sy*p[0]+cy*p[2])+sp*p[1]];
+ const solid=R.surfaces(C.home,null,project,eye),xray=R.surfaces(C.home,null,project,eye,{xray:true});
+ const solidIds=new Set(solid.filter(s=>s.s).map(s=>s.s.id));
+ assert.equal(xray.filter(s=>s.s).length,54,'X-ray exposes every physical sticker');
+ assert(xray.some(s=>s.s&&s.backFacing&&!solidIds.has(s.s.id)),'A previously hidden target is revealed');
+ for(const move of ['R','L','U','D','F','B']){
+  const turn=C.info(move);
+  for(const progress of [.25,.5,.75,1]){
+   const animated=R.surfaces(C.home,{...turn,angle:turn.angle*progress},project,eye,{xray:true});
+   assert.equal(new Set(animated.filter(s=>s.s).map(s=>s.s.id)).size,54,'No rear target disappears during animation');
+   for(const surface of animated.filter(s=>s.s)){
+    const h=surface.s,turning=h.p[turn.axis]===turn.layer;
+    const point=h.p.map((v,i)=>v+h.n[i]*.496),expected=project(turning?C.rotate(point,turn.axis,turn.angle*progress):point);
+    assert(surface.center.every((v,i)=>Math.abs(v-expected[i])<1e-8),'Rear target follows its physical sticker, not a mirrored proxy');
+    assert(surface.sticker.flat().every(Number.isFinite),'Rear geometry remains finite even edge-on');
+   }
+  }
+ }
+}
+const all=node=>[node,...node.children.flatMap(all)],svg=new Element('svg'),view=new C.View(svg,null),targets=['UFR','LUB','BDL'];
+view.set(C.home,targets);assert(!all(svg).some(n=>n.attrs['data-cube-sticker']==='LUB'),'Solid mode culls the rear-facing LUB sticker');
+view.setXray(true);
+const context=svg.children.find(n=>n.attrs['data-cube-layer']==='context'),focus=svg.children.find(n=>n.attrs['data-cube-layer']==='focus'),labels=svg.children.find(n=>n.attrs['data-cube-layer']==='labels');
+assert(Number(context.attrs.opacity)<.25,'Background geometry is faint');
+assert.equal(focus.attrs.opacity,undefined,'Tracked stickers have no fading ancestor');
+assert.equal(labels.attrs.opacity,undefined,'Target labels remain opaque');
+assert(svg.children.indexOf(focus)>svg.children.indexOf(context),'Tracked stickers are drawn through the shell');
+assert(svg.children.indexOf(labels)>svg.children.indexOf(focus),'Labels are drawn above all tracked surfaces');
+assert.deepEqual(focus.children.map(n=>n.attrs['data-cube-sticker']).sort(),targets.slice().sort());
+assert(all(focus).some(n=>n.attrs['data-cube-sticker']==='LUB'&&n.attrs['data-cube-rear']==='true'));
+assert.equal(all(labels).filter(n=>n.attrs['data-cube-label']).length,3,'Both hidden targets retain readable labels');
+assert(all(labels).some(n=>n.attrs['data-cube-back-label']==='LUB'&&n.textContent==='BACK'),'Rear targets explicitly say BACK, not just a color change');
+assert(all(labels).some(n=>n.attrs['data-cube-target']==='LUB'&&n.attrs['stroke-dasharray']==='4 3'),'Rear number badges have a dashed outline');
+const stateBefore=JSON.stringify(view.state),angle=C.info('R');view.set(C.home,targets,{...angle,angle:Math.PI/4});
+assert.equal(view.xray,true,'Playback retains the viewing preference');
+assert.equal(all(svg.children.find(n=>n.attrs['data-cube-layer']==='labels')).filter(n=>n.attrs['data-cube-label']).length,3,'In-flight targets stay labeled');
+view.camera(0,0);assert.equal(all(svg.children.find(n=>n.attrs['data-cube-layer']==='labels')).filter(n=>n.attrs['data-cube-label']).length,3,'Edge-on targets remain readable');
+view.setXray(false);assert.equal(JSON.stringify(view.state),stateBefore,'X-ray never changes the solve state');
 assert.equal(JSON.stringify(C.home),original,'Rendering never mutates the solve state');
-console.log(`PASS solid cube: ${frames} animated frames, four viewpoints, six faces, exact turn endpoints, M2 slices, bevels, materials and state preservation.`);
+console.log(`PASS solid cube: ${frames} animated frames, four viewpoints, six faces, exact turn endpoints, M2 slices, bevels, materials, rear-target X-ray, in-flight labels and state preservation.`);

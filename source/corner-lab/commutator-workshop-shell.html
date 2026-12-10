@@ -6,6 +6,7 @@
   </div>
   <div class="viz-controls" id="cw-custom" hidden><label class="form-label">First target<select class="form-select" id="cw-first"></select></label><label class="form-label">Second target<select class="form-select" id="cw-second"></select></label></div>
   <div class="viz-row"><strong id="cw-goal">C → D → G → C</strong><span class="text-small">Buffer position: C · UFR</span></div>
+  <div id="cw-memo-card" hidden></div>
   <div class="viz-controls"><label class="form-label">Step<select class="form-select" id="cw-stage"><option value="0">1 · Find the shared slot</option><option value="1">2 · Try an interchange</option><option value="2">3 · Build an insertion</option><option value="3">4 · Choose the order and test</option><option value="4">5 · Scramble, trace, solve</option></select></label></div>
   <div id="cw-geometry" class="text-small"></div>
   <div class="viz-controls" id="cw-interchange"><label class="form-label">Your interchange B<select class="form-select" id="cw-b"></select></label><button type="button" class="btn" id="cw-try-b">Try my interchange</button></div>
@@ -21,7 +22,7 @@
   <div class="viz-controls" id="cw-full-controls"><label class="form-label">Block order<select class="form-select" id="cw-order"><option value="AB">A → B → undo A → undo B</option><option value="BA">B → A → undo B → undo A</option></select></label><button type="button" class="btn btn-primary" id="cw-test">Test my commutator</button></div>
   <div id="cw-practice"><div class="viz-controls"><button type="button" class="btn" id="cw-scramble">Play practice scramble</button><button type="button" class="btn btn-primary" id="cw-solve">Solve with my commutator</button></div><div id="cw-trace" class="text-small"></div></div>
   <div class="viz-row"><button type="button" class="btn btn-ghost" id="cw-hint">Hint</button><button type="button" class="btn btn-ghost" id="cw-reveal">Show one solution</button><span id="cw-hint-text" class="text-small"></span></div>
-  <div class="viz-controls"><button type="button" class="btn btn-ghost" id="cw-front">Front view</button><button type="button" class="btn btn-ghost" id="cw-back">Back view</button><span class="text-small">Drag: rotate · Shift + drag: pan</span></div>
+  <div class="viz-controls"><button type="button" class="btn btn-ghost" id="cw-front">Front view</button><button type="button" class="btn btn-ghost" id="cw-back">Back view</button><button type="button" class="btn btn-ghost" id="cw-xray" aria-pressed="false">See 1, 2, 3 through cube</button><span class="text-small">Drag: rotate · Shift + drag: pan</span></div>
   <svg id="cw-cube" role="img" class="cursor-interaction" aria-label="Speffz corner positions and your proposed moves"></svg>
   <div id="cw-positions" class="viz-row" aria-label="Follow a sticker; select to bring it into view"></div>
   <div class="text-small" id="cw-frame"></div>
