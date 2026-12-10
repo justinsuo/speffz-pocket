@@ -1,8 +1,8 @@
 {
   "format": "cube-pocket-offline",
   "version": 1,
-  "revision": "63a70ddd72c0c2a657d2",
-  "bytes": 48498769,
+  "revision": "963fe3a973d0f2cfdc92",
+  "bytes": 48501668,
   "resources": [
     {
       "path": "app.js",
@@ -922,7 +922,7 @@
     {
       "path": "challenge.html",
       "size": 5073,
-      "sha256": "9cf37dcb9a7a660b572be18cb0d54bda9c536ef22e7b737d360b57378047849a"
+      "sha256": "d5b00373e98baa9f60d8296d323fd21a4051339fe93de2f64f6507f793590d10"
     },
     {
       "path": "challenges.css",
@@ -936,8 +936,8 @@
     },
     {
       "path": "commutator-examples.html",
-      "size": 6330,
-      "sha256": "d2ea05f9c91d296a9d8935d3a806c57cc9fe57fa0660a7ca72ab3ed483aca508"
+      "size": 6361,
+      "sha256": "e3a22dc1804da76bb4ae320c97b6f255d8227de3b5a43a7a20ae0929f78c4640"
     },
     {
       "path": "curriculum.js",
@@ -967,7 +967,7 @@
     {
       "path": "desktop.html",
       "size": 9829,
-      "sha256": "f268c5a6d8463cad83e4c67fbf451c3a73cc859efeadae9518c12a99f5b13557"
+      "sha256": "2c982ac8e757659c45f0744e8ae191370ffe7ca6bc56774b22a1d9a6fc389751"
     },
     {
       "path": "desktop.js",
@@ -981,13 +981,13 @@
     },
     {
       "path": "guides/3style-corner-guide.html",
-      "size": 150198,
-      "sha256": "f693210b2c8dd7970d97f4321d827c7d454d015239f26e1224ef04420b4fe00a"
+      "size": 150691,
+      "sha256": "d4316c38a50ccf59c81f6e190a39890ed75d7b3e5d5d979150feb06a38a73874"
     },
     {
       "path": "guides/3style-visual-atlas.html",
       "size": 55301,
-      "sha256": "a9634bd6ba2659c132bf3e420517e4e1321a72c8aae457e150a0eedd1613ae7c"
+      "sha256": "d525aa42a9d27ccc10359f68b87ec083c05ba5aa1368c1c1730947f5d3da213b"
     },
     {
       "path": "guides/corner-lab-assets/alternatives-data.js",
@@ -1031,8 +1031,8 @@
     },
     {
       "path": "guides/corner-lab-assets/cube-visual.js",
-      "size": 17132,
-      "sha256": "dad3da9abe75106e4af230068b14d5868c62b8e652eaef319e38b476446be719"
+      "size": 17318,
+      "sha256": "7fec271f72c06a24ab532ac3bea1d927d0ee42dc36b234b2cd0291ce3d309023"
     },
     {
       "path": "guides/corner-lab-assets/examples-data.js",
@@ -1086,8 +1086,8 @@
     },
     {
       "path": "guides/corner-lab-assets/scramble-view.js",
-      "size": 18751,
-      "sha256": "9b3bf347e3add210b37946e0cb9e90fd3ae15ac7e048d90998e62a8cb5ebec36"
+      "size": 18852,
+      "sha256": "bb4edfcf6def508d6590eb69b03561de042a674d41b213a6a37c82ccc7c5aba6"
     },
     {
       "path": "guides/corner-lab-assets/sticker-travel.js",
@@ -1121,13 +1121,13 @@
     },
     {
       "path": "guides/desktop/3style-corner-guide.html",
-      "size": 135792,
-      "sha256": "f3940d8a108c9fb65c90fc3e6e64af9b1ebfc8aafa788ce0f42e8a1243332b41"
+      "size": 136285,
+      "sha256": "186ed210a5911f8135bd13a8da1447c675574685b27a448b76ca362ca97395ca"
     },
     {
       "path": "guides/desktop/3style-visual-atlas.html",
       "size": 54082,
-      "sha256": "4534c67c036446d0ee9ccb8bd18b331e2d7aa5ca71502d8e01712a0e4f10e1a5"
+      "sha256": "f12cd1695585d7eebe82e7b36002c970a325c0b8d9617ca99458507fe47d3efd"
     },
     {
       "path": "guides/desktop/corner-lab-assets/algorithm-options.css",
@@ -1191,8 +1191,8 @@
     },
     {
       "path": "guides/desktop/corner-lab-assets/cube-visual.js",
-      "size": 17132,
-      "sha256": "dad3da9abe75106e4af230068b14d5868c62b8e652eaef319e38b476446be719"
+      "size": 17318,
+      "sha256": "7fec271f72c06a24ab532ac3bea1d927d0ee42dc36b234b2cd0291ce3d309023"
     },
     {
       "path": "guides/desktop/corner-lab-assets/examples-data.js",
@@ -1236,8 +1236,8 @@
     },
     {
       "path": "guides/desktop/corner-lab-assets/scramble-view.js",
-      "size": 18751,
-      "sha256": "9b3bf347e3add210b37946e0cb9e90fd3ae15ac7e048d90998e62a8cb5ebec36"
+      "size": 18852,
+      "sha256": "bb4edfcf6def508d6590eb69b03561de042a674d41b213a6a37c82ccc7c5aba6"
     },
     {
       "path": "guides/desktop/corner-lab-assets/sticker-travel.js",
@@ -1262,12 +1262,12 @@
     {
       "path": "guides/desktop/m2-edge-guide.html",
       "size": 910291,
-      "sha256": "383c6205cecf9864f74d724c2bbf5e27b3a88b874eb651beed941c54bef0a172"
+      "sha256": "faebc031868df6ef23f02efcd26e37fbc1d7ff7124e293bf99c3a973809589ba"
     },
     {
       "path": "guides/m2-edge-guide.html",
       "size": 905146,
-      "sha256": "9a8d1bc1c297763d7d38da53352d2575ac0b7f2b4d667b142d5434b55455da8a"
+      "sha256": "7fdcfe1ced402db3529446796880dede691c79dfac1006020b0b98efdfa3ee60"
     },
     {
       "path": "icon-192.png",
@@ -1297,7 +1297,7 @@
     {
       "path": "learn.html",
       "size": 5791,
-      "sha256": "2353d54111fd3f4206a883224a1014c45b5ccba8681cdd331662e53454b788ff"
+      "sha256": "355da6ec73e3696c4a0b0115d7251a5ff0cc043d606425776d51e7f026b8d740"
     },
     {
       "path": "learn.js",
@@ -1306,8 +1306,8 @@
     },
     {
       "path": "lesson-cube.js",
-      "size": 28830,
-      "sha256": "0f5c7cf96fa4ade1ffcd14c05651297f8430eb6226671c5eb90eff17487e0eb7"
+      "size": 29082,
+      "sha256": "cb52027c30caf48af71fd82a379ae754438dec5d943f808501ab71b901b516c7"
     },
     {
       "path": "lesson-data.js",
@@ -1321,8 +1321,8 @@
     },
     {
       "path": "lessons.js",
-      "size": 24679,
-      "sha256": "83a394d63dd556122bb76a014cfc7964befcb9ba61c6d3b6a6cbd690981eaaa6"
+      "size": 24710,
+      "sha256": "84fc2d8b88a54e02427252491bef35fcced62822d8fff5f99af4f3135fa4014f"
     },
     {
       "path": "manifest.webmanifest",
@@ -1346,8 +1346,8 @@
     },
     {
       "path": "offline-documents.json",
-      "size": 2506389,
-      "sha256": "13189f922fbaaf4c7042b4cee49f72b33b70f5be5667a2090ab34a9b1c857454"
+      "size": 2507414,
+      "sha256": "af48c6c31664b5d9fab2c01beeee68688bf307357664736f5a84166b10e8f3ab"
     },
     {
       "path": "offline.css",

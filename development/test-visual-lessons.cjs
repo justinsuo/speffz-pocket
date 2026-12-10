@@ -146,6 +146,9 @@ async function visualChecks(){
  assert.equal(h.$('lesson-cube').querySelectorAll('[data-dv-target-label]').length,3);
  h.$('camera-back').dispatchEvent({type:'click'});
  assert.ok(h.$('lesson-cube').querySelector('[data-xray-back-label]'));
+ assert(h.$('lesson-cube').querySelectorAll('[data-xray-back="true"]').every(node=>node.tagName==='rect'));
+ assert(h.$('lesson-cube').querySelectorAll('[data-xray-back="false"]').every(node=>node.tagName==='circle'));
+ assert.match(h.$('cube-caption').textContent,/Square badges marked BACK/);
  h.$('camera-front').dispatchEvent({type:'click'});
  assert.match(h.$('tracked-stickers').textContent,/1 · C sticker/);
  assert.match(h.$('cube-caption').textContent,/cube stays solid/);

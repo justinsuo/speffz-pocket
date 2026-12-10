@@ -262,7 +262,7 @@
               for (let i = 0; i < 10 && labelPositions.some(p => Math.hypot(at[0] - p[0], at[1] - p[1]) < 32); i++) { at[0] = center[0] + (i % 2 ? 1 : -1) * 28; at[1] = center[1] + (Math.floor(i / 2) + 1) * 14; }
               labelPositions.push(at);
               if (at[0] !== center[0] || at[1] !== center[1]) labelTarget.append(element('path', { d: `M ${center[0]} ${center[1]} L ${at[0]} ${at[1]}`, stroke: accent || '#ffffff', 'stroke-width': 1.5, fill: 'none' }));
-              labelTarget.append(element('circle', { cx: at[0], cy: at[1], r: 10, fill: '#101d2b', stroke: accent || '#ffffff', 'stroke-width': 2, 'stroke-dasharray': hidden ? '3 2' : '', 'data-xray-back': String(hidden) }));
+              labelTarget.append(element(hidden ? 'rect' : 'circle', { ...(hidden ? { x: at[0] - 10, y: at[1] - 10, width: 20, height: 20, rx: 2 } : { cx: at[0], cy: at[1], r: 10 }), fill: '#101d2b', stroke: accent || '#ffffff', 'stroke-width': 2, 'stroke-dasharray': hidden ? '3 2' : '', 'data-xray-back': String(hidden) }));
               if (hidden) labelTarget.append(element('rect', { x: at[0] - 17, y: at[1] + 12, width: 34, height: 13, rx: 3, fill: '#172333' }), element('text', { x: at[0], y: at[1] + 19, fill: '#ffe0a3', 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 8, 'font-weight': 750, 'data-xray-back-label': s.id }, 'BACK'));
             }
             labelTarget.append(element('text', {

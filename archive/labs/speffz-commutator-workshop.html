@@ -148,7 +148,7 @@ if (!window.CubeLab) {
     group(s){return this.tracked.findIndex(id=>same(home.find(h=>h.id===id).p,s.home));}
     paint(s){const group=this.group(s),exact=this.tracked.indexOf(s.id);if(exact>=0)return hues[exact];if(group>=0)return 'color-mix(in srgb,'+hues[group]+' 23%,var(--paper))';if(!same(s.p,s.home)||!same(s.n,s.normal))return 'color-mix(in srgb,#c54580 30%,var(--paper))';return 'color-mix(in srgb,'+faceColors[s.face]+' 40%,var(--paper))';}
     drawCube(){
-      const svg=this.cube,w=480,h=380,scale=78,description=this.xray?(this.transparent?'Transparent cube. ':'Solid cube with hidden numbers. ')+'See 1, 2, 3 through the cube. BACK labels and dashed badges mark stickers hidden on the other side. Drag to rotate.':'Drag to rotate the cube. Numbered stickers remain attached to their corner pieces.';
+      const svg=this.cube,w=480,h=380,scale=78,description=this.xray?(this.transparent?'Transparent cube. ':'Solid cube with hidden numbers. ')+'See 1, 2, 3 through the cube. Square badges with BACK labels mark stickers hidden on the other side. Drag to rotate.':'Drag to rotate the cube. Numbered stickers remain attached to their corner pieces.';
       svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.setAttribute('data-cube-xray',String(this.xray));svg.setAttribute('data-cube-tracking-mode',this.trackingMode);svg.setAttribute('aria-label',description);svg.replaceChildren(svgEl('title',{},description));
       const sy=Math.sin(this.yaw),cy=Math.cos(this.yaw),sp=Math.sin(this.pitch),cp=Math.cos(this.pitch),camera=[sy*cp,sp,cy*cp];
       const project=p=>[w/2+scale*(cy*p[0]-sy*p[2]),h/2+scale*(sp*(sy*p[0]+cy*p[2])-cp*p[1]),cp*(sy*p[0]+cy*p[2])+sp*p[1]];
@@ -182,7 +182,10 @@ if (!window.CubeLab) {
             badgePositions.push(at);
             if(at!==center&&(at[0]!==center[0]||at[1]!==center[1]))labelParent.append(svgEl('path',{d:`M ${center[0]} ${center[1]} L ${at[0]} ${at[1]}`,stroke:hues[index],'stroke-width':2,fill:'none','pointer-events':'none'}));
           }
-          if(index>=0)labelParent.append(svgEl('circle',{cx:at[0],cy:at[1],r:14,fill:hues[index],stroke:'#fff','stroke-width':2.5,'stroke-dasharray':this.xray&&hidden?'4 3':'none','data-cube-target':s.id}));
+          if(index>=0){
+            const rear=this.xray&&hidden,badge=rear?{x:at[0]-14,y:at[1]-14,width:28,height:28,rx:2}: {cx:at[0],cy:at[1],r:14};
+            labelParent.append(svgEl(rear?'rect':'circle',{...badge,fill:hues[index],stroke:'#fff','stroke-width':2.5,'stroke-dasharray':rear?'4 3':'none','data-cube-target':s.id,'data-cube-badge-shape':rear?'square':'circle'}));
+          }
           labelParent.append(svgEl('text',{x:at[0],y:at[1],'text-anchor':'middle','dominant-baseline':'central',fill:index>=0?'#fff':(['U','D','L'].includes(s.face)?'#142333':'#fff'),'font-size':index>=0?18:16,'font-weight':750,'pointer-events':'none','data-cube-label':s.id},index>=0?String(index+1):s.face));
           if(this.xray&&index>=0&&hidden){labelParent.append(svgEl('rect',{x:at[0]-19,y:at[1]+16,width:38,height:16,rx:4,fill:'#111b2b',stroke:hues[index],'stroke-width':1.5}),svgEl('text',{x:at[0],y:at[1]+24.5,'text-anchor':'middle','dominant-baseline':'central',fill:'#fff','font-size':9,'font-weight':800,'letter-spacing':'.5','data-cube-back-label':s.id},'BACK'));}
         }
@@ -390,7 +393,7 @@ if (!window.CubeLab) {
         const depth = depthAt(p, surface.body);
         return depth !== null && depth > p[2] + 0.016;
       });
-      const description = 'Interactive discovery cube. Drag to orbit; Shift-drag to pan. ' + (this.xray ? (this.transparent ? 'Transparent cube. ' : 'Solid cube with hidden numbers. ') + 'Numbers follow their original stickers; BACK marks a sticker behind the shell. ' : 'Colored letters stay on their original stickers. ') + 'Buffer and shared-slot outlines mark fixed positions.';
+      const description = 'Interactive discovery cube. Drag to orbit; Shift-drag to pan. ' + (this.xray ? (this.transparent ? 'Transparent cube. ' : 'Solid cube with hidden numbers. ') + 'Numbers follow their original stickers. Circles mark visible stickers; dashed squares with BACK mark stickers behind the shell. ' : 'Colored letters stay on their original stickers. ') + 'Buffer and shared-slot outlines mark fixed positions.';
       svg.setAttribute('aria-label', description);
       svg.setAttribute('data-cube-tracking-mode', this.trackingMode);
       const nodes = [el('title', {}, description), ...C.render3D.stage(el, w, h, { cx: w / 2 + this.cam.panX, cy: h / 2 + 15 + this.cam.panY, scale })];
@@ -421,7 +424,8 @@ if (!window.CubeLab) {
             for (let i = 0; i < 10 && protectedLabels.some(label => Math.hypot(at[0] - label.point[0], at[1] - label.point[1]) < radius * 2 + 10); i++) { at[0] = center[0] + (i % 2 ? 1 : -1) * (radius * 2 + 12); at[1] = center[1] + (Math.floor(i / 2) + 1) * 15; }
             if (at[0] !== center[0] || at[1] !== center[1]) labelTarget.append(el('path', { d: `M ${center[0]} ${center[1]} L ${at[0]} ${at[1]}`, fill: 'none', stroke: SERIES[index], 'stroke-width': 1.6 }));
           }
-          labelTarget.append(el('circle', { cx: at[0], cy: at[1], r: radius + 1, fill: SERIES[index], stroke: '#ffffff', 'stroke-width': 1.6, 'stroke-dasharray': this.xray && hidden ? '3 2' : '', 'data-xray-back': String(this.xray && hidden) }));
+          const rear = this.xray && hidden, badgeRadius = radius + 1;
+          labelTarget.append(el(rear ? 'rect' : 'circle', { ...(rear ? { x: at[0] - badgeRadius, y: at[1] - badgeRadius, width: badgeRadius * 2, height: badgeRadius * 2, rx: 2.5 } : { cx: at[0], cy: at[1], r: badgeRadius }), fill: SERIES[index], stroke: '#ffffff', 'stroke-width': 1.6, 'stroke-dasharray': rear ? '3 2' : '', 'data-xray-back': String(rear) }));
           labelTarget.append(el('text', { x: at[0], y: at[1], fill: '#ffffff', 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': fontSize, 'font-weight': 750, 'font-family': 'ui-sans-serif,system-ui,sans-serif', 'pointer-events': 'none', 'data-dv-target-label': s.id }, this.xray ? String(index + 1) : (options.labels || [])[index] || LETTERS[s.id] || s.id));
           if (this.xray && hidden) labelTarget.append(el('rect', { x: at[0] - 18, y: at[1] + radius + 3, width: 36, height: 14, rx: 3, fill: '#172333' }), el('text', { x: at[0], y: at[1] + radius + 10, fill: '#ffe0a3', 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 8.5, 'font-weight': 750, 'data-xray-back-label': s.id }, 'BACK'));
           this.visibleLabels.add(s.id);
@@ -603,7 +607,7 @@ function render(){
  view.set(state(),viewOptions(),busy?anim:null);
  $('positions').replaceChildren();ids.forEach((id,i)=>{const s=state().find(s=>s.id===id),moving=busy&&s.p[anim.axis]===anim.layer,b=html('button',undefined,'btn btn-ghost'),dot=html('span',undefined,'cw-dot');dot.style.background=color(i);b.type='button';b.append(dot,document.createTextNode((view.xray?(i+1)+' · ':'')+label(id)+' sticker · '+(moving?'turning':label(position(state(),id))+' / '+position(state(),id))+(view.visible(id)?'':' · hidden')));b.setAttribute('aria-label','Find the '+label(id)+' sticker');b.addEventListener('click',()=>{view.focus(id);renderPositions();save();});$('positions').append(b);});
  const startText=trial==='solve'?'Starts from the complete practice scramble':trial==='previewA'||trial==='previewB'?'Separate trial · starts after your setup':'Separate trial · starts solved';
- $('frame').textContent=startText+(view.xray?' · numbers follow the stickers listed below; BACK means behind the shell':' · letters follow physical stickers')+' · outlines mark fixed positions';
+ $('frame').textContent=startText+(view.xray?' · numbers follow the stickers listed below; circle = visible; dashed square + BACK = behind the shell':' · letters follow physical stickers')+' · outlines mark fixed positions';
  $('prev-move').disabled=busy||playing||step===0;$('next-move').disabled=busy||playing||step===moves.length;$('play').disabled=!moves.length||(busy&&!playing);$('play').textContent=playing?'Pause':step===moves.length?'Replay':'Play';
  $('prev').disabled=stage===0||(mode==='free'&&stage===3);$('next').disabled=stage===4;$('hint-text').textContent=hint;
  $('feedback').textContent=feedback||(busy?'Turning '+pretty([anim.move])+' · '+(step+1)+' / '+moves.length:step<moves.length?'Move '+step+' / '+moves.length:result?.text||'Choose a step, then try your own moves.');

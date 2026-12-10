@@ -234,7 +234,7 @@
       });
       const description = 'Interactive discovery cube. Drag to '+(this.dragMode === 'pan' ? 'pan' : 'rotate')+'; choose Rotate or Pan to change gestures. Shift-drag also pans. Labels stay on their original stickers. Buffer and shared-slot outlines mark fixed positions.' +
         (options.layerEmphasis && workingY !== null ? ` The outlined ${options.workingLayer} interchange layer contains all nine cubies, including their side-facing stickers.` : '') +
-        (this.xray ? (this.transparent ? ' Transparent cube: ' : ' Solid cube with hidden-number tracking: ') + 'numbers 1, 2, 3 track the listed physical stickers. Dashed badges marked BACK are behind the cube shell.' : '') +
+        (this.xray ? (this.transparent ? ' Transparent cube: ' : ' Solid cube with hidden-number tracking: ') + 'numbers 1, 2, 3 track the listed physical stickers. Square badges marked BACK are behind the cube shell; circular badges are visible.' : '') +
         (options.motionTrail ? ' The arrow follows a physical sticker through the actual moves; dashed portions pass behind the cube.' : '');
       svg.setAttribute('aria-label', description);
       svg.setAttribute('data-tracking-mode', this.trackingMode);
@@ -275,7 +275,9 @@
             }
             if (at[0] !== center[0] || at[1] !== center[1]) labelGroup.append(el('path', { d: `M ${center[0]} ${center[1]} L ${at[0]} ${at[1]}`, fill: 'none', stroke: SERIES[index], 'stroke-width': 1.6 }));
           }
-          labelGroup.append(el('circle', { cx: at[0], cy: at[1], r: radius + 1, fill: SERIES[index], stroke: '#ffffff', 'stroke-width': 1.6, 'stroke-dasharray': this.xray && hidden ? '3 2' : '', 'data-xray-back': String(this.xray && hidden) }));
+          const back = this.xray && hidden, badgeRadius = radius + 1;
+          const badgeShape = back ? { x: at[0] - badgeRadius, y: at[1] - badgeRadius, width: badgeRadius * 2, height: badgeRadius * 2, rx: 2.5 } : { cx: at[0], cy: at[1], r: badgeRadius };
+          labelGroup.append(el(back ? 'rect' : 'circle', { ...badgeShape, fill: SERIES[index], stroke: '#ffffff', 'stroke-width': 1.6, 'stroke-dasharray': back ? '3 2' : '', 'data-xray-back': String(back) }));
           labelGroup.append(el('text', { x: at[0], y: at[1], fill: '#ffffff', 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': fontSize, 'font-weight': 750, 'font-family': 'ui-sans-serif,system-ui,sans-serif', 'pointer-events': 'none', 'data-dv-target-label': s.id }, this.xray ? String(index + 1) : (options.labels || [])[index] || LETTERS[s.id] || s.id));
           if (this.xray && hidden) labelGroup.append(el('rect', { x: at[0] - 18, y: at[1] + radius + 3, width: 36, height: 14, rx: 3, fill: '#172333' }), el('text', { x: at[0], y: at[1] + radius + 10, fill: '#ffe0a3', 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 8.5, 'font-weight': 750, 'data-xray-back-label': s.id }, 'BACK'));
           this.visibleLabels.add(s.id);

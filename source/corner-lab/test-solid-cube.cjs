@@ -73,7 +73,8 @@ assert.deepEqual(focus.children.map(n=>n.attrs['data-cube-sticker']).sort(),targ
 assert(all(focus).some(n=>n.attrs['data-cube-sticker']==='LUB'&&n.attrs['data-cube-rear']==='true'));
 assert.equal(all(labels).filter(n=>n.attrs['data-cube-label']).length,3,'Both hidden targets retain readable labels');
 assert(all(labels).some(n=>n.attrs['data-cube-back-label']==='LUB'&&n.textContent==='BACK'),'Rear targets explicitly say BACK, not just a color change');
-assert(all(labels).some(n=>n.attrs['data-cube-target']==='LUB'&&n.attrs['stroke-dasharray']==='4 3'),'Rear number badges have a dashed outline');
+assert(all(labels).some(n=>n.tagName==='rect'&&n.attrs['data-cube-target']==='LUB'&&n.attrs['stroke-dasharray']==='4 3'),'Rear number badges are dashed squares');
+assert(all(labels).some(n=>n.tagName==='circle'&&n.attrs['data-cube-target']==='UFR'),'Visible number badges remain circles');
 const stateBefore=JSON.stringify(view.state),angle=C.info('R');view.set(C.home,targets,{...angle,angle:Math.PI/4});
 assert.equal(view.xray,true,'Playback retains the viewing preference');
 assert.equal(all(svg.children.find(n=>n.attrs['data-cube-layer']==='labels')).filter(n=>n.attrs['data-cube-label']).length,3,'In-flight targets stay labeled');
@@ -98,6 +99,7 @@ for(const [yaw,pitch] of [...cameras,[0,0]]){
 view.camera(.57,.48);view.set(C.home,targets);
 assert(!all(svg).some(n=>n.attrs['data-cube-sticker']==='LUB'),'Rear sticker is not painted onto the front of a solid cube');
 assert(all(svg).some(n=>n.attrs['data-cube-back-label']==='LUB'&&n.textContent==='BACK'),'Hidden badge still explicitly names the back side');
+assert(all(svg).some(n=>n.tagName==='rect'&&n.attrs['data-cube-target']==='LUB'&&n.attrs.width===n.attrs.height),'Solid hidden number uses a square');
 view.setTrackingMode('transparent');assert.equal(svg.children.find(n=>n.attrs['data-cube-layer']==='context').attrs.opacity,'.15','Transparent option is still separately available');
 view.setXray(false);assert.equal(JSON.stringify(view.state),stateBefore,'Tracking modes never change the solve state');
 assert.equal(JSON.stringify(C.home),original,'Rendering never mutates the solve state');

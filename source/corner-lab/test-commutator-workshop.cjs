@@ -268,8 +268,18 @@ async function main() {
     h.restore('DG');const before=JSON.stringify(D.getState().state),control=$('tracking-mode');
     assert.deepEqual(control.options.map(o=>o.textContent),['Visible stickers','Show hidden numbers','Transparent cube']);
     const choose=mode=>{control.value=mode;control.dispatchEvent({type:'change'});assert.equal(D.view.trackingMode,mode);};
+    const badgeShapes=()=>{
+      const badges=$('cube').querySelectorAll('[data-xray-back]');assert.equal(badges.length,3);
+      for(const badge of badges){
+        if(badge.getAttribute('data-xray-back')==='true'){
+          assert.equal(badge.tagName,'rect','hidden target is a square');assert.equal(badge.getAttribute('width'),badge.getAttribute('height'));
+          assert.equal(badge.getAttribute('rx'),'2.5');assert.equal(badge.getAttribute('stroke-dasharray'),'3 2');
+        }else assert.equal(badge.tagName,'circle','visible target remains circular');
+      }
+      assert.equal($('cube').querySelectorAll('[data-xray-back-label]').length,badges.filter(n=>n.getAttribute('data-xray-back')==='true').length);
+    };
     choose('labels');assert.equal(D.view.xray,true);assert.equal(D.view.transparent,false);
-    for(const preset of ['front','back']){D.view.camera(preset);const labels=$('cube').querySelectorAll('[data-dv-target-label]');assert.equal(labels.length,3);assert.deepEqual(labels.map(n=>n.textContent).sort(),['1','2','3']);}
+    for(const preset of ['front','back']){D.view.camera(preset);const labels=$('cube').querySelectorAll('[data-dv-target-label]');assert.equal(labels.length,3);assert.deepEqual(labels.map(n=>n.textContent).sort(),['1','2','3']);badgeShapes();}
     assert.ok($('cube').querySelectorAll('[data-xray-back-label]').some(n=>n.textContent==='BACK'));
     assert.equal($('cube').querySelector('[data-dv-context]').getAttribute('opacity'),'1');
     assert.equal($('cube').querySelector('[data-dv-focus]').children.length,0);
@@ -277,6 +287,7 @@ async function main() {
     assert.equal(second.debug.view.trackingMode,'labels');assert.equal(second.$('tracking-mode').value,'labels');
     choose('transparent');assert.equal(D.view.transparent,true);assert.equal($('cube').querySelector('[data-dv-context]').getAttribute('opacity'),'0.15');
     assert.equal($('cube').querySelector('[data-dv-focus]').querySelectorAll('[data-dv-sticker]').length,3);
+    for(const preset of ['front','back']){D.view.camera(preset);badgeShapes();}
     choose('normal');assert.equal(D.view.xray,false);assert.equal(D.view.transparent,false);
     D.view.setXray(true);assert.equal(D.view.trackingMode,'transparent','legacy X-ray API remains transparent');
     D.view.setXray(false);assert.equal(D.view.trackingMode,'normal');
@@ -306,6 +317,7 @@ async function main() {
       assert.equal(labels.querySelectorAll('[data-cube-sticker-surface]').length,0,'overlay contains only label furniture');
       assert.deepEqual(labels.querySelectorAll('[data-dv-target-label]').map(n=>n.textContent).sort(),['1','2','3']);
       assert(labels.querySelectorAll('[data-dv-target-label]').every(n=>Number.isFinite(Number(n.getAttribute('x')))&&Number.isFinite(Number(n.getAttribute('y')))));
+      for(const badge of labels.querySelectorAll('[data-xray-back]'))assert.equal(badge.tagName,badge.getAttribute('data-xray-back')==='true'?'rect':'circle','badge shape follows visibility during the turn');
       backLabels+=labels.querySelectorAll('[data-xray-back-label]').length;frames++;
     }
     assert.equal(frames,48);assert(backLabels>0,'camera and turn coverage includes hidden targets');

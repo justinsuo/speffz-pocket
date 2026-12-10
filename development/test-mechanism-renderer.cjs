@@ -17,6 +17,20 @@ const context = { window: {}, document: { createElementNS: (_, tag) => new Eleme
 vm.createContext(context);
 for (const file of ['guides/corner-lab-assets/cube-visual.js', 'lesson-data.js', 'lesson-cube.js']) vm.runInContext(fs.readFileSync(path.join(HERE, file), 'utf8'), context, { filename: file });
 const C = context.window.CubeLab, D = context.window.CUBE_LESSONS, View = context.window.DiscoveryView;
+function checkBadgeShapes(nodes) {
+  const badges = nodes.filter(node => node.attrs['data-xray-back'] !== undefined);
+  assert.equal(badges.length, 3, 'each tracked sticker receives exactly one shaped number badge');
+  for (const badge of badges) {
+    const back = badge.attrs['data-xray-back'] === 'true';
+    assert.equal(badge.tagName, back ? 'rect' : 'circle', 'hidden numbers are squares; visible numbers are circles');
+    if (back) {
+      assert.equal(badge.attrs.width, badge.attrs.height, 'hidden badge is square');
+      assert.equal(badge.attrs.rx, '2.5', 'square corners remain only slightly rounded');
+      assert.equal(badge.attrs['stroke-dasharray'], '3 2', 'BACK badge retains its dashed rim');
+    } else assert.equal(badge.attrs['stroke-dasharray'], '', 'visible circular badge has a solid rim');
+  }
+}
+
 const near = (a, b, message) => { assert.equal(a.length, b.length); a.forEach((n, i) => assert(Math.abs(n - b[i]) < 1e-8, message)); };
 const at = (state, slot) => state.find(s => C.address(s.p, s.n) === slot);
 const pos = (state, id) => { const s = state.find(s => s.id === id); return C.address(s.p, s.n); };
@@ -100,6 +114,7 @@ for (const width of [320, 600, 960]) {
     const originalState = view.state;
     view.setXray(true);
     const transparent = all(svg), labels = transparent.filter(n => n.attrs['data-dv-target-label']);
+    checkBadgeShapes(transparent);
     assert.equal(labels.length, 3, 'all three target stickers remain labeled through every camera');
     for (const [i, id] of defaults.tracked.entries()) {
       assert.equal(labels.find(n => n.attrs['data-dv-target-label'] === id)?.textContent, String(i + 1), 'number follows a stable physical sticker');
@@ -113,6 +128,7 @@ for (const width of [320, 600, 960]) {
     view.setTrackingMode('labels');
     const solid = all(svg), solidContext = solid.find(n => n.attrs['data-dv-context']), tracking = solid.find(n => n.attrs['data-dv-tracking-overlay']);
     assert.equal(view.xray, true); assert.equal(view.transparent, false); assert.equal(view.trackingMode, 'labels');
+    checkBadgeShapes(solid);
     assert.equal(solidContext.attrs.opacity, '1', 'hidden-number mode leaves the entire cube opaque');
     assert(solid.filter(n => n.attrs['data-cube-body']).every(n => n.attrs.opacity === '1'), 'every visible cubie shell is fully opaque');
     assert.equal(solid.filter(n => n.attrs['data-dv-target-label']).length, 3, 'solid mode shows all three physical targets');
@@ -137,6 +153,7 @@ for (const width of [320, 600, 960]) {
   assert(all(svg).some(n => n.attrs['data-dv-trail']), 'Xray preserves in-progress motion trails');
   view.setTrackingMode('labels');
   assert.equal(all(svg).filter(n => n.attrs['data-dv-target-label']).length, 3, 'solid hidden numbers persist during a turn');
+  checkBadgeShapes(all(svg));
   assert.equal(all(svg).find(n => n.attrs['data-dv-context']).attrs.opacity, '1');
   assert(all(svg).some(n => n.attrs['data-dv-trail']), 'solid tracking preserves in-progress paths');
   view.setXray(true); assert.equal(view.trackingMode, 'transparent', 'legacy setXray retains its transparent behavior');
