@@ -22,6 +22,8 @@ function realm(memory,options={}){
   window.parent=parent||window;
   const document={getElementById:()=>null,createElement:()=>({style:{},addEventListener(){}}),body:{prepend(){}}};
   const context=vm.createContext({window,localStorage,Storage,document,console:window.console,URL,Date,location});
+  if(options.modelFirst)vm.runInContext(fs.readFileSync(process.env.CUBE_MODEL_SOURCE||path.join(ROOT,'guides/corner-lab-assets/cube-visual.js'),'utf8'),context,{filename:'cube-visual.js'});
+  const initialAppearance=window.CubeLab?.appearance.get();
   vm.runInContext(read('state.js'),context,{filename:'state.js'});
   if(options.bridge!==false){
     vm.runInContext(read('guide-bridge.js'),context,{filename:'guide-bridge.js'});
@@ -29,7 +31,7 @@ function realm(memory,options={}){
   }
   const fire=(type,extra={})=>window.dispatchEvent({type,...extra});
   const request=(extra={})=>fire('message',{origin:location.origin,source:window.parent,data:{channel:CHANNEL,id:'1',action:'read',pair:'BP'},...extra});
-  return {window,store:window.CubeStore,localStorage,writes,warnings,fire,request,readMemo:()=>JSON.parse(memory.get(KEY))};
+  return {window,store:window.CubeStore,localStorage,writes,warnings,fire,request,initialAppearance,readMemo:()=>JSON.parse(memory.get(KEY))};
 }
 let count=0;function test(name,fn){fn();count++;console.log('PASS',name);}
 test('Initial public choices and custom pictures are mirrored without replacing memo UI',()=>{
@@ -90,5 +92,20 @@ test('Malformed public snapshots preserve the existing memo; file guides do not 
 test('100-character custom words round-trip through public and memo stores;101 rejects',()=>{
   const memory=new Map(),desktop=realm(memory);desktop.store.choose('corner','EN','a'.repeat(100));assert.equal(desktop.readMemo().vocab.corner.EN.length,100);
   assert.throws(()=>desktop.store.choose('corner','EN','a'.repeat(101)),/100/);
+});
+test('An early-loaded cube model adopts hydrated appearance and same-page backup changes',()=>{
+  const appearance='three-style-cube-appearance-v1',memory=new Map(),app=realm(memory,{bridge:false,top:true});
+  app.store.update(state=>{state.ui.legacy={ [appearance]:{version:1,style:'pastel'} };});
+  memory.set(appearance,JSON.stringify({version:1,style:'classic'}));
+  const before=memory.get(V3),guide=realm(memory,{modelFirst:true});
+  assert.equal(guide.initialAppearance,'classic','Reproduce model-before-store script order');
+  assert.equal(JSON.parse(memory.get(appearance)).style,'pastel','Bridge hydrates the current store');
+  assert.equal(guide.window.CubeLab.appearance.get(),'pastel','Already-loaded model must refresh too');
+  assert.equal(memory.get(V3),before,'Hydration must not restamp saved data');
+  guide.store.importObject({version:2,vocab:{corner:{},edge:{}},ui:{legacy:{[appearance]:{version:1,style:'white'}}}});
+  assert.equal(guide.window.CubeLab.appearance.get(),'white','cube:state applies same-page imported preferences');
+  guide.window.CubeLab.appearance.set('stickerless');
+  assert.equal(guide.store.get().ui.legacy[appearance].style,'stickerless');
+  assert.equal(JSON.parse(memory.get(appearance)).style,'stickerless');
 });
 console.log('PASS:',count,'hosted desktop store bridge groups.');

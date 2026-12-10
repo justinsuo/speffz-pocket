@@ -141,6 +141,7 @@
  $('we-example').addEventListener('change',e=>loadExample(e.target.value));$('we-speed').addEventListener('change',e=>{speed=Number(e.target.value);save();});$('we-play').addEventListener('click',play);
  $('we-next-step').addEventListener('click',()=>{if(step===limit()){if(trial)explore(null);else goStage(stage+1);}else advance(1);});$('we-back-step').addEventListener('click',()=>{if(step>0)advance(-1);else if(!trial){goStage(stage-1);step=limit();render();save();}});
  $('we-try-insertion').addEventListener('click',()=>explore('insertion'));$('we-try-interchange').addEventListener('click',()=>explore('interchange'));$('we-return-solve').addEventListener('click',()=>explore(null));
+ C.appearance?.bindSelect($('we-cube-style'));
  $('we-tracking-mode')?.addEventListener('change',e=>{view.setTrackingMode(e.target.value);render();save();});
  $('we-navigation').addEventListener('change',e=>view.setNavigation(e.target.value));$('we-camera-reset').addEventListener('click',()=>view.resetView());
  for(const [direction,dx,dy] of [['left',-1,0],['right',1,0],['up',0,1],['down',0,-1]])$('we-camera-'+direction).addEventListener('click',()=>{const target=Number($('we-camera-target').value);if($('we-navigation').value==='pan')view.pan(dx*16,-dy*16,target);else view.orbit(-dx*.2,-dy*.16,target);});

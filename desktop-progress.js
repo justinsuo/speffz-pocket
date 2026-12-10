@@ -7,7 +7,7 @@
   if (!S) throw Error('Load state.js before desktop-progress.js.');
   const MEMO = 'm2-guide-memo-v2', MEMO_UI = 'm2-guide-memo-ui-v2';
   const keys = Object.freeze([
-    'three-style-corner-learning-v1', 'speffz-commutator-workshop-v1',
+    'three-style-cube-appearance-v1', 'three-style-corner-learning-v1', 'speffz-commutator-workshop-v1',
     'three-style-visual-atlas-v1', 'three-style-worked-examples-v1',
     'three-style-finish-lab-v1', 'three-style-twist-helper-v1',
     'three-style-discovery-lessons-v1', 'cube-course-v1', 'cube-challenges-v1'
@@ -58,7 +58,7 @@
     const progress = Object.values(learning.progress || {}).flatMap(value => Object.values(value || {}));
     const reviews = Object.values(state.reviews || {}), cornerChoices = Object.keys(state.vocab?.corner || {}).length;
     const edgeChoices = Object.keys(state.vocab?.edge || {}).length;
-    const lessonRecords = Object.keys(legacy).filter(key => key !== MEMO_UI).length;
+    const lessonRecords = Object.keys(legacy).filter(key => key !== MEMO_UI && key !== 'three-style-cube-appearance-v1').length;
     const dueReviews = ['corner', 'edge'].reduce((count, type) => count + Object.entries(state.vocab?.[type] || {}).filter(([pair, word]) => {
       const review = state.reviews?.[type + ':' + pair];
       return !review || review.word && review.word !== word || review.due <= Date.now();

@@ -127,6 +127,7 @@
         });
         this.resizeObserver.observe(svg.parentElement || svg);
       }
+      this.unsubscribeAppearance = C.appearance?.subscribe(() => this.draw());
       this.draw();
     }
 
@@ -203,6 +204,7 @@
       this.width = w;
       this.height = h;
       svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      svg.setAttribute('data-cube-style', C.appearance?.get() || 'classic');
       svg.setAttribute('width', w);
       svg.setAttribute('height', h);
       const teaching = !!(options.layerEmphasis || options.motionTrail);
@@ -246,7 +248,7 @@
       const stickerLabels = [], trackingLabels = [];
       this.visibleLabels = new Set();
       for (const surface of surfaces) {
-        if (!surface.backFacing) context.append(el('polygon', { points: points(surface.body), fill: C.render3D.bodyFill(surface.normal, eye, surface.kind), 'stroke-linejoin': 'round', 'data-cube-body': surface.kind, opacity: this.transparent ? .28 : 1 }));
+        if (!surface.backFacing) context.append(el('polygon', { points: points(surface.body), fill: C.render3D.bodyFill(surface.normal, eye, surface.kind, surface), 'stroke-linejoin': 'round', 'data-cube-body': surface.kind, opacity: this.transparent ? .28 : 1 }));
         const s = surface.s;
         if (!s) continue;
         const index = tracked.indexOf(s.id), home = HOME.get(s.id);
@@ -284,7 +286,7 @@
           protectedLabels.push({ point: at, radius: radius + 3 });
         } else if (index < 0 && s.p.filter(Boolean).length === 1 && canLabel) {
           if (teaching) labelGroup.append(el('circle', { cx: center[0], cy: center[1], r: fontSize * 0.65, fill, 'fill-opacity': 0.96 }));
-          labelGroup.append(el('text', { x: center[0], y: center[1], fill: /^[UD]$/.test(s.face) ? '#172330' : '#ffffff', 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': Math.max(11, fontSize - 1), 'font-weight': 500, 'font-family': 'ui-sans-serif,system-ui,sans-serif', 'pointer-events': 'none' }, s.face));
+          labelGroup.append(el('text', { x: center[0], y: center[1], fill: C.render3D.labelColor?.(s.face, surface.normal, eye) || (/^[UD]$/.test(s.face) ? '#172330' : '#ffffff'), 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': Math.max(11, fontSize - 1), 'font-weight': 500, 'font-family': 'ui-sans-serif,system-ui,sans-serif', 'pointer-events': 'none' }, s.face));
           protectedLabels.push({ point: center, radius: fontSize * 0.65 });
         }
         if ((teaching || this.xray) && (labelGroup.childNodes?.length || labelGroup.children?.length)) (this.xray && index >= 0 ? trackingLabels : stickerLabels).push(labelGroup);

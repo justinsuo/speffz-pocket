@@ -168,6 +168,7 @@ for(const l of D.lessons){const o=node('option',l.title);o.value=l.pair;$('lesso
 $('lesson-case').addEventListener('change',e=>selectLesson(e.target.value));$('lesson-stage').addEventListener('change',e=>selectStage(stages().findIndex(s=>s.id===e.target.value)));
 $('try-answer').addEventListener('click',()=>attempt($('step-answer').value));$('show-answer').addEventListener('click',()=>attempt(expectedAnswer(),true));
 $('step-back').addEventListener('click',()=>selectStage(stageIndex-1));$('step-next').addEventListener('click',()=>selectStage(stageIndex+1));$('move-back').addEventListener('click',()=>move(-1));$('move-next').addEventListener('click',()=>move(1));$('play').addEventListener('click',play);
+C.appearance?.bindSelect($('cube-style'));
 $('tracking-mode').addEventListener('change',()=>{view.setTrackingMode($('tracking-mode').value);render();save();});
 $('camera-layer').addEventListener('click',()=>{view.layer(lesson.workingLayer);render();showCube();});
 $('lesson-speed').addEventListener('change',e=>{speed=Number(e.target.value);save();});$('camera-front').addEventListener('click',()=>{view.camera('front');render();});$('camera-back').addEventListener('click',()=>{view.camera('back');render();});$('lesson-cube').addEventListener('pointerup',render);

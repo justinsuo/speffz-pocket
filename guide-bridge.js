@@ -3,7 +3,7 @@
   'use strict';
   const S=window.CubeStore,KEY='m2-guide-memo-v2';
   if(!S)return;
-  const guideKeys=['three-style-corner-learning-v1','speffz-commutator-workshop-v1','three-style-visual-atlas-v1','three-style-worked-examples-v1','three-style-discovery-lessons-v1'];
+  const guideKeys=['three-style-cube-appearance-v1','three-style-corner-learning-v1','speffz-commutator-workshop-v1','three-style-visual-atlas-v1','three-style-worked-examples-v1','three-style-discovery-lessons-v1'];
   const rawGet=Storage.prototype.getItem, rawSet=Storage.prototype.setItem;
   let ownWrite=false;
   function read(key){try{return JSON.parse(rawGet.call(localStorage,key));}catch(e){return null;}}
@@ -16,6 +16,9 @@
       else {const existing=read(key);if(existing)S.update(state=>{state.ui.legacy={...state.ui.legacy,[key]:existing};});}
     }
   }catch(e){}
+  // Some expanded guides load the cube model before this bridge hydrates its
+  // preference. Raw storage writes do not emit a same-window storage event.
+  window.CubeLab?.appearance?.refresh();
   function capture(key,value){
     if(ownWrite)return;
     let parsed;try{parsed=JSON.parse(value);}catch(e){return;}

@@ -82,6 +82,8 @@
   const previous = button('Previous move', 'previous', () => move(-1));
   const playButton = button('Play solution', 'play', play, 'primary');
   const next = button('Next move', 'next', () => move(1));
+  const styleField = field('Cube style', 'cube-style');
+  C.appearance?.bindSelect(styleField.input); cameraControls.append(styleField.label);
   const speedField = field('Speed', 'speed');
   for (const value of [0.25, 0.5, 1, 2]) {
     const option = el('option', value + '×'); option.value = String(value); speedField.input.append(option);

@@ -120,6 +120,7 @@ $('stage').addEventListener('change',e=>chooseStage(Number(e.target.value)));$('
 for(const id of ['b','open','load','order'])$(id).addEventListener('change',updateDraft);for(const id of ['free-a','free-b','setup'])$(id).addEventListener('input',updateDraft);
 for(const [id,kind] of [['try-b','interchange'],['try-open','open'],['try-load','load'],['try-a','insertion'],['preview-a','previewA'],['preview-b','previewB'],['test','full'],['scramble','scramble'],['solve','solve']])$(id).addEventListener('click',()=>tryKind(kind));
 $('prev-move').addEventListener('click',()=>move(-1));$('next-move').addEventListener('click',()=>move(1));$('play').addEventListener('click',play);$('speed').addEventListener('change',e=>{speed=Number(e.target.value);save();});
+C.appearance?.bindSelect($('cube-style'));
 $('tracking-mode').addEventListener('change',event=>{view.setTrackingMode(event.target.value);render();save();});
 $('front').addEventListener('click',()=>{view.camera('front');render();});$('back').addEventListener('click',()=>{view.camera('back');render();});
 $('cube').addEventListener('pointerup',renderPositions);

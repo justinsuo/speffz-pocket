@@ -38,13 +38,13 @@
   function drawCube(target,state,back=false,compact=false){
     const w=Math.max(140,target.clientWidth||(compact?170:Math.max(280,(root.clientWidth||736)/2-10))),h=compact?145:Math.min(345,w*.9+30),scale=Math.min((w-24)/5.5,(h-38)/5.5),yaw=back?Math.PI+.62:.62,pitch=back?-.50:.50;
     const sy=Math.sin(yaw),cy=Math.cos(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch),cam=[sy*cp,sp,cy*cp],project=p=>[w/2+scale*(cy*p[0]-sy*p[2]),h/2+8+scale*(sp*(sy*p[0]+cy*p[2])-cp*p[1]),cp*(sy*p[0]+cy*p[2])+sp*p[1]];
-    target.setAttribute('viewBox',`0 0 ${w} ${h}`);target.style.height=h+'px';target.replaceChildren(svg('title',{},back?'Same cube: Back, Left, Down':'Cube: Front, Right, Up'),...C.render3D.stage(svg,w,h,{cx:w/2,cy:h/2+8,scale}));
+    target.setAttribute('viewBox',`0 0 ${w} ${h}`);target.setAttribute('data-cube-style',C.appearance?.get()||'classic');target.style.height=h+'px';target.replaceChildren(svg('title',{},back?'Same cube: Back, Left, Down':'Cube: Front, Right, Up'),...C.render3D.stage(svg,w,h,{cx:w/2,cy:h/2+8,scale}));
     const text=(x,y,label,extra={})=>target.append(svg('text',{x,y,'text-anchor':'middle','dominant-baseline':'central',...extra},label));
     text(w/2,12,back?'Back · Left · Down':'Front · Right · Up',{'class':'text-small'});
     const xr=xray&&!compact,tr=transparent&&!compact,context=svg('g',{'data-ca-context':'true',opacity:tr?.15:1}),focus=svg('g',{'data-ca-focus':'true'}),labels=svg('g',{'data-ca-labels':'true'}),badgePositions=[];
     const shapes=C.render3D.surfaces(state,compact?null:anim,project,cam,{xray:xr});
     for(const surface of shapes){
-      if(!surface.backFacing)context.append(svg('polygon',{points:surface.body.map(p=>p.slice(0,2).join(',')).join(' '),fill:C.render3D.bodyFill(surface.normal,cam,surface.kind),stroke:C.render3D.bodyFill(surface.normal,cam,surface.kind),'stroke-width':.35,'stroke-linejoin':'round',opacity:tr?.28:1}));
+      if(!surface.backFacing)context.append(svg('polygon',{points:surface.body.map(p=>p.slice(0,2).join(',')).join(' '),fill:C.render3D.bodyFill(surface.normal,cam,surface.kind,surface),stroke:C.render3D.bodyFill(surface.normal,cam,surface.kind,surface),'stroke-width':.35,'stroke-linejoin':'round',opacity:tr?.28:1}));
       const s=surface.s;if(!s)continue;
       const {sticker:quad,center}=surface,exact=tracked.indexOf(s.id),physical=group(s),centerSticker=s.home.filter(Boolean).length===1;
       if(xr&&surface.backFacing&&exact<0)continue;
@@ -64,7 +64,7 @@
         if(at[0]!==center[0]||at[1]!==center[1])labelTarget.append(svg('path',{d:`M ${center[0]} ${center[1]} L ${at[0]} ${at[1]}`,fill:'none',stroke:colors[exact],'stroke-width':1.5}));
         labelTarget.append(svg('circle',{cx:at[0],cy:at[1],r,fill:'#101d2b',stroke:colors[exact],'stroke-width':2,'stroke-dasharray':hidden?'3 2':'','data-xray-back':String(hidden)}),svg('text',{x:at[0],y:at[1],'text-anchor':'middle','dominant-baseline':'central',fill:'#ffffff','font-size':compact?10:13,'font-weight':750,'data-ca-target-label':s.id},String(exact+1)));
         if(hidden)labelTarget.append(svg('rect',{x:at[0]-17,y:at[1]+12,width:34,height:13,rx:3,fill:'#172333'}),svg('text',{x:at[0],y:at[1]+19,'text-anchor':'middle','dominant-baseline':'central',fill:'#ffe0a3','font-size':8,'font-weight':750,'data-xray-back-label':s.id},'BACK'));
-      }else if(centerSticker&&area>65&&!compact)tile.append(svg('text',{x:center[0],y:center[1],'text-anchor':'middle','dominant-baseline':'central',fill:['U','D','L'].includes(s.face)?'#142333':'#ffffff','font-weight':700},s.face));
+      }else if(centerSticker&&area>65&&!compact)tile.append(svg('text',{x:center[0],y:center[1],'text-anchor':'middle','dominant-baseline':'central',fill:C.render3D.labelColor(s.face,surface.normal,cam),'font-weight':700},s.face));
     }
     target.append(context,focus);
     if(!compact){
@@ -126,6 +126,7 @@
     for(const r of list.slice(page*12,page*12+12)){const initial=startMode==='solve'?C.run(C.inverse(r.route.expanded)):C.home;tracked=[buffer,...r.route.targets].map(slot=>initial.find(s=>C.address(s.p,s.n)===slot).id);origins=tracked.map(id=>C.home.find(s=>s.id===id).p);const card=node('article',undefined,'ca-case-card'),head=node('h3',r.route.pair+' · '+r.route.targets.join(' → ')),views=node('div',undefined,'ca-thumb-pair'),front=svg('svg',{'role':'img','aria-label':r.route.pair+' front view'}),back=svg('svg',{'role':'img','aria-label':r.route.pair+' back view'});views.append(front,back);card.append(head,views,node('p',familyInfo(r.family).label,'small'));const button=node('button','Explore '+r.route.pair,'button');button.type='button';button.addEventListener('click',()=>choose(buffer,r.route.pair,family,true));card.append(button);gallery.append(card);drawCube(front,initial,false,true);drawCube(back,initial,true,true);}
     tracked=oldTracked;origins=oldOrigins;document.getElementById('ca-gallery-count').textContent=(page*12+1)+'–'+Math.min((page+1)*12,list.length)+' of '+list.length+' cases';document.getElementById('ca-page-back').disabled=page===0;document.getElementById('ca-page-next').disabled=(page+1)*12>=list.length;
   }
+  C.appearance?.bindSelect($('ca-cube-style'));
   $('ca-start-mode').addEventListener('change',e=>setStartMode(e.target.value));$('ca-tracking-mode').addEventListener('change',e=>setTrackingMode(e.target.value));
   $('ca-buffer').addEventListener('change',e=>{const b=e.target.value,p=has(b,pair)?pair:Object.keys(D.buffers[b].cases)[0];choose(b,p,'all');});$('ca-family').addEventListener('change',e=>familySelect(e.target.value));$('ca-case').addEventListener('change',e=>choose(buffer,e.target.value));
   for(const[id,delta]of[['ca-prev-case',-1],['ca-next-case',1]])$(id).addEventListener('click',()=>{const list=currentCases(),i=list.findIndex(c=>c.route.pair===pair)+delta;if(list[i])choose(buffer,list[i].route.pair);});
@@ -135,5 +136,6 @@
   document.getElementById('ca-jump-form')?.addEventListener('submit',e=>{e.preventDefault();const p=document.getElementById('ca-jump').value.trim().toUpperCase();document.getElementById('ca-jump-error').textContent=choose(buffer,p,'all',true)?'':'Choose two stickers on different nonbuffer corners. Repeated/same-corner targets are not ordinary three-cycles.';});
   function restore(snapshot){const s=snapshot?.privateContent||snapshot||{};stop();buffer=['UFR','UBL'].includes(s.buffer)?s.buffer:'UFR';pair=has(buffer,s.pair)?s.pair:has(buffer,'BP')?'BP':Object.keys(D.buffers[buffer].cases)[0];family=s.family==='all'||D.families[buffer].some(f=>f.id===s.family)?s.family:'all';if(family!=='all'&&D.buffers[buffer].cases[pair].family!==family)family='all';mode=Object.hasOwn(modeTitles,s.mode)?s.mode:'full';startMode=s.startMode==='effect'?'effect':'solve';trackingMode=['normal','labels','transparent'].includes(s.trackingMode)?s.trackingMode:s.xray===true?'transparent':'normal';xray=trackingMode!=='normal';transparent=trackingMode==='transparent';speed=[.25,.5,1,2].includes(s.speed)?s.speed:.5;page=Number.isInteger(s.page)?s.page:0;build();step=Number.isInteger(s.step)?Math.max(0,Math.min(moves.length,s.step)):0;options();render();renderGallery();}
   let saved;try{saved=JSON.parse(localStorage.getItem('three-style-visual-atlas-v1'));}catch(e){}restore(window.openai?.widgetState||saved);window.addEventListener?.('openai:set_globals',e=>{if(e.detail?.globals&&Object.hasOwn(e.detail.globals,'widgetState')){const s=e.detail.globals.widgetState;if(s?.privateContent?.source!==source)restore(s);}});new ResizeObserver(()=>{drawCube($('ca-front'),frames[step]);drawCube($('ca-back'),frames[step],true);drawConnections();}).observe(root);
+  C.appearance?.subscribe(()=>{render();renderGallery();});
   window.CornerAtlasDebug={choose,setMode,setStartMode,setXray,setTrackingMode,advance,play,restore,familySelect,getState:()=>({buffer,pair,family,mode,startMode,trackingMode,xray,step,busy,playing,moves:moves.slice(),tracked:tracked.slice(),frames,route,page}),renderGallery};
 })();

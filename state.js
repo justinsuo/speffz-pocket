@@ -59,6 +59,11 @@
     assertObject(input, 'Preferences');
     if (input.legacy !== undefined) assertObject(input.legacy, 'Legacy lesson progress');
     if (Object.keys(input).some(k => k.startsWith('legacy:'))) throw Error('Reserved preference key.');
+    const appearance = input.legacy?.['three-style-cube-appearance-v1'];
+    if (appearance !== undefined) {
+      assertObject(appearance, 'Cube appearance');
+      if (appearance.version !== 1 || !['classic', 'stickerless', 'white', 'pastel'].includes(appearance.style) || Object.keys(appearance).some(key => !['version', 'style'].includes(key))) throw Error('Invalid cube appearance preference.');
+    }
     function check(v, depth) {
       if (depth > 8) throw Error('Preferences are too deeply nested.');
       if (v === null || typeof v === 'boolean' || typeof v === 'string') return;

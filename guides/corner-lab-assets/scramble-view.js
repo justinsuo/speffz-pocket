@@ -112,6 +112,7 @@
           }
         });
       });
+      this.unsubscribeAppearance = C.appearance?.subscribe(() => this.draw());
       this.draw();
     }
 
@@ -215,6 +216,7 @@
         }
         const title = `Cube view ${viewIndex + 1}; starts with ${CAMERAS[viewIndex].name}. Drag to orbit; Shift-drag to pan. Arrow keys move the view; Home resets it. Letters stay attached to stickers; numbered badges follow active corner pieces. The buffer label marks a fixed position.`;
         svg.setAttribute('aria-label', title);
+        svg.setAttribute('data-cube-style', C.appearance?.get() || 'classic');
         const nodes = [element('title', {}, title), ...C.render3D.stage(element, 320, 320, { cx: 160 + camera.panX, cy: centerY + camera.panY, scale })];
         const labelPositions = [];
         const context = element('g', { 'data-we-context': 'true', opacity: this.transparent ? .15 : 1 }), focus = element('g', { 'data-we-focus': 'true' }), labels = element('g', { 'data-we-labels': 'true' });
@@ -222,8 +224,8 @@
         for (const surface of surfaces) {
           if (!surface.backFacing) context.append(element('polygon', {
             points: points(surface.body),
-            fill: C.render3D.bodyFill(surface.normal, eye, surface.kind),
-            stroke: C.render3D.bodyFill(surface.normal, eye, surface.kind),
+            fill: C.render3D.bodyFill(surface.normal, eye, surface.kind, surface),
+            stroke: C.render3D.bodyFill(surface.normal, eye, surface.kind, surface),
             'stroke-width': 0.45, opacity: this.transparent ? .28 : 1,
             'stroke-linejoin': 'round'
           }));
@@ -266,12 +268,12 @@
               if (hidden) labelTarget.append(element('rect', { x: at[0] - 17, y: at[1] + 12, width: 34, height: 13, rx: 3, fill: '#172333' }), element('text', { x: at[0], y: at[1] + 19, fill: '#ffe0a3', 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 8, 'font-weight': 750, 'data-xray-back-label': s.id }, 'BACK'));
             }
             labelTarget.append(element('text', {
-              x: at[0], y: at[1], fill: this.xray && exact ? '#ffffff' : INK[s.face],
+              x: at[0], y: at[1], fill: this.xray && exact ? '#ffffff' : (C.render3D.labelColor?.(s.face, surface.normal, eye) || INK[s.face]),
               'text-anchor': 'middle', 'dominant-baseline': 'central',
               'font-family': 'ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif',
               'font-size': centerSticker ? 16 : 15,
               'font-weight': centerSticker ? 650 : 750,
-              'paint-order': 'stroke', stroke: INK[s.face] === '#FFFFFF' ? '#00000030' : '#FFFFFF40', 'stroke-width': 0.7,
+              'paint-order': 'stroke', stroke: (this.xray && exact || ['#fff', '#ffffff'].includes((C.render3D.labelColor?.(s.face, surface.normal, eye) || INK[s.face]).toLowerCase())) ? '#00000030' : '#FFFFFF40', 'stroke-width': 0.7,
               'pointer-events': 'none'
             }, this.xray && exact ? String(tracked.indexOf(s.id) + 1) : label));
           }

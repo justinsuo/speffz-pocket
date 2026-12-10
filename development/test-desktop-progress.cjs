@@ -3,6 +3,7 @@ const fs = require('node:fs'), vm = require('node:vm'), assert = require('node:a
 const stateSource = fs.readFileSync(__dirname + '/../state.js', 'utf8');
 const desktopSource = fs.readFileSync(__dirname + '/../desktop-progress.js', 'utf8');
 const clone = value => JSON.parse(JSON.stringify(value));
+const APPEARANCE = 'three-style-cube-appearance-v1';
 const LEARN = 'three-style-corner-learning-v1', TWIST = 'three-style-twist-helper-v1', MEMO = 'm2-guide-memo-v2';
 function host(initial = {}, options = {}) {
   const memory = { ...initial }, handlers = {}, reads = [];
@@ -43,7 +44,7 @@ test('Preview validates all backup fields without writing live progress', () => 
 });
 test('Full backup captures all lesson keys, custom pictures, memo UI and both buffers', () => {
   const h = host(); h.S.choose('corner', 'BQ', 'barbecue', { word: 'barbecue', data: 'data:image/png;base64,YQ==' });
-  for (const key of h.P.legacyKeys) h.memory[key] = JSON.stringify({ example: 'BP' });
+  for (const key of h.P.legacyKeys) h.memory[key] = JSON.stringify(key === APPEARANCE ? { version: 1, style: 'stickerless' } : { example: 'BP' });
   h.memory[LEARN] = JSON.stringify(learning({ UFR: { BP: 'original' }, UBL: { CD: 'route-123456789abc' } }, { UFR: { BP: 'fluent' }, UBL: { CD: 'learning' } }));
   h.memory[MEMO] = JSON.stringify({ ...JSON.parse(h.memory[MEMO]), ui: { cornerBuffer: 'all', guidePairs: { corner: 'BQ' } } });
   const out = JSON.parse(h.P.exportBackup());
@@ -51,7 +52,7 @@ test('Full backup captures all lesson keys, custom pictures, memo UI and both bu
   assert.equal(out.pictures.corner.BQ.data, 'data:image/png;base64,YQ==');
   assert.equal(out.ui.legacy[LEARN].preferred.UBL.CD, 'route-123456789abc');
   assert.equal(out.ui.legacy['m2-guide-memo-ui-v2'].guidePairs.corner, 'BQ');
-  assert.equal(h.P.stats().lessonRecords, h.P.legacyKeys.length);
+  assert.equal(h.P.stats().lessonRecords, h.P.legacyKeys.length - 1);
   assert.equal(h.P.stats().learningCases, 1); assert.equal(h.P.stats().fluentCases, 1); assert.equal(h.P.stats().preferredRoutes, 2);
   const restored = host(); restored.P.importBackup(JSON.stringify(out));
   assert.deepEqual(clone(restored.S.get().pictures), out.pictures);
@@ -114,5 +115,34 @@ test('Actual repository snapshot imports explicitly with its five lesson records
   const preview = h.P.previewBackup(text); assert.equal(preview.cornerChoices, 32); assert.equal(preview.edgeChoices, 0); assert.equal(preview.lessonRecords, 5);
   assert.equal(h.P.stats().cornerChoices, 0); h.P.importBackup(text);
   assert.equal(h.P.stats().cornerChoices, 32); assert.equal(h.P.stats().lessonRecords, 5);
+});
+test('Cube appearance survives backup, restart and merge without changing lesson progress', () => {
+  const h = host(); h.S.choose('corner', 'UA', 'United Airlines');
+  h.storage(APPEARANCE, { version: 1, style: 'stickerless' });
+  assert.equal(h.P.stats().lessonRecords, 0, 'A material preference is not a lesson record');
+  const exported = h.P.exportBackup(), snapshot = JSON.parse(exported);
+  assert.equal(snapshot.ui.legacy[APPEARANCE].style, 'stickerless');
+  const restored = host(); restored.P.importBackup(exported);
+  assert.equal(JSON.parse(restored.memory[APPEARANCE]).style, 'stickerless');
+  assert.equal(restored.S.getWord('corner', 'UA'), 'United Airlines');
+  const restarted = host(restored.memory);
+  assert.equal(restarted.S.get().ui.legacy[APPEARANCE].style, 'stickerless');
+  restarted.advance(); restarted.storage(APPEARANCE, { version: 1, style: 'pastel' });
+  restarted.P.importBackup(exported);
+  assert.equal(restarted.S.get().ui.legacy[APPEARANCE].style, 'pastel', 'Older imports keep the newer appearance');
+  assert.equal(restarted.P.stats().lessonRecords, 0);
+});
+test('Unknown or malformed appearance preferences are rejected before backup mutation', () => {
+  const h = host(); const valid = JSON.parse(h.P.exportBackup()), before = JSON.stringify(h.memory);
+  for (const style of ['classic', 'stickerless', 'white', 'pastel']) {
+    const input = { ...valid, ui: { legacy: { [APPEARANCE]: { version: 1, style } } } };
+    assert.equal(h.P.previewBackup(JSON.stringify(input)).lessonRecords, 0);
+  }
+  for (const appearance of [null, { version: 1, style: 'mirror' }, { version: 2, style: 'classic' }, { style: 'white' }, { version: 1, style: 'pastel', unrelated: 'data' }]) {
+    const input = JSON.stringify({ ...valid, ui: { legacy: { [APPEARANCE]: appearance } } });
+    assert.throws(() => h.P.previewBackup(input), /appearance/i);
+    assert.throws(() => h.P.importBackup(input), /appearance/i);
+  }
+  assert.equal(JSON.stringify(h.memory), before);
 });
 console.log(`All ${count} desktop progress tests passed.`);

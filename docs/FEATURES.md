@@ -31,3 +31,7 @@ The familiar computer `3style-corner-guide.html` is published at `guides/desktop
 ## Ranked algorithm choices — December 9, 2026
 
 Each ordinary pair now offers its complete searched set of verified insertion/interchange constructions. Recommendations use simplified face-turn count followed by setup length and teaching simplicity; they do not claim a global optimum or predict execution time. Shortlist cards compare moves, setup, working layer and turn faces. All other searched routes can be expanded, previewed and saved. The recommended default is distinct from the user’s saved choice; reordering retains all prior route IDs and exact algorithms. Both the desktop and expanded phone guides expose the same choices.
+
+## Cube appearance choices — December 9, 2026
+
+Cube style selectors offer classic black plastic with stickers, bright molded stickerless colors, white plastic with stickers, and pastel stickerless colors. Molded styles color the cubie bodies and split bevels along physical face boundaries. The shared preference updates main cases, discovery lessons, worked examples, atlas, M2 viewers and corner-finish helpers without resetting the solve or camera. Both opaque hidden-number tracking and transparency remain available. The appearance preference survives reloads and validated backups without affecting learning counts, memo choices or preferred algorithms.

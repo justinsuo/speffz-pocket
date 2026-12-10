@@ -6,7 +6,7 @@ A visual, offline-capable Rubik’s Cube blindfold-learning app: M2 edges, corne
 
 ## Desktop app
 
-[Open the desktop workspace](https://justinsuo.github.io/speffz-pocket/desktop.html) or [download Cube Studio for macOS](https://github.com/justinsuo/speffz-pocket/releases/tag/v1.0.3).
+[Open the desktop workspace](https://justinsuo.github.io/speffz-pocket/desktop.html) or [download Cube Studio for macOS](https://github.com/justinsuo/speffz-pocket/releases/tag/v1.0.4).
 
 Cube Studio is a native Mac app with an organized sidebar, focused lesson screens, quick search (Command-K), full A–X memo grids, flashcards, progress dashboard, and native backup import/export. All lessons, cube animations and images are bundled for offline use. Optional videos and external websites still need internet. Edge speech uses an installed device voice.
 
@@ -38,6 +38,8 @@ The app saves choices, review history, custom pictures and lesson checkpoints in
 The committed [`progress/latest.json`](progress/latest.json) is a snapshot, not a live view of browser storage. New browser changes are not automatically committed to GitHub by this static app. The `progress/` documentation describes the captured snapshot and how to refresh or restore it.
 
 For offline use, choose **Save → Download full library** (or **Download update**) and wait for **Ready offline**. On your phone, add the app to the home screen. Videos and external reference websites still require a connection.
+
+Choose **Cube style** beside the player controls for classic black plastic, bright stickerless, white plastic, or pastel stickerless. The selected look is shared across the visual lessons and included in progress backups. Changing it preserves the current move, camera, and tracking mode.
 
 The pair and atlas players start from each selected algorithm’s exact inverse scramble and solve it. Choose **Show hidden numbers** to see 1, 2 and 3 through a solid cube, or **Transparent cube** to reveal the tracked sticker surfaces too. Hidden stickers use square badges with a BACK label; visible stickers use circles. Family examples label each setup, core block and undo, including cancellation boundaries.
 
