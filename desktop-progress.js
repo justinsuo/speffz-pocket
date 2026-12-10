@@ -8,7 +8,7 @@
   const MEMO = 'm2-guide-memo-v2', MEMO_UI = 'm2-guide-memo-ui-v2';
   const keys = Object.freeze([
     'three-style-cube-appearance-v1', 'three-style-corner-learning-v1', 'speffz-commutator-workshop-v1',
-    'three-style-visual-atlas-v1', 'three-style-worked-examples-v1',
+    'three-style-visual-atlas-v1', 'three-style-worked-examples-v1','three-style-fingertricks-v1',
     'three-style-finish-lab-v1', 'three-style-twist-helper-v1',
     'three-style-discovery-lessons-v1', 'cube-course-v1', 'cube-challenges-v1'
   ]);

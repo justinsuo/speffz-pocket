@@ -13,7 +13,7 @@
       if(memo.version===2){vocab=memo.vocab;pictures=memo.pictures||{edge:{},corner:{}};}
       else if(memo.version===1){vocab={edge:memo.choices,corner:memo.choices};pictures={edge:{},corner:{}};}
       else throw Error('The existing memo format was not recognized.');
-      const legacy={};for(const key of ['three-style-corner-learning-v1','speffz-commutator-workshop-v1','three-style-visual-atlas-v1','three-style-worked-examples-v1','three-style-discovery-lessons-v1']){const value=localStorage.getItem(key);if(value)legacy[key]=JSON.parse(value);}
+      const legacy={};for(const key of ['three-style-corner-learning-v1','speffz-commutator-workshop-v1','three-style-visual-atlas-v1','three-style-worked-examples-v1','three-style-fingertricks-v1','three-style-discovery-lessons-v1']){const value=localStorage.getItem(key);if(value)legacy[key]=JSON.parse(value);}
       const backup={format:'cube-memo-choices',version:2,alphabet:'ABCDEFGHIJKLMNOPQRSTUVWX',vocab,pictures,ui:{legacy}};
       const url=URL.createObjectURL(new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}));
       const a=document.createElement('a');a.href=url;a.download='speffz-phone-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);

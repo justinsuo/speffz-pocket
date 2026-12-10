@@ -96,6 +96,7 @@
     const context = findContext(frame);
     if (!context) return false;
     const { win, doc } = context, record = mounted.get(frame);
+    if (route.id !== 'fingertricks') win.FingertricksDebug?.pause?.();
     if (record) record.route = route;
     doc.documentElement.dataset.desktopFamily = doc.getElementById('gp-type') ? 'm2' : 'default';
     doc.body.dataset.desktopView = route.kind || 'guide';

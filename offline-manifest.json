@@ -1,8 +1,8 @@
 {
   "format": "cube-pocket-offline",
   "version": 1,
-  "revision": "27efb00220db81439eec",
-  "bytes": 76433518,
+  "revision": "917dbae60f1ea3e3ba86",
+  "bytes": 76528964,
   "resources": [
     {
       "path": "app.js",
@@ -961,13 +961,13 @@
     },
     {
       "path": "desktop-focus.js",
-      "size": 17096,
-      "sha256": "3566772cc083cb8025a6a682f3ed5f7a64b8975f666bf946fa4e0aca4fee915b"
+      "size": 17167,
+      "sha256": "61738157732a99e4b546047bbd4c499b11187ff8b7934e41270925f343cc6c43"
     },
     {
       "path": "desktop-progress.js",
-      "size": 9372,
-      "sha256": "7fdb6ded71204ea7922af9c861826e9de109518b026e9df273a88f2bb01ad991"
+      "size": 9402,
+      "sha256": "206fc11c6a0577d21bdc193c9635db43f4d491a092cc39ae4382345a52310a30"
     },
     {
       "path": "desktop.css",
@@ -977,27 +977,27 @@
     {
       "path": "desktop.html",
       "size": 9832,
-      "sha256": "afc4098df09c99e374b7e64fbef2a411fcea21554e96b33a78ada9df99ccdbb5"
+      "sha256": "0d53f8f914703fa909acc03a08e005ec94fe4adc1f28b56b9b6ef4cdc3c2ade8"
     },
     {
       "path": "desktop.js",
-      "size": 22607,
-      "sha256": "2f10d386c06851aa6ce9defe98c7bf7c78cb2f98e44d93b7b65acb1d53100b65"
+      "size": 23000,
+      "sha256": "99f8c85769d70cb7edbe3a0ddd0addca6c08ca20e133def4c1f671dec2f3bf9b"
     },
     {
       "path": "guide-bridge.js",
-      "size": 2986,
-      "sha256": "e79562ed2d7be46606e7425d70f7494dde4d2a569ddcdd623bef2640242f9a2d"
+      "size": 3016,
+      "sha256": "99c38ff03a6f30717aa243995a1f11c978d8e86d16b3207617f14bb8af95ece9"
     },
     {
       "path": "guides/3style-corner-guide.html",
-      "size": 179429,
-      "sha256": "742960cec832eb68fc3e41e9789877e64876fd50e69ee091e3fb5acaac8e68d3"
+      "size": 188762,
+      "sha256": "3dd76aabe7475ea412fe20e76093f4644de4aab91a9f30bc08f13ce74f44d3e5"
     },
     {
       "path": "guides/3style-visual-atlas.html",
       "size": 55425,
-      "sha256": "585c92a5ec76f1a643f5607fbf4393607a107a938f07b1bfd1d72ee784772c8d"
+      "sha256": "7af2f04afd5419dac31e9c57de32793f82cb38c70438181b26e278f28cb32ec7"
     },
     {
       "path": "guides/corner-lab-assets/algorithm-options.css",
@@ -1058,6 +1058,16 @@
       "path": "guides/corner-lab-assets/examples-data.js",
       "size": 32658,
       "sha256": "9b6eeda6a54f3a837f762a952170682fb1bebf28e50619e0f747f28822aaf5ff"
+    },
+    {
+      "path": "guides/corner-lab-assets/fingertricks.css",
+      "size": 7180,
+      "sha256": "2fa91dc2a3380ba36291d9a5dafd36f82ed72d200cc3f8b3e4845bffaf1a927a"
+    },
+    {
+      "path": "guides/corner-lab-assets/fingertricks.js",
+      "size": 20935,
+      "sha256": "804efe29f9456979c2044d8b8d9f8882714b2ed93b36587c1d0151fadef29e1f"
     },
     {
       "path": "guides/corner-lab-assets/finish-lab.css",
@@ -1141,13 +1151,13 @@
     },
     {
       "path": "guides/desktop/3style-corner-guide.html",
-      "size": 164834,
-      "sha256": "0ef7781b254cc639d14046c0fad6204daf620dd4d9d6e1902a2619ebe56e2046"
+      "size": 174336,
+      "sha256": "12512589a6f9f4ce8457f128f69a9ab2cd7f01ba05b7393e1b67438f13390e0f"
     },
     {
       "path": "guides/desktop/3style-visual-atlas.html",
       "size": 54266,
-      "sha256": "00468f2f4ecba0d4bdfc66682d580a32d174499af5d3d18933059712fe4de0fd"
+      "sha256": "94c902d8cd95d858bb535798b60a0ebdb09e2ccdb617110b3cddc4bf0c4b574f"
     },
     {
       "path": "guides/desktop/corner-lab-assets/algorithm-options.css",
@@ -1220,6 +1230,16 @@
       "sha256": "9b6eeda6a54f3a837f762a952170682fb1bebf28e50619e0f747f28822aaf5ff"
     },
     {
+      "path": "guides/desktop/corner-lab-assets/fingertricks.css",
+      "size": 7180,
+      "sha256": "2fa91dc2a3380ba36291d9a5dafd36f82ed72d200cc3f8b3e4845bffaf1a927a"
+    },
+    {
+      "path": "guides/desktop/corner-lab-assets/fingertricks.js",
+      "size": 20935,
+      "sha256": "804efe29f9456979c2044d8b8d9f8882714b2ed93b36587c1d0151fadef29e1f"
+    },
+    {
       "path": "guides/desktop/corner-lab-assets/front-face-primer.js",
       "size": 2706,
       "sha256": "a3b81c271e237541dba70ac091793126a4739c42364edd0647cdc5e594a27c89"
@@ -1246,8 +1266,8 @@
     },
     {
       "path": "guides/desktop/corner-lab-assets/phone-transfer.js",
-      "size": 2640,
-      "sha256": "19fb15421c7c32273a9f4e7fd73f2a97daace40a48de5c2ea8a2f6d2c910d14e"
+      "size": 2670,
+      "sha256": "4f451f52b5e62b1b46c97c1bd8b0805054aa4d82be676b69b20f1d39407fdd27"
     },
     {
       "path": "guides/desktop/corner-lab-assets/scramble-example-data.js",
@@ -1282,12 +1302,12 @@
     {
       "path": "guides/desktop/m2-edge-guide.html",
       "size": 912735,
-      "sha256": "631ab9a827b9fb2175acb1c5b3feaf20598a42bb304e1960e439c8e4c0077ae6"
+      "sha256": "03cb8a2518cfa6b12d012cd2117e2f6e6f15feba44f2a1082d15effbd9c24d6e"
     },
     {
       "path": "guides/m2-edge-guide.html",
       "size": 907578,
-      "sha256": "634d0f836b77c39326e891db601fa69d685269e35f663609749e0e7112233844"
+      "sha256": "9b1092e44b027bd65421562fbaf4e6704aed0de4fe6c3e16a61f24716b255f9f"
     },
     {
       "path": "icon-192.png",
@@ -1366,8 +1386,8 @@
     },
     {
       "path": "offline-documents.json",
-      "size": 2570737,
-      "sha256": "2f0ce52531dc109937d94af62e9bb8efd3511ba2e05c4874e3b9f3ed27f7e998"
+      "size": 2590564,
+      "sha256": "8d95259a1650eb929efe046d7ed917c5fc032376ddf52a9e180c3ff1a78a88d1"
     },
     {
       "path": "offline.css",

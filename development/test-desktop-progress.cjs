@@ -47,6 +47,7 @@ test('Full backup captures all lesson keys, custom pictures, memo UI and both bu
   for (const key of h.P.legacyKeys) h.memory[key] = JSON.stringify(key === APPEARANCE ? { version: 1, style: 'stickerless' } : { example: 'BP' });
   h.memory[LEARN] = JSON.stringify(learning({ UFR: { BP: 'original' }, UBL: { CD: 'route-123456789abc' } }, { UFR: { BP: 'fluent' }, UBL: { CD: 'learning' } }));
   h.memory[MEMO] = JSON.stringify({ ...JSON.parse(h.memory[MEMO]), ui: { cornerBuffer: 'all', guidePairs: { corner: 'BQ' } } });
+  h.memory['three-style-fingertricks-v1'] = JSON.stringify({version:1,lesson:'bp',speed:.5,completed:['u']});
   const out = JSON.parse(h.P.exportBackup());
   assert.equal(out.format, 'speffz-pocket'); assert(out.exportedAt);
   assert.equal(out.pictures.corner.BQ.data, 'data:image/png;base64,YQ==');
@@ -57,6 +58,7 @@ test('Full backup captures all lesson keys, custom pictures, memo UI and both bu
   const restored = host(); restored.P.importBackup(JSON.stringify(out));
   assert.deepEqual(clone(restored.S.get().pictures), out.pictures);
   assert.deepEqual(JSON.parse(restored.memory[LEARN]), out.ui.legacy[LEARN]);
+  assert.deepEqual(JSON.parse(restored.memory['three-style-fingertricks-v1']), {version:1,lesson:'bp',speed:.5,completed:['u']});
 });
 test('Merge preserves newer words, independent algorithm preferences and the other buffer', () => {
   const a = host(), b = host();

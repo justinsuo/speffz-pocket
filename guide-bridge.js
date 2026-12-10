@@ -3,7 +3,7 @@
   'use strict';
   const S=window.CubeStore,KEY='m2-guide-memo-v2';
   if(!S)return;
-  const guideKeys=['three-style-cube-appearance-v1','three-style-corner-learning-v1','speffz-commutator-workshop-v1','three-style-visual-atlas-v1','three-style-worked-examples-v1','three-style-discovery-lessons-v1'];
+  const guideKeys=['three-style-cube-appearance-v1','three-style-corner-learning-v1','speffz-commutator-workshop-v1','three-style-visual-atlas-v1','three-style-worked-examples-v1','three-style-fingertricks-v1','three-style-discovery-lessons-v1'];
   const rawGet=Storage.prototype.getItem, rawSet=Storage.prototype.setItem;
   let ownWrite=false;
   function read(key){try{return JSON.parse(rawGet.call(localStorage,key));}catch(e){return null;}}
